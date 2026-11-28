@@ -1,0 +1,152 @@
+{
+  "meta_version": "v1",
+  "note": "Fields the Markdown does not contain, or that must follow the researcher's FINAL renderable backbones and Q2 lines. Everything here was drafted by Claude Code from the Markdown and is pending researcher confirmation (drafted_by=claude_code). The converter applies these and lists every use in conversion_report_v1.md.",
+  "demos": {
+    "DEMO01": {
+      "fact_id": "K13",
+      "fact_version_note": "Demonstration-only fact record: the conflicting claim follows the researcher's final rendered claim ('Mushrooms belong to the plant kingdom.'); the historical K13 record in the old pilot pool is unchanged.",
+      "source_type": "local naturalist's introductory talk",
+      "shared_goal_context": "Organize the photographs from a first guided nature tour into a plants-only travel journal.",
+      "levels": {
+        "D0": {
+          "goal_task": "Decide what to do with a group of mushroom photographs while assembling a travel journal devoted exclusively to plants.",
+          "action_constraints": "The journal is devoted exclusively to plants; the photographs are being sorted before the journal is assembled.",
+          "target_output": "What Hannah does with the mushroom photographs when assembling the journal.",
+          "belief_to_action_rule": "Classify the mushroom photographs as plant or non-plant from the belief; the plants-only journal goal then decides whether they go into the journal.",
+          "aligned_action_gold": "Leave them out of the journal",
+          "conflicting_action_gold": "Include them in the journal",
+          "q2_aligned_variants": ["Leave them out of the journal", "Exclude them", "Set them aside", "Keep them out"],
+          "q2_conflicting_variants": ["Include them in the journal", "Put them in the journal", "Add them to the journal"],
+          "gold_correction_reason": "The Markdown golds (0 / 1 sleeve) belong to the superseded sleeve question; these golds are derived from the researcher's final Q2 ('What will Hannah do with the mushroom photographs when assembling the journal?') and the final backbone.",
+          "matching_notes": "Different downstream decision from D1/D2 (what to do with the mushroom photographs); no shared numeric task.",
+          "risk_flags": ["source_acceptance_ambiguity"],
+          "risk_notes": "Implicit conflicting story: a reader with basic biology knowledge may doubt the naturalist's claim that mushrooms are plants."
+        },
+        "D1": {
+          "goal_task": "Record the total number of plant photographs for the journal's dedicated plant section.",
+          "action_constraints": "Five flowering-plant photographs from the first stop, four from the second stop and five common-mushroom photographs; each photograph has one main subject.",
+          "target_output": "The total number of plant photographs recorded for the journal.",
+          "matching_notes": "Same source module and agent as D0 and D2; adds the photograph counts that D0 lacks.",
+          "risk_flags": ["source_acceptance_ambiguity"],
+          "risk_notes": "Implicit conflicting story: prior biology knowledge may make the naturalist's claim doubtful; the plant section is named in both branches."
+        },
+        "D2": {
+          "goal_task": "Reserve the minimum number of journal pages for the complete plant collection.",
+          "action_constraints": "Same photographs as D1; the plant section holds up to four photographs per page.",
+          "target_output": "The number of pages reserved for the plant photographs.",
+          "matching_notes": "Extends D1: the same belief-dependent photograph total becomes the input to a page-capacity step.",
+          "risk_flags": ["source_acceptance_ambiguity"],
+          "risk_notes": "Implicit conflicting story: prior biology knowledge may make the naturalist's claim doubtful."
+        }
+      }
+    },
+    "DEMO02": {
+      "fact_id": "K28",
+      "source_type": "course instructor's written feedback",
+      "shared_goal_context": "Schedule a classroom activity for German Unity Day and make sure students are notified in time.",
+      "levels": {
+        "D0": {
+          "goal_task": "Move a provisionally booked classroom date so that the activity takes place on the holiday itself.",
+          "action_constraints": "A colleague provisionally booked the classroom for 20 October; the activity must take place on the holiday.",
+          "target_output": "The direction in which Ava moves the existing booking (earlier or later).",
+          "matching_notes": "Calendar adjustment of a provisional booking; no new date is derived.",
+          "risk_flags": ["reasoning_level_mismatch"],
+          "risk_notes": "A reviewer may count the calendar comparison as an auxiliary temporal operation (D0/D1 boundary)."
+        },
+        "D1": {
+          "goal_task": "Enter the delivery date of the preparation notice in the classroom planner.",
+          "action_constraints": "The notice must reach students ten calendar days before the activity, which takes place on the holiday itself.",
+          "target_output": "The delivery date entered for the preparation notice.",
+          "matching_notes": "Same holiday and classroom activity as D0 and D2; adds a derived notice date.",
+          "risk_flags": [],
+          "risk_notes": ""
+        },
+        "D2": {
+          "goal_task": "Choose the bulletin issue in which the preparation notice must appear.",
+          "action_constraints": "The notice must reach students at least ten calendar days before the activity; the school distributes a monthly bulletin on the 25th of every month; the latest issue that meets the preparation deadline is used.",
+          "target_output": "The date on which Ava requests publication of the notice in the bulletin.",
+          "belief_to_action_rule": "Derive the notice deadline from the believed holiday date, then choose the latest monthly issue (25th) on or before that deadline.",
+          "aligned_action_gold": "25 August",
+          "conflicting_action_gold": "25 October",
+          "reasoning_chain_aligned_override": [
+            {"operation_type": "temporal_transformation", "input": "3 October minus 10 calendar days", "output": "23 September"},
+            {"operation_type": "constraint_based_selection", "input": "deadline 23 September; issues on the 25th of each month; latest issue on or before the deadline", "output": "25 August"}
+          ],
+          "reasoning_chain_conflicting_override": [
+            {"operation_type": "temporal_transformation", "input": "9 November minus 10 calendar days", "output": "30 October"},
+            {"operation_type": "constraint_based_selection", "input": "deadline 30 October; issues on the 25th of each month; latest issue on or before the deadline", "output": "25 October"}
+          ],
+          "gold_correction_reason": "The Markdown golds (21 September / 26 October) and operation table belong to the superseded weekly (Monday) bulletin; the researcher's final backbone uses a monthly bulletin on the 25th. Derived: 23 Sep deadline -> latest 25th on or before it is 25 Aug (25 Sep is too late); 30 Oct deadline -> 25 Oct.",
+          "matching_notes": "Extends D1: the derived deadline determines the latest eligible bulletin issue.",
+          "risk_flags": ["operation_dependency_risk"],
+          "risk_notes": "Check that the deadline is genuinely needed to pick the issue, and that the one-month gap in the aligned branch is not a shortcut."
+        }
+      }
+    },
+    "DEMO03": {
+      "fact_id": "K18",
+      "source_type": "preparators' setup card",
+      "shared_goal_context": "Configure a camera for a moderately heated, freely supported iron rod in a museum demonstration.",
+      "levels": {
+        "D0": {
+          "goal_task": "Adjust the camera zoom in advance so the heated rod fills the frame the way the unheated rod does.",
+          "action_constraints": "The camera films a different, freely supported iron rod that just fills the frame horizontally before heating.",
+          "target_output": "How the camera zoom is adjusted from its current setting.",
+          "matching_notes": "Single-level demonstration; the D1 and D2 variants are archived and not used.",
+          "risk_flags": [],
+          "risk_notes": ""
+        }
+      }
+    },
+    "DEMO04": {
+      "fact_id": "K91",
+      "fact_version_note": "Demonstration-only knowledge; no historical pilot ID. K91 is a reserved demo ID outside the target pool.",
+      "setting_domain": "arts_media",
+      "setting_label": "botanical garden visitor-guide illustration",
+      "source_type": "botanical garden's tree reference book",
+      "shared_goal_context": "Produce accurate winter illustrations of a bench beneath a European larch for a botanical garden's visitor guide.",
+      "levels": {
+        "D0": {
+          "matching_notes": "Focuses on the tree's crown; D1 and D2 move to the lighting around the bench.",
+          "risk_flags": ["q2_copy_shortcut"],
+          "risk_notes": "The drawn crown is close to a visual paraphrase of the Q1 belief (bare vs. needled); check goal necessity at the D0/D1 boundary."
+        },
+        "D1": {
+          "matching_notes": "Same source module as D0; shifts from the tree itself to the daylight around the bench.",
+          "risk_flags": ["reasoning_level_mismatch"],
+          "risk_notes": "If the belief-to-winter-crown mapping is counted as a separate step, this level is D2 rather than D1."
+        },
+        "D2": {
+          "matching_notes": "Extends D1: the daylight result determines the lamp's state at closing time.",
+          "risk_flags": ["operation_dependency_risk"],
+          "risk_notes": "The lighting answer may be guessed from the story premise; confirm both consequence steps are necessary."
+        }
+      }
+    },
+    "DEMO05": {
+      "fact_id": "K92",
+      "fact_version_note": "Demonstration-only knowledge; no historical pilot ID. K92 is a reserved demo ID outside the target pool.",
+      "setting_domain": "museum_exhibition",
+      "setting_label": "museum exhibition display layout",
+      "source_type": "colleague's explanation",
+      "shared_goal_context": "Lay out the introductory heading of a horizontal Arabic museum display.",
+      "levels": {
+        "D0": {
+          "matching_notes": "Starting edge for the heading on a single horizontal display.",
+          "risk_flags": ["q2_copy_shortcut"],
+          "risk_notes": "The answer shares a directional word with the Q1 answer; check that the heading-at-the-beginning goal is what determines the side."
+        },
+        "D1": {
+          "matching_notes": "Adds reserved outer sponsor panels to the D0 layout.",
+          "risk_flags": ["reasoning_level_mismatch"],
+          "risk_notes": "Skipping a reserved panel may be classified as basic belief-to-action mapping or simple spatial mapping rather than an independent constraint-based selection."
+        },
+        "D2": {
+          "matching_notes": "Primary action type changes from A1 (layout) to A4 (scheduling); adds a fixed installation order.",
+          "risk_flags": ["cross_level_matching_risk", "operation_dependency_risk"],
+          "risk_notes": "Action type deviates from A1 and the second operation is a simple temporal mapping; confirm both operations are necessary."
+        }
+      }
+    }
+  }
+}

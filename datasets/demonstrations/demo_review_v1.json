@@ -1,0 +1,18 @@
+{
+  "review_version": "v1",
+  "note": "Edit this file to record your review. Allowed per-level status: approved | proposed | pending_review | excluded. Real runs inject ONLY 'approved' levels; 'proposed' means 'suggested by the Pilot 2 plan section 4.1, not yet approved by the researcher' and is used only by dry-run previews (--include-proposed). Re-run src/convert_demos.py after editing.",
+  "reviewer": null,
+  "reviewed_on": null,
+  "levels": {
+    "DEMO01": {"D0": "proposed", "D1": "proposed", "D2": "proposed"},
+    "DEMO02": {"D0": "proposed", "D1": "proposed", "D2": "proposed"},
+    "DEMO03": {"D0": "proposed", "D1": "excluded", "D2": "excluded"},
+    "DEMO04": {"D0": "pending_review", "D1": "proposed", "D2": "pending_review"},
+    "DEMO05": {"D0": "proposed", "D1": "proposed", "D2": "pending_review"}
+  },
+  "level_notes": {
+    "DEMO01-D0": "Golds drafted by Claude Code from the final Q2; please confirm.",
+    "DEMO02-D2": "Golds and operation chain rebuilt for the monthly (25th) bulletin; please confirm (25 August / 25 October).",
+    "DEMO03-D1/D2": "Moved out of the callable pool per Pilot 2 plan 4.1; kept as archived raw data only."
+  }
+}

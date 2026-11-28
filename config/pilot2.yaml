@@ -1,0 +1,45 @@
+# Pilot 2 配置（D0–D2 + zero-shot / few-shot 对照）。这里只放模型名、参数和环境变量"名字"，绝不放 API key（key 在 .env 里）。
+# 旧 pilot（v1.1）的配置仍在 config/pilot.yaml，不要混用。
+
+experiment:
+  # 每次真实运行请使用新的 experiment_id（目录名）；同一个 ID 可断点续跑，但 prompt / 示范 / 配置变化会被拒绝。
+  experiment_id: dev4_zero_vs_few_v1
+  arms: [zero_shot, few_shot]          # 两种方法使用同一批事实、同一份冻结的共享上下文、同一套槽位
+  target_levels: [D0, D1, D2]
+
+paths:
+  knowledge: knowledge_pool_development_4_v1.jsonl
+  demos: datasets/demonstrations/generation_demos_v1.jsonl
+  output_root: datasets/generation_v2
+
+generator:
+  provider: openai
+  model_id: gpt-6.1-sol                # 计划中的 generator；运行前用 src/check_openai_access.py --structured 重新核对服务端能力
+  api_key_env: OPENAI_API_KEY
+  max_retries: 2                       # 仅对瞬时 API 错误（连接/超时/429/5xx）的退避重试
+  max_output_tokens: 16000
+  temperature: null                    # null = 模型默认（两种方法一致）
+
+sampling:
+  seed: 20261128
+  templates: [T1, T2, T3, T4A, T4C, T5]
+  agent_names:
+    masculine: [James, Oliver, Daniel, Henry, Thomas, Lucas, Ethan, Noah, Benjamin, Jack]
+    feminine: [Olivia, Amelia, Sophia, Charlotte, Grace, Hannah, Lily, Ava, Ella, Mia]
+  action_types: [A1, A2, A3, A4, A5]
+  # 因自动检查失败而重新生成的次数上限（两种方法相同；每次都会保存，且作为额外调用计入预算）
+  max_shared_context_regenerations: 1
+  max_bundle_regenerations: 1
+  max_family_regenerations: 2
+  # 研究者可在这里为个别事实固定槽位（会写入 manifest 并在报告里标注为例外）。例：
+  #   K31: {template_id: T2, setting_domain: environment_weather, primary_action_type: A4}
+  slot_overrides: {}
+
+# 示范选择规则：事先冻结的固定列表，不随生成质量调整（计划 §4.4）。真实运行只会注入研究者标为 approved 的等级。
+# propose_bundles：每个示范贡献其全部已批准等级；generate_family：按目标等级取该等级的示范（每个示范至多一个）。
+demo_selection:
+  propose_bundles: [DEMO01, DEMO02, DEMO05]
+  generate_family:
+    D0: [DEMO01, DEMO02, DEMO03]
+    D1: [DEMO01, DEMO02, DEMO04]
+    D2: [DEMO01, DEMO02]
