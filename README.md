@@ -58,17 +58,29 @@ new_generation_demos_v1.jsonl        研究者核查过的 canonical 池（revie
 ## 目录
 
 ```
-src/schemas_v2.py        v2 数据模型（三种 mode 的输出、冻结的共享上下文、CandidateV2）
-src/prompts_v2.py        指令 = v2 prompt 正文 + 调用端补充说明；三种 mode 的 payload 构造
-src/demos.py             canonical 池校验 / 两种 projection 导出 / 加载 / 固定选择规则；src/build_fewshot_demos.py 是导出 CLI
-src/validate_v2.py       共享段落、bundle 组、family（含冻结段落复用）、polarity、知识池检查
-src/pipeline_v2.py       三阶段流水线、槽位分配、manifest、续跑
-src/run_development.py   开发试验 CLI
-config/pilot2.yaml       v2 实验配置（无密钥）；config/pilot.yaml 是旧 pilot 的配置
-src/（其余）             第一轮 pilot 的代码：render_pairs.py（渲染，v2 直接复用）、llm_client.py、sampling.py 等
-datasets/demonstrations/ canonical 示范池、导出的 fewshot_*_v1.jsonl（真正发给模型的示范）、manifest、转换报告；superseded_claude_draft_v1/ 是已作废的早期草稿
-datasets/generation_v2/  v2 运行输出（每个 experiment_id 一个目录）
+src/                          代码（按用途分成 6 个子目录 + 3 个命令入口；import 写法：from core.common import …）
+├─ run_development.py         命令入口：Pilot 2 造题（check / plan / show-request / run）
+├─ run_review.py              命令入口：盲审与对比报告（prepare / plan / run / aggregate / report）
+├─ build_fewshot_demos.py     命令入口：canonical 示范池 → 导出真正发给模型的 few-shot 文件
+├─ core/                      共享的基础设施
+│    common.py（路径/哈希/JSONL）  schemas.py（基础数据结构）  render_pairs.py（四条件确定性渲染）
+│    llm_client.py（LLM 调用层）  sampling.py（抽样器）  validate_candidates.py / validate_knowledge.py（检查）
+├─ generation/                Pilot 2 造题流水线
+│    schemas_v2.py  prompts_v2.py  validate_v2.py  pipeline_v2.py（三阶段、槽位、manifest、续跑）  config_v2.py
+├─ fewshot/                   few-shot 示范：demos.py（canonical 池校验 / 导出 / 加载 / 固定选择规则）
+├─ review/                    材料验证（盲审）
+│    schemas_judge.py  judge_prompts.py（盲化输入）  judge_client.py  review_pipeline.py  review_report.py
+├─ pilot1/                    第一轮 pilot（guideline v1.1）的流水线与评测；仅供回溯，Pilot 2 不依赖它（见其中 README）
+└─ tools/                     小工具：check_openai_access.py / check_openrouter_access.py / check_eval_models.py（API 与模型可用性检查）
+tests/                        离线测试（不联网）；conftest.py 有安全网，任何测试都无法调用真实 API
+config/pilot2.yaml            Pilot 2 配置（无密钥）；config/pilot.yaml 是第一轮的配置
+legacy/v1_1/                  v1.1 的 prompt/guideline/12 条知识池（仅供旧测试）
+datasets/demonstrations/      canonical 示范池、导出的 fewshot_*_v1.jsonl、manifest、转换报告；superseded_claude_draft_v1/ 是已作废的早期草稿
+datasets/generation_v2/       Pilot 2 运行输出（每个 experiment_id 一个目录）
 ```
+
+命令入口都在 `src/` 顶层，路径与之前相同（如 `python src/run_development.py plan`）；第一轮的脚本现在在 `src/pilot1/`、小工具在 `src/tools/`，
+例如 `python src/pilot1/smoke_generate.py --show-assignments 12`、`python src/tools/check_openai_access.py --test gpt-6.1-sol --structured`。
 
 ## 材料验证（盲审）与对比报告
 

@@ -6,9 +6,9 @@ import subprocess
 import pytest
 from pydantic import ValidationError
 
-from common import REPO_ROOT
-from config import PilotConfig, load_config
-from export_evaluation import ANSWER_INSTRUCTION
+from core.common import REPO_ROOT
+from pilot1.config import PilotConfig, load_config
+from pilot1.export_evaluation import ANSWER_INSTRUCTION
 
 
 def test_pilot_config_loads_and_matches_decisions():

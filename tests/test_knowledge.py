@@ -5,8 +5,8 @@ from collections import Counter
 
 import pytest
 
-from common import KNOWLEDGE_PATH, canonical_json, read_jsonl, sha256_text
-from validate_knowledge import KnowledgeValidationError, check_guideline, load_knowledge
+from core.common import KNOWLEDGE_PATH, canonical_json, read_jsonl, sha256_text
+from core.validate_knowledge import KnowledgeValidationError, check_guideline, load_knowledge
 
 # K23 / K28 的"约定内容"指纹（不含 fact_status，所以研究者确认状态时不会误报）。
 # 如果你是有意修改这两条事实，请同时更新这里的哈希。
@@ -52,8 +52,8 @@ def test_guideline_hash_is_stable_hex():
 
 
 def test_guideline_files_exist_and_model_prompt_has_no_part_b():
-    from common import GUIDELINE_PATH, MODEL_PROMPT_PATH
-    from generation_prompts import load_model_prompt
+    from core.common import GUIDELINE_PATH, MODEL_PROMPT_PATH
+    from pilot1.generation_prompts import load_model_prompt
 
     assert GUIDELINE_PATH.name == "generator_guideline_v1_1.md" and GUIDELINE_PATH.is_file()
     assert MODEL_PROMPT_PATH.name == "generator_model_prompt_v1_1.md"

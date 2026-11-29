@@ -16,13 +16,13 @@ import json
 import sys
 from collections import Counter
 
-from config_v2 import load_config_v2
-from demos import DemoError, DemoPool
-from llm_client import build_input_messages, make_client
-from pipeline_v2 import DevExperiment, ExperimentMismatch
-from prompts_v2 import build_instructions, instructions_hash, propose_payload, shared_context_payload
-from validate_knowledge import KnowledgeValidationError, load_knowledge
-from validate_v2 import check_knowledge_v2
+from generation.config_v2 import load_config_v2
+from fewshot.demos import DemoError, DemoPool
+from core.llm_client import build_input_messages, make_client
+from generation.pipeline_v2 import DevExperiment, ExperimentMismatch
+from generation.prompts_v2 import build_instructions, instructions_hash, propose_payload, shared_context_payload
+from core.validate_knowledge import KnowledgeValidationError, load_knowledge
+from generation.validate_v2 import check_knowledge_v2
 
 
 def _load():

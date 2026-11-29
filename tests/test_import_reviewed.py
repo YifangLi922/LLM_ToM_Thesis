@@ -5,9 +5,9 @@ import json
 
 import pytest
 
-from build_review_report import render_card
-from candidates import build_candidate
-from import_reviewed import (
+from pilot1.build_review_report import render_card
+from pilot1.candidates import build_candidate
+from pilot1.import_reviewed import (
     ReviewParseError, derive_proposition, export_all, parse_review, parse_story, rebuild,
 )
 
@@ -48,7 +48,7 @@ def test_roundtrip_reproduces_the_four_variants_exactly(rec, orig, k30):
 
 def test_story_edits_are_reflected_in_all_four_conditions(rec, orig, k30):
     story = merged = None
-    from build_review_report import merged_story
+    from pilot1.build_review_report import merged_story
     story = merged_story(rec).replace("Later, Grace starts a checklist", "Next, Grace begins a checklist")
     new, _ = _rebuild(orig, k30, _card_text(rec, story))
     for cond in ("implicit_aligned", "implicit_conflicting", "explicit_aligned", "explicit_conflicting"):
@@ -57,7 +57,7 @@ def test_story_edits_are_reflected_in_all_four_conditions(rec, orig, k30):
 
 
 def test_edited_claim_spans_are_used_verbatim(rec, orig, k30):
-    from build_review_report import merged_story
+    from pilot1.build_review_report import merged_story
     s = merged_story(rec).replace("generally begins in September]", "begins in September]")
     s = s.replace("generally begins in September].⟩", "begins in September].⟩")
     new, _ = _rebuild(orig, k30, _card_text(rec, s))
@@ -67,7 +67,7 @@ def test_edited_claim_spans_are_used_verbatim(rec, orig, k30):
 
 # ----------------------------------------------------------------- 研究者手改时常见的小问题
 def test_missing_explicit_insertion_is_restored_in_the_right_place(rec, orig, k30):
-    from build_review_report import merged_story
+    from pilot1.build_review_report import merged_story
     import re
     s = re.sub(r"\s*⟨.*?⟩", "", merged_story(rec))
     new, notes = _rebuild(orig, k30, _card_text(rec, s))
@@ -76,7 +76,7 @@ def test_missing_explicit_insertion_is_restored_in_the_right_place(rec, orig, k3
 
 
 def test_ascii_bar_and_double_spaces_are_accepted(rec, orig, k30):
-    from build_review_report import merged_story
+    from pilot1.build_review_report import merged_story
     s = merged_story(rec).replace("｜", " | ").replace("Grace starts", "Grace  starts")
     new, _ = _rebuild(orig, k30, _card_text(rec, s))
     assert new.variants == rec.variants                       # 双空格被整理，不改任何词
@@ -84,7 +84,7 @@ def test_ascii_bar_and_double_spaces_are_accepted(rec, orig, k30):
 
 def test_stale_proposition_is_rederived_from_an_edited_claim(rec, orig, k30):
     """研究者只改了来源声明，没改 ⟨ ⟩ 里的 proposition：proposition 应跟着新声明走。"""
-    from build_review_report import merged_story
+    from pilot1.build_review_report import merged_story
     s = merged_story(rec).replace(
         "**[the public elementary-school year in Japan generally begins in April ｜ "
         "the public elementary-school year in Japan generally begins in September]**",
@@ -98,7 +98,7 @@ def test_stale_proposition_is_rederived_from_an_edited_claim(rec, orig, k30):
 
 
 def test_user_edited_proposition_is_kept_when_it_was_edited_too(rec, orig, k30):
-    from build_review_report import merged_story
+    from pilot1.build_review_report import merged_story
     s = merged_story(rec).replace("[the public elementary-school year in Japan generally begins in April ｜",
                                   "[Japan's public elementary-school year generally begins in April ｜", 1)
     s = s.replace("⟨Grace believes that [the public elementary-school year in Japan generally begins in April ｜",

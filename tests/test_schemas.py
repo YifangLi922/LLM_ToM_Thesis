@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from schemas import CandidateRecord, GenerateFamilyOutput, ProposeBundlesOutput, RISK_FLAGS, SETTING_DOMAINS
+from core.schemas import CandidateRecord, GenerateFamilyOutput, ProposeBundlesOutput, RISK_FLAGS, SETTING_DOMAINS
 
 # OpenAI Structured Outputs（strict）可能不支持的关键字——我们的输出 schema 里不应出现它们。
 _RISKY_KEYS = {"default", "minLength", "maxLength", "minItems", "maxItems", "pattern", "format",
@@ -143,7 +143,7 @@ def test_max_two_belief_cues(family_dict):
 
 
 def test_candidate_record_cannot_be_human_validated(k30, bundle, family_out):
-    from candidates import build_candidate
+    from pilot1.candidates import build_candidate
 
     rec = build_candidate(family_id="F001", fact=k30, bundle=bundle, family_out=family_out,
                           generator_model="MOCK", prompt_version="x", created_at="2026-01-01T00:00:00+00:00")

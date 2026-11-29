@@ -16,11 +16,11 @@ import os
 import sys
 from pathlib import Path
 
-from config_v2 import load_config_v2
-from demos import DemoPool
-from review_pipeline import ReviewMismatch, Runner, aggregate, call_plan, prepare, write_blind_review_queue
-from review_report import build_report
-from validate_knowledge import load_knowledge
+from generation.config_v2 import load_config_v2
+from fewshot.demos import DemoPool
+from review.review_pipeline import ReviewMismatch, Runner, aggregate, call_plan, prepare, write_blind_review_queue
+from review.review_report import build_report
+from core.validate_knowledge import load_knowledge
 
 
 def _ctx(args):

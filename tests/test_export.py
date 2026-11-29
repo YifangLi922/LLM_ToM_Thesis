@@ -4,13 +4,13 @@ import json
 
 import pytest
 
-from candidates import build_candidate
-from common import read_jsonl
-from export_evaluation import (
+from pilot1.candidates import build_candidate
+from core.common import read_jsonl
+from pilot1.export_evaluation import (
     ANSWER_INSTRUCTION, LeakError, assert_no_leak, build_messages, export_gold, export_pretest,
     export_story_questions, write_exports,
 )
-from schemas import CONDITIONS
+from core.schemas import CONDITIONS
 
 
 @pytest.fixture()

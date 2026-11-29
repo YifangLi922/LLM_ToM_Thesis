@@ -6,13 +6,13 @@ import json
 
 import pytest
 
-from common import GUIDELINE_PATH
+from core.common import GUIDELINE_PATH
 from fakes import FakeClient, FakeResp
-from generate_families import FEEDBACK_EN, generate_with_regeneration
-from generation_prompts import ADDENDUM_GENERATE, ADDENDUM_PROPOSE, load_model_prompt
-from render_pairs import MAX_STORY_WORDS, check_minimal_pairs, render_variants
-from schemas import GenerateFamilyOutput
-from validate_candidates import check_family_output, design_tag
+from pilot1.generate_families import FEEDBACK_EN, generate_with_regeneration
+from pilot1.generation_prompts import ADDENDUM_GENERATE, ADDENDUM_PROPOSE, load_model_prompt
+from core.render_pairs import MAX_STORY_WORDS, check_minimal_pairs, render_variants
+from core.schemas import GenerateFamilyOutput
+from core.validate_candidates import check_family_output, design_tag
 
 CA, CC = "cats have four legs", "cats have six legs"
 AG = "Ann"

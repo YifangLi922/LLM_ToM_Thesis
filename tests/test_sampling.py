@@ -4,9 +4,9 @@ from collections import Counter
 
 import pytest
 
-from config import load_config
-from sampling import ALL_TEMPLATES, PRONOUNS, AssignmentSampler
-from schemas import SETTING_DOMAINS
+from pilot1.config import load_config
+from core.sampling import ALL_TEMPLATES, PRONOUNS, AssignmentSampler
+from core.schemas import SETTING_DOMAINS
 
 MASC = [f"M{i}" for i in range(10)]
 FEM = [f"F{i}" for i in range(10)]

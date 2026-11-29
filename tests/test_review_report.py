@@ -5,8 +5,8 @@ import json
 
 import pytest
 
-from build_review_report import load_records, merged_story, render_card, render_report
-from candidates import build_candidate
+from pilot1.build_review_report import load_records, merged_story, render_card, render_report
+from pilot1.candidates import build_candidate
 
 
 @pytest.fixture()

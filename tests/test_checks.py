@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import pytest
 
-from candidates import build_candidate
-from common import answers_equivalent, normalize_answer
-from schemas import GenerateFamilyOutput
-from validate_candidates import (
+from pilot1.candidates import build_candidate
+from core.common import answers_equivalent, normalize_answer
+from core.schemas import GenerateFamilyOutput
+from core.validate_candidates import (
     check_bundle, check_family_output, check_propose_output, claim_fidelity, has_errors, scan_q3_leakage,
 )
 

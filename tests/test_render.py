@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import pytest
 
-from render_pairs import (
+from core.render_pairs import (
     BELIEF_TEMPLATE, BELIEF_TOKEN, CLAIM_TOKEN, RenderError, belief_sentence, check_backbone,
     check_minimal_pairs, check_propositions, render_variants,
 )
-from schemas import Variants
+from core.schemas import Variants
 
 BB = ("Ann reads the manual. It says that {{CLAIM_SPAN}}.{{BELIEF_INSERTION}} "
       "Later she plans a new task for the afternoon.")

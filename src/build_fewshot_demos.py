@@ -16,10 +16,10 @@ import argparse
 import json
 import sys
 
-from common import (
+from core.common import (
     DEMO_CANONICAL_PATH, DEMO_FAMILY_PATH, DEMO_MANIFEST_PATH, DEMO_PROPOSE_PATH, DEMO_REPORT_PATH, write_jsonl,
 )
-from demos import (
+from fewshot.demos import (
     DemoError, build_projections, check_canonical, load_canonical, make_manifest, render_review_sheet,
 )
 

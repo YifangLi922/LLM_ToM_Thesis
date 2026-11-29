@@ -10,22 +10,22 @@ import shutil
 
 import pytest
 
-from common import DEMO_DIR, DEV_KNOWLEDGE_PATH
-from config_v2 import JudgeCfg, ReviewCfg, load_config_v2
-from demos import DemoPool
-from judge_client import JudgeCall, build_openrouter_body, call_judge
-from judge_prompts import (
+from core.common import DEMO_DIR, DEV_KNOWLEDGE_PATH
+from generation.config_v2 import JudgeCfg, ReviewCfg, load_config_v2
+from fewshot.demos import DemoPool
+from review.judge_client import JudgeCall, build_openrouter_body, call_judge
+from review.judge_prompts import (
     BlindingError, assert_blind, instructions, rubric_criteria_rows, rubric_excerpt, rubric_version, stage_a1_payload, stage_a2_payload,
     stage_b_payload,
 )
-from pipeline_v2 import DevExperiment
-from review_pipeline import (
+from generation.pipeline_v2 import DevExperiment
+from review.review_pipeline import (
     ReviewMismatch, Runner, aggregate, agreement, c5_status, call_plan, load_groups, load_units, prepare, review_dir, rule_decision,
     write_blind_review_queue,
 )
-from review_report import build_report, effective_status, jaccard, ngrams
-from schemas_judge import A1Output, A2Output, BOutput, COutput, CriterionJudgment
-from validate_knowledge import load_knowledge
+from review.review_report import build_report, effective_status, jaccard, ngrams
+from review.schemas_judge import A1Output, A2Output, BOutput, COutput, CriterionJudgment
+from core.validate_knowledge import load_knowledge
 from v2_mock import RoutedClient, family_output
 
 J1 = JudgeCfg(judge_id="judge_a", provider="openai", model_id="gpt-x", api_key_env="OPENAI_API_KEY")
@@ -514,7 +514,7 @@ def test_openrouter_body_pins_provider_and_can_request_strict_schema():
 
 def test_missing_key_is_reported_without_leaking(monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
-    monkeypatch.setattr("judge_client._api_key", lambda env: (_ for _ in ()).throw(RuntimeError(f"环境变量 {env} 未设置")))
+    monkeypatch.setattr("review.judge_client._api_key", lambda env: (_ for _ in ()).throw(RuntimeError(f"环境变量 {env} 未设置")))
     with pytest.raises(RuntimeError):
         call_judge(J2, instructions="i", payload={}, schema_model=A1Output, schema_name="n", post=lambda *a, **k: (200, {}))
 

@@ -5,16 +5,16 @@ import pytest
 from openai.lib._pydantic import to_strict_json_schema
 from pydantic import ValidationError
 
-from render_pairs import BELIEF_TOKEN
-from schemas import KnowledgeRecord
-from schemas_v2 import (
+from core.render_pairs import BELIEF_TOKEN
+from core.schemas import KnowledgeRecord
+from generation.schemas_v2 import (
     FamilyV2Output, FrozenSharedContext, LevelBundle, ProposeBundlesV2Output, RISK_FLAGS_V2, SharedContextOutput,
 )
-from validate_v2 import (
+from generation.validate_v2 import (
     check_bundle_group, check_family_v2, check_knowledge_v2, check_level_bundle, check_shared_context, has_errors,
     polarity_issues, viable_levels,
 )
-from pipeline_v2 import GroupSlots, freeze_shared_context
+from generation.pipeline_v2 import GroupSlots, freeze_shared_context
 from v2_mock import SHARED, deep, family_output, level_bundle, propose_output
 
 FACT = KnowledgeRecord.model_validate({
@@ -304,13 +304,15 @@ def test_freeze_is_deterministic_and_hash_changes_with_content():
 
 # --------------------------------------------------------------------------- 知识池
 def test_dev_knowledge_checks(tmp_path):
-    from common import DEV_KNOWLEDGE_PATH
-    from validate_knowledge import load_knowledge
+    from core.common import DEV_KNOWLEDGE_PATH
+    from core.validate_knowledge import load_knowledge
     facts = load_knowledge(DEV_KNOWLEDGE_PATH, expected_n=None, expected_category_counts=None)
     assert len(facts) == 4
     iss = check_knowledge_v2(facts, expect_one_per_category=True)
     assert not has_errors(iss)
-    assert "not_signed_off" in codes(iss, "warning")
+    assert "not_signed_off" not in codes(iss)                       # 研究者已核实并锁定这 4 条
+    unsigned = [f.model_copy(update={"fact_status": "candidate_pending_researcher_signoff"}) for f in facts]
+    assert "not_signed_off" in codes(check_knowledge_v2(unsigned), "warning")
     # 与示范重复必须报错
     clash = facts[0].model_copy(update={"fact_id": "K99"})
     assert "overlaps_demonstration" in codes(check_knowledge_v2(facts, [clash]), "error")

@@ -7,10 +7,10 @@ import pytest
 from openai import APIConnectionError, AuthenticationError, RateLimitError
 
 from fakes import REQ as _REQ, FakeClient, FakeResp, httpx
-from generation_prompts import ADDENDUM_GENERATE, fact_payload, generate_payload, propose_payload, prompt_version
-from llm_client import ERR_API, ERR_INCOMPLETE, ERR_JSON, ERR_REFUSAL, ERR_SCHEMA, call_structured
-from propose_bundles import select_bundle
-from schemas import GenerateFamilyOutput, Issue, ProposeBundlesOutput
+from pilot1.generation_prompts import ADDENDUM_GENERATE, fact_payload, generate_payload, propose_payload, prompt_version
+from core.llm_client import ERR_API, ERR_INCOMPLETE, ERR_JSON, ERR_REFUSAL, ERR_SCHEMA, call_structured
+from pilot1.propose_bundles import select_bundle
+from core.schemas import GenerateFamilyOutput, Issue, ProposeBundlesOutput
 
 
 def _call(client, **kw):
@@ -91,8 +91,8 @@ def test_prompt_version_is_stable():
 
 
 def test_instructions_are_the_model_prompt_only_not_the_full_guideline():
-    from common import GUIDELINE_PATH
-    from generation_prompts import load_model_prompt
+    from core.common import GUIDELINE_PATH
+    from pilot1.generation_prompts import load_model_prompt
 
     inst = load_model_prompt()
     assert inst.startswith("# Generator Model Prompt") and "Part B" not in inst

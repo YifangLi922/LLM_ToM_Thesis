@@ -10,13 +10,13 @@ import json
 import openai
 import pytest
 
-from common import DEMO_DIR, DEV_KNOWLEDGE_PATH
-from config_v2 import load_config_v2
-from demos import DemoNotApproved, DemoPool, select_demos
+from core.common import DEMO_DIR, DEV_KNOWLEDGE_PATH
+from generation.config_v2 import load_config_v2
+from fewshot.demos import DemoNotApproved, DemoPool, select_demos
 from fakes import REQ
-from pipeline_v2 import DevExperiment, ExperimentMismatch, assign_group_slots
-from prompts_v2 import MODES, build_instructions, load_prompt_v2
-from validate_knowledge import load_knowledge
+from generation.pipeline_v2 import DevExperiment, ExperimentMismatch, assign_group_slots
+from generation.prompts_v2 import MODES, build_instructions, load_prompt_v2
+from core.validate_knowledge import load_knowledge
 from v2_mock import SHARED, RoutedClient, deep, family_output, propose_output
 
 
@@ -242,7 +242,7 @@ def test_manifest_mismatch_is_refused(cfg, k31, pool, tmp_path):
 
 
 def test_existing_attempt_files_cannot_be_overwritten(cfg, k31, pool, tmp_path):
-    from pipeline_v2 import _write_new
+    from generation.pipeline_v2 import _write_new
     p = tmp_path / "x.json"
     _write_new(p, {"a": 1})
     with pytest.raises(FileExistsError):
@@ -258,11 +258,42 @@ def test_few_shot_refuses_levels_that_are_not_approved(cfg, k31, pool, tmp_path)
     assert all(n_msgs(c) == 1 for c in client.calls)
 
 
-def test_real_run_is_refused_while_facts_are_not_signed_off(capsys):
+def test_real_run_is_refused_while_facts_are_not_signed_off(capsys, monkeypatch):
     import argparse
     import run_development
+    cfg_, facts_, pool_ = run_development._load()
+    unsigned = [f.model_copy(update={"fact_status": "candidate_pending_researcher_signoff"}) for f in facts_]
+    monkeypatch.setattr(run_development, "_load", lambda: (cfg_, unsigned, pool_))
     rc = run_development.cmd_run(argparse.Namespace(execute=True, arms=None, allow_unsigned=False))
     assert rc == 1 and "researcher_signed_off" in capsys.readouterr().out          # 在创建任何 API 客户端之前就拒绝
+
+
+def test_real_run_gate_passes_for_signed_off_facts_without_touching_the_api(monkeypatch, capsys):
+    """事实已签署时 cmd_run 会进入运行；这里用桩类替换 DevExperiment，确认路径通顺且不会调用真实 API。"""
+    import argparse
+    import run_development
+    ran = {}
+
+    class StubExperiment:
+        def __init__(self, cfg, facts, *, client, pool, **kw):
+            ran["facts"] = [f.fact_status for f in facts]
+
+        def run(self, arms):
+            ran["arms"] = arms
+            return {"experiment_id": "stub", "usage": {}, "slots": []}
+    monkeypatch.setattr(run_development, "make_client", lambda: object())
+    monkeypatch.setattr(run_development, "DevExperiment", StubExperiment)
+    rc = run_development.cmd_run(argparse.Namespace(execute=True, arms=["zero_shot"], allow_unsigned=False))
+    assert rc == 0 and ran == {"facts": ["researcher_signed_off"] * 4, "arms": ["zero_shot"]}
+
+
+def test_the_test_suite_cannot_reach_a_real_api():
+    import run_development
+    from core.llm_client import make_client
+    with pytest.raises(RuntimeError, match="never call a real API"):
+        make_client()
+    with pytest.raises(RuntimeError, match="never call a real API"):
+        run_development.make_client()
 
 
 # --------------------------------------------------------------------------- 槽位与调用计划

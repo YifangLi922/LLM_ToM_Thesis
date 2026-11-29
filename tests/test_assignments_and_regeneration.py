@@ -7,17 +7,17 @@ from dataclasses import replace
 import pytest
 from openai import AuthenticationError
 
-from candidates import build_candidate
-from config import load_config
+from pilot1.candidates import build_candidate
+from pilot1.config import load_config
 from fakes import REQ, FakeClient, FakeResp, httpx
-from generate_families import FEEDBACK_EN, generate_with_regeneration
-from generation_prompts import (
+from pilot1.generate_families import FEEDBACK_EN, generate_with_regeneration
+from pilot1.generation_prompts import (
     ADDENDUM_COMMON, ADDENDUM_GENERATE, ADDENDUM_PROPOSE, generate_payload, propose_payload,
 )
-from propose_bundles import propose_with_domain_fallback, select_bundle
-from sampling import AssignmentSampler
-from schemas import GenerateFamilyOutput, Issue
-from validate_candidates import check_bundle, check_family_output, design_tag, is_binary_design
+from pilot1.propose_bundles import propose_with_domain_fallback, select_bundle
+from core.sampling import AssignmentSampler
+from core.schemas import GenerateFamilyOutput, Issue
+from core.validate_candidates import check_bundle, check_family_output, design_tag, is_binary_design
 
 
 def codes(issues, severity="error"):

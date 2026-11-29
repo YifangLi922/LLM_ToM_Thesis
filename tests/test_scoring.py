@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from scoring import answer_kind, matches, rule_score, tokens
+from pilot1.scoring import answer_kind, matches, rule_score, tokens
 
 
 def verdict(answer, own, alt):

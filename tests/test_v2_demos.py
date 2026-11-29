@@ -6,21 +6,21 @@ import json
 
 import pytest
 
-from common import (
+from core.common import (
     DEMO_CANONICAL_PATH, DEMO_DIR, DEMO_FAMILY_PATH, DEMO_MANIFEST_PATH, DEMO_PROPOSE_PATH, file_sha256, read_jsonl,
 )
-from demos import (
+from fewshot.demos import (
     DemoError, DemoNotApproved, DemoPool, approved_levels, build_projections, check_canonical, check_no_overlap,
     frozen_from_canonical, load_canonical, select_demos,
 )
-from llm_client import build_input_messages
-from pipeline_v2 import FEEDBACK_EN_V2
-from prompts_v2 import family_payload, propose_payload
-from render_pairs import check_minimal_pairs, render_variants
-from schemas import KnowledgeRecord
-from schemas_v2 import FamilyV2Output, FrozenSharedContext, LevelBundle, ProposeBundlesV2Output
+from core.llm_client import build_input_messages
+from generation.pipeline_v2 import FEEDBACK_EN_V2
+from generation.prompts_v2 import family_payload, propose_payload
+from core.render_pairs import check_minimal_pairs, render_variants
+from core.schemas import KnowledgeRecord
+from generation.schemas_v2 import FamilyV2Output, FrozenSharedContext, LevelBundle, ProposeBundlesV2Output
 from v2_mock import deep
-from validate_v2 import check_family_v2, has_errors
+from generation.validate_v2 import check_family_v2, has_errors
 
 SELECTION = {"propose_bundles": ["DEMO01", "DEMO02", "DEMO05"],
              "generate_family": {"D0": ["DEMO01", "DEMO02", "DEMO03"], "D1": ["DEMO01", "DEMO02", "DEMO04"], "D2": ["DEMO01", "DEMO02", "DEMO04"]}}
