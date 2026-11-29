@@ -33,7 +33,9 @@ sampling:
   max_family_regenerations: 2
   # 研究者可在这里为个别事实固定槽位（会写入 manifest 并在报告里标注为例外）。例：
   #   K31: {template_id: T2, setting_domain: environment_weather, primary_action_type: A4}
-  slot_overrides: {}
+  # K33 的自动分配是 A4（阈值/定时），与法压壶滤网不自然；研究者同意改为 A3（步骤/操作选择）。
+  slot_overrides:
+    K33: {primary_action_type: A3}
 
 # 示范选择规则：事先冻结的固定列表，不随生成质量调整（计划 §4.4）。projection 里只有研究者 approved 的等级，选到不存在的等级会报错。
 # propose_bundles：每个示范贡献其全部已批准等级；generate_family：按目标等级取该等级的示范（每个示范至多一个）。
@@ -43,3 +45,16 @@ demo_selection:
     D0: [DEMO01, DEMO02, DEMO03]
     D1: [DEMO01, DEMO02, DEMO04]
     D2: [DEMO01, DEMO02, DEMO04]
+
+# 材料质量 judge（盲审）。与被测模型、答案评分 judge 分开；优先不同模型家族，不只用 generator（rubric §5）。
+# 研究者确认 judge 之前这里保持为空；`python src/run_review.py plan` 会提示没有启用的 judge。示例（请自行核对模型 ID 与可用性后再启用）：
+#   judges:
+#     - {judge_id: gpt61sol, provider: openai, model_id: gpt-6.1-sol, api_key_env: OPENAI_API_KEY, max_tokens: 8000}
+#     - {judge_id: judge_b, provider: openrouter, model_id: <vendor/model>, api_key_env: OPENROUTER_API_KEY, pinned_provider: null, structured_outputs: false}
+review:
+  blind_seed: 20261129
+  rubric: evaluation_rubric_v0_1.md
+  workers: 2
+  max_api_retries: 2
+  max_parse_retries: 1
+  judges: []

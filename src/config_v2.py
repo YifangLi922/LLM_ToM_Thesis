@@ -90,12 +90,57 @@ class DemoSelectionCfg(_Cfg):
     generate_family: dict[str, list[str]]
 
 
+class JudgeCfg(_Cfg):
+    """材料质量 judge（与被测模型、答案评分 judge 分开）。优先使用不同模型家族、且不只用 generator。"""
+    judge_id: str
+    provider: str                           # openai | openrouter
+    model_id: str
+    api_key_env: str
+    pinned_provider: str | None = None      # OpenRouter 后端服务商；null = 不固定（运行时会记录实际服务商）
+    thinking: bool | None = None
+    temperature: float | None = None
+    max_tokens: int = 8000
+    structured_outputs: bool = False        # OpenRouter：是否请求 strict json_schema（否则 json_object + 本地校验）
+    enabled: bool = True
+
+    @model_validator(mode="after")
+    def _check(self) -> "JudgeCfg":
+        if self.provider not in ("openai", "openrouter"):
+            raise ValueError("judge.provider 必须是 openai 或 openrouter")
+        if not self.judge_id.replace("_", "").replace("-", "").replace(".", "").isalnum():
+            raise ValueError("judge_id 只能含字母数字和 _-.（用作目录名）")
+        return self
+
+
+class ReviewCfg(_Cfg):
+    blind_seed: int = 20261129
+    rubric: str = "evaluation_rubric_v0_1.md"
+    workers: int = 1                        # 并行处理的（judge, 单元）数；每个调用文件独立，线程安全
+    max_api_retries: int = 2
+    max_parse_retries: int = 1              # 输出不满足 schema 时带反馈重试的次数（所有 judge 相同）
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
+    judges: list[JudgeCfg] = []
+
+    @model_validator(mode="after")
+    def _check(self) -> "ReviewCfg":
+        ids = [j.judge_id for j in self.judges]
+        if len(set(ids)) != len(ids):
+            raise ValueError(f"judge_id 重复: {ids}")
+        if self.workers < 1:
+            raise ValueError("workers 必须 ≥ 1")
+        return self
+
+    def enabled_judges(self) -> list[JudgeCfg]:
+        return [j for j in self.judges if j.enabled]
+
+
 class PilotV2Config(_Cfg):
     experiment: ExperimentCfg
     paths: PathsCfg
     generator: GeneratorV2Cfg
     sampling: SamplingV2Cfg
     demo_selection: DemoSelectionCfg
+    review: ReviewCfg = ReviewCfg()
 
     @model_validator(mode="after")
     def _check(self) -> "PilotV2Config":

@@ -11,7 +11,7 @@
 | `Pilot2_Few_Shot_Implementation_Plan_ZH.md` | 实施计划 |
 | `generator_guideline_v2.md` | 完整规范（Part A 造题规则；Part B 研究者/程序端说明，**不发给模型**） |
 | `generator_model_prompt_v2.md` | 实际发给造题模型的指令；**代码从不修改其正文**，只在其后追加调用端补充说明 |
-| `evaluation_rubric_v0_1.md` | 材料验证 rubric（草稿；judge 部分尚未实现） |
+| `evaluation_rubric_v0_1.md` | 材料验证 rubric（草稿）；盲审代码按它实现，代码不改 rubric、不把任何阈值写成最终标准 |
 | `datasets/demonstrations/new_generation_demos_v1.jsonl` | **研究者核查过的 canonical 示范池**（唯一来源；代码从不修改）。更早的 Markdown 草稿 `Few_Shot_Demonstration_Candidates_v2.md` 仅作历史记录 |
 | `knowledge_pool_development_4_v1.jsonl` | 4 条开发知识（待研究者核实锁定） |
 
@@ -70,6 +70,21 @@ datasets/demonstrations/ canonical 示范池、导出的 fewshot_*_v1.jsonl（�
 datasets/generation_v2/  v2 运行输出（每个 experiment_id 一个目录）
 ```
 
-## 尚未实现（计划阶段 4–7）
+## 材料验证（盲审）与对比报告
 
-judge 输入的盲化与 rubric 记录结构、对比报告脚本、v2 的评测导出（Q0–Q3）、40 条知识池。密钥在 `.env`（已被 `.gitignore` 忽略，切勿提交）。
+```
+python src/run_review.py prepare          # 选出待审候选 → 分配盲化 ID → blind_map.json（映射，不发给 judge）
+python src/run_review.py plan             # judge 调用次数与密钥检查（不花钱）
+python src/run_review.py run --execute    # 各 judge 独立审核（花钱；可续跑）
+python src/run_review.py aggregate        # 规则决定 + judge 一致率 + 盲化的研究者复核清单
+python src/run_review.py report           # 揭盲，生成 zero-shot vs few-shot 对比报告（含 CSV）
+```
+
+- 阶段 A1（孤立 implicit 故事：judge 自答 Q1/Q2，评 C2/C8）→ A2（孤立 explicit 故事 + Q2：独立判断必要操作并分类 D0/D1/D2/Other/Unclear）→ B（完整家族审核 C1/C3/C4/C6/C7，并与预定等级对照）→ C（同一事实的 D0–D2 组审核）。
+- 盲化由代码强制：judge 看不到生成方法、示范、ID、目标等级（阶段 A）、gold（阶段 A）、操作链（阶段 A），也看不到其他 judge 的结果。
+- 决定规则 = rubric §5 的暂定规则：全部硬性标准 Pass、两个分支的盲判等级都等于预定等级、C2/C8 ≥ 2、无未决 flag 才是 accept；不用多数票覆盖失败；只有全部 judge 一致 accept 才是 provisional_accept（**不是人工验证**），其余交研究者复核。
+- judge 在 `config/pilot2.yaml` 的 `review.judges` 里配置（优先不同模型家族，不只用 generator）；研究者决定写在 `review/researcher_decisions.jsonl`。
+
+## 尚未实现
+
+v2 的正式评测导出（Q0–Q3）、答案评分、40 条知识池。密钥在 `.env`（已被 `.gitignore` 忽略，切勿提交）。
