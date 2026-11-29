@@ -9,7 +9,7 @@ experiment:
 
 paths:
   knowledge: knowledge_pool_development_4_v1.jsonl
-  demos: datasets/demonstrations/generation_demos_v1.jsonl
+  demos: datasets/demonstrations          # 目录：读取其中导出的 fewshot_*_v1.jsonl（真正发给模型的示范）
   output_root: datasets/generation_v2
 
 generator:
@@ -35,11 +35,11 @@ sampling:
   #   K31: {template_id: T2, setting_domain: environment_weather, primary_action_type: A4}
   slot_overrides: {}
 
-# 示范选择规则：事先冻结的固定列表，不随生成质量调整（计划 §4.4）。真实运行只会注入研究者标为 approved 的等级。
+# 示范选择规则：事先冻结的固定列表，不随生成质量调整（计划 §4.4）。projection 里只有研究者 approved 的等级，选到不存在的等级会报错。
 # propose_bundles：每个示范贡献其全部已批准等级；generate_family：按目标等级取该等级的示范（每个示范至多一个）。
 demo_selection:
   propose_bundles: [DEMO01, DEMO02, DEMO05]
   generate_family:
     D0: [DEMO01, DEMO02, DEMO03]
     D1: [DEMO01, DEMO02, DEMO04]
-    D2: [DEMO01, DEMO02]
+    D2: [DEMO01, DEMO02, DEMO04]

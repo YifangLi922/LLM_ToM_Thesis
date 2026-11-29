@@ -1,0 +1,61 @@
+{
+ "projection_version": "fewshot-projection-v1",
+ "source_file": "new_generation_demos_v1.jsonl",
+ "source_sha256": "c5f48072a7ec0a7e51c3fb329748c61aaeee7ad393a8d627394510388c320c54",
+ "projection_sha256": {
+  "fewshot_propose_bundles_v1.jsonl": "28a6582cdae73fa6882515376a9ff50c95e3b4dd37959d25e261cf074dc9ac7a",
+  "fewshot_generate_family_v1.jsonl": "2c6abb4024dc24659e9259679fc8f4bc7961851ee6634dc9e6a656024e88aa31"
+ },
+ "n_propose": 5,
+ "n_family": 12,
+ "demos": {
+  "DEMO01": {
+   "approved_levels": [
+    "D0",
+    "D1",
+    "D2"
+   ],
+   "excluded_levels": [],
+   "fact_id": "DEMO01-K13-v1"
+  },
+  "DEMO02": {
+   "approved_levels": [
+    "D0",
+    "D1",
+    "D2"
+   ],
+   "excluded_levels": [],
+   "fact_id": "DEMO02-K28-v1"
+  },
+  "DEMO03": {
+   "approved_levels": [
+    "D0"
+   ],
+   "excluded_levels": [
+    "D1",
+    "D2"
+   ],
+   "fact_id": "DEMO03-K18-v1"
+  },
+  "DEMO04": {
+   "approved_levels": [
+    "D1",
+    "D2"
+   ],
+   "excluded_levels": [
+    "D0"
+   ],
+   "fact_id": "DEMO04-LARCH-v1"
+  },
+  "DEMO05": {
+   "approved_levels": [
+    "D0",
+    "D1",
+    "D2"
+   ],
+   "excluded_levels": [],
+   "fact_id": "DEMO05-ARABIC-v1"
+  }
+ },
+ "independent_validation": "not performed; researcher-approved for prompting only"
+}

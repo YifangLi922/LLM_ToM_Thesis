@@ -1,10 +1,10 @@
 """Pilot 2 开发试验入口：4 条开发事实的 zero-shot vs few-shot 造题（阶段 0 共享上下文 → 阶段 1 bundle → 阶段 2 family）。
 
-默认**不调用 API**。真实调用必须显式加 `run --execute`，并且只会注入研究者标为 approved 的示范等级。
+默认**不调用 API**。真实调用必须显式加 `run --execute`；示范来自导出的 projection 文件（只含研究者 approved 的等级）。
 
     python src/run_development.py check                       # 校验配置、开发知识、示范库（不花钱）
     python src/run_development.py plan                        # 槽位分配、调用计划、将发送的指令哈希（不花钱）
-    python src/run_development.py show-request --stage propose --fact K31 --arm few_shot --include-proposed
+    python src/run_development.py show-request --stage propose --fact K31 --arm few_shot
     python src/run_development.py show-request --stage shared --fact K31
     python src/run_development.py run --execute               # 真实运行（花钱；需先得到研究者确认）
     python src/run_development.py run --execute --arms few_shot
@@ -17,7 +17,7 @@ import sys
 from collections import Counter
 
 from config_v2 import load_config_v2
-from demos import APPROVED_ONLY, PREVIEW_STATUSES, DemoError, DemoPool
+from demos import DemoError, DemoPool
 from llm_client import build_input_messages, make_client
 from pipeline_v2 import DevExperiment, ExperimentMismatch
 from prompts_v2 import build_instructions, instructions_hash, propose_payload, shared_context_payload
@@ -28,21 +28,21 @@ from validate_v2 import check_knowledge_v2
 def _load():
     cfg = load_config_v2()
     facts = load_knowledge(cfg.paths.resolve("knowledge"), strict=False, expected_n=None, expected_category_counts=None)
-    demo_path = cfg.paths.resolve("demos")
-    pool = DemoPool.load(demo_path) if demo_path.exists() else None
+    demo_dir = cfg.paths.resolve("demos")
+    pool = DemoPool.load(demo_dir) if (demo_dir / "fewshot_generate_family_v1.jsonl").exists() else None
     return cfg, facts, pool
 
 
 def cmd_check(args) -> int:
     cfg, facts, pool = _load()
-    issues = check_knowledge_v2(facts, [pool.fact(d) for d in pool.records] if pool else [], expect_one_per_category=len(facts) == 4)
+    issues = check_knowledge_v2(facts, [pool.fact(d) for d in pool.demo_ids] if pool else [], expect_one_per_category=len(facts) == 4)
     print(f"配置 OK：experiment_id={cfg.experiment.experiment_id}，generator={cfg.generator.model_id}，arms={cfg.experiment.arms}")
     print(f"开发知识 {len(facts)} 条：", {f.fact_id: f.knowledge_category for f in facts})
     for i in issues:
         print(f"  [{i.severity}] {i.code}: {i.message}")
     if pool:
-        for d, r in pool.records.items():
-            print(f"示范 {d}: {r['review']['level_status']}")
+        for d in pool.demo_ids:
+            print(f"示范 {d}（{pool.fact(d).fact_id}）: approved 等级 {pool.usable_levels(d)}")
     return 1 if any(i.severity == "error" for i in issues) else 0
 
 
@@ -64,13 +64,12 @@ def cmd_plan(args) -> int:
         bad = []
         for lv in cfg.experiment.target_levels:
             for d in cfg.demo_selection.generate_family[lv]:
-                if pool.status(d, lv) != "approved":
-                    bad.append(f"{d}-{lv}={pool.status(d, lv)}")
+                if lv not in pool.usable_levels(d):
+                    bad.append(f"{d}-{lv}")
         for d in cfg.demo_selection.propose_bundles:
-            if not pool.usable_levels(d, APPROVED_ONLY):
-                bad.append(f"{d}(propose)=无 approved 等级")
-        if bad:
-            print("\n注意：以下示范等级尚未 approved，真实的 few-shot 运行会被拒绝，直到研究者在 demo_review_v1.json 里确认：", bad)
+            if d not in pool.demo_ids:
+                bad.append(f"{d}(propose)")
+        print("\n示范选择检查：" + ("全部在 approved 的 projection 里。" if not bad else f"这些选择不在 projection 里，few-shot 运行会被拒绝：{bad}"))
     return 0
 
 
@@ -80,7 +79,7 @@ def cmd_show(args) -> int:
     if fact is None:
         print("未知事实", args.fact)
         return 1
-    exp = DevExperiment(cfg, facts, client=None, pool=pool, statuses=PREVIEW_STATUSES if args.include_proposed else APPROVED_ONLY)
+    exp = DevExperiment(cfg, facts, client=None, pool=pool)
     s = exp.slots[fact.fact_id]
     mode = {"shared": "generate_shared_context", "propose": "propose_bundles", "family": "generate_family"}[args.stage]
     demos: list = []
@@ -116,11 +115,16 @@ def cmd_run(args) -> int:
         print("未加 --execute：只做 plan，不调用 API。")
         return cmd_plan(args)
     cfg, facts, pool = _load()
+    unsigned = [f.fact_id for f in facts if f.fact_status != "researcher_signed_off"]
+    if unsigned and not args.allow_unsigned:
+        print(f"拒绝真实调用：这些事实还没有被研究者锁定（fact_status 不是 researcher_signed_off）：{unsigned}。"
+              "核实后把知识文件里的 fact_status 改为 researcher_signed_off；仅调试时可加 --allow-unsigned。")
+        return 1
     arms = args.arms or cfg.experiment.arms
     if "few_shot" in arms and pool is None:
-        print("few_shot 需要示范库，请先运行 convert_demos.py")
+        print("few_shot 需要示范 projection，请先运行 build_fewshot_demos.py")
         return 1
-    exp = DevExperiment(cfg, facts, client=make_client(), pool=pool, statuses=APPROVED_ONLY)
+    exp = DevExperiment(cfg, facts, client=make_client(), pool=pool)
     try:
         summary = exp.run(arms)
     except (ExperimentMismatch, DemoError) as e:
@@ -141,11 +145,11 @@ def main() -> int:
     sp.add_argument("--fact", required=True)
     sp.add_argument("--arm", choices=["zero_shot", "few_shot"], default="few_shot")
     sp.add_argument("--level", choices=["D0", "D1", "D2"], default="D1")
-    sp.add_argument("--include-proposed", action="store_true", help="仅预览：把 proposed（尚未 approved）的示范等级也算上")
     sp.add_argument("--full", action="store_true")
     rp = sub.add_parser("run")
     rp.add_argument("--execute", action="store_true", help="真实调用 API（花钱）")
     rp.add_argument("--arms", nargs="+", choices=["zero_shot", "few_shot"])
+    rp.add_argument("--allow-unsigned", action="store_true", help="仅调试：允许使用尚未锁定（未签署）的事实")
     args = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")

@@ -1,39 +1,46 @@
-"""示范库：Markdown → JSONL 转换、加载、审核状态检查、两种 projection、可复现的示范选择。
+"""示范库（v2）：canonical 示范池 → 校验 → 两种 few-shot projection → 加载 / 固定选择。
 
-原则（Pilot 2 计划 §4）：
-  * 以研究者**最终修改的 renderable backbone 与 Q2** 为准；Markdown 里各条件的“已渲染 implicit 故事”没有逐个改动，
-    因此一律由 backbone 经 render_pairs 的确定性渲染**重建**，不使用 Markdown 里的旧故事（只比对并在报告里列出差异）；
-  * 研究者审核备注只保存为溯源信息（review.researcher_notes），**绝不进入任何 projection**；
-  * 只有研究者标为 approved 的等级才会被注入；`proposed` 只供 dry-run 预览（include_statuses）；
-  * 不补写不存在的级别、不擅自修 gold：Markdown 没有、或与最终 backbone/Q2 不一致的字段，一律写在
-    demo_conversion_meta_v1.json 里并带说明，转换报告逐项列出，等研究者确认；
-  * 两种 projection 是同一批原始材料的两个视图，且用与真实请求相同的 payload 构造函数（prompts_v2）生成输入。
+数据流（计划 §4）：
+  new_generation_demos_v1.jsonl   研究者核查过的 canonical 示范池（唯一来源；本代码从不修改它）
+        │  build_fewshot_demos.py：逐项校验 + 机械映射（不改任何题目内容）
+        ▼
+  fewshot_propose_bundles_v1.jsonl   一行一个示范知识组：{input, output} = 真实 propose_bundles 请求/返回的同形状记录
+  fewshot_generate_family_v1.jsonl   一行一个（示范, 等级）：{input, output} = 真实 generate_family 请求/返回的同形状记录
+  fewshot_manifest_v1.json           来源哈希、各示范的 approved / excluded 等级、投影文件哈希
+  流水线（pipeline_v2）读取的就是这两个 projection 文件——即**真正发给模型的示范**；只有研究者在 canonical 池里
+  标为 approved 的等级会被导出，其余等级根本不在文件里。
+
+原则：
+  * 两种 projection 是同一批 canonical 记录的两个视图，不是各自手工维护的题库；
+  * 输入由与真实请求相同的 payload 构造函数生成（prompts_v2），输出用 v2 的 strict schema 校验，保证形状一致；
+  * 研究者审核备注、word_counts、provenance 等只用于校验/溯源，**不进入任何 projection 的 input/output**；
+  * 部分示范（只有部分等级）通过 input.target_levels 明确声明自己覆盖的等级，不会让模型误以为缺级 = 无效。
 """
 from __future__ import annotations
 
 import hashlib
 import json
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from common import file_sha256, read_jsonl, write_jsonl
 from prompts_v2 import family_payload, propose_payload
-from render_pairs import render_variants
-from schemas import KnowledgeRecord, SettingDomain
+from render_pairs import BELIEF_TOKEN, CLAIM_TOKEN, render_variants
+from sampling import PRONOUNS
+from schemas import KnowledgeRecord
 from schemas_v2 import (
-    EXPECTED_OP_COUNT, FamilyV2Output, FrozenSharedContext, LEVELS, LevelBundle, ProposeBundlesV2Output, R_CODE,
-    SharedAnswerVariants,
+    FamilyV2Output, FrozenSharedContext, LEVELS, LevelBundle, ProposeBundlesV2Output, SharedAnswerVariants,
 )
-from validate_v2 import check_family_v2, has_errors
+from validate_v2 import check_family_v2, check_level_bundle
 
-DEMO_VERSION = "v1"
-DEMO_FACT_STATUS = "demonstration_only_pending_researcher_approval"
-LEVEL_STATUSES = ("approved", "proposed", "pending_review", "excluded")
-APPROVED_ONLY = frozenset({"approved"})
-PREVIEW_STATUSES = frozenset({"approved", "proposed"})
-DEMO_PRONOUNS = "she/her"          # 示范里的人物（Hannah/Ava/Ella/Nora/Clara）都按 feminine 组处理
+PROJECTION_VERSION = "fewshot-projection-v1"
+DEMO_FACT_STATUS = "demonstration_only"
+# 这些词出现在 matching_notes / risk_notes 里，说明它在讲“编辑过程”而不是任务本身（这些文字会原样发给模型，所以提示研究者核对）
+PROCESS_WORDS = re.compile(r"\b(researcher|markdown|retained|removed|as requested|user[\u2019']?s|historical|not selected|excluded)\b", re.IGNORECASE)
+NAME_POOL = {"James", "Oliver", "Daniel", "Henry", "Thomas", "Lucas", "Ethan", "Noah", "Benjamin", "Jack",
+             "Olivia", "Amelia", "Sophia", "Charlotte", "Grace", "Hannah", "Lily", "Ava", "Ella", "Mia"}
 
 
 class DemoError(ValueError):
@@ -41,440 +48,310 @@ class DemoError(ValueError):
 
 
 class DemoNotApproved(DemoError):
-    pass
+    """请求的示范 / 等级不在 projection 里（即不是 approved）。"""
 
 
-# =========================================================================== 1. Markdown 解析
-def _fld(text: str, label: str) -> str | None:
-    m = re.search(r"^\*\*" + re.escape(label) + r":\*\*\s*(.+)$", text, re.M)
-    return m.group(1).strip() if m else None
+# =========================================================================== 1. canonical → 内部模型
+def load_canonical(path: Path) -> list[dict[str, Any]]:
+    rows = read_jsonl(path)
+    ids = [r.get("demo_id") for r in rows]
+    if len(set(ids)) != len(ids):
+        raise DemoError(f"demo_id 重复: {ids}")
+    return rows
 
 
-def _codeblock(text: str, label: str) -> str | None:
-    m = re.search(r"\*\*" + re.escape(label) + r":\*\*\s*```text\n(.*?)\n```", text, re.S)
-    return m.group(1).strip() if m else None
+def approved_levels(rec: dict[str, Any]) -> list[str]:
+    return [lv for lv in LEVELS if lv in rec["review"]["approved_levels"]]
 
 
-def _split_variants(s: str) -> list[str]:
-    return [p.strip() for p in re.split(r"\s+/\s+", s.strip()) if p.strip()]
+def level_bundle_from_canonical(b: dict[str, Any]) -> LevelBundle:
+    """canonical 的 bundle 字段与 v2 LevelBundle 一一对应（status 为 candidate_proposed），只补 failure_reason=null。"""
+    return LevelBundle.model_validate({**b, "failure_reason": None})
 
 
-def _strip_md_links(s: str) -> str:
-    return re.sub(r"\s+", " ", re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)).strip()
+def family_from_canonical(f: dict[str, Any]) -> FamilyV2Output:
+    """canonical family → generate_family 的真实输出形状：selected_bundle_id→bundle_id、setting_label→setting；
+    补 task_mode / validation_status / failure_reason；family_id 与 name_pool_group 由代码持有，不属于模型输出。"""
+    d = {k: v for k, v in f.items() if k not in ("family_id", "name_pool_group", "selected_bundle_id", "setting_label", "status")}
+    d.update(task_mode="generate_family", status=f["status"], bundle_id=f["selected_bundle_id"], setting=f["setting_label"],
+             validation_status="needs_human_review", failure_reason=None)
+    return FamilyV2Output.model_validate(d)
 
 
-@dataclass
-class ParsedLevel:
-    level: str
-    title: str
-    bundle_text: str | None
-    action_type: str | None
-    goal_constraints: str | None
-    demand: str | None
-    rule: str | None
-    golds: dict[str, tuple[str, str]]
-    ops: list[dict[str, Any]]
-    backbone: str
-    q2: str
-    md_story_aligned: str | None
-    md_story_conflicting: str | None
-    notes: str | None
-
-
-@dataclass
-class ParsedDemo:
-    demo_id: str
-    title: str
-    table: dict[str, str]
-    sources_line: str
-    backbone: str
-    explicit_aligned: str
-    explicit_conflicting: str
-    q0: tuple[str, str]
-    q1: tuple[str, str]
-    q3: tuple[str, str]
-    levels: dict[str, ParsedLevel] = field(default_factory=dict)
-
-
-def _parse_level(level_id: str, title: str, text: str) -> ParsedLevel:
-    level = level_id.rsplit("-", 1)[1]
-    golds = {m.group(1): (m.group(2).strip(), m.group(3).strip())
-             for m in re.finditer(r"^\|\s*(Q[123])\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$", text, re.M)}
-    ops: list[dict[str, Any]] = []
-    for m in re.finditer(r"^\|\s*(R\d)\b[^|]*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$", text, re.M):
-        def io(cell: str) -> dict[str, str]:
-            a, _, b = cell.rpartition("→")
-            if not a:
-                raise DemoError(f"{level_id}: 操作表单元格缺少 '→': {cell!r}")
-            return {"input": a.strip(), "output": b.strip()}
-        ops.append({"code": m.group(1), "operation_type": R_CODE[m.group(1)], "aligned": io(m.group(2)),
-                    "conflicting": io(m.group(3))})
-    backbone = _codeblock(text, "Renderable backbone")
-    q2 = _fld(text, "Q2")
-    if not backbone or not q2:
-        raise DemoError(f"{level_id}: 缺少 Renderable backbone 或 Q2")
-    def story(label: str) -> str | None:
-        m = re.search(r"\*\*Implicit " + label + r" \(\d+ words\):\*\*\s*\n\s*>\s*(.+)", text)
-        return m.group(1).strip() if m else None
-    at = re.search(r"^\*\*Action type:\*\*\s*(A\d)", text, re.M)
-    return ParsedLevel(
-        level=level, title=title, bundle_text=_fld(text, "Bundle / intended action"),
-        action_type=at.group(1) if at else None, goal_constraints=_fld(text, "Goal and constraints"),
-        demand=(re.match(r"(D\d)", _fld(text, "Intended reasoning demand") or "") or [None, None])[1],
-        rule=_fld(text, "Belief-to-action rule"), golds=golds, ops=ops, backbone=backbone, q2=q2,
-        md_story_aligned=story("aligned"), md_story_conflicting=story("conflicting"),
-        notes=_fld(text, "Researcher review notes"),
-    )
-
-
-def parse_markdown(text: str) -> dict[str, ParsedDemo]:
-    text = text.replace("\r\n", "\n")
-    h2 = [m.start() for m in re.finditer(r"^## ", text, re.M)] + [len(text)]
-    demos: dict[str, ParsedDemo] = {}
-    for m in re.finditer(r"^## \d+\. (DEMO\d\d) — (.+)$", text, re.M):
-        end = min(p for p in h2 if p > m.start())
-        sec = text[m.start():end]
-        demo_id, title = m.group(1), m.group(2).strip()
-        first_level = re.search(r"^### " + demo_id + r"-D[012] — ", sec, re.M)
-        pre = sec[:first_level.start()] if first_level else sec
-        table: dict[str, str] = {}
-        region = pre.split("**Shared belief-acquisition backbone:**")[0]
-        for tm in re.finditer(r"^\|\s*([^|]+?)\s*\|\s*(.+?)\s*\|\s*$", region, re.M):
-            k, v = tm.group(1), tm.group(2)
-            if k in ("Field",) or set(k) <= {"-", " "}:
-                continue
-            table[k] = v
-        sources = _fld(region, "Original fact sources") or _fld(region, "Fact sources and scope") or ""
-        qrows: dict[str, tuple[str, str]] = {}
-        for qm in re.finditer(r"^\|\s*(Q[013])[^|]*?:\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$", pre, re.M):
-            qrows[qm.group(1)] = (qm.group(2).strip(), qm.group(3).strip(), qm.group(4).strip())  # type: ignore[assignment]
-        # Q 行形如 | Q1: question | aligned gold | conflicting gold |
-        def q(key: str) -> tuple[str, str]:
-            r = qrows.get(key)
-            if not r:
-                raise DemoError(f"{demo_id}: 缺少共享问题 {key}")
-            return r[0], (r[1] + "\u0001" + r[2])        # 问题文字, 两个 gold 用分隔符拼接，后面再拆
-        bb = _codeblock(pre, "Shared belief-acquisition backbone")
-        ea = _fld(pre, "Fixed explicit insertion (aligned)")
-        ec = _fld(pre, "Fixed explicit insertion (conflicting)")
-        if not (bb and ea and ec):
-            raise DemoError(f"{demo_id}: 缺少共享 backbone 或固定 explicit 句")
-        pd = ParsedDemo(demo_id, title, table, sources, bb, ea, ec, q("Q0"), q("Q1"), q("Q3"))
-        lmatches = list(re.finditer(r"^### (" + demo_id + r"-D[012]) — (.+)$", sec, re.M))
-        for i, lm in enumerate(lmatches):
-            stop = len(sec)
-            nxt = re.search(r"^(### |---\s*$)", sec[lm.end():], re.M)
-            if nxt:
-                stop = lm.end() + nxt.start()
-            pl = _parse_level(lm.group(1), lm.group(2).strip(), sec[lm.start():stop])
-            pd.levels[pl.level] = pl
-        demos[demo_id] = pd
-    if not demos:
-        raise DemoError("没有解析到任何 DEMO 小节")
-    return demos
-
-
-# =========================================================================== 2. 构建 JSONL 记录
-def _two(s: str) -> tuple[str, str]:
-    a, b = s.split("\u0001")
-    return a, b
-
-
-def _primary(s: str) -> str:
-    return _split_variants(s)[0]
-
-
-def _proposition(sentence: str, agent: str) -> str:
-    m = re.fullmatch(re.escape(agent) + r" believes that (.+)\.", sentence.strip())
-    if not m:
-        raise DemoError(f"固定 explicit 句不符合 '<Name> believes that <proposition>.': {sentence!r}")
-    return m.group(1)
-
-
-def build_demo(pd: ParsedDemo, meta: dict[str, Any], level_status: dict[str, str]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    """返回 (JSONL 记录, 转换条目列表)。转换条目 = 报告里要逐项列出的事实/问题。"""
-    items: list[dict[str, Any]] = []
-    def note(kind: str, msg: str, level: str | None = None) -> None:
-        items.append({"demo_id": pd.demo_id, "level": level, "kind": kind, "message": msg})
-
-    t = pd.table
-    m_title = re.search(r"/\s*(K\d\d)\b", pd.title)
-    fact_id = meta.get("fact_id") or (m_title.group(1) if m_title else None)
-    if not fact_id:
-        raise DemoError(f"{pd.demo_id}: 无法确定 fact_id（请在 meta 里提供）")
-    agent = t["Agent"].strip()
-    category = t.get("Original knowledge category") or t.get("Knowledge category")
-    category = (category or "").strip("` ")
-    q0_text, q0g = pd.q0[0], _two(pd.q0[1])
-    q1_text, q1g = pd.q1[0], _two(pd.q1[1])
-    q3_text, q3g = pd.q3[0], _two(pd.q3[1])
-    scope = t.get("Scope")
-    if scope is None:
-        scope = _strip_md_links(pd.sources_line)
-        note("scope_from_sources_paragraph", "表格没有 Scope 行，qualification_notes 取自 'Fact sources and scope' 段落（去掉链接）")
-    urls = [u.rstrip(".,;)") for u in re.findall(r"https?://[^\s)\]>]+", pd.sources_line)]
-    fact = KnowledgeRecord(
-        fact_id=fact_id, knowledge_category=category, world_fact=t["World fact"], aligned_claim=t["Aligned source claim"],
-        conflicting_claim=t["Conflicting source claim"], world_gold=_primary(q0g[0]), conflicting_belief_gold=_primary(q1g[1]),
-        pretest_question=q0_text, pretest_accepted_answers=list(dict.fromkeys(_split_variants(q0g[0]))),
-        qualification_notes=scope, source_urls=urls, review_flags=[], fact_status=DEMO_FACT_STATUS,
-    )
-    if meta.get("fact_version_note"):
-        note("fact_version", meta["fact_version_note"])
-    if "pretest_accepted_answers" not in meta:
-        note("derived_field", "pretest_accepted_answers 仅取 Markdown 里 Q0 的参考答案（及其 '/' 同义写法），未另行补充同义词")
-
-    tpl = re.match(r"(T\d[AC]?)", t["Template"]).group(1)             # type: ignore[union-attr]
-    primary_action = re.match(r"(A\d)", t["Preferred action type"]).group(1)   # type: ignore[union-attr]
-    cues = re.findall(r"B\d", t["Belief-support cues"])
-    dom, _, label = t["Setting"].partition(";")
-    domain = meta.get("setting_domain") or dom.strip()
-    if domain not in SettingDomain.__args__:                          # type: ignore[attr-defined]
-        raise DemoError(f"{pd.demo_id}: setting_domain {domain!r} 不是受控场景域（请在 meta 里提供）")
-    setting_label = meta.get("setting_label") or label.strip()
-    if "setting_domain" in meta:
-        note("meta_override", f"setting_domain/setting_label 取自 meta（Markdown 写的是 {t['Setting']!r}，不是受控场景域）")
-    source_type = meta.get("source_type")
-    if not source_type:
-        raise DemoError(f"{pd.demo_id}: meta 缺少 source_type")
-    note("drafted_field", f"source_type={source_type!r}、shared_goal_context 为 Claude Code 起草（Markdown 未提供），待确认")
-
-    claim_a, claim_c = fact.aligned_claim, fact.conflicting_claim
-    prop_a, prop_c = _proposition(pd.explicit_aligned, agent), _proposition(pd.explicit_conflicting, agent)
-    shared_ctx = FrozenSharedContext(
-        context_id=f"{pd.demo_id}-SC", fact_id=fact_id, template_id=tpl, agent_name=agent, name_pool_group="feminine",   # type: ignore[arg-type]
-        setting_domain=domain, setting=setting_label, source_type=source_type, belief_cue_ids=cues,              # type: ignore[arg-type]
-        backbone=pd.backbone, claim_span_aligned=claim_a, claim_span_conflicting=claim_c,
-        belief_proposition_aligned=prop_a, belief_proposition_conflicting=prop_c, belief_question=q1_text,
-        reality_question=q3_text, q1_gold_aligned=_primary(q1g[0]), q1_gold_conflicting=_primary(q1g[1]),
-        q3_gold=_primary(q3g[0]),
-        answer_variants=SharedAnswerVariants(q1_aligned=_split_variants(q1g[0]), q1_conflicting=_split_variants(q1g[1]),
-                                              q3=_split_variants(q3g[0])),
+def frozen_from_canonical(rec: dict[str, Any]) -> FrozenSharedContext:
+    """示范里的“冻结共享上下文”：backbone 取自 shared_belief_context；其余共享字段取自 slots 与（各级一致的）family 字段。"""
+    s = rec["assigned_slots"]
+    lv = approved_levels(rec)[0]
+    f = rec["families_by_level"][lv]
+    return FrozenSharedContext(
+        context_id=f"{rec['demo_id']}-SC", fact_id=rec["locked_fact"]["fact_id"], template_id=s["template_id"], agent_name=s["agent_name"],
+        name_pool_group=s["name_pool_group"], setting_domain=s["setting_domain"], setting=s["setting_label"],
+        source_type=s["source_type"], belief_cue_ids=s["belief_cue_ids"], backbone=rec["shared_belief_context"],
+        claim_span_aligned=f["claim_span_aligned"], claim_span_conflicting=f["claim_span_conflicting"],
+        belief_proposition_aligned=f["belief_proposition_aligned"], belief_proposition_conflicting=f["belief_proposition_conflicting"],
+        belief_question=f["belief_question"], reality_question=f["reality_question"], q1_gold_aligned=f["proposed_gold"]["aligned"]["q1"],
+        q1_gold_conflicting=f["proposed_gold"]["conflicting"]["q1"], q3_gold=f["proposed_gold"]["q3"],
+        answer_variants=SharedAnswerVariants(q1_aligned=f["answer_variants"]["q1_aligned"], q1_conflicting=f["answer_variants"]["q1_conflicting"],
+                                             q3=f["answer_variants"]["q3"]),
         risk_flags=[], risk_notes="",
     )
-    if shared_ctx.q3_gold != fact.world_gold:
-        note("gold_check", f"Q3 gold {shared_ctx.q3_gold!r} 与 Q0 gold {fact.world_gold!r} 不同")
 
-    lv_meta_all = meta.get("levels", {})
-    bundles: dict[str, LevelBundle] = {}
-    families: dict[str, dict[str, Any]] = {}
-    archived: dict[str, Any] = {}
-    story_diffs: dict[str, dict[str, Any]] = {}
-    for level in LEVELS:
-        pl = pd.levels.get(level)
-        if pl is None:
+
+def demo_fact(rec: dict[str, Any]) -> KnowledgeRecord:
+    return KnowledgeRecord.model_validate(rec["locked_fact"])
+
+
+def pronouns(rec: dict[str, Any]) -> str:
+    return PRONOUNS[rec["assigned_slots"]["name_pool_group"]]
+
+
+# =========================================================================== 2. 校验
+def _n(s: str) -> str:
+    return re.sub(r"\s+", " ", s.strip().rstrip(".").lower())
+
+
+def check_canonical(rec: dict[str, Any]) -> list[dict[str, str]]:
+    """逐项校验一个示范组。返回条目 {demo_id, level, severity(error|warning), code, message}；error 会阻止导出。"""
+    items: list[dict[str, str]] = []
+    did = rec["demo_id"]
+
+    def add(sev: str, code: str, msg: str, level: str | None = None) -> None:
+        items.append({"demo_id": did, "level": level or "", "severity": sev, "code": code, "message": msg})
+
+    fact_id = rec["locked_fact"]["fact_id"]
+    rv, bg, fams, slots = rec["review"], rec["bundle_group"], rec["families_by_level"], rec["assigned_slots"]
+    appr, excl = approved_levels(rec), list(rv.get("excluded_levels", []))
+    # ---- 等级一致性
+    if sorted(appr) != sorted(bg["target_levels"]) or list(bg["bundles_by_level"]) != appr:
+        add("error", "levels_inconsistent", f"approved_levels={appr}、bundle_group.target_levels={bg['target_levels']}、bundles_by_level={list(bg['bundles_by_level'])} 不一致")
+    if list(fams) != appr:
+        add("error", "families_levels_inconsistent", f"families_by_level 的等级 {list(fams)} 与 approved_levels {appr} 不一致")
+    if set(appr) & set(excl) or set(appr) | set(excl) != set(LEVELS):
+        add("error", "approved_excluded_partition", f"approved {appr} 与 excluded {excl} 没有恰好划分 D0/D1/D2")
+    if rv.get("independent_validation_status") != "not_performed":
+        add("warning", "validation_status_claim", f"independent_validation_status={rv.get('independent_validation_status')!r}")
+    if bg["fact_id"] != fact_id:
+        add("error", "fact_id_mismatch", f"bundle_group.fact_id={bg['fact_id']!r} ≠ locked_fact.fact_id={fact_id!r}")
+    # ---- 锁定事实与 claim
+    lf = rec["locked_fact"]
+    try:
+        demo_fact(rec)
+    except Exception as e:      # noqa: BLE001
+        add("error", "locked_fact_invalid", str(e)[:300])
+    if lf["fact_status"] != DEMO_FACT_STATUS:
+        add("warning", "fact_status", f"fact_status={lf['fact_status']!r}（预期 {DEMO_FACT_STATUS!r}）")
+    # ---- 共享上下文
+    ctx = rec["shared_belief_context"]
+    if ctx.count(CLAIM_TOKEN) != 1 or ctx.count(BELIEF_TOKEN) != 1 or not ctx.endswith(BELIEF_TOKEN):
+        add("error", "shared_context_form", "shared_belief_context 必须恰好含一个 {{CLAIM_SPAN}} 和一个 {{BELIEF_INSERTION}}，且以后者结尾")
+    shared_keys = ["claim_span_aligned", "claim_span_conflicting", "belief_proposition_aligned", "belief_proposition_conflicting",
+                   "belief_question", "reality_question", "template_id", "agent_name", "name_pool_group", "setting_domain",
+                   "setting_label", "source_type", "belief_cue_ids", "fact_id"]
+    first = next(iter(fams.values()), None)
+    for lv, f in fams.items():
+        if not f["story_backbone"].startswith(ctx):
+            add("error", "backbone_not_prefixed", "story_backbone 没有逐字以共享上下文开头", lv)
+        for k in shared_keys:
+            if f[k] != first[k]:
+                add("error", "shared_field_differs", f"{k} 与首个等级不一致：{f[k]!r} ≠ {first[k]!r}", lv)
+        for k in ("template_id", "agent_name", "name_pool_group", "setting_domain", "setting_label", "source_type", "belief_cue_ids"):
+            if f[k] != slots[k]:
+                add("error", "slot_mismatch", f"family.{k}={f[k]!r} ≠ assigned_slots.{k}={slots[k]!r}", lv)
+        if f["fact_id"] != fact_id:
+            add("error", "fact_id_mismatch", f"family.fact_id={f['fact_id']!r}", lv)
+        g, g0 = f["proposed_gold"], first["proposed_gold"]
+        if (g["aligned"]["q1"], g["conflicting"]["q1"], g["q3"]) != (g0["aligned"]["q1"], g0["conflicting"]["q1"], g0["q3"]):
+            add("error", "shared_gold_differs", "Q1/Q3 gold 在各等级之间不一致", lv)
+        for k in ("q1_aligned", "q1_conflicting", "q3"):
+            if f["answer_variants"][k] != first["answer_variants"][k]:
+                add("error", "shared_variants_differ", f"answer_variants.{k} 在各等级之间不一致", lv)
+        if _n(f["claim_span_aligned"]) != _n(lf["aligned_claim"]) or _n(f["claim_span_conflicting"]) != _n(lf["conflicting_claim"]):
+            add("error", "claim_span_not_locked", "claim span 与 locked_fact 的 aligned/conflicting claim 不一致", lv)
+        if _n(g["q3"]) != _n(lf["world_gold"]) and _n(g["q3"]) not in {_n(x) for x in lf["pretest_accepted_answers"]}:
+            add("warning", "q3_vs_world_gold", f"Q3 gold {g['q3']!r} 与 world_gold {lf['world_gold']!r} 文字不同", lv)
+    # ---- 每个等级：bundle ↔ family 保真，再跑 v2 检查
+    try:
+        frozen = frozen_from_canonical(rec)
+        fact = demo_fact(rec)
+    except Exception as e:      # noqa: BLE001
+        add("error", "cannot_build_frozen_context", str(e)[:300])
+        return items
+    for lv in appr:
+        b, f = bg["bundles_by_level"].get(lv), fams.get(lv)
+        if b is None or f is None:
             continue
-        status = level_status.get(level, "pending_review")
-        if status == "excluded":
-            archived[level] = {"reason": "researcher/plan: excluded from callable pool (kept as historical record only)",
-                               "renderable_backbone": pl.backbone, "q2": pl.q2,
-                               "golds": {k: list(v) for k, v in pl.golds.items()}, "operations": pl.ops}
-            note("archived_level", f"{level} 标为 excluded：只作历史记录保存，不进入 projection", level)
+        if b["status"] != "candidate_proposed" or f["status"] != "candidate_generated":
+            add("error", "status", f"bundle.status={b['status']!r} / family.status={f['status']!r}", lv)
+        if f["selected_bundle_id"] != b["bundle_id"]:
+            add("error", "bundle_id_mismatch", f"selected_bundle_id={f['selected_bundle_id']!r} ≠ bundle_id={b['bundle_id']!r}", lv)
+        for k in ("reasoning_demand", "action_type", "auxiliary_operation_count", "auxiliary_operation_types", "reasoning_chain_aligned",
+                  "reasoning_chain_conflicting", "belief_to_action_rule"):
+            if f[k] != b[k]:
+                add("error" if k != "belief_to_action_rule" else "warning", "bundle_family_differs", f"{k} 在 bundle 与 family 之间不同", lv)
+        for k in ("matching_notes", "risk_flags", "risk_notes"):
+            if f[k] != b[k]:
+                add("error", "bundle_family_differs", f"{k} 在 bundle 与 family 之间不同（不同阶段发给模型的示范内容必须一致）", lv)
+        if b["reasoning_demand"] != lv or f["reasoning_demand"] != lv:
+            add("error", "level_field", f"reasoning_demand 与所在等级 {lv} 不一致", lv)
+        if _n(f["action_question"]) != _n(b["action_question"]):
+            add("error", "action_question_differs", "bundle 与 family 的 Q2 措辞不同", lv)
+        for br, k in (("aligned", "aligned_action_gold"), ("conflicting", "conflicting_action_gold")):
+            if _n(f["proposed_gold"][br]["q2"]) != _n(b[k]):
+                add("error", "q2_gold_differs", f"{br} Q2 gold：family {f['proposed_gold'][br]['q2']!r} ≠ bundle {b[k]!r}", lv)
+        for fld in ("matching_notes", "risk_notes"):
+            m = PROCESS_WORDS.search(b[fld]) or PROCESS_WORDS.search(f[fld])
+            if m:
+                add("warning", "process_commentary_in_notes",
+                    f"{fld} 含 {m.group(0)!r}，像是在说明编辑/审核过程而不是任务本身（会原样发给模型）：{(b[fld] if PROCESS_WORDS.search(b[fld]) else f[fld])!r}", lv)
+        if not b["bundle_id"].endswith(f"-{lv}-B1"):
+            add("warning", "bundle_id_pattern", f"bundle_id={b['bundle_id']!r} 不是 <id>-{lv}-B1 形式", lv)
+        try:
+            lb, fam = level_bundle_from_canonical(b), family_from_canonical(f)
+        except Exception as e:      # noqa: BLE001
+            add("error", "schema_invalid", str(e)[:400], lv)
             continue
-        lm = lv_meta_all.get(level, {})
-        if not pl.backbone.startswith(pd.backbone):
-            raise DemoError(f"{pd.demo_id}-{level}: backbone 没有以共享 backbone 开头")
-        action_type = pl.action_type or primary_action
-        golds = pl.golds
-        a_gold = lm.get("aligned_action_gold") or _primary(golds["Q2"][0])
-        c_gold = lm.get("conflicting_action_gold") or _primary(golds["Q2"][1])
-        def chain(branch: str) -> list[dict[str, str]]:
-            ov = lm.get(f"reasoning_chain_{branch}_override")
-            if ov is not None:
-                return ov
-            return [{"operation_type": o["operation_type"], **o[branch]} for o in pl.ops]
-        if f"reasoning_chain_aligned_override" in lm:
-            note("meta_correction", "operation 表（两个分支）按研究者最终 backbone 重建，覆盖 Markdown 中的旧表", level)
-        if "gold_correction_reason" in lm:
-            note("meta_correction", f"Q2 golds 改为 {a_gold!r} / {c_gold!r}。原因：{lm['gold_correction_reason']}", level)
-        goal_task = lm.get("goal_task") or pl.bundle_text
-        constraints = lm.get("action_constraints") or pl.goal_constraints
-        if not constraints or constraints.lower().startswith("see the downstream task"):
-            raise DemoError(f"{pd.demo_id}-{level}: 需要在 meta 里提供 action_constraints")
-        if "goal_task" in lm:
-            note("drafted_field", "goal_task / action_constraints / target_output 为 Claude Code 据最终 backbone 起草（Markdown 写的是 'See the downstream task…'），待确认", level)
-        target = lm.get("target_output") or pl.q2
-        rule = lm.get("belief_to_action_rule") or pl.rule
-        want = EXPECTED_OP_COUNT[level]
-        if pl.demand != level or len(pl.ops) != want and "reasoning_chain_aligned_override" not in lm:
-            note("level_check", f"Markdown 声明 {pl.demand}，操作表 {len(pl.ops)} 行，目标 {want}", level)
-        ca, cc = chain("aligned"), chain("conflicting")
-        types = [s["operation_type"] for s in ca]
-        lb = LevelBundle(
-            reasoning_demand=level, status="bundle_proposed", bundle_id=f"{fact_id}-{level}", failure_reason=None,   # type: ignore[arg-type]
-            goal_task=goal_task, action_constraints=constraints, action_type=action_type, target_output=target,     # type: ignore[arg-type]
-            aligned_action_gold=a_gold, conflicting_action_gold=c_gold, belief_to_action_rule=rule,
-            auxiliary_operation_count=len(types), auxiliary_operation_types=types, reasoning_chain_aligned=ca,        # type: ignore[arg-type]
-            reasoning_chain_conflicting=cc, matching_notes=lm["matching_notes"], risk_flags=lm.get("risk_flags", []),
-            risk_notes=lm.get("risk_notes", ""),
-        )
-        bundles[level] = lb
-        qa = lm.get("q2_aligned_variants") or _split_variants(golds["Q2"][0])
-        qc = lm.get("q2_conflicting_variants") or _split_variants(golds["Q2"][1])
-        fam = FamilyV2Output(
-            task_mode="generate_family", fact_id=fact_id, bundle_id=lb.bundle_id, reasoning_demand=level,        # type: ignore[arg-type]
-            status="candidate_generated", template_id=tpl, agent_name=agent, setting_domain=domain,              # type: ignore[arg-type]
-            setting=setting_label, source_type=source_type, belief_cue_ids=cues, action_type=action_type,       # type: ignore[arg-type]
-            story_backbone=pl.backbone, claim_span_aligned=claim_a, claim_span_conflicting=claim_c,
-            belief_proposition_aligned=prop_a, belief_proposition_conflicting=prop_c, belief_question=q1_text,
-            action_question=pl.q2, reality_question=q3_text,
-            proposed_gold={"aligned": {"q1": shared_ctx.q1_gold_aligned, "q2": a_gold},                         # type: ignore[arg-type]
-                           "conflicting": {"q1": shared_ctx.q1_gold_conflicting, "q2": c_gold},
-                           "q3": shared_ctx.q3_gold},
-            answer_variants={"q1_aligned": shared_ctx.answer_variants.q1_aligned,                                # type: ignore[arg-type]
-                             "q1_conflicting": shared_ctx.answer_variants.q1_conflicting,
-                             "q2_aligned": qa, "q2_conflicting": qc, "q3": shared_ctx.answer_variants.q3},
-            action_constraints=constraints, belief_to_action_rule=rule, auxiliary_operation_count=len(types),
-            auxiliary_operation_types=types, reasoning_chain_aligned=ca, reasoning_chain_conflicting=cc,           # type: ignore[arg-type]
-            matching_notes=lm["matching_notes"], risk_flags=lm.get("risk_flags", []), risk_notes=lm.get("risk_notes", ""),
-            validation_status="needs_human_review", failure_reason=None,
-        )
-        _, issues = check_family_v2(fam, fact, lb, shared_ctx)
+        for i in check_level_bundle(lb, fact, primary_action_type=slots["primary_action_type"]):
+            add(i.severity, "bundle_" + i.code, i.message, lv)
+        variants, issues = check_family_v2(fam, fact, lb, frozen)
         for i in issues:
-            note(f"check_{i.severity}", f"[{i.code}] {i.message}", level)
-        v = render_variants(fam.story_backbone, claim_a, claim_c, prop_a, prop_c, agent)          # type: ignore[arg-type]
-        words = max(len(v.implicit_aligned.split()), len(v.implicit_conflicting.split()))
-        diff = {"rebuilt_words": words,
-                "md_aligned_matches": (pl.md_story_aligned or "").strip() == v.implicit_aligned.strip(),
-                "md_conflicting_matches": (pl.md_story_conflicting or "").strip() == v.implicit_conflicting.strip()}
-        story_diffs[level] = diff
-        if not (diff["md_aligned_matches"] and diff["md_conflicting_matches"]):
-            note("md_story_differs", "Markdown 里已渲染的 implicit 故事与最终 backbone 重建的故事不同；以 backbone 重建的为准（符合你的说明）", level)
-        families[level] = fam.model_dump(mode="json")
-    record = {
-        "demo_id": pd.demo_id, "demo_version": DEMO_VERSION, "locked_fact": fact.model_dump(mode="json"),
-        "assigned_slots": {"template_id": tpl, "agent_name": agent, "name_pool_group": "feminine", "agent_pronouns": DEMO_PRONOUNS,
-                           "setting_domain": domain, "setting_label": setting_label, "primary_action_type": primary_action,
-                           "belief_cue_ids": cues},
-        "shared_belief_context": shared_ctx.model_dump(mode="json"),
-        "bundle_group": {"primary_action_type": primary_action, "shared_goal_context": meta["shared_goal_context"],
-                         "levels": {k: v.model_dump(mode="json") for k, v in bundles.items()}},
-        "families_by_level": families,
-        "archived_levels_raw": archived,
-        "review": {
-            "level_status": {lv: level_status.get(lv, "pending_review") for lv in LEVELS if lv in pd.levels},
-            "approved_levels": [lv for lv in LEVELS if level_status.get(lv) == "approved"],
-            "reviewer": None, "source": "Few_Shot_Demonstration_Candidates_v2.md (researcher's final backbones and Q2)",
-            "researcher_notes": {lv: pl.notes for lv, pl in pd.levels.items()},      # 仅溯源，绝不进入 projection
-            "note": "researcher-approved for prompting only when level_status == 'approved'; not external-human validated.",
-        },
-        "story_rebuild_check": story_diffs,
-    }
-    return record, items
+            add(i.severity, "family_" + i.code, i.message, lv)
+        if variants is not None:
+            wc = {c: len(getattr(variants, c).split()) for c in ("implicit_aligned", "explicit_aligned", "implicit_conflicting", "explicit_conflicting")}
+            if wc != rv.get("word_counts", {}).get(lv):
+                add("warning", "word_counts_differ", f"review.word_counts={rv.get('word_counts', {}).get(lv)} 与重新渲染的 {wc} 不同", lv)
+            if (min(wc["implicit_aligned"], wc["implicit_conflicting"]) < 70) != (lv in rv.get("implicit_length_warnings", [])):
+                add("warning", "length_warning_flag", f"implicit 少于 70 词的情况与 review.implicit_length_warnings 不一致（词数 {wc}）", lv)
+    # ---- 人名池例外标记
+    if (slots["agent_name"] not in NAME_POOL) != bool(rv.get("name_pool_exception")):
+        add("warning", "name_pool_exception_flag", f"agent_name={slots['agent_name']!r}，name_pool_exception={rv.get('name_pool_exception')}")
+    if slots["name_pool_group"] not in ("masculine", "feminine"):
+        add("error", "name_pool_group", f"name_pool_group={slots['name_pool_group']!r}")
+    return items
 
 
-def convert(md_path: Path, meta_path: Path, review_path: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
-    parsed = parse_markdown(Path(md_path).read_text(encoding="utf-8"))
-    meta = json.loads(Path(meta_path).read_text(encoding="utf-8"))
-    review = json.loads(Path(review_path).read_text(encoding="utf-8"))
-    records, items = [], []
-    for demo_id, pd in parsed.items():
-        st = review["levels"].get(demo_id, {})
-        bad = {k: v for k, v in st.items() if v not in LEVEL_STATUSES}
-        if bad:
-            raise DemoError(f"{demo_id}: 未知审核状态 {bad}；允许 {LEVEL_STATUSES}")
-        rec, it = build_demo(pd, meta["demos"][demo_id], st)
-        rec["review"]["reviewer"] = review.get("reviewer")
-        records.append(rec)
-        items += it
-    prov = {"markdown_sha256": file_sha256(md_path), "meta_sha256": file_sha256(meta_path), "review_sha256": file_sha256(review_path)}
-    return records, items, prov
+# =========================================================================== 3. 两种 projection
+def project_propose(rec: dict[str, Any]) -> dict[str, Any]:
+    """propose_bundles 示范：输入 = 锁定事实 + 槽位 + target_levels（仅已批准等级）；输出 = matched bundle group。
+    不含故事、渲染文字、审核备注。"""
+    s, levels = rec["assigned_slots"], approved_levels(rec)
+    inp = propose_payload(demo_fact(rec), target_levels=levels, primary_action_type=s["primary_action_type"], template_id=s["template_id"],
+                          agent_name=s["agent_name"], agent_pronouns=pronouns(rec), setting_domain=s["setting_domain"],
+                          setting_label=s["setting_label"])
+    out = ProposeBundlesV2Output(
+        task_mode="propose_bundles", fact_id=rec["locked_fact"]["fact_id"], status="candidates_proposed",
+        primary_action_type=rec["bundle_group"]["primary_action_type"], shared_goal_context=rec["bundle_group"]["shared_goal"],
+        levels=[level_bundle_from_canonical(rec["bundle_group"]["bundles_by_level"][lv]) for lv in levels], failure_reason=None,
+    ).model_dump(mode="json")
+    return {"demo_id": rec["demo_id"], "mode": "propose_bundles", "target_levels": levels, "input": inp, "output": out}
 
 
-def render_report(records: list[dict[str, Any]], items: list[dict[str, Any]], prov: dict[str, Any]) -> str:
-    L = ["# 示范转换报告（generation_demos_v1.jsonl）", "",
-         "- 转换以研究者**最终修改的 renderable backbone 与 Q2** 为准；Markdown 里已渲染的 implicit 故事不用，由代码重建。",
-         f"- 输入哈希：{prov}", "- 下列条目**不是验证结论**：`drafted_field` / `meta_correction` 是 Claude Code 起草或据最终 backbone 重算的内容，需研究者确认后才能把对应等级改为 approved。",
-         "", "## 1. 各示范与等级状态", "", "| Demo | Fact | 等级状态（review）| 可调用等级(approved) | 操作类型 |", "|---|---|---|---|---|"]
+def project_family(rec: dict[str, Any], level: str) -> dict[str, Any]:
+    """generate_family 示范：输入 = 锁定事实 + 所选 bundle + 冻结的共享上下文 + 槽位；输出 = 完整可渲染 family 记录。"""
+    lb = level_bundle_from_canonical(rec["bundle_group"]["bundles_by_level"][level])
+    inp = family_payload(demo_fact(rec), lb, frozen_from_canonical(rec), agent_pronouns=pronouns(rec), revision_feedback=[])
+    out = family_from_canonical(rec["families_by_level"][level]).model_dump(mode="json")
+    return {"demo_id": rec["demo_id"], "mode": "generate_family", "level": level, "input": inp, "output": out}
+
+
+def build_projections(records: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    propose = [project_propose(r) for r in records]
+    family = [project_family(r, lv) for r in records for lv in approved_levels(r)]
+    return propose, family
+
+
+def render_review_sheet(records: list[dict[str, Any]], items: list[dict[str, str]], manifest: dict[str, Any]) -> str:
+    """给研究者核对用的可读报告（不是发给模型的内容）：状态、校验条目、每个示范每个等级的故事与答案。"""
+    L = ["# few-shot 示范转换报告（final v1）", "",
+         f"- canonical 来源：`{manifest['source_file']}`（sha256 `{manifest['source_sha256'][:16]}…`，本代码从不修改）",
+         f"- 导出：{manifest['n_propose']} 条 propose_bundles 示范 + {manifest['n_family']} 条 generate_family 示范（只含 approved 等级）",
+         "- 这些是 researcher-approved for prompting 的示范，**不是**外部人工验证；题目内容没有被改动，只做字段映射和一致性校验。", "",
+         "## 1. 各示范与等级", "", "| Demo | fact_id | approved | excluded（不导出） | primary action | 模板 | 人物 |", "|---|---|---|---|---|---|---|"]
     for r in records:
-        ops = {lv: "/".join(f["auxiliary_operation_types"]) or "-" for lv, f in r["families_by_level"].items()}
-        L.append(f"| {r['demo_id']} | {r['locked_fact']['fact_id']} | {r['review']['level_status']} | "
-                 f"{r['review']['approved_levels'] or '（无）'} | {ops} |")
-    L += ["", "## 2. 故事重建核对（backbone 重建 vs Markdown 旧渲染）", "", "| Demo-Level | implicit 词数（重建） | Markdown aligned 相同 | Markdown conflicting 相同 |", "|---|---:|---|---|"]
+        s = r["assigned_slots"]
+        L.append(f"| {r['demo_id']} | {r['locked_fact']['fact_id']} | {approved_levels(r)} | {r['review'].get('excluded_levels')} | "
+                 f"{s['primary_action_type']} | {s['template_id']} | {s['agent_name']} |")
+    for sev, title in (("error", "2. 校验 error（应为 0）"), ("warning", "3. 校验 warning（提示你核对，不是失败）")):
+        sel = [i for i in items if i["severity"] == sev]
+        L += ["", f"## {title}", ""] + ([f"- **{i['demo_id']}{('-' + i['level']) if i['level'] else ''}** [{i['code']}] {i['message']}" for i in sel] or ["（无）"])
+    L += ["", "## 4. 逐级内容（由 backbone 经确定性渲染得到；explicit = 在 claim 句后插入固定句）", ""]
     for r in records:
-        for lv, d in r["story_rebuild_check"].items():
-            L.append(f"| {r['demo_id']}-{lv} | {d['rebuilt_words']} | {d['md_aligned_matches']} | {d['md_conflicting_matches']} |")
-    groups: dict[str, list[dict[str, Any]]] = {}
-    for it in items:
-        groups.setdefault(it["kind"], []).append(it)
-    titles = {"meta_correction": "3. 需要你确认的修正（Markdown 与最终 backbone/Q2 不一致处，已按最终 backbone 重算）",
-              "drafted_field": "4. 由 Claude Code 起草、待确认的字段", "fact_version": "5. 示范专用事实版本",
-              "archived_level": "6. 已归档（不进入 projection）的等级", "check_error": "7. 转换时程序检查的 error（应为 0）",
-              "check_warning": "8. 转换时程序检查的 warning（提示，不是失败）", "md_story_differs": "9. Markdown 旧故事与重建故事不同的等级",
-              "derived_field": "10. 派生字段说明", "scope_from_sources_paragraph": "11. Scope 来源说明",
-              "meta_override": "12. meta 覆盖", "level_check": "13. 等级/操作表核对", "gold_check": "14. gold 核对"}
-    n_err = len(groups.get("check_error", []))
-    L += ["", f"**转换时对每个已转换等级跑了 v2 family 检查（含冻结段落复用、渲染、110 词上限）：error {n_err} 条。**"]
-    for kind, title in titles.items():
-        if kind in groups:
-            L += ["", f"## {title}", ""]
-            for it in groups[kind]:
-                L.append(f"- **{it['demo_id']}{('-' + it['level']) if it['level'] else ''}**：{it['message']}")
-    L += ["", "## 15. 已知注意事项", "",
-          "- 示范里的人物（Hannah/Ava/Ella/Nora/Clara）都是 feminine 组，且 Nora、Clara 不在 20 个名字池内；示范只用于展示结构，目标请求的名字仍由代码分配。",
-          "- DEMO04/05 的 fact_id 用保留的示范专用 ID（K91/K92），不在目标知识池内。",
-          "- 研究者审核备注只保存在 JSONL 的 review.researcher_notes，不进入任何 projection。"]
+        fact = demo_fact(r)
+        L.append(f"### {r['demo_id']}（{fact.fact_id}；{r['assigned_slots']['template_id']}；{r['assigned_slots']['agent_name']}）")
+        for lv in approved_levels(r):
+            f, b = r["families_by_level"][lv], r["bundle_group"]["bundles_by_level"][lv]
+            v = render_variants(f["story_backbone"], f["claim_span_aligned"], f["claim_span_conflicting"], f["belief_proposition_aligned"],
+                                f["belief_proposition_conflicting"], f["agent_name"])
+            g = f["proposed_gold"]
+            L += ["", f"**{lv}** · {f['action_type']} · 操作 {f['auxiliary_operation_types'] or '无'} · risk {f['risk_flags']}", "",
+                  f"- implicit aligned（{len(v.implicit_aligned.split())} 词）：{v.implicit_aligned}",
+                  f"- implicit conflicting（{len(v.implicit_conflicting.split())} 词）：{v.implicit_conflicting}",
+                  f"- explicit 插入句：{f['agent_name']} believes that {f['belief_proposition_aligned']}. ｜ … {f['belief_proposition_conflicting']}.",
+                  f"- Q1：{f['belief_question']} → {g['aligned']['q1']} ｜ {g['conflicting']['q1']}",
+                  f"- Q2：{f['action_question']} → **{g['aligned']['q2']}** ｜ **{g['conflicting']['q2']}**",
+                  f"- Q3：{f['reality_question']} → {g['q3']}"]
+            for br in ("aligned", "conflicting"):
+                for k, st in enumerate(f[f"reasoning_chain_{br}"], 1):
+                    L.append(f"- 操作链 {br} #{k} {st['operation_type']}：{st['input']} → {st['output']}")
+        L.append("")
     return "\n".join(L) + "\n"
 
 
-# =========================================================================== 3. 加载与 projection
+def make_manifest(source: Path, propose_path: Path, family_path: Path, records: list[dict[str, Any]], n_propose: int, n_family: int) -> dict[str, Any]:
+    return {
+        "projection_version": PROJECTION_VERSION, "source_file": source.name, "source_sha256": file_sha256(source),
+        "projection_sha256": {propose_path.name: file_sha256(propose_path), family_path.name: file_sha256(family_path)},
+        "n_propose": n_propose, "n_family": n_family,
+        "demos": {r["demo_id"]: {"approved_levels": approved_levels(r), "excluded_levels": r["review"].get("excluded_levels", []),
+                                "fact_id": r["locked_fact"]["fact_id"]} for r in records},
+        "independent_validation": "not performed; researcher-approved for prompting only",
+    }
+
+
+# =========================================================================== 4. 加载 / 选择（流水线用）
 class DemoPool:
-    def __init__(self, records: list[dict[str, Any]]):
-        ids = [r["demo_id"] for r in records]
-        if len(set(ids)) != len(ids):
-            raise DemoError(f"demo_id 重复: {ids}")
-        self.records = {r["demo_id"]: r for r in records}
+    """读取**导出的 projection 文件**（即真正发给模型的示范）。只含 approved 等级。"""
+
+    def __init__(self, propose_rows: list[dict[str, Any]], family_rows: list[dict[str, Any]]):
+        self.propose = {r["demo_id"]: r for r in propose_rows}
+        self.family = {(r["demo_id"], r["level"]): r for r in family_rows}
+        if len(self.propose) != len(propose_rows) or len(self.family) != len(family_rows):
+            raise DemoError("projection 里有重复的 demo_id / (demo_id, level)")
 
     @classmethod
-    def load(cls, path: Path) -> "DemoPool":
-        return cls(read_jsonl(path))
+    def load(cls, demo_dir: Path) -> "DemoPool":
+        return cls(read_jsonl(Path(demo_dir) / "fewshot_propose_bundles_v1.jsonl"), read_jsonl(Path(demo_dir) / "fewshot_generate_family_v1.jsonl"))
+
+    @property
+    def demo_ids(self) -> list[str]:
+        return list(self.propose)
+
+    def usable_levels(self, demo_id: str) -> list[str]:
+        return [lv for lv in LEVELS if (demo_id, lv) in self.family]
 
     def fact(self, demo_id: str) -> KnowledgeRecord:
-        return KnowledgeRecord.model_validate(self.records[demo_id]["locked_fact"])
+        row = self.propose.get(demo_id)
+        if row is None:
+            raise DemoNotApproved(f"{demo_id} 不在 projection 里")
+        return KnowledgeRecord.model_validate({**row["input"]["fact_record"], "fact_status": DEMO_FACT_STATUS})
 
-    def status(self, demo_id: str, level: str) -> str:
-        return self.records[demo_id]["review"]["level_status"].get(level, "excluded")
+    def propose_pair(self, demo_id: str) -> tuple[dict[str, Any], dict[str, Any]]:
+        row = self.propose.get(demo_id)
+        if row is None:
+            raise DemoNotApproved(f"{demo_id} 没有 propose_bundles 示范")
+        return row["input"], row["output"]
 
-    def usable_levels(self, demo_id: str, statuses: frozenset[str]) -> list[str]:
-        return [lv for lv in LEVELS if self.status(demo_id, lv) in statuses and lv in self.records[demo_id]["families_by_level"]]
-
-    def _slots(self, demo_id: str) -> dict[str, Any]:
-        return self.records[demo_id]["assigned_slots"]
-
-    def propose_pair(self, demo_id: str, statuses: frozenset[str] = APPROVED_ONLY) -> tuple[dict[str, Any], dict[str, Any]]:
-        """propose_bundles 示范：输入 = 锁定事实 + 槽位 + target_levels（只含已批准的等级）；输出 = matched bundle group。
-        不含任何故事、重复渲染文字或研究者备注。部分示范通过 target_levels 明确自己覆盖的等级。"""
-        levels = self.usable_levels(demo_id, statuses)
-        if not levels:
-            raise DemoNotApproved(f"{demo_id} 没有处于 {sorted(statuses)} 的等级，不能用作 propose_bundles 示范")
-        r, s, fact = self.records[demo_id], self._slots(demo_id), self.fact(demo_id)
-        inp = propose_payload(fact, target_levels=levels, primary_action_type=s["primary_action_type"], template_id=s["template_id"],
-                              agent_name=s["agent_name"], agent_pronouns=s["agent_pronouns"], setting_domain=s["setting_domain"],
-                              setting_label=s["setting_label"])
-        out = ProposeBundlesV2Output(
-            task_mode="propose_bundles", fact_id=fact.fact_id, status="candidates_proposed",
-            primary_action_type=r["bundle_group"]["primary_action_type"], shared_goal_context=r["bundle_group"]["shared_goal_context"],
-            levels=[LevelBundle.model_validate(r["bundle_group"]["levels"][lv]) for lv in levels], failure_reason=None,
-        ).model_dump(mode="json")
-        return inp, out
-
-    def family_pair(self, demo_id: str, level: str, statuses: frozenset[str] = APPROVED_ONLY) -> tuple[dict[str, Any], dict[str, Any]]:
-        """generate_family 示范：输入 = 锁定事实 + 所选 bundle + 冻结的共享上下文 + 槽位；输出 = 完整可渲染 family 记录。"""
-        if self.status(demo_id, level) not in statuses:
-            raise DemoNotApproved(f"{demo_id}-{level} 的状态是 {self.status(demo_id, level)!r}，不在允许的 {sorted(statuses)} 内")
-        r, s, fact = self.records[demo_id], self._slots(demo_id), self.fact(demo_id)
-        lb = LevelBundle.model_validate(r["bundle_group"]["levels"][level])
-        frozen = FrozenSharedContext.model_validate(r["shared_belief_context"])
-        inp = family_payload(fact, lb, frozen, agent_pronouns=s["agent_pronouns"], revision_feedback=[])
-        return inp, r["families_by_level"][level]
+    def family_pair(self, demo_id: str, level: str) -> tuple[dict[str, Any], dict[str, Any]]:
+        row = self.family.get((demo_id, level))
+        if row is None:
+            raise DemoNotApproved(f"{demo_id}-{level} 不是 approved 等级（没有出现在 projection 里）")
+        return row["input"], row["output"]
 
 
 def check_no_overlap(pool: DemoPool, demo_ids: list[str], target: KnowledgeRecord) -> None:
     """目标事实不得与示范事实重复（同 ID 或同 claim）。"""
     for d in demo_ids:
         f = pool.fact(d)
-        if f.fact_id == target.fact_id or f.aligned_claim.strip().lower() == target.aligned_claim.strip().lower() \
-                or f.conflicting_claim.strip().lower() == target.conflicting_claim.strip().lower():
+        if f.fact_id == target.fact_id or _n(f.aligned_claim) == _n(target.aligned_claim) or _n(f.conflicting_claim) == _n(target.conflicting_claim):
             raise DemoError(f"目标事实 {target.fact_id} 与示范 {d}（{f.fact_id}）重复，不能用作示范")
 
 
@@ -484,8 +361,7 @@ class DemoSelection:
     ids: list[str]
 
 
-def select_demos(pool: DemoPool, selection: dict[str, Any], mode: str, level: str | None, target: KnowledgeRecord,
-                 statuses: frozenset[str] = APPROVED_ONLY) -> DemoSelection:
+def select_demos(pool: DemoPool, selection: dict[str, Any], mode: str, level: str | None, target: KnowledgeRecord) -> DemoSelection:
     """按事先冻结的选择规则（config 里写明的固定列表，不随生成质量改变）取示范，并记录实际 ID 与顺序。"""
     if mode == "propose_bundles":
         order = list(selection["propose_bundles"])
@@ -499,13 +375,16 @@ def select_demos(pool: DemoPool, selection: dict[str, Any], mode: str, level: st
     pairs, ids = [], []
     for d in order:
         if mode == "propose_bundles":
-            pairs.append(pool.propose_pair(d, statuses))
-            ids.append(f"{d}:propose[{','.join(pool.usable_levels(d, statuses))}]")
+            pairs.append(pool.propose_pair(d))
+            ids.append(f"{d}:propose[{','.join(pool.propose[d]['target_levels'])}]")
         else:
-            pairs.append(pool.family_pair(d, level, statuses))          # type: ignore[arg-type]
+            pairs.append(pool.family_pair(d, level))      # type: ignore[arg-type]
             ids.append(f"{d}-{level}")
     return DemoSelection(pairs, ids)
 
 
-def demo_pool_hash(path: Path) -> str:
-    return hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+def demo_files_hash(demo_dir: Path) -> str:
+    h = hashlib.sha256()
+    for n in ("fewshot_propose_bundles_v1.jsonl", "fewshot_generate_family_v1.jsonl"):
+        h.update((Path(demo_dir) / n).read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()

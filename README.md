@@ -12,7 +12,7 @@
 | `generator_guideline_v2.md` | 完整规范（Part A 造题规则；Part B 研究者/程序端说明，**不发给模型**） |
 | `generator_model_prompt_v2.md` | 实际发给造题模型的指令；**代码从不修改其正文**，只在其后追加调用端补充说明 |
 | `evaluation_rubric_v0_1.md` | 材料验证 rubric（草稿；judge 部分尚未实现） |
-| `Few_Shot_Demonstration_Candidates_v2.md` | 研究者修改后的示范 Markdown（以其中**最终的 renderable backbone 与 Q2** 为准） |
+| `datasets/demonstrations/new_generation_demos_v1.jsonl` | **研究者核查过的 canonical 示范池**（唯一来源；代码从不修改）。更早的 Markdown 草稿 `Few_Shot_Demonstration_Candidates_v2.md` 仅作历史记录 |
 | `knowledge_pool_development_4_v1.jsonl` | 4 条开发知识（待研究者核实锁定） |
 
 ## 流水线
@@ -32,33 +32,41 @@
 ## 常用命令（Windows PowerShell，均不调用 API，除非特别注明）
 
 ```powershell
-pytest                                                            # 全部离线测试（旧 307 + 新 73）
-python src/convert_demos.py                                       # 示范 Markdown → datasets/demonstrations/generation_demos_v1.jsonl + 转换报告
+pytest                                                            # 全部离线测试
+python src/build_fewshot_demos.py                                 # canonical 示范池 → 校验 → 导出真正发给模型的 few-shot 文件 + 报告
 python src/run_development.py check                               # 校验配置 / 开发知识 / 示范库
-python src/run_development.py plan                                # 槽位、调用计划、指令哈希、尚未 approved 的示范等级
-python src/run_development.py show-request --stage propose --fact K31 --arm few_shot --include-proposed   # 预览将发送的请求
+python src/run_development.py plan                                # 槽位、调用计划、指令哈希、示范选择检查
+python src/run_development.py show-request --stage propose --fact K31 --arm few_shot   # 预览将发送的请求（含示范）
 python src/run_development.py run                                 # 不加 --execute：只打印 plan
 python src/run_development.py run --execute                       # 真实调用（花钱；需研究者先确认示范审核、事实锁定、预算）
 ```
 
-## 示范审核流程
+## 示范文件（few-shot）
 
-1. 读 `datasets/demonstrations/conversion_report_v1.md`，确认由 Claude Code 起草或据最终 backbone 重算的字段（`demo_conversion_meta_v1.json`）。
-2. 在 `datasets/demonstrations/demo_review_v1.json` 里把确认的等级改为 `approved`（`proposed` 只是计划建议、尚未批准；`excluded` 永不可用）。
-3. 重新运行 `python src/convert_demos.py`。**真实运行只会注入 approved 的等级**；`--include-proposed` 仅用于预览。
+```
+new_generation_demos_v1.jsonl        研究者核查过的 canonical 池（review.approved_levels 决定哪些等级可用）
+   │  python src/build_fewshot_demos.py   （逐项校验 + 机械字段映射，不改题目内容）
+   ├─ fewshot_propose_bundles_v1.jsonl    每个示范知识组一行：{input, output}，形状与真实 propose_bundles 请求/返回一致
+   ├─ fewshot_generate_family_v1.jsonl    每个（示范, approved 等级）一行：{input, output}，形状与真实 generate_family 一致
+   ├─ fewshot_manifest_v1.json            来源/输出哈希、各示范的 approved/excluded 等级
+   └─ fewshot_conversion_report_v1.md     给研究者核对的可读报告（含逐级渲染后的故事、答案、操作链和校验 warning）
+```
+
+流水线直接读取两个 projection 文件；被排除的等级（如 DEMO03-D1/D2、DEMO04-D0）不在文件里，所以不可能被注入。
+改了 canonical 池后重新运行 `build_fewshot_demos.py`；测试会检查导出文件与 canonical 池同步。
 
 ## 目录
 
 ```
 src/schemas_v2.py        v2 数据模型（三种 mode 的输出、冻结的共享上下文、CandidateV2）
 src/prompts_v2.py        指令 = v2 prompt 正文 + 调用端补充说明；三种 mode 的 payload 构造
-src/demos.py             示范 Markdown 解析 / JSONL / 审核状态 / 两种 projection / 固定选择规则
+src/demos.py             canonical 池校验 / 两种 projection 导出 / 加载 / 固定选择规则；src/build_fewshot_demos.py 是导出 CLI
 src/validate_v2.py       共享段落、bundle 组、family（含冻结段落复用）、polarity、知识池检查
 src/pipeline_v2.py       三阶段流水线、槽位分配、manifest、续跑
-src/run_development.py   开发试验 CLI；src/convert_demos.py 示范转换 CLI
+src/run_development.py   开发试验 CLI
 config/pilot2.yaml       v2 实验配置（无密钥）；config/pilot.yaml 是旧 pilot 的配置
 src/（其余）             第一轮 pilot 的代码：render_pairs.py（渲染，v2 直接复用）、llm_client.py、sampling.py 等
-datasets/demonstrations/ 示范 JSONL、转换 meta、审核状态、转换报告
+datasets/demonstrations/ canonical 示范池、导出的 fewshot_*_v1.jsonl（真正发给模型的示范）、manifest、转换报告；superseded_claude_draft_v1/ 是已作废的早期草稿
 datasets/generation_v2/  v2 运行输出（每个 experiment_id 一个目录）
 ```
 

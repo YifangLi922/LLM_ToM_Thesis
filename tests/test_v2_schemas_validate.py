@@ -79,7 +79,7 @@ def test_no_valid_bundle_only_when_all_levels_fail():
     bad["status"] = "no_valid_bundle"
     bad["failure_reason"] = "x"
     with pytest.raises(ValidationError):
-        ProposeBundlesV2Output.model_validate(bad)           # 仍有 bundle_proposed 的等级
+        ProposeBundlesV2Output.model_validate(bad)           # 仍有 candidate_proposed 的等级
 
 
 def test_candidates_proposed_needs_at_least_one_proposed_level():
@@ -132,6 +132,7 @@ def test_valid_group_has_no_errors():
     ("D2", lambda d: d["reasoning_chain_conflicting"][1].update(operation_type="temporal_transformation"), "chain_type_mismatch"),
     ("D1", lambda d: d.update(auxiliary_operation_types=["temporal_transformation"]), "chain_type_mismatch"),
     ("D1", lambda d: d.update(bundle_id="X-D1"), "bundle_id_format"),
+    ("D1", lambda d: d.update(bundle_id="K31-D0-B1"), "bundle_id_format"),
     ("D1", lambda d: d.update(conflicting_action_gold=d["aligned_action_gold"]), "action_gold_identical"),
 ])
 def test_level_bundle_structural_errors(level, mutate, code):

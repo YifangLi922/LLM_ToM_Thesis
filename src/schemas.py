@@ -113,8 +113,8 @@ class KnowledgeRecord(StrictModel):
     def _check(self) -> "KnowledgeRecord":
         import re
 
-        if not re.fullmatch(r"K\d{2}", self.fact_id):
-            raise ValueError(f"fact_id 格式应为 K 加两位数字，实际为 {self.fact_id!r}")
+        if not re.fullmatch(r"K\d{2}|DEMO\d{2}-[A-Z0-9]+-v\d+", self.fact_id):
+            raise ValueError(f"fact_id 格式应为 K 加两位数字（示范专用：DEMO01-K13-v1 形式），实际为 {self.fact_id!r}")
         if not self.pretest_accepted_answers:
             raise ValueError("pretest_accepted_answers 不能为空")
         if not self.source_urls:

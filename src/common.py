@@ -22,12 +22,12 @@ GUIDELINE_V2_PATH = REPO_ROOT / "generator_guideline_v2.md"            # 完整�
 MODEL_PROMPT_V2_PATH = REPO_ROOT / "generator_model_prompt_v2.md"      # 实际发给造题模型的指令（正文不得被代码修改）
 RUBRIC_PATH = REPO_ROOT / "evaluation_rubric_v0_1.md"
 DEV_KNOWLEDGE_PATH = REPO_ROOT / "knowledge_pool_development_4_v1.jsonl"
-DEMO_MD_PATH = REPO_ROOT / "Few_Shot_Demonstration_Candidates_v2.md"
 DEMO_DIR = REPO_ROOT / "datasets" / "demonstrations"
-DEMO_JSONL_PATH = DEMO_DIR / "generation_demos_v1.jsonl"
-DEMO_META_PATH = DEMO_DIR / "demo_conversion_meta_v1.json"             # 转换时补充/修正的字段（均带来源说明）
-DEMO_REVIEW_PATH = DEMO_DIR / "demo_review_v1.json"                    # 研究者逐级审核状态（可手工编辑）
-DEMO_REPORT_PATH = DEMO_DIR / "conversion_report_v1.md"
+DEMO_CANONICAL_PATH = DEMO_DIR / "new_generation_demos_v1.jsonl"          # 研究者核查过的 canonical 示范池（代码从不修改）
+DEMO_PROPOSE_PATH = DEMO_DIR / "fewshot_propose_bundles_v1.jsonl"          # 导出：真正发给模型的 propose_bundles 示范
+DEMO_FAMILY_PATH = DEMO_DIR / "fewshot_generate_family_v1.jsonl"           # 导出：真正发给模型的 generate_family 示范
+DEMO_MANIFEST_PATH = DEMO_DIR / "fewshot_manifest_v1.json"
+DEMO_REPORT_PATH = DEMO_DIR / "fewshot_conversion_report_v1.md"
 CONFIG_V2_PATH = REPO_ROOT / "config" / "pilot2.yaml"
 OUTPUT_ROOT_V2 = REPO_ROOT / "datasets" / "generation_v2"
 

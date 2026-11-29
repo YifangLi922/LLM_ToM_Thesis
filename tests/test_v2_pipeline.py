@@ -10,20 +10,14 @@ import json
 import openai
 import pytest
 
-from common import DEV_KNOWLEDGE_PATH, DEMO_MD_PATH, DEMO_META_PATH, DEMO_REVIEW_PATH
+from common import DEMO_DIR, DEV_KNOWLEDGE_PATH
 from config_v2 import load_config_v2
-from demos import APPROVED_ONLY, DemoNotApproved, DemoPool, convert
+from demos import DemoNotApproved, DemoPool, select_demos
 from fakes import REQ
 from pipeline_v2 import DevExperiment, ExperimentMismatch, assign_group_slots
 from prompts_v2 import MODES, build_instructions, load_prompt_v2
 from validate_knowledge import load_knowledge
 from v2_mock import SHARED, RoutedClient, deep, family_output, propose_output
-from test_v2_demos import approve_all
-
-
-@pytest.fixture(scope="module")
-def raw_records():
-    return convert(DEMO_MD_PATH, DEMO_META_PATH, DEMO_REVIEW_PATH)[0]
 
 
 @pytest.fixture(scope="module")
@@ -47,12 +41,12 @@ def k31(all_facts):
 
 
 @pytest.fixture()
-def pool(raw_records):
-    return approve_all(raw_records)
+def pool():
+    return DemoPool.load(DEMO_DIR)          # 导出的 projection 文件：真正发给模型的示范
 
 
-def make(cfg, facts, client, pool, tmp_path, statuses=APPROVED_ONLY):
-    return DevExperiment(cfg, facts, client=client, pool=pool, statuses=statuses, out_root=tmp_path)
+def make(cfg, facts, client, pool, tmp_path):
+    return DevExperiment(cfg, facts, client=client, pool=pool, out_root=tmp_path)
 
 
 def status_map(summary):
@@ -76,7 +70,7 @@ def test_end_to_end_both_arms(cfg, k31, pool, tmp_path):
     sizes = {(c["mode"], c["level"]): sorted(n_msgs(x) for x in client.calls if (x["mode"], x["level"]) == (c["mode"], c["level"])) for c in client.calls}
     assert sizes[("propose_bundles", None)] == [1, 7]                   # 1 条真实任务；few-shot：3 组示范 = 6 条 + 1
     assert sizes[("generate_family", "D0")] == [1, 7] and sizes[("generate_family", "D1")] == [1, 7]
-    assert sizes[("generate_family", "D2")] == [1, 5]                   # D2 只有 DEMO01、DEMO02 两个示范
+    assert sizes[("generate_family", "D2")] == [1, 7]                   # D2：DEMO01、DEMO02、DEMO04 三个示范
     for c in client.calls:
         text = json.dumps(c["kw"]["input"])
         if n_msgs(c) == 1:
@@ -255,12 +249,20 @@ def test_existing_attempt_files_cannot_be_overwritten(cfg, k31, pool, tmp_path):
         _write_new(p, {"a": 2})
 
 
-def test_few_shot_refuses_unapproved_demonstrations(cfg, k31, raw_records, tmp_path):
-    proposed_pool = DemoPool([deep(r) for r in raw_records])            # 全部是 proposed，没有 approved
+def test_few_shot_refuses_levels_that_are_not_approved(cfg, k31, pool, tmp_path):
+    """选择规则指向 projection 里不存在的示范时，few-shot 运行被拒绝，且没有任何带示范的请求发出。"""
+    bad_sel = cfg.demo_selection.model_copy(update={"propose_bundles": ["DEMO01", "DEMO09"]})
     client = RoutedClient()
     with pytest.raises(DemoNotApproved):
-        make(cfg, k31, client, proposed_pool, tmp_path).run()
-    assert all(n_msgs(c) == 1 for c in client.calls)                   # 没有任何带示范的请求发出
+        make(cfg.model_copy(update={"demo_selection": bad_sel}), k31, client, pool, tmp_path).run()
+    assert all(n_msgs(c) == 1 for c in client.calls)
+
+
+def test_real_run_is_refused_while_facts_are_not_signed_off(capsys):
+    import argparse
+    import run_development
+    rc = run_development.cmd_run(argparse.Namespace(execute=True, arms=None, allow_unsigned=False))
+    assert rc == 1 and "researcher_signed_off" in capsys.readouterr().out          # 在创建任何 API 客户端之前就拒绝
 
 
 # --------------------------------------------------------------------------- 槽位与调用计划

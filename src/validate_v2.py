@@ -182,13 +182,13 @@ def check_shared_context(
 # --------------------------------------------------------------------------- Stage 1：bundle group
 def check_level_bundle(lb: LevelBundle, fact: KnowledgeRecord, *, primary_action_type: str) -> list[Issue]:
     """一个已提出的等级 bundle 的结构检查（infeasible 的等级没有内容可查）。"""
-    if lb.status != "bundle_proposed":
+    if lb.status != "candidate_proposed":
         return []
     issues: list[Issue] = []
     tag = f"{lb.reasoning_demand}"
     want = EXPECTED_OP_COUNT[lb.reasoning_demand]
-    if lb.bundle_id != f"{fact.fact_id}-{lb.reasoning_demand}":
-        issues.append(err("bundle_id_format", f"{tag}: bundle_id 应为 {fact.fact_id}-{lb.reasoning_demand}，实际 {lb.bundle_id!r}"))
+    if not re.search(rf"-{lb.reasoning_demand}-B\d+$", lb.bundle_id or ""):
+        issues.append(err("bundle_id_format", f"{tag}: bundle_id 应以 -{lb.reasoning_demand}-B<数字> 结尾（如 {fact.fact_id}-{lb.reasoning_demand}-B1），实际 {lb.bundle_id!r}"))
     if lb.auxiliary_operation_count != want:
         issues.append(err("operation_count_mismatch", f"{tag}: 目标等级要求 {want} 个辅助操作，auxiliary_operation_count={lb.auxiliary_operation_count}"))
     if len(lb.auxiliary_operation_types) != want:
@@ -214,7 +214,7 @@ def check_level_bundle(lb: LevelBundle, fact: KnowledgeRecord, *, primary_action
         issues.append(warn("risk_notes_missing", f"{tag}: 标了 risk_flags 但 risk_notes 为空"))
     if is_binary_design(lb, fact):         # type: ignore[arg-type]
         issues.append(warn("binary_choice_design", f"{tag}: 行动本质上是在两个竞争答案中二选一（只记录，不拒绝）"))
-    for fld, text in (("goal_task", lb.goal_task), ("action_constraints", lb.action_constraints)):
+    for fld, text in (("agent_goal", lb.agent_goal), ("new_task", lb.new_task), ("action_constraints", lb.action_constraints)):
         for code, rx, msg in STORY_PATTERNS:
             m = rx.search(text or "")
             if m:
@@ -245,10 +245,10 @@ def check_bundle_group(
 
 
 def viable_levels(out: ProposeBundlesV2Output, group_issues: list[Issue], per_level: dict[str, list[Issue]]) -> list[LevelBundle]:
-    """固定的、可解释的选择规则：该级 status=bundle_proposed 且组级与该级都没有 error。"""
+    """固定的、可解释的选择规则：该级 status=candidate_proposed 且组级与该级都没有 error。"""
     if has_errors(group_issues):
         return []
-    return [lb for lb in out.levels if lb.status == "bundle_proposed" and not has_errors(per_level.get(lb.reasoning_demand, []))]
+    return [lb for lb in out.levels if lb.status == "candidate_proposed" and not has_errors(per_level.get(lb.reasoning_demand, []))]
 
 
 # --------------------------------------------------------------------------- Stage 2：family
@@ -290,6 +290,8 @@ def check_family_v2(
             issues.append(err("bundle_gold_changed", f"{br} 的 Q2 gold {got!r} 与所选 bundle 的 {ref!r} 不一致（不得改 gold，做不到请返回 needs_revision）"))
     if not _same(out.belief_to_action_rule, lb.belief_to_action_rule):
         issues.append(warn("belief_to_action_rule_changed", "belief_to_action_rule 与所选 bundle 的文字不同"))
+    if not _same(out.action_question, lb.action_question):
+        issues.append(warn("action_question_changed", "action_question 与所选 bundle 预期的 Q2 措辞不同（请确认仍问同一个输出）"))
     if not _same(out.action_constraints, lb.action_constraints):
         issues.append(warn("action_constraints_changed", "action_constraints 与所选 bundle 的文字不同"))
 

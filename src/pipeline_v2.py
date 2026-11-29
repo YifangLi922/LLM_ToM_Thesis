@@ -24,7 +24,7 @@ from common import (
     GUIDELINE_V2_PATH, RUBRIC_PATH, REPO_ROOT, canonical_json, file_sha256, read_jsonl, sha256_text, write_jsonl,
 )
 from config_v2 import PilotV2Config
-from demos import APPROVED_ONLY, DemoPool, DemoSelection, demo_pool_hash, select_demos
+from demos import DemoPool, DemoSelection, demo_files_hash, select_demos
 from generate_families import FEEDBACK_EN
 from llm_client import ERR_API, CallResult, build_input_messages, call_structured
 from prompts_v2 import (
@@ -231,8 +231,8 @@ class SlotResult:
 
 class DevExperiment:
     def __init__(self, cfg: PilotV2Config, facts: list[KnowledgeRecord], *, client, pool: DemoPool | None,
-                 statuses: frozenset[str] = APPROVED_ONLY, out_root: Path | None = None):
-        self.cfg, self.facts, self.client, self.pool, self.statuses = cfg, sorted(facts, key=lambda f: f.fact_id), client, pool, statuses
+                 out_root: Path | None = None):
+        self.cfg, self.facts, self.client, self.pool = cfg, sorted(facts, key=lambda f: f.fact_id), client, pool
         self.slots = assign_group_slots(cfg, self.facts)
         self.exp_id = cfg.experiment.experiment_id
         self.dir = (out_root or cfg.paths.resolve("output_root")) / self.exp_id
@@ -245,14 +245,14 @@ class DevExperiment:
             "generator_guideline_v2": file_sha256(GUIDELINE_V2_PATH), "model_prompt_v2_file": prompt_file_hash(),
             "instructions": {m: instructions_hash(m) for m in MODES}, "rubric": file_sha256(RUBRIC_PATH) if RUBRIC_PATH.exists() else None,
             "knowledge": file_sha256(self.cfg.paths.resolve("knowledge")),
-            "demo_pool": demo_pool_hash(self.cfg.paths.resolve("demos")) if self.cfg.paths.resolve("demos").exists() else None,
+            "demo_pool": demo_files_hash(self.cfg.paths.resolve("demos")) if (self.cfg.paths.resolve("demos") / "fewshot_generate_family_v1.jsonl").exists() else None,
         }
 
     def manifest(self) -> dict[str, Any]:
         return {
             "experiment_id": self.exp_id, "schema_version": SCHEMA_VERSION_V2, "config": self.cfg.model_dump(mode="json"),
             "generator": {"provider": self.cfg.generator.provider, "model_id": self.model},
-            "include_statuses": sorted(self.statuses), "hashes": self._hashes(),
+            "hashes": self._hashes(),
             "slots": {k: v.as_dict() for k, v in self.slots.items()},
             "facts": {f.fact_id: sha256_text(canonical_json(f.model_dump())) for f in self.facts},
         }
@@ -263,7 +263,7 @@ class DevExperiment:
         mpath, new = self.dir / "manifest.json", self.manifest()
         if mpath.exists():
             old = json.loads(mpath.read_text(encoding="utf-8"))
-            keys = ["config", "include_statuses", "hashes", "slots", "facts", "generator"]
+            keys = ["config", "hashes", "slots", "facts", "generator"]
             diff = [k for k in keys if old.get(k) != json.loads(json.dumps(new[k]))]
             if diff:
                 raise ExperimentMismatch(f"experiment {self.exp_id} 的 manifest 与当前不一致：{diff}。"
@@ -356,7 +356,7 @@ class DevExperiment:
             return DemoSelection([], [])
         if self.pool is None:
             raise ValueError("few_shot 需要示范库")
-        return select_demos(self.pool, self.cfg.demo_selection.model_dump(), mode, level, fact, self.statuses)
+        return select_demos(self.pool, self.cfg.demo_selection.model_dump(), mode, level, fact)
 
     def bundle_group(self, arm: str, fact: KnowledgeRecord, frozen: FrozenSharedContext) -> tuple[ProposeBundlesV2Output, dict[str, Any]] | None:
         slots = self.slots[fact.fact_id]
@@ -378,7 +378,7 @@ class DevExperiment:
                 out: ProposeBundlesV2Output = res.parsed        # type: ignore[assignment]
                 gi, per = check_bundle_group(out, fact, target_levels=self.levels, primary_action_type=slots.primary_action_type)
                 viable = [lb.reasoning_demand for lb in viable_levels(out, gi, per)]
-                proposed_bad = [lb.reasoning_demand for lb in out.levels if lb.status == "bundle_proposed" and has_errors(per.get(lb.reasoning_demand, []))]
+                proposed_bad = [lb.reasoning_demand for lb in out.levels if lb.status == "candidate_proposed" and has_errors(per.get(lb.reasoning_demand, []))]
                 retry = has_errors(gi) or bool(proposed_bad)
                 all_issues = gi + [i for v in per.values() for i in v]
                 return {"retry": retry, "viable": viable, "group_issues": _issues_json(gi),

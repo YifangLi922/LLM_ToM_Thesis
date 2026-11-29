@@ -48,9 +48,10 @@ def level_bundle(level: str) -> dict[str, Any]:
     n = {"D0": 0, "D1": 1, "D2": 2}[level]
     ga, gc = _GOLD[level]
     return {
-        "reasoning_demand": level, "status": "bundle_proposed", "bundle_id": f"K31-{level}", "failure_reason": None,
-        "goal_task": f"Organize the hedgehog watch ({level}).", "action_constraints": f"Constraints for {level}.", "action_type": "A2",
-        "target_output": _DOWN[level][1], "aligned_action_gold": ga, "conflicting_action_gold": gc,
+        "reasoning_demand": level, "status": "candidate_proposed", "bundle_id": f"K31-{level}-B1", "failure_reason": None,
+        "agent_goal": f"Run the hedgehog watch ({level}).", "new_task": f"Organize the watch ({level}).",
+        "action_constraints": f"Constraints for {level}.", "action_type": "A2",
+        "target_output": "Plan for the watch.", "action_question": _DOWN[level][1], "aligned_action_gold": ga, "conflicting_action_gold": gc,
         "belief_to_action_rule": "Use the believed active period to pick the relevant shifts.", "auxiliary_operation_count": n,
         "auxiliary_operation_types": [s["operation_type"] for s in _CHAIN_A[:n]], "reasoning_chain_aligned": _CHAIN_A[:n],
         "reasoning_chain_conflicting": _CHAIN_C[:n], "matching_notes": "No deviation.", "risk_flags": [], "risk_notes": "",
@@ -63,13 +64,13 @@ def propose_output(levels: list[str] | None = None, *, infeasible: tuple[str, ..
     for level in levels:
         if level in infeasible:
             lv.append({"reasoning_demand": level, "status": "infeasible", "bundle_id": None, "failure_reason": "No natural task.",
-                       "goal_task": None, "action_constraints": None, "action_type": None, "target_output": None,
+                       "agent_goal": None, "new_task": None, "action_constraints": None, "action_type": None, "target_output": None, "action_question": None,
                        "aligned_action_gold": None, "conflicting_action_gold": None, "belief_to_action_rule": None,
                        "auxiliary_operation_count": None, "auxiliary_operation_types": [], "reasoning_chain_aligned": [],
                        "reasoning_chain_conflicting": [], "matching_notes": None, "risk_flags": [], "risk_notes": ""})
         else:
             lv.append(level_bundle(level))
-    ok = [x for x in lv if x["status"] == "bundle_proposed"]
+    ok = [x for x in lv if x["status"] == "candidate_proposed"]
     return {"task_mode": "propose_bundles", "fact_id": "K31", "status": "candidates_proposed" if ok else "no_valid_bundle",
             "primary_action_type": "A2", "shared_goal_context": "Organize a hedgehog watch for the club." if ok else None,
             "levels": lv, "failure_reason": None if ok else "No level is viable."}

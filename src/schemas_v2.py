@@ -52,7 +52,7 @@ RISK_FLAGS_V2: tuple[str, ...] = RiskFlagV2.__args__  # type: ignore[attr-define
 
 TaskMode = Literal["generate_shared_context", "propose_bundles", "generate_family"]
 GenerationMethod = Literal["zero_shot", "few_shot"]
-LevelStatus = Literal["bundle_proposed", "infeasible"]
+LevelStatus = Literal["candidate_proposed", "infeasible"]
 
 # 每个 fact × level 槽位的最终状态（统计时区分“未生成 / 失败 / 被筛掉”，见计划 §8）
 SlotStatus = Literal[
@@ -173,13 +173,15 @@ class LevelBundle(StrictModel):
     """一个等级的 knowledge–action bundle（guideline A5 的兼容性闸门）。infeasible 时内容字段为 null/空列表。"""
     reasoning_demand: ReasoningDemand
     status: LevelStatus
-    bundle_id: NonEmptyStr | None = Field(description="Exactly '<fact_id>-<level>' when bundle_proposed.")
+    bundle_id: NonEmptyStr | None = Field(description="Ends with '-<level>-B1', e.g. 'K31-D1-B1'.")
     failure_reason: str | None = Field(description="Concrete reason when infeasible; null otherwise.")
-    goal_task: NonEmptyStr | None = Field(description="The agent's goal and the NEW downstream task (no story prose).")
+    agent_goal: NonEmptyStr | None = Field(description="The agent's practical goal (no story prose).")
+    new_task: NonEmptyStr | None = Field(description="The NEW downstream task, distinct from the information encounter.")
     action_constraints: NonEmptyStr | None = Field(
         description="Constraints/quantities from which the golds follow. Never a list of candidate answers or if-then rules.")
     action_type: ActionType | None
     target_output: NonEmptyStr | None = Field(description="The single action/output/parameter Q2 asks for.")
+    action_question: NonEmptyStr | None = Field(description="The expected Q2 wording (open question, no cue to the belief).")
     aligned_action_gold: NonEmptyStr | None
     conflicting_action_gold: NonEmptyStr | None
     belief_to_action_rule: NonEmptyStr | None
@@ -199,13 +201,14 @@ class LevelBundle(StrictModel):
             if self.auxiliary_operation_types or self.reasoning_chain_aligned or self.reasoning_chain_conflicting:
                 raise ValueError("infeasible 的操作列表和推理链必须为空")
             return self
-        required = ["bundle_id", "goal_task", "action_constraints", "action_type", "target_output", "aligned_action_gold",
+        required = ["bundle_id", "agent_goal", "new_task", "action_constraints", "action_type", "target_output", "action_question",
+                    "aligned_action_gold",
                     "conflicting_action_gold", "belief_to_action_rule", "auxiliary_operation_count", "matching_notes"]
         missing = [f for f in required if getattr(self, f) is None]
         if missing:
-            raise ValueError(f"bundle_proposed 时这些字段不能为 null: {missing}")
+            raise ValueError(f"candidate_proposed 时这些字段不能为 null: {missing}")
         if self.failure_reason is not None and self.failure_reason.strip():
-            raise ValueError("bundle_proposed 时 failure_reason 必须为 null")
+            raise ValueError("candidate_proposed 时 failure_reason 必须为 null")
         return self
 
 
@@ -222,10 +225,10 @@ class ProposeBundlesV2Output(StrictModel):
     def _check(self) -> "ProposeBundlesV2Output":
         if self.task_mode != "propose_bundles":
             raise ValueError("task_mode 必须是 'propose_bundles'")
-        ok = [lb for lb in self.levels if lb.status == "bundle_proposed"]
+        ok = [lb for lb in self.levels if lb.status == "candidate_proposed"]
         if self.status == "candidates_proposed":
             if not ok:
-                raise ValueError("status=candidates_proposed 时至少要有一个 bundle_proposed 的等级")
+                raise ValueError("status=candidates_proposed 时至少要有一个 candidate_proposed 的等级")
             if self.shared_goal_context is None:
                 raise ValueError("candidates_proposed 时必须给出 shared_goal_context")
         else:
