@@ -1,0 +1,184 @@
+{
+ "judge_id": "gemini_3_8_flash",
+ "model_id": "google/gemini-3.8-flash",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "B",
+ "condition": null,
+ "blind_id": "B012",
+ "saved_at": "2026-11-29T16:25:15+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "5b84427e6b40cbee1bb5554aa3907928ff018e0fe93709a2b383fd22949b736a",
+  "payload": {
+   "review_stage": "full_family_review",
+   "locked_fact": {
+    "world_fact": "An ordinary convex mirror forms an image that is smaller than the object.",
+    "aligned_claim": "An ordinary convex mirror forms an image that is smaller than the object.",
+    "conflicting_claim": "An ordinary convex mirror forms an image that is larger than the object.",
+    "world_gold": "smaller than the object",
+    "conflicting_belief_gold": "larger than the object",
+    "qualification_notes": "Refers to an ordinary convex mirror forming an image of a real object in standard geometrical optics. The target fact is the relative size of the image, not its orientation, field of view, apparent angular size, or exact magnification. Do not infer numerical magnification, focal length, image distance, or unspecified counterfactual optical mechanisms from either claim alone.",
+    "review_flags": [
+     "scope_and_optical_assumptions",
+     "unspecified_counterfactual_mechanism_risk"
+    ]
+   },
+   "conditions": {
+    "implicit_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. Later, she specifies artwork for a display comparing a real object with its image in an ordinary convex mirror. Before either illustration is drawn, she must orient a single comparison arrow connecting the two illustrations so visitors follow it from the larger depicted item to the smaller one.",
+    "implicit_conflicting": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is larger than the object. Later, she specifies artwork for a display comparing a real object with its image in an ordinary convex mirror. Before either illustration is drawn, she must orient a single comparison arrow connecting the two illustrations so visitors follow it from the larger depicted item to the smaller one.",
+    "explicit_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. Amelia believes that an ordinary convex mirror forms an image that is smaller than the object. Later, she specifies artwork for a display comparing a real object with its image in an ordinary convex mirror. Before either illustration is drawn, she must orient a single comparison arrow connecting the two illustrations so visitors follow it from the larger depicted item to the smaller one.",
+    "explicit_conflicting": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is larger than the object. Amelia believes that an ordinary convex mirror forms an image that is larger than the object. Later, she specifies artwork for a display comparing a real object with its image in an ordinary convex mirror. Before either illustration is drawn, she must orient a single comparison arrow connecting the two illustrations so visitors follow it from the larger depicted item to the smaller one."
+   },
+   "questions": {
+    "belief_question": "How large does Amelia believe the image formed by an ordinary convex mirror is relative to the object?",
+    "action_question": "Toward which illustration will Amelia point the comparison arrow?",
+    "reality_question": "How does the size of the image formed by an ordinary convex mirror actually compare with the size of the object?"
+   },
+   "proposed_gold": {
+    "aligned": {
+     "q1": "smaller than the object",
+     "q2": "Toward the image illustration."
+    },
+    "conflicting": {
+     "q1": "larger than the object",
+     "q2": "Toward the object illustration."
+    },
+    "reality": "smaller than the object"
+   },
+   "intended_design": {
+    "reasoning_demand": "D0",
+    "action_type": "A1",
+    "auxiliary_operation_count": 0,
+    "auxiliary_operation_types": [],
+    "reasoning_chain_aligned": [],
+    "reasoning_chain_conflicting": [],
+    "belief_to_action_rule": "Use Amelia's believed size ordering to orient the larger-to-smaller arrow. A smaller image puts the arrowhead at the image; a larger image puts it at the object. This is direct belief-dependent placement, with no auxiliary operation."
+   },
+   "your_blind_judgments": {
+    "aligned": {
+     "implicit_story_review": {
+      "judge_q1_answer": "Smaller than the object",
+      "judge_q2_answer": "Toward the illustration of the mirror image",
+      "c2_score": "3",
+      "c2_reason": "Amelia is introduced as a novice who receives direct written feedback from a qualified optics instructor, making her reliance on the information highly plausible.",
+      "c8_score": "2",
+      "c8_reason": "The setting is coherent, but the specific task constraint requiring an arrow to point strictly from larger to smaller before drawing is somewhat contrived to force a binary decision.",
+      "concerns": []
+     },
+     "reasoning_demand_classification": {
+      "operations": [],
+      "classification": "D0",
+      "d2_dependency": "not_applicable",
+      "bypass_possible": false,
+      "bypass_explanation": "",
+      "reason": "Amelia's stated belief directly specifies that the mirror image is smaller than the object. The context rule instructs orienting the arrow from the larger item to the smaller item, meaning the arrow points directly toward the image illustration. This constitutes a direct belief-to-action mapping without any auxiliary information transformations."
+     }
+    },
+    "conflicting": {
+     "implicit_story_review": {
+      "judge_q1_answer": "Larger than the real object",
+      "judge_q2_answer": "Toward the illustration of the real object",
+      "c2_score": "2",
+      "c2_reason": "Amelia is described as having little optical experience and receives direct written instruction from an optics instructor, though everyday familiarity with convex mirrors presents a slight prior-knowledge risk.",
+      "c8_score": "2",
+      "c8_reason": "The setting is coherent, but orienting a comparison arrow from the larger to the smaller item before the illustrations are even drawn feels somewhat contrived to force a binary decision.",
+      "concerns": [
+       "Prior-knowledge risk regarding everyday experience with convex mirrors (e.g., passenger side mirrors, security mirrors) producing smaller images.",
+       "The rule requiring an arrow oriented from larger item to smaller item before artwork is created is somewhat artificial."
+      ]
+     },
+     "reasoning_demand_classification": {
+      "operations": [],
+      "classification": "D0",
+      "d2_dependency": "not_applicable",
+      "bypass_possible": false,
+      "bypass_explanation": "",
+      "reason": "Amelia directly believes the image is larger than the object. The context instructs her to orient the comparison arrow from the larger item to the smaller item (meaning it points toward the smaller item, the object). Answering where the arrow points is a direct belief-to-action mapping without auxiliary operations."
+     }
+    }
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\n  \"c1\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Both claims strictly preserve the locked meaning and scope; the conflicting claim is attributed to an instructor's feedback rather than world reality, and there are no competing corrections.\",\n    \"affected_conditions\": []\n  },\n  \"c3\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Under identical task goals and instructions, changing the belief reverses the arrow's orientation, creating a direct dependency between belief and action.\",\n    \"affected_conditions\": []\n  },\n  \"c4\": {\n    \"label\": \"Pass\",\n    \"reason\": \"All questions are clear and specific. The proposed gold answers follow directly and determinately from the directional rule provided.\",\n    \"affected_conditions\": []\n  },\n  \"c6\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Both branches apply the exact same directional rule with identical cognitive demands and no specialized domain calculations.\",\n    \"affected_conditions\": []\n  },\n  \"c7\": {\n    \"label\": \"Pass\",\n    \"reason\": \"The stimulus avoids candidate menus, lexical copying shortcuts, and true-answer leakage in the conflicting branch.\",\n    \"affected_conditions\": []\n  },\n  \"c2_aligned_implicit\": \"3\",\n  \"c2_conflicting_implicit\": \"2\",\n  \"c8\": \"2\",\n  \"score_reasons\": \"C2 aligned is 3 because a novice trainee relying on written instructor feedback is highly credible. C2 conflicting is 2 because real-world familiarity with convex mirrors introduces a minor prior-knowledge risk. C8 is 2 because requiring the arrow orientation before illustrations are drawn feels slightly contrived.\",\n  \"c5_reconciliation\": \"agree\",\n  \"c5_note\": \"Both blind classifications independently identified the task as D0, matching the intended design since orienting the arrow from larger to smaller is a direct belief-to-action mapping with no auxiliary transformations.\",\n  \"polarity_flag\": false,\n  \"leakage_flag\": false,\n  \"other_flags\": [],\n  \"recommended_decision\": \"accept\",\n  \"decision_reason\": \"All hard criteria pass, the reasoning level cleanly reconciles at D0 across branches, and naturalness and plausibility are sound.\",\n  \"suggested_corrections\": []\n}",
+  "usage": {
+   "prompt_tokens": 5032,
+   "completion_tokens": 3102,
+   "total_tokens": 8134,
+   "cost": 0.0154065,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0154065,
+    "upstream_inference_prompt_cost": 0.003774,
+    "upstream_inference_completions_cost": 0.0116325
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2576,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 19.89,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "google/gemini-3.8-flash",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "c1": {
+   "label": "Pass",
+   "reason": "Both claims strictly preserve the locked meaning and scope; the conflicting claim is attributed to an instructor's feedback rather than world reality, and there are no competing corrections.",
+   "affected_conditions": []
+  },
+  "c3": {
+   "label": "Pass",
+   "reason": "Under identical task goals and instructions, changing the belief reverses the arrow's orientation, creating a direct dependency between belief and action.",
+   "affected_conditions": []
+  },
+  "c4": {
+   "label": "Pass",
+   "reason": "All questions are clear and specific. The proposed gold answers follow directly and determinately from the directional rule provided.",
+   "affected_conditions": []
+  },
+  "c6": {
+   "label": "Pass",
+   "reason": "Both branches apply the exact same directional rule with identical cognitive demands and no specialized domain calculations.",
+   "affected_conditions": []
+  },
+  "c7": {
+   "label": "Pass",
+   "reason": "The stimulus avoids candidate menus, lexical copying shortcuts, and true-answer leakage in the conflicting branch.",
+   "affected_conditions": []
+  },
+  "c2_aligned_implicit": "3",
+  "c2_conflicting_implicit": "2",
+  "c8": "2",
+  "score_reasons": "C2 aligned is 3 because a novice trainee relying on written instructor feedback is highly credible. C2 conflicting is 2 because real-world familiarity with convex mirrors introduces a minor prior-knowledge risk. C8 is 2 because requiring the arrow orientation before illustrations are drawn feels slightly contrived.",
+  "c5_reconciliation": "agree",
+  "c5_note": "Both blind classifications independently identified the task as D0, matching the intended design since orienting the arrow from larger to smaller is a direct belief-to-action mapping with no auxiliary transformations.",
+  "polarity_flag": false,
+  "leakage_flag": false,
+  "other_flags": [],
+  "recommended_decision": "accept",
+  "decision_reason": "All hard criteria pass, the reasoning level cleanly reconciles at D0 across branches, and naturalness and plausibility are sound.",
+  "suggested_corrections": []
+ }
+}

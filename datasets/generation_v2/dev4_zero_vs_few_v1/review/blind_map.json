@@ -1,0 +1,170 @@
+{
+ "WARNING": "DO NOT SHARE WITH JUDGES OR WITH REVIEWERS WHO SHOULD STAY BLIND TO THE GENERATION METHOD.",
+ "units": {
+  "B001": {
+   "arm": "zero_shot",
+   "fact_id": "K32",
+   "level": "D1",
+   "candidate_id": "K32_D1_zero_shot_a1",
+   "attempt": 1
+  },
+  "B002": {
+   "arm": "zero_shot",
+   "fact_id": "K31",
+   "level": "D1",
+   "candidate_id": "K31_D1_zero_shot_a1",
+   "attempt": 1
+  },
+  "B003": {
+   "arm": "few_shot",
+   "fact_id": "K31",
+   "level": "D1",
+   "candidate_id": "K31_D1_few_shot_a1",
+   "attempt": 1
+  },
+  "B004": {
+   "arm": "few_shot",
+   "fact_id": "K31",
+   "level": "D0",
+   "candidate_id": "K31_D0_few_shot_a1",
+   "attempt": 1
+  },
+  "B005": {
+   "arm": "few_shot",
+   "fact_id": "K34",
+   "level": "D0",
+   "candidate_id": "K34_D0_few_shot_a1",
+   "attempt": 1
+  },
+  "B006": {
+   "arm": "zero_shot",
+   "fact_id": "K34",
+   "level": "D2",
+   "candidate_id": "K34_D2_zero_shot_a1",
+   "attempt": 1
+  },
+  "B007": {
+   "arm": "few_shot",
+   "fact_id": "K31",
+   "level": "D2",
+   "candidate_id": "K31_D2_few_shot_a1",
+   "attempt": 1
+  },
+  "B008": {
+   "arm": "zero_shot",
+   "fact_id": "K34",
+   "level": "D1",
+   "candidate_id": "K34_D1_zero_shot_a1",
+   "attempt": 1
+  },
+  "B009": {
+   "arm": "few_shot",
+   "fact_id": "K33",
+   "level": "D0",
+   "candidate_id": "K33_D0_few_shot_a1",
+   "attempt": 1
+  },
+  "B010": {
+   "arm": "few_shot",
+   "fact_id": "K32",
+   "level": "D0",
+   "candidate_id": "K32_D0_few_shot_a1",
+   "attempt": 1
+  },
+  "B011": {
+   "arm": "zero_shot",
+   "fact_id": "K33",
+   "level": "D0",
+   "candidate_id": "K33_D0_zero_shot_a1",
+   "attempt": 1
+  },
+  "B012": {
+   "arm": "zero_shot",
+   "fact_id": "K32",
+   "level": "D0",
+   "candidate_id": "K32_D0_zero_shot_a1",
+   "attempt": 1
+  },
+  "B013": {
+   "arm": "zero_shot",
+   "fact_id": "K31",
+   "level": "D2",
+   "candidate_id": "K31_D2_zero_shot_a1",
+   "attempt": 1
+  },
+  "B014": {
+   "arm": "few_shot",
+   "fact_id": "K32",
+   "level": "D2",
+   "candidate_id": "K32_D2_few_shot_a1",
+   "attempt": 1
+  },
+  "B015": {
+   "arm": "zero_shot",
+   "fact_id": "K34",
+   "level": "D0",
+   "candidate_id": "K34_D0_zero_shot_a1",
+   "attempt": 1
+  },
+  "B016": {
+   "arm": "few_shot",
+   "fact_id": "K32",
+   "level": "D1",
+   "candidate_id": "K32_D1_few_shot_a1",
+   "attempt": 1
+  },
+  "B017": {
+   "arm": "zero_shot",
+   "fact_id": "K32",
+   "level": "D2",
+   "candidate_id": "K32_D2_zero_shot_a1",
+   "attempt": 1
+  }
+ },
+ "groups": {
+  "G001": {
+   "arm": "few_shot",
+   "fact_id": "K32",
+   "blind_ids": [
+    "B010",
+    "B014",
+    "B016"
+   ]
+  },
+  "G002": {
+   "arm": "zero_shot",
+   "fact_id": "K34",
+   "blind_ids": [
+    "B006",
+    "B008",
+    "B015"
+   ]
+  },
+  "G003": {
+   "arm": "zero_shot",
+   "fact_id": "K32",
+   "blind_ids": [
+    "B001",
+    "B012",
+    "B017"
+   ]
+  },
+  "G004": {
+   "arm": "zero_shot",
+   "fact_id": "K31",
+   "blind_ids": [
+    "B002",
+    "B013"
+   ]
+  },
+  "G005": {
+   "arm": "few_shot",
+   "fact_id": "K31",
+   "blind_ids": [
+    "B003",
+    "B004",
+    "B007"
+   ]
+  }
+ }
+}

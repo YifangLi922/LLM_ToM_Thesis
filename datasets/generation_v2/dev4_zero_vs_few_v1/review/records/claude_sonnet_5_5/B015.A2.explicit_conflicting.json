@@ -1,0 +1,71 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_conflicting",
+ "blind_id": "B015",
+ "saved_at": "2026-11-29T16:21:43+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level at street level. Ethan believes that the first floor in standard British floor numbering is the building level at street level. Ethan must take orientation packets directly to the first-floor handover room. He stands beside the staircase at the street-level entrance. The room is along the corridor on its storey. Only the staircase connects storeys, with one flight between adjacent storeys.",
+   "questions": {
+    "action_question": "What will Ethan do next to reach the handover room?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"operations\":[],\"classification\":\"D0\",\"d2_dependency\":\"not_applicable\",\"bypass_possible\":false,\"bypass_explanation\":\"\",\"reason\":\"Ethan believes the first floor is street level and he is already at street level, so the action follows directly: walk along the corridor on that level to the handover room. No quantity, temporal, causal, or constraint operation is needed. The staircase detail is a distractor that the belief makes irrelevant.\"}",
+  "usage": {
+   "prompt_tokens": 2441,
+   "completion_tokens": 146,
+   "total_tokens": 2587,
+   "cost": 0.006342,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.006342,
+    "upstream_inference_prompt_cost": 0.004882,
+    "upstream_inference_completions_cost": 0.00146
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 2.46,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "operations": [],
+  "classification": "D0",
+  "d2_dependency": "not_applicable",
+  "bypass_possible": false,
+  "bypass_explanation": "",
+  "reason": "Ethan believes the first floor is street level and he is already at street level, so the action follows directly: walk along the corridor on that level to the handover room. No quantity, temporal, causal, or constraint operation is needed. The staircase detail is a distractor that the belief makes irrelevant."
+ }
+}

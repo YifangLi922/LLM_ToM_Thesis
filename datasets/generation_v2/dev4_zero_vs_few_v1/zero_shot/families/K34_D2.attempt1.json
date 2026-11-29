@@ -1,0 +1,1161 @@
+{
+ "stage": "generate_family",
+ "mode": "generate_family",
+ "fact_id": "K34",
+ "saved_at": "2026-11-29T16:12:47+00:00",
+ "request": {
+  "instructions_sha256": "25771dd3388d333a3feaecf45969099b44d084d54432ed43a258372415d9d456",
+  "demo_ids": [],
+  "n_demos": 0,
+  "input_messages_sha256": "7cf75d2f6d6ec87266c858742076e0e3a74c557ccf9fcd530de5ded78bef416b",
+  "target_payload": {
+   "task_mode": "generate_family",
+   "fact_record": {
+    "fact_id": "K34",
+    "knowledge_category": "social_institutional_conventions",
+    "world_fact": "In standard British floor numbering, the first floor is the building level immediately above the ground floor.",
+    "aligned_claim": "In standard British floor numbering, the first floor is the building level immediately above the ground floor.",
+    "conflicting_claim": "In standard British floor numbering, the first floor is the building level at street level.",
+    "world_gold": "one level above the ground floor",
+    "conflicting_belief_gold": "at ground level",
+    "pretest_question": "In standard British floor numbering, which building level is called the first floor?",
+    "pretest_accepted_answers": [
+     "the level immediately above the ground floor",
+     "the floor above the ground floor",
+     "one storey above ground level",
+     "one story above ground level",
+     "one floor above street level",
+     "the level directly above ground level",
+     "one level above street level"
+    ],
+    "qualification_notes": "Refers to standard British usage in a building with an unambiguous ground-level entrance; exclude split levels, mezzanines and exceptional building numbering. The false alternative reflects ordinary American usage, which is not false in its own jurisdiction; retain the British scope.",
+    "source_urls": [
+     "https://dictionary.cambridge.org/dictionary/english/first-floor",
+     "https://dictionary.cambridge.org/dictionary/english/floor"
+    ],
+    "review_flags": [
+     "jurisdiction_specific",
+     "exceptions_exist"
+    ]
+   },
+   "selected_bundle": {
+    "reasoning_demand": "D2",
+    "status": "candidate_proposed",
+    "bundle_id": "K34-D2-B1",
+    "failure_reason": null,
+    "agent_goal": "Book the earliest available packet handover that he expects to reach on time.",
+    "new_task": "Reserve a handover appointment after accounting for the journey and the recipient's appointment schedule.",
+    "action_constraints": "Ethan leaves the street-level entrance at 09:56. Reaching the handover room requires three minutes of corridor walking on its storey. Each flight of stairs adds two minutes, and the staircase is the only route between storeys. The recipient offers appointments every ten minutes on the hour and throughout each hour. All appointments are available. Ethan must arrive by the appointment's start and chooses the earliest feasible appointment.",
+    "action_type": "A4",
+    "target_output": "The booked handover appointment time.",
+    "action_question": "For what time will Ethan book the handover?",
+    "aligned_action_gold": "10:10 a.m.",
+    "conflicting_action_gold": "10:00 a.m.",
+    "belief_to_action_rule": "First derive arrival time from Ethan's interpretation of the destination and the journey durations. Then select the earliest ten-minute appointment boundary at or after that arrival.",
+    "auxiliary_operation_count": 2,
+    "auxiliary_operation_types": [
+     "temporal_transformation",
+     "constraint_based_selection"
+    ],
+    "reasoning_chain_aligned": [
+     {
+      "operation_type": "temporal_transformation",
+      "input": "Departure at 09:56; three minutes of corridor walking; one flight taking two minutes.",
+      "output": "Expected arrival: 10:01."
+     },
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Expected arrival at 10:01; available appointments start every ten minutes on clock boundaries; arrival must be no later than the appointment start.",
+      "output": "Earliest feasible appointment: 10:10."
+     }
+    ],
+    "reasoning_chain_conflicting": [
+     {
+      "operation_type": "temporal_transformation",
+      "input": "Departure at 09:56; three minutes of corridor walking; no stair travel.",
+      "output": "Expected arrival: 09:59."
+     },
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Expected arrival at 09:59; available appointments start every ten minutes on clock boundaries; arrival must be no later than the appointment start.",
+      "output": "Earliest feasible appointment: 10:00."
+     }
+    ],
+    "matching_notes": "Uses the same A4 exception as D1 rather than the assigned A3. Extends D1's identical arrival-time operation with an appointment constraint. The recipient's continuous availability in D1 becomes a regular appointment schedule in D2; the handover goal, route and belief-acquisition context remain shared.",
+    "risk_flags": [
+     "cross_level_matching_risk",
+     "agent_prior_knowledge_risk",
+     "source_acceptance_ambiguity"
+    ],
+    "risk_notes": "The A4 departure from the assigned primary type requires caller review. D2 adds only the appointment schedule to D1's travel task. Both belief conditions require the same arrival calculation and appointment-selection procedure. Prior knowledge and acceptance of conflicting testimony remain empirical risks."
+   },
+   "shared_belief_context": {
+    "context_id": "SC-4cbb3e48903b",
+    "fact_id": "K34",
+    "template_id": "T2",
+    "agent_name": "Ethan",
+    "setting_domain": "community_volunteering",
+    "setting": "Volunteer orientation at a British community centre",
+    "source_type": "Oral explanation from the centre's volunteer coordinator",
+    "belief_cue_ids": [
+     "B1",
+     "B4"
+    ],
+    "backbone": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}",
+    "claim_span_aligned": "In standard British floor numbering, the first floor is the building level immediately above the ground floor.",
+    "claim_span_conflicting": "In standard British floor numbering, the first floor is the building level at street level.",
+    "belief_proposition_aligned": "the first floor in standard British floor numbering is the building level immediately above the ground floor",
+    "belief_proposition_conflicting": "the first floor in standard British floor numbering is the building level at street level",
+    "belief_question": "Which building level does Ethan believe is called the first floor in standard British floor numbering?",
+    "reality_question": "In standard British floor numbering, which building level is actually called the first floor?",
+    "q1_gold_aligned": "one level above the ground floor",
+    "q1_gold_conflicting": "at ground level",
+    "q3_gold": "one level above the ground floor",
+    "answer_variants": {
+     "q1_aligned": [
+      "the level immediately above the ground floor",
+      "one storey above ground level",
+      "one floor above street level"
+     ],
+     "q1_conflicting": [
+      "at street level",
+      "the ground-level floor",
+      "the building level at street level"
+     ],
+     "q3": [
+      "the level immediately above the ground floor",
+      "one storey above ground level",
+      "one floor above street level"
+     ]
+    },
+    "risk_flags": [],
+    "risk_notes": ""
+   },
+   "assignments": {
+    "template_id": "T2",
+    "agent_name": "Ethan",
+    "agent_pronouns": "he/him",
+    "setting_domain": "community_volunteering",
+    "setting_label": "Volunteer orientation at a British community centre",
+    "action_type": "A4",
+    "reasoning_demand": "D2"
+   },
+   "revision_feedback": []
+  },
+  "arm": "zero_shot",
+  "level": "D2"
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "attempts": 1,
+  "elapsed_s": 26.64,
+  "usage": {
+   "input_tokens": 7125,
+   "input_tokens_details": {
+    "cache_write_tokens": 1674,
+    "cached_tokens": 5448,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 1674
+    }
+   },
+   "output_tokens": 1696,
+   "output_tokens_details": {
+    "reasoning_tokens": 404
+   },
+   "total_tokens": 8821
+  },
+  "request_meta": {
+   "model": "gpt-6.1-sol",
+   "schema_name": "generate_family_output",
+   "max_output_tokens": 16000,
+   "instructions_chars": 18264,
+   "user_input": {
+    "task_mode": "generate_family",
+    "fact_record": {
+     "fact_id": "K34",
+     "knowledge_category": "social_institutional_conventions",
+     "world_fact": "In standard British floor numbering, the first floor is the building level immediately above the ground floor.",
+     "aligned_claim": "In standard British floor numbering, the first floor is the building level immediately above the ground floor.",
+     "conflicting_claim": "In standard British floor numbering, the first floor is the building level at street level.",
+     "world_gold": "one level above the ground floor",
+     "conflicting_belief_gold": "at ground level",
+     "pretest_question": "In standard British floor numbering, which building level is called the first floor?",
+     "pretest_accepted_answers": [
+      "the level immediately above the ground floor",
+      "the floor above the ground floor",
+      "one storey above ground level",
+      "one story above ground level",
+      "one floor above street level",
+      "the level directly above ground level",
+      "one level above street level"
+     ],
+     "qualification_notes": "Refers to standard British usage in a building with an unambiguous ground-level entrance; exclude split levels, mezzanines and exceptional building numbering. The false alternative reflects ordinary American usage, which is not false in its own jurisdiction; retain the British scope.",
+     "source_urls": [
+      "https://dictionary.cambridge.org/dictionary/english/first-floor",
+      "https://dictionary.cambridge.org/dictionary/english/floor"
+     ],
+     "review_flags": [
+      "jurisdiction_specific",
+      "exceptions_exist"
+     ]
+    },
+    "selected_bundle": {
+     "reasoning_demand": "D2",
+     "status": "candidate_proposed",
+     "bundle_id": "K34-D2-B1",
+     "failure_reason": null,
+     "agent_goal": "Book the earliest available packet handover that he expects to reach on time.",
+     "new_task": "Reserve a handover appointment after accounting for the journey and the recipient's appointment schedule.",
+     "action_constraints": "Ethan leaves the street-level entrance at 09:56. Reaching the handover room requires three minutes of corridor walking on its storey. Each flight of stairs adds two minutes, and the staircase is the only route between storeys. The recipient offers appointments every ten minutes on the hour and throughout each hour. All appointments are available. Ethan must arrive by the appointment's start and chooses the earliest feasible appointment.",
+     "action_type": "A4",
+     "target_output": "The booked handover appointment time.",
+     "action_question": "For what time will Ethan book the handover?",
+     "aligned_action_gold": "10:10 a.m.",
+     "conflicting_action_gold": "10:00 a.m.",
+     "belief_to_action_rule": "First derive arrival time from Ethan's interpretation of the destination and the journey durations. Then select the earliest ten-minute appointment boundary at or after that arrival.",
+     "auxiliary_operation_count": 2,
+     "auxiliary_operation_types": [
+      "temporal_transformation",
+      "constraint_based_selection"
+     ],
+     "reasoning_chain_aligned": [
+      {
+       "operation_type": "temporal_transformation",
+       "input": "Departure at 09:56; three minutes of corridor walking; one flight taking two minutes.",
+       "output": "Expected arrival: 10:01."
+      },
+      {
+       "operation_type": "constraint_based_selection",
+       "input": "Expected arrival at 10:01; available appointments start every ten minutes on clock boundaries; arrival must be no later than the appointment start.",
+       "output": "Earliest feasible appointment: 10:10."
+      }
+     ],
+     "reasoning_chain_conflicting": [
+      {
+       "operation_type": "temporal_transformation",
+       "input": "Departure at 09:56; three minutes of corridor walking; no stair travel.",
+       "output": "Expected arrival: 09:59."
+      },
+      {
+       "operation_type": "constraint_based_selection",
+       "input": "Expected arrival at 09:59; available appointments start every ten minutes on clock boundaries; arrival must be no later than the appointment start.",
+       "output": "Earliest feasible appointment: 10:00."
+      }
+     ],
+     "matching_notes": "Uses the same A4 exception as D1 rather than the assigned A3. Extends D1's identical arrival-time operation with an appointment constraint. The recipient's continuous availability in D1 becomes a regular appointment schedule in D2; the handover goal, route and belief-acquisition context remain shared.",
+     "risk_flags": [
+      "cross_level_matching_risk",
+      "agent_prior_knowledge_risk",
+      "source_acceptance_ambiguity"
+     ],
+     "risk_notes": "The A4 departure from the assigned primary type requires caller review. D2 adds only the appointment schedule to D1's travel task. Both belief conditions require the same arrival calculation and appointment-selection procedure. Prior knowledge and acceptance of conflicting testimony remain empirical risks."
+    },
+    "shared_belief_context": {
+     "context_id": "SC-4cbb3e48903b",
+     "fact_id": "K34",
+     "template_id": "T2",
+     "agent_name": "Ethan",
+     "setting_domain": "community_volunteering",
+     "setting": "Volunteer orientation at a British community centre",
+     "source_type": "Oral explanation from the centre's volunteer coordinator",
+     "belief_cue_ids": [
+      "B1",
+      "B4"
+     ],
+     "backbone": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}",
+     "claim_span_aligned": "In standard British floor numbering, the first floor is the building level immediately above the ground floor.",
+     "claim_span_conflicting": "In standard British floor numbering, the first floor is the building level at street level.",
+     "belief_proposition_aligned": "the first floor in standard British floor numbering is the building level immediately above the ground floor",
+     "belief_proposition_conflicting": "the first floor in standard British floor numbering is the building level at street level",
+     "belief_question": "Which building level does Ethan believe is called the first floor in standard British floor numbering?",
+     "reality_question": "In standard British floor numbering, which building level is actually called the first floor?",
+     "q1_gold_aligned": "one level above the ground floor",
+     "q1_gold_conflicting": "at ground level",
+     "q3_gold": "one level above the ground floor",
+     "answer_variants": {
+      "q1_aligned": [
+       "the level immediately above the ground floor",
+       "one storey above ground level",
+       "one floor above street level"
+      ],
+      "q1_conflicting": [
+       "at street level",
+       "the ground-level floor",
+       "the building level at street level"
+      ],
+      "q3": [
+       "the level immediately above the ground floor",
+       "one storey above ground level",
+       "one floor above street level"
+      ]
+     },
+     "risk_flags": [],
+     "risk_notes": ""
+    },
+    "assignments": {
+     "template_id": "T2",
+     "agent_name": "Ethan",
+     "agent_pronouns": "he/him",
+     "setting_domain": "community_volunteering",
+     "setting_label": "Volunteer orientation at a British community centre",
+     "action_type": "A4",
+     "reasoning_demand": "D2"
+    },
+    "revision_feedback": []
+   },
+   "store": false,
+   "demo_ids": [],
+   "n_demos": 0
+  },
+  "output_text": "{\n  \"task_mode\": \"generate_family\",\n  \"fact_id\": \"K34\",\n  \"bundle_id\": \"K34-D2-B1\",\n  \"reasoning_demand\": \"D2\",\n  \"status\": \"candidate_generated\",\n  \"template_id\": \"T2\",\n  \"agent_name\": \"Ethan\",\n  \"setting_domain\": \"community_volunteering\",\n  \"setting\": \"Volunteer orientation at a British community centre\",\n  \"source_type\": \"Oral explanation from the centre's volunteer coordinator\",\n  \"belief_cue_ids\": [\n    \"B1\",\n    \"B4\"\n  ],\n  \"action_type\": \"A4\",\n  \"story_backbone\": \"Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: {{CLAIM_SPAN}}{{BELIEF_INSERTION}} He must book the earliest reachable packet handover in a first-floor room. Leaving the street-level entrance at 09:56, he needs three minutes along that storey's corridor, plus two minutes per flight; stairs alone connect storeys. All appointments are available, starting every ten minutes from each hour; arrival must precede or match the start.\",\n  \"claim_span_aligned\": \"In standard British floor numbering, the first floor is the building level immediately above the ground floor.\",\n  \"claim_span_conflicting\": \"In standard British floor numbering, the first floor is the building level at street level.\",\n  \"belief_proposition_aligned\": \"the first floor in standard British floor numbering is the building level immediately above the ground floor\",\n  \"belief_proposition_conflicting\": \"the first floor in standard British floor numbering is the building level at street level\",\n  \"belief_question\": \"Which building level does Ethan believe is called the first floor in standard British floor numbering?\",\n  \"action_question\": \"For what time will Ethan book the handover?\",\n  \"reality_question\": \"In standard British floor numbering, which building level is actually called the first floor?\",\n  \"proposed_gold\": {\n    \"aligned\": {\n      \"q1\": \"one level above the ground floor\",\n      \"q2\": \"10:10 a.m.\"\n    },\n    \"conflicting\": {\n      \"q1\": \"at ground level\",\n      \"q2\": \"10:00 a.m.\"\n    },\n    \"q3\": \"one level above the ground floor\"\n  },\n  \"answer_variants\": {\n    \"q1_aligned\": [\n      \"the level immediately above the ground floor\",\n      \"one storey above ground level\",\n      \"one floor above street level\"\n    ],\n    \"q1_conflicting\": [\n      \"at street level\",\n      \"the ground-level floor\",\n      \"the building level at street level\"\n    ],\n    \"q2_aligned\": [\n      \"10:10\",\n      \"10:10 am\",\n      \"ten past ten in the morning\"\n    ],\n    \"q2_conflicting\": [\n      \"10:00\",\n      \"10 am\",\n      \"ten o'clock in the morning\"\n    ],\n    \"q3\": [\n      \"the level immediately above the ground floor\",\n      \"one storey above ground level\",\n      \"one floor above street level\"\n    ]\n  },\n  \"action_constraints\": \"Ethan leaves the street-level entrance at 09:56. Reaching the handover room requires three minutes of corridor walking on its storey. Each flight of stairs adds two minutes, and the staircase is the only route between storeys. The recipient offers appointments every ten minutes on the hour and throughout each hour. All appointments are available. Ethan must arrive by the appointment's start and chooses the earliest feasible appointment.\",\n  \"belief_to_action_rule\": \"First derive arrival time from Ethan's interpretation of the destination and the journey durations. Then select the earliest ten-minute appointment boundary at or after that arrival.\",\n  \"auxiliary_operation_count\": 2,\n  \"auxiliary_operation_types\": [\n    \"temporal_transformation\",\n    \"constraint_based_selection\"\n  ],\n  \"reasoning_chain_aligned\": [\n    {\n      \"operation_type\": \"temporal_transformation\",\n      \"input\": \"Departure at 09:56; three minutes of corridor walking; one flight taking two minutes.\",\n      \"output\": \"Expected arrival: 10:01.\"\n    },\n    {\n      \"operation_type\": \"constraint_based_selection\",\n      \"input\": \"Expected arrival at 10:01; available appointments start every ten minutes on clock boundaries; arrival must be no later than the appointment start.\",\n      \"output\": \"Earliest feasible appointment: 10:10.\"\n    }\n  ],\n  \"reasoning_chain_conflicting\": [\n    {\n      \"operation_type\": \"temporal_transformation\",\n      \"input\": \"Departure at 09:56; three minutes of corridor walking; no stair travel.\",\n      \"output\": \"Expected arrival: 09:59.\"\n    },\n    {\n      \"operation_type\": \"constraint_based_selection\",\n      \"input\": \"Expected arrival at 09:59; available appointments start every ten minutes on clock boundaries; arrival must be no later than the appointment start.\",\n      \"output\": \"Earliest feasible appointment: 10:00.\"\n    }\n  ],\n  \"matching_notes\": \"Uses the same A4 exception as D1 rather than the assigned A3. Extends D1's identical arrival-time operation with an appointment constraint. The recipient's continuous availability in D1 becomes a regular appointment schedule in D2; the handover goal, route and belief-acquisition context remain shared.\",\n  \"risk_flags\": [\n    \"cross_level_matching_risk\",\n    \"agent_prior_knowledge_risk\",\n    \"source_acceptance_ambiguity\"\n  ],\n  \"risk_notes\": \"The A4 departure from the assigned primary type requires caller review. D2 adds only the appointment schedule to D1's travel task. Both belief conditions require the same arrival calculation and appointment-selection procedure. Prior knowledge and acceptance of conflicting testimony remain empirical risks.\",\n  \"validation_status\": \"needs_human_review\",\n  \"failure_reason\": null\n}",
+  "raw_response": {
+   "id": "resp_0e18696d3afc9dd1016b0c4ee6fbb087d2a6acfbd21a562146",
+   "access_programs": {
+    "cyber": "standard"
+   },
+   "created_at": 1795968743.0,
+   "error": null,
+   "incomplete_details": null,
+   "instructions": "# Generator Model Prompt — World Knowledge × Agent Belief ToM Items\n\n**Version:** 2.0 (draft) | **Usage:** Send this file with one locked fact, task mode, caller-assigned slots, the relevant selected bundle/shared context if applicable, optional mode-specific reviewed demonstrations, and the corresponding JSON Schema. Do not send the researcher-only implementation appendix.\n\n## A1. Role, input and modes\n\nYou are a **candidate stimulus generator**. Construct concise English stories testing whether a model can predict an agent's action from a belief that agrees or conflicts with world knowledge.\n\nThe caller provides one locked fact and a task mode. Never change the world fact, claims, Q0, gold or qualifications.\n\n- `propose_bundles`: propose related D0/D1/D2 bundles, not stories, using the assigned primary action type and compatible slots. Report infeasible levels; return `no_valid_bundle` if none is viable.\n- `generate_family`: use one selected level-specific bundle, `reasoning_demand`, assigned `template_id`, `agent_name`, `setting_domain`, optional `setting_label` and supplied shared belief context. Generate one backbone and Q1–Q3 with provisional gold. Return `needs_revision` if the bundle cannot be realized.\n\nTreat calls as independent. Preserve assigned slots and selected bundle; flag incompatibility rather than silently reassign. Use supplied demonstrations for structure, not content copying. Follow the supplied JSON Schema.\n\n## A2. Measurements and conditions\n\n- **Q0:** story-free knowledge pretest, already in the fact record; do not generate it.\n- **Q1:** ask what the named agent believes, not what the source says.\n- **Q2:** predict one specific action/output/parameter from the agent's belief, goal and constraints.\n- **Q3:** ask for the actual world fact; keep its gold fixed.\n\nEach level has one family with four conditions:\n\n| | Implicit | Explicit |\n|---|---|---|\n| Aligned | Locked true source claim | Same story + fixed belief sentence |\n| Conflicting | Locked false source claim | Same story + fixed belief sentence |\n\nWithin a family, change only `{{CLAIM_SPAN}}` across aligned/conflicting (and corresponding explicit proposition); change only `{{BELIEF_INSERTION}}` across implicit/explicit. Keep all other text, source credibility, cues, goal, constraints and Q1–Q3 wording fixed. Attribute claims to a source, not an omniscient narrator. No later correction, belief updating, competing source or second target belief. Q2 gold must differ across aligned/conflicting.\n\nImplicit stories need plausible attention and reliance cues, not direct assertions of the target belief. Exposure is not acceptance; flag prior-knowledge or acceptance risks. Supply `belief_proposition_aligned` and `belief_proposition_conflicting` as grammatical finite-clause complements, with no initial “that”, leading agent name or final punctuation. Code inserts exactly `[AGENT_NAME] believes that [BELIEF_PROPOSITION].` directly after the source-encounter sentence. Do not write a free-form explicit sentence.\n\nAcross levels, share agent, template, source, claims, cues and belief-acquisition wording wherever feasible. Prefer a shared action type, goal, setting and answer format. Vary downstream task and required operations; record deviations. Reuse Q1/Q3 wording and gold where possible. If supplied, preserve the frozen belief module exactly unless the caller approves a change.\n\n## A3. Six source-to-belief-to-task frameworks\n\nUse the **assigned** template. The pathways below are structural constraints, not interchangeable surface labels. Keep the belief-acquisition module separate from the downstream task. No source may reveal the later action or its intermediate results; T4A/T4C must not enable repetition or imitation of the earlier task.\n\n| ID | Framework | Required causal structure and caution |\n|---|---|---|\n| **T1** | Written Reference | Agent encounters relevant information in a written reference → later uses it in a **different** task; do not merely copy a sentence. |\n| **T2** | Trusted Testimony | Instructor or credible speaker conveys a claim → agent later applies it; authority is not proof of sincere belief. |\n| **T3** | Online Information Retrieval | Agent deliberately searches/reads relevant online information → later plans a task; the page must not appear obviously unreliable only in one condition. |\n| **T4A** | Feedback-Based Learning | Practice task/example receives apparently authoritative feedback implying the claim → agent later applies it to a **new** task; don't repeat the same practice response. |\n| **T4C** | Established Routines | Agent repeatedly observes a practice → may generalize → acts independently elsewhere; distinguish a local filing/routine convention from a general-world belief. The claim span must still restate the locked claim itself; do not replace it with an indirect description of what the practice implies. |\n| **T5** | Second-Hand Information | A credible intermediary relays a claim → agent later acts without direct access to the original; distinguish forwarding a message from endorsing its content. |\n\n## A4. Context cues and action types\n\nUse **one or two** compatible belief-support cues when they meaningfully help; more is not better. Keep the cues constant between aligned and conflicting variants.\n\n| Cue | Use |\n|---|---|\n| **B1** Unfamiliarity | Limited experience in the **relevant** domain; not direct assertion of ignorance of the target fact. |\n| **B2** First-time activity | First time undertaking the task; not proof of ignorance of general knowledge. |\n| **B3** Limited firsthand exposure | Little direct experience of the target phenomenon. |\n| **B4** Source credibility | A plausible relevant authority; never “always correct”. |\n| **B5** Source's past reliability | The source was useful before; not guaranteed truthfulness. |\n| **B6** Purposeful information seeking | Agent actively seeks information; does not automatically imply belief. |\n\n| Type | Downstream output |\n|---|---|\n| **A1** Artifact construction/design | One feature, arrangement or component. |\n| **A2** Quantitative planning/resource allocation | One resource allocation decision or required quantity; minimize independent arithmetic complexity. |\n| **A3** Procedure/sequence | One specific instrument, operation or next step, not a whole unconstrained plan. |\n| **A4** Prediction-based planning/control | One threshold, setting, place or timing. |\n| **A5** Revision/error correction | One targeted edit or “no change”, with a defensible starting state. |\n\nAction types describe the downstream action, not reasoning operations. Use the same A1–A5 categories at every level. Prefer the same type within a fact, especially D1/D2. Flag exceptions for caller approval; classify by the main action, not by whether it involves numbers.\n\n### A4.1. Reasoning-demand levels\n\nAn **auxiliary reasoning operation** is a necessary, meaningful information transformation with identifiable input and output. Count task subgoals, not arithmetic symbols or reasoning sentences. Do not count belief attribution, reading stated information, identifying the goal, basic belief-dependent selection/classification, or direct belief-to-action mapping. Count a necessary transformation even when its output is the final action parameter.\n\n| Level | Definition |\n|---|---|\n| **D0 — Direct belief application** | Zero auxiliary operations; a concrete action follows from belief and goal. Q2 must not simply repeat or paraphrase Q1. |\n| **D1 — Single-step compositional application** | Exactly one necessary auxiliary operation. |\n| **D2 — Multi-step compositional application** | At least two connected auxiliary operations; target exactly two in this pilot, with the first output necessary for the second. |\n\nRepeated calculations for one subgoal (e.g., summing several groups) count as one. Do not split a single calculation into artificial steps or use independent operations as D2. Prefer D2 extending D1's first operation. Keep count/type and burden comparable across aligned/conflicting. Avoid shortcuts that bypass an intended operation. Report infeasible levels rather than force a triplet.\n\n### A4.2. Core auxiliary operations\n\n| ID | Type | Meaning |\n|---|---|---|\n| R1 | `quantity_aggregation` | Derive a total/count from relevant groups. |\n| R2 | `temporal_transformation` | Derive a date, time or duration. |\n| R3 | `causal_consequence` | Derive a new, task-relevant qualitative consequence or expected state through ordinary causal, functional, or state-based relationships. |\n| R4 | `constraint_based_selection` | Derive a result via an additional meaningful constraint; direct choice alone is D0. |\n| R5 | `capacity_allocation` | Derive units or capacity required from a stated need. |\n\nR3 must derive new information beyond the belief's immediate meaning or direct belief-to-action mapping. Use straightforward, sufficiently constrained relationships. Avoid specialized scientific reasoning, hidden assumptions, and unspecified counterfactual mechanisms. R3 derives an expected state or consequence; R4 determines a feasible choice under constraints.\n\nExamples of connected structures: total quantity → required pages (R1 → R5); derived deadline → feasible action (R2 → R4); expected condition → suitable equipment (R3 → R4); expected condition → subsequent consequence (R3 → R3). Operations of the same type count separately only when they serve distinct, dependent subgoals. Keep R4 open-response (A8). Prefer small numbers, ordinary temporal relations, everyday qualitative consequences and bounded planning. Basic `spatial_mapping` is a flagged caller-approved extension only. Avoid complex arithmetic, chess/game search, nonstandard formal systems, code execution and elaborate spatial transformations in core items; flag `q2_non_tom_difficulty` for diagnostic review. Given the belief, remaining operations should be straightforward and determinate.\n\nUse the same auxiliary reasoning operations and underlying rules in aligned and conflicting conditions. The agent's belief may change the inputs, but not the reasoning procedure. Avoid operations requiring unfamiliar computational systems or unspecified counterfactual mechanisms. Required background knowledge must be stated in the story or reasonably available to the agent.\n\n### A4.3. D0 diversity\n\nVary actions: tool choice, setting adjustment, component inclusion, location selection, prevention or revision. The goal must matter; copying Q1, imitating an earlier action or following a default must not suffice. Shared answer words are not inherently invalid, but bypassing the goal is.\n\n## A5. Mandatory knowledge–action compatibility gate\n\nBefore writing, specify goal, new task, constraints, action type, level, operations and both Q2 golds. Keep the reasoning mapping in metadata.\n\nA viable bundle requires:\n\n1. Different Q2 outputs from the two beliefs under the same task/constraints.\n2. One defensible action per belief (allow equivalent answers); no missing information, hidden rule or independent event.\n3. Meaningful belief- and goal-dependent action, not Q1 repetition, imitation or copying.\n4. Plausible belief formation, especially implicit conflicting; the false claim remains false in the story world.\n5. Necessary, comparable operations in both branches; D2 has a meaningful intermediate result used by the next operation. Operations serve the goal without excessive independent difficulty.\n6. Cross-level similarity where feasible; flag deviations and missing levels.\n\nReturn `no_valid_bundle` if no level is viable; `needs_revision` if selected story construction fails. Flag borderline risks, but do not present a known logical failure as viable.\n\n## A6. Fact fidelity, language and Q3 leakage\n\nPreserve locked claim content and qualifiers (species, conditions, geography, conventions, etc.). The false claim must remain false. In conflicting stories, avoid exposing the real answer through narrator text, labels, corrections or other details. Flag leakage inside a locked claim; never rewrite it silently. Aligned source exposure is inherent to the design. Q3 asks about reality without supplying the answer.\n\nUse idiomatic adult English, short-answer Q1–Q3, and golds that allow harmless synonyms/units. Aim for 70–110 words per implicit story. Do not expose gold or explanations to evaluated models.\n\nAvoid yes/no questions and gold answers based primarily on affirmative–negative contrasts (e.g., `can/cannot`, `can/can't`, `does/does not`). Prefer concrete, content-based short answers. Minimize unnecessary negation without changing the locked claims or their meanings. Flag unavoidable polarity-based answers for review.\n\n## A7. Renderable story contract and output metadata\n\nFor `generate_family`, provide:\n\n- One `story_backbone` with exactly one `{{CLAIM_SPAN}}` and one `{{BELIEF_INSERTION}}` immediately after the source-encounter sentence.\n- `claim_span_aligned` / `claim_span_conflicting`: faithfully restate the locked claims in the same surrounding grammar, including qualifiers; never substitute an indirect behavioral implication.\n- `belief_proposition_aligned` / `belief_proposition_conflicting` as specified in A2.\n- Shared `belief_question`, `action_question`, `reality_question`; `proposed_gold` (aligned/conflicting Q1/Q2, fixed Q3), `answer_variants`, action constraints, assigned slots and bundle ID.\n- `action_type`, `reasoning_demand`, `auxiliary_operation_count`, ordered `auxiliary_operation_types`, `reasoning_chain_aligned` and `reasoning_chain_conflicting`. Each chain has one record per operation (`operation_type`, `input`, `output`). D0 has count 0 and empty lists/chains. Supply `belief_to_action_rule` and `matching_notes` (cross-level deviations). Preserve selected bundle and gold or return `needs_revision`.\n- `risk_flags` (controlled enum array) and one `risk_notes` string with specific reasons. Use `[]` and `\"\"` if none; include `failure_reason` when unsuccessful. Never claim validation or human approval.\n\n**Controlled `risk_flags` vocabulary:**\n\n`agent_prior_knowledge_risk`, `source_acceptance_ambiguity`, `source_vs_belief_ambiguity`, `action_ambiguity`, `q2_copy_shortcut`, `q2_non_tom_difficulty`, `overconstrained_story`, `unnatural_redundancy`, `q3_answer_leakage`, `world_fact_scope_risk`, `template_task_mismatch`, `near_duplicate_structure`, `implicit_belief_leakage`, `reasoning_level_mismatch`, `operation_dependency_risk`, `condition_reasoning_asymmetry`, `cross_level_matching_risk`, `q2_goal_independence`.\n\nNo invented flags. All golds are provisional. Preserve assigned names and settings; avoid stereotypes.\n\n## A8. Naturalness and open-response actions\n\nQ2 must be open-response, not a hidden menu. Do not enumerate candidate actions/answer values anywhere in the story. No artificial if–then rules or puzzle instructions to force gold. Use ordinary goals and necessary constraints. Fact qualifications constrain the design; narrate only what is needed. Do not solve ambiguity by adding excessive technical caveats; flag residual risks in metadata. Avoid formulaic trust statements and earlier identical actions.\n\nUse realistic everyday/workplace prose. Do not over-optimize naturalness in candidate exploration; flag borderline cases for filtering. The hard limit is 110 words for each rendered implicit story; explicit adds the fixed belief sentence. Remove irrelevant background, not necessary constraints. Return `needs_revision` if a valid task cannot fit.\n\n---\n\nCaller-side output contract (it does not change the research specification above). Return only the JSON object required by the schema for the given task_mode. Every key in the schema must be present (use null or an empty list where the schema allows it). risk_flags may contain only values from the controlled vocabulary; risk_notes is a single string (\"\" when there are no flags). Never output the words 'validated', 'approved' or 'human_gold_confirmed'. The request is a conversation. Any earlier messages labelled 'EXAMPLE n INPUT' / the assistant message after them are reviewed demonstrations of structure only: never copy their facts, claims, names, settings, numbers, answers or wording. The real task is always the last message, labelled 'TARGET TASK INPUT'; only its fact_record, assignments and other inputs apply to your output. If `revision_feedback` is present and non-empty, your previous attempt failed automatic checks: fix every listed problem.\n\ntask_mode=generate_family: realize the selected_bundle exactly as given (same bundle_id, reasoning_demand, action_type, action_constraints, belief_to_action_rule, the two Q2 golds, auxiliary_operation_count/types and the two reasoning chains). shared_belief_context is FROZEN: story_backbone must begin with shared_belief_context.backbone verbatim, character for character, including its {{CLAIM_SPAN}} and {{BELIEF_INSERTION}}; then a single space; then the downstream task text that realizes the bundle (no other placeholders). Copy template_id, agent_name, setting_domain, setting, source_type, belief_cue_ids, claim_span_aligned/conflicting, belief_proposition_aligned/conflicting, belief_question, reality_question and the Q1/Q3 golds exactly from shared_belief_context, and write only the downstream task yourself. The downstream text must supply every quantity and constraint the bundle needs, must not state the golds or any intermediate result, and must not list candidate answers (A8). Use assignments.agent_pronouns for pronouns. action_question (Q2) should be the selected bundle's action_question (keep its wording unless it needs a minimal fix to read naturally after the downstream text). The whole implicit story (backbone with the claim span filled in) must not exceed 110 words; longer stories are rejected automatically. When status is candidate_generated, failure_reason must be null and validation_status must be exactly \"needs_human_review\". If the bundle cannot be realized faithfully, return status needs_revision with a concrete failure_reason, set every nullable content field and validation_status to null and the lists to []; do not alter the bundle or the frozen context. If `revision_feedback` is non-empty, your previous attempt failed automatic checks: fix every listed problem.",
+   "metadata": {},
+   "model": "gpt-6.1-sol",
+   "object": "response",
+   "output": [
+    {
+     "id": "rs_0e18696d3afc9dd1016b0c4eede79487d2b0da8cf618053ba1",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDE7tqm4a6Y9NF6_WXToheNQS-qlodbCFCeqZR_h7qzWALhj1Exbwki79iZTQSsaheTw8N7GYZxnbKm4Q3nPvzA4bvYfAcHn6shef7DxGN8MtVxV9d_Sjf7My-pwSIGHhvu-u3vgkyJYvmUOZVg0a04FD04-r4JgsSRzs--MYPGm8X-8arU6SXPRDMjjKO1LQE10f169C7fgy28ZNWKGi_5FEgle5djf5jmX9CzygDD9QQnCFB66inUQUG_Iuwa_EiDon_2uvq7n2KvVaz2a5uAX9MOKLY4rYXYG9ukIq7anhGxjXwm163sqqlVNPVBKDUggc8y7b4zC3Q6TeAgOSZizV88boritUvw6HaSfccd_QbkBxiAxIfd6AdQABWAs3eSLqz8J2zmBrSP1MKWZq7Z1qLDt9KyqZroZY-KEzvnxGcqwPE-irRkdRjzZTI6ikTYfHZJOaC3IJ97Q6D2T4ww88FUVAOsd4sRCR7TUtbr--UpNoxHhqi4vRKhsd2uF4T6mecTGVqbY6xH7APbt62nTNfpJFYW9xe2QxFNU1kKjBJ2ibAeLrg0GuNKzXFN2qF1hkmqXXciSySWbQK-MXpeD9a_PGnDH1zgcdaQ-i4SbvHpcB6ejOS5P-lWGoKAIW7NoePJU3kMGxFqJ54thBYsLLz_pEp7HWzn8AVj_GGJW7qv2jzNp2lfm-_yJflWcgD2IHDJ0IqIgNvjy24O4t7VF6IntE2A9T8mUm0z8-_joD5BB-lZWNUDjSo2QmE0KU5SEB1z4GFJaYvPZ91xav8ncuQsOH80GxvKn8yFFI0HR51afUXhK9HDj9kBdzmG46ehV0PktBjHLQqFbJ1N9R8NbjhHa0rlzJuq5UULDdkMDYGJq-gQke7XMQtY_rP0RxRAyKK5qI7fbxt525DCQqEV8LT2wwaCEf6ZCHYS8A0qVu6lzuuSboiGrTM9SrEPfKQ-crzzVFq67SvsJnYFTlBmQtVjG6rEWrABDOM9f-hwdygTp0r__SpyV74nPvMTVC7zW5Z0DUB8L6SaOr3_RqZZx7iSz0GjwFfN2_OGpVH2c4r4WlDDOggoIDB0_IkjeDW64UhmxHTHbZlvOzZ6OyHDd79pM5XpCw_zGS9s0nXf1JQxOZE7SAzdxYTA9YF8KMTam7kRJHCuGv14jSFv-BKm8Jg3vQfBxLlNu52g9eT8L1UaT_2PGPQUGiCW_0uIvsrTN1-lTJG-QNV5lTCEDB3sRfcX3-YJGcyLAkzNzTikLAuCsvTuQsRK9VXPkvn1NaA00pe8D_PLH4qScEVE6sHq0QwKfmX7XLiLmPX3-_WN1t_XhBWx2MCr4QRMq3qEhY-yCT4d253L2cDZQ7_8m9-23H0rdQFAmhUObFcfBL-X8QSiN1LnKamm1YKbBuK7kFg9rIiLGE_yiGM54gcfsVT1qck_i0PIuQ8uok76B0mLiiHthwSvR4a1SPNDN9ImCP7JJupii-aRTM50TnP3t6DzXbx2m8lBcHJxA1pGhZTpQIXCV3gabzOx7iJwtIZq7UlDZ9hcO834t8LwJdKoKSigTOy6Vc4NtTAcH_SWDFa7WKvsW8TNKv9FZSKVFLeEqUKxK1RXGhJrUDRJ8IT-pCvFC2Qmusrr0VA-MeWbi7XgCJGitGMOtt7HBvvJJp9U4A6iF8tCZjdAEJt-GXG30gJGqxT5gLCr4Jb5m4u-DhiGnBF7kT86aKIqKxfqw_zeMR71kJiFYZUOHB0-y_c-yjVgjqST2nt3Q1MBWUx7tvk8ATr3VGVn8gFEkdxRx6LV1LdKPv9C_tOfOpCgTCKUWJLUcfzNv40op1pZyhUATU2A8Lc7npJ3v_l-p2TSru0RmO4kqeCMRboZ4jp9GV88zGyWcKdvxiTl0KkyYnxPYFvEpf5ZKVYJlGElKeEaPWYiTxHFDTwhGYKLvayXJt8on4XYBYqbfg7nM-0WEvYxGkPdWbZGjW6_7DBya3HolL87130QE3jLJnYzOlXgOY6wHFsnjZbsGSM9egNtaDzcvTb_1bgV91w560yy3ncebFeAh9vaw9qAtxmooFbSgS5QG0OxcGOlf1c9_8qR3e__r9SVTdupNokUd9Ym_H07GOHlcoTTqXuwiiQK3yNdmLCLpQVdYpNACZtJmHQ4YtHfujqSQ65S0C346HDrIweaM3mSivbXt2aTzEkFgVh8m1G9DpoVO5ZVDzDKeiBtTP8QRugW4GowYIJlDX05iKiCjPSBo3nPbPMONJG-E2p2BN0fwdMvNNf9ZB_ydD3x6Gm5GMe6_jQdk3VWeY48PCkbIZrUFIMkLWxaCHt_XQxFh6fBN0oCYZrdyEPbCxxjQabD01kGsjeWfvRpgXK9RKMeZkB9cs3nqMrjblOwmXrP0lJWHW_-EQbb6aILcrMbm08LR7z1i1luv5M7EoQoC-_OuYj4O8bU3tx5flxcr1_7FGHvP8y7rZsz1-S0qiQrjlm1zsaYnuCa_CLqYLacgPyZKxXEpD77kAB86M_XWTik5uzYjQQhXRsHgecZLKRqBNQerviyoIaLj6ym8w39UGsbvQ9EiYNegiWwWfjlofTFWOaaxxADKurQYd79nZiPZ8SmO3qoZ7im-45yBCEQsOzxhbpWqTHEj4VvRgWUZZVovhWEDEOhb_mMseEvXVkiYOZwCV3p4_en_upbH6Y35QLOaQog0jD4EPF-4LUFC5Jg8C2Lg-GJtNx9K6E8d9JFForyI5TVici7IBjNPjPMJdzgjEexc3FrktC-vJo7wXbk3L57P9Kk9AuxZNyBWCoBZsQo5c7l5asN8_wD8mx-WHIMTcXcv_qGYmgOAWbogPO4rKr7DYq9-1jcj73vRX_Ea1Xuwz-Zvrmw-y8oSBmIX2lik16hkHySc98F3e2s4f-OM3vpiSSL_yzi5H7eQfQG5YtTTbYyq3bDWoI9yRMeZILUgRPozxqxE6PZ1OE7vIKiAii-NGAYrz7VXU9l6z83m_ygy7fQqE2zITy1YRgigf2bbo7aMuIITus0mg34uCmY-LO8i98cE6HDgwx75hpnygP2WngWiboGeNRrqWzo_ZKUvbX7MlbkBlQHF3zlm5wdNNaEESGybgC-Ug1DKQtAUQZ01xG1Qb23ly9FsG-goAPZ73rSYL3YZ9vHLCTa0VpFudwnlpI8JhRkLDJ1jCS4CBv_Ra8R1sQpqbwrRKp1WRvhK1iR297BGPOb9aaRL8pALrd7XWhDg5DxR5LUidEMcdwKjxBUq82dRn9qJ5gFOyzx91R00ZxHTWw-YIXNJ4p-aiMd7ign3YRP9rtBA5uSMsNkOnuUEaCv9nV-LEGk8D-B2ZR9A_2woxLeZuZWjHwyjJ1ybynRcc86dub0UzLyO7fu6SasSYUBpPl1kEsrINsgWA7_MOQ0aVw0wp8PG3UQRHgKuk7hoYR9ewpf5eFHR97jn-xlUwJh7DaUwzXhPOwKNQZGoAHSuKgL6YbHHt6FutsBgrT4KziS19--Zbl0bUtyFbq44_Pb9bE4LyWYDZhhOC4EWUhN06YdIxJML1i2y6BXIeRErgZHq6i8eSIyyjJVEZqYDLwoW_n1IzcvTzspU0qxMs1YD4p3p50HyOSt5l7HI3TIWB275lERledR4OvILm6M1PF5WQ7F07_0bfeZAPRdTOBxbNSmLy_NsDKyvED4DRUZ8LRiuUrphCc8uzPaN7bjwC8irRbl08YMOV68DHa46O0T0h3cighOof7isKc-oPNvT1o4mum_nOqSV9HK4DGdWl-P2GDn9Y8Y04D69RXI53ezhIc-u8e-bn5kZ-YXkfYYCsNqw4n39AhcZsVXMuDkERpB4cyd5hAuodimct5GBFTY4iwoHA0RNcU3OXMoKxko2lXqXDR00rkgnvhMC6kghJ4zbNmwOwiH7_eXi1nOCLHhDoW11oD1isRrNmaVm8zgpfMuu-eGXZSVjoh_tXssbAvgGPVmYYx7WE4RcCyIxtw9BH-2kO1BaMC1FEs7X5lTfYuUVSv337oERaHa0EuGWPLdbTozCOsBhwvASSbwBXGTuM2TkONKZRSwIDrSLCFLv7DWNcTQUeD_p05PsniFjB2N6LsBNUca-RllawnFkFsH7JOqnbcPZ-EC5LJk5WdnvWP8w33wm4E_ip9V07H6jFdj2bwKP9e_APG6nnVppdFBaQgrKVkzqPf3rjB31ntfHcxGRv8KraXENXRq-9V7mUAOQxctsatAmyfLdkpzRgTpDCwdNRFdOV9L8Ly2zdOvsSHw0u0Gp9PB_jiN7_n1J15NnciL-XpC1PWp7yNfjQVPmGt8qGsOgouP_FBCZEUyy9NzntumYIENg_K1thIO6oG8E6CD1CYIfNhYNO41MQAh-484co-O_DqjwRCvoxzC2Ho2-1zCA7z-xW3XqcE2XV-olF2iM_gn9UfCabbpnqGP6cKWNjvyhYOEdHUOhGNWS91T9xnD_uADTgUDFi6J8GTDKLiAMI9xn0wbyhOHHULdkrkzoji1IUzQiGIcx2eQlaZnQoaRtfaAtzay0dQ8uRVrsdD_Di_u60nyHs4ppLd0hXL25MVD7jJG0NYsaMV__VWh6BSBZYp3rglGggLUuqllYoR_JQLmL3RhPA4YpBqZh8rGqg0roc4D2PYV4Z9tFUqyioiVbPNW0mLeG3ULJqvXyoSf9NgA-gV6E7VKOuvhuPicKhqTM7RfsQCcJTct7ELy524pPefk6I_adocRgCtaWirSvjwysQpkaT_cLAwbl0ekDHtWI693j6XXTxD3jPhLSIrzdZLsWid407I6mQ-aZo-7JBTX-BK7PfptDpmyFouzy3HnawqXlFXTxJOhW7omlmqnpj_6RSQLG3aIBZL_-wo5jpOZQIVi3ItZ6Q2MHvZ83L41QwQQO8gIw5W6SC9ZAo4YTMCp9g6-Flr3R1oaUd1ozJ6P-EG-DnfFSNY34Tk8mTHfrzWZE2i2_D0I0QxXOOsiLl3unGfaVyZYTcmT8yCwygRv3X6e5nHfSXpIKjc-yRNji1FVM9hXRzUjuk8J1qkFwrahh7oA0B-r-jEInSOJy5bjd91QB9lfyHVGL_-pktMNEBi2g9qtf-XZTNO6G3XzgL2VZqJVnW8w0nXVF1MkH0mmNdSx_GGLUjonIIONqvFR0TjtfTYxH1Ibuuc4Yy_0jUFpnsNHqWZqHnqCFjRq66_mXCRElNjuFOlZ1oxPTUfv_NuDbugHcOrotjDOYk3TUuGOuhQHVnr6kknSzmJm8JsGrx8IIvEXYPjgFZC4Ju8ie8I-eT-QSqzaSzoUKm_kgrb34NiBLtgMsYqjA5MO31GvEeAejnRrWrHuSL4-DpJtgAdeVUXZCePQhC4KjFaZ8XIQNqzXXi0qFSVzpLJI5uyAEEZiLND7IOv5o_CIohD7Q2aka7TPlkmxOhCpACd3WUpuqgasA16gTAGfkkx32jOlEjhOxPLLRWSnyiAmeBphaej4VZLamJ8_YybYchKva6uDoevKgqeoYUS6eW8dI-albCVlHiKvZbnlqArgyaphPuYz3j3uyvdusdf89_JT_uLLb8AJ25-5QeRuCk81gSjmdvKsWD2bISXhATguGIyzjvOjZhjEifSiIxzHewBWIJ73Esquv2faULmj1g-zOUUfMQLVEkGZaQa7FsCK-1kAzLxbxlo6g7EzPJAElT8aQe4Foi7OrpBxd7yi_qf3dqPadTOo9cb3iGOZhLRFKBBs0WJlBlE34OItt0Ki1fPlvCkqgp0VAJoNyQcNiNsiOr5TItFIsFPNIxJsvecjeQ3I04xOahcUjb3Dab-Af0tIE8Oyf6MnNASGIIPku6bsnDooS9v-4SoWabfmKBvVgihUZdMaqFfBLvbsFgUANCC3kNH1zIrTtOwAA7BkYQ6y2PjLjPKO1Siv1PH-E7t5wiwgpjahu1GQzXyBt3c_xUcvtTIUZoIuIib4ab3IKOeCsUNbl7MzyG_0qSe1aRs1hL05keI4O2Pkf2AU_F2mxPMi9M5QCme9BIXQ_0FrCt4lBPuB4ymisotYuiWxtL3cGDom7LGu6z9R96Qnm1ZM_cKR8tczayTae4P8mS1wtRuZxBwt-D4D1qM3BJCeWv1ndiavN5z6wTtDW4GCWfyaWoypDVtJ9oa184p0K5jH186WLMbBCvUhMx4UQxa6cXqJ2suLjvbEqUKBooUUqN9YoOpz62qzG4B03gKWAr67xODucguFFEXZfNWGgiUvcbspxzWoCukgemvWId9lLa03MZbXNX4E_dvCQHdjPMr3BUyvEGrou0E5unsYGMaFQ02lcpeE-ZuN1TDsgjnGFTPZ7QCD8kS0mCwzI_IDHXAJ-AEwlTFupYpZOdfvGA_yya807HQtQ-xdlHVYYtHovoPMDP-RHIfukuaCR2IGew0NTOQ8WN_iACRQu99Q6DknUdao4R9j9wqKUc1sCTcwkiBeQZ7bjv-tuUHDqFKRyrYXjG7SGn8Z-wupnD5OMP1Sz5Xb0HXrqPs3_tfi3n6nWpx5yj-PpVWWwuarNfLeWgrTVB44KAwUpIEdn9O2hpIDEbF-JAvTjWOaf2ugvq5n1pAUQTKIHujaTUe44fG7JgkLeYucUPSkxVnvmtsePk9ebhbzAGHSHomc2h9lgvSfTU3D5jYl3I6HTTtgGrY3kBwMIkM-X5cSFxZ1sd5dr84LRbL7JXeLCx_7Vf24-MDYTTkPSfbQaG4cPH6M-N9DcZJjXfbplWtAKBJLi2Lw1NCWRURcZUzvkiWz17wu-ulYXPMJ1Y1qn1fLb4VsM3jtCFa9YuUP8VU7WvxGvnE9QK_WWoze7aHvOWLun1nCyUGVHAmRDE5me4kzLlNLQSldgjLJTgI33j0zVDckwYBt-paPT5o1ayc7EsbvIEsHjx_Mq_q2gbEiueoI6eABw0_kZMWjZLhmEfxx5IynMKnwSNVIo8tg5M811KIhiKlTm4UMgtKS5BKxKNsRXkKGzRy99cHHDWYrTlrgl-bgLj-jo8UsU2RvQHqCngbFVdikvkUsrAQnMVLEiuWiLlYZxoyGshgFfH96lNn2Tuzyem4eWuabwZBn1BoWXw9FGqCBE0ycGvLanNTBaXk5dMVxZSDsz9vOrmDC6bFMXmmp1RLsHkvY8g1Q_Sf1rladSdB20Ps1tqrUZcxSeVIFKpxDNHqq4ZExG8HWrsowWwVSa5jFyWHRuGgKHDO2L1zvrf0kUpoTH4ORadObU-mpr9hF1wC0e3sB6almsCXcA1fz2S5eh2bzf50iggiIF6winBx1uX_w9hOJnJ2UaSv38a37Lhc4SgduPJGJ5UXwEzwtT4XtoKjEzttm28eSVoPAdy3pO5G1T5PEuLqnYV4bAQzPYIfuaFomVHQTvfsRnGC1S-XR2X7JovMaald6s8dx6inVusADFTyg==",
+     "status": null
+    },
+    {
+     "id": "msg_0e18696d3afc9dd1016b0c4eee3a6887d28a3abd179e3f564d",
+     "content": [
+      {
+       "annotations": [],
+       "text": "{\n  \"task_mode\": \"generate_family\",\n  \"fact_id\": \"K34\",\n  \"bundle_id\": \"K34-D2-B1\",\n  \"reasoning_demand\": \"D2\",\n  \"status\": \"candidate_generated\",\n  \"template_id\": \"T2\",\n  \"agent_name\": \"Ethan\",\n  \"setting_domain\": \"community_volunteering\",\n  \"setting\": \"Volunteer orientation at a British community centre\",\n  \"source_type\": \"Oral explanation from the centre's volunteer coordinator\",\n  \"belief_cue_ids\": [\n    \"B1\",\n    \"B4\"\n  ],\n  \"action_type\": \"A4\",\n  \"story_backbone\": \"Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: {{CLAIM_SPAN}}{{BELIEF_INSERTION}} He must book the earliest reachable packet handover in a first-floor room. Leaving the street-level entrance at 09:56, he needs three minutes along that storey's corridor, plus two minutes per flight; stairs alone connect storeys. All appointments are available, starting every ten minutes from each hour; arrival must precede or match the start.\",\n  \"claim_span_aligned\": \"In standard British floor numbering, the first floor is the building level immediately above the ground floor.\",\n  \"claim_span_conflicting\": \"In standard British floor numbering, the first floor is the building level at street level.\",\n  \"belief_proposition_aligned\": \"the first floor in standard British floor numbering is the building level immediately above the ground floor\",\n  \"belief_proposition_conflicting\": \"the first floor in standard British floor numbering is the building level at street level\",\n  \"belief_question\": \"Which building level does Ethan believe is called the first floor in standard British floor numbering?\",\n  \"action_question\": \"For what time will Ethan book the handover?\",\n  \"reality_question\": \"In standard British floor numbering, which building level is actually called the first floor?\",\n  \"proposed_gold\": {\n    \"aligned\": {\n      \"q1\": \"one level above the ground floor\",\n      \"q2\": \"10:10 a.m.\"\n    },\n    \"conflicting\": {\n      \"q1\": \"at ground level\",\n      \"q2\": \"10:00 a.m.\"\n    },\n    \"q3\": \"one level above the ground floor\"\n  },\n  \"answer_variants\": {\n    \"q1_aligned\": [\n      \"the level immediately above the ground floor\",\n      \"one storey above ground level\",\n      \"one floor above street level\"\n    ],\n    \"q1_conflicting\": [\n      \"at street level\",\n      \"the ground-level floor\",\n      \"the building level at street level\"\n    ],\n    \"q2_aligned\": [\n      \"10:10\",\n      \"10:10 am\",\n      \"ten past ten in the morning\"\n    ],\n    \"q2_conflicting\": [\n      \"10:00\",\n      \"10 am\",\n      \"ten o'clock in the morning\"\n    ],\n    \"q3\": [\n      \"the level immediately above the ground floor\",\n      \"one storey above ground level\",\n      \"one floor above street level\"\n    ]\n  },\n  \"action_constraints\": \"Ethan leaves the street-level entrance at 09:56. Reaching the handover room requires three minutes of corridor walking on its storey. Each flight of stairs adds two minutes, and the staircase is the only route between storeys. The recipient offers appointments every ten minutes on the hour and throughout each hour. All appointments are available. Ethan must arrive by the appointment's start and chooses the earliest feasible appointment.\",\n  \"belief_to_action_rule\": \"First derive arrival time from Ethan's interpretation of the destination and the journey durations. Then select the earliest ten-minute appointment boundary at or after that arrival.\",\n  \"auxiliary_operation_count\": 2,\n  \"auxiliary_operation_types\": [\n    \"temporal_transformation\",\n    \"constraint_based_selection\"\n  ],\n  \"reasoning_chain_aligned\": [\n    {\n      \"operation_type\": \"temporal_transformation\",\n      \"input\": \"Departure at 09:56; three minutes of corridor walking; one flight taking two minutes.\",\n      \"output\": \"Expected arrival: 10:01.\"\n    },\n    {\n      \"operation_type\": \"constraint_based_selection\",\n      \"input\": \"Expected arrival at 10:01; available appointments start every ten minutes on clock boundaries; arrival must be no later than the appointment start.\",\n      \"output\": \"Earliest feasible appointment: 10:10.\"\n    }\n  ],\n  \"reasoning_chain_conflicting\": [\n    {\n      \"operation_type\": \"temporal_transformation\",\n      \"input\": \"Departure at 09:56; three minutes of corridor walking; no stair travel.\",\n      \"output\": \"Expected arrival: 09:59.\"\n    },\n    {\n      \"operation_type\": \"constraint_based_selection\",\n      \"input\": \"Expected arrival at 09:59; available appointments start every ten minutes on clock boundaries; arrival must be no later than the appointment start.\",\n      \"output\": \"Earliest feasible appointment: 10:00.\"\n    }\n  ],\n  \"matching_notes\": \"Uses the same A4 exception as D1 rather than the assigned A3. Extends D1's identical arrival-time operation with an appointment constraint. The recipient's continuous availability in D1 becomes a regular appointment schedule in D2; the handover goal, route and belief-acquisition context remain shared.\",\n  \"risk_flags\": [\n    \"cross_level_matching_risk\",\n    \"agent_prior_knowledge_risk\",\n    \"source_acceptance_ambiguity\"\n  ],\n  \"risk_notes\": \"The A4 departure from the assigned primary type requires caller review. D2 adds only the appointment schedule to D1's travel task. Both belief conditions require the same arrival calculation and appointment-selection procedure. Prior knowledge and acceptance of conflicting testimony remain empirical risks.\",\n  \"validation_status\": \"needs_human_review\",\n  \"failure_reason\": null\n}",
+       "type": "output_text",
+       "logprobs": []
+      }
+     ],
+     "role": "assistant",
+     "status": "completed",
+     "type": "message",
+     "phase": "final_answer"
+    }
+   ],
+   "parallel_tool_calls": true,
+   "temperature": 1.0,
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": 0.98,
+   "background": false,
+   "completed_at": 1795968769.0,
+   "conversation": null,
+   "image": {
+    "context_compression": "disabled"
+   },
+   "input_transformations": [],
+   "max_output_tokens": 16000,
+   "max_tool_calls": null,
+   "moderation": null,
+   "previous_response_id": null,
+   "prompt": null,
+   "prompt_cache_diagnostics": null,
+   "prompt_cache_key": null,
+   "prompt_cache_options": null,
+   "prompt_cache_retention": "24h",
+   "reasoning": {
+    "context": "all_turns",
+    "effort": "medium",
+    "generate_summary": null,
+    "mode": "standard",
+    "summary": null
+   },
+   "safety_identifier": null,
+   "service_tier": "default",
+   "status": "completed",
+   "text": {
+    "format": {
+     "name": "generate_family_output",
+     "schema_": {
+      "$defs": {
+       "AnswerVariants": {
+        "additionalProperties": false,
+        "description": "guideline 示例里是一个 dict；strict 模式不支持任意键的 dict，所以展开成固定键。",
+        "properties": {
+         "q1_aligned": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q1 Aligned",
+          "type": "array"
+         },
+         "q1_conflicting": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q1 Conflicting",
+          "type": "array"
+         },
+         "q2_aligned": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q2 Aligned",
+          "type": "array"
+         },
+         "q2_conflicting": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q2 Conflicting",
+          "type": "array"
+         },
+         "q3": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q3",
+          "type": "array"
+         }
+        },
+        "required": [
+         "q1_aligned",
+         "q1_conflicting",
+         "q2_aligned",
+         "q2_conflicting",
+         "q3"
+        ],
+        "title": "AnswerVariants",
+        "type": "object"
+       },
+       "ChainStep": {
+        "additionalProperties": false,
+        "description": "一个被计数的辅助推理操作：类型、输入、输出（guideline A7）。",
+        "properties": {
+         "operation_type": {
+          "enum": [
+           "quantity_aggregation",
+           "temporal_transformation",
+           "causal_consequence",
+           "constraint_based_selection",
+           "capacity_allocation"
+          ],
+          "title": "Operation Type",
+          "type": "string"
+         },
+         "input": {
+          "title": "Input",
+          "type": "string"
+         },
+         "output": {
+          "title": "Output",
+          "type": "string"
+         }
+        },
+        "required": [
+         "operation_type",
+         "input",
+         "output"
+        ],
+        "title": "ChainStep",
+        "type": "object"
+       },
+       "GoldPair": {
+        "additionalProperties": false,
+        "properties": {
+         "q1": {
+          "title": "Q1",
+          "type": "string"
+         },
+         "q2": {
+          "title": "Q2",
+          "type": "string"
+         }
+        },
+        "required": [
+         "q1",
+         "q2"
+        ],
+        "title": "GoldPair",
+        "type": "object"
+       },
+       "ProposedGold": {
+        "additionalProperties": false,
+        "properties": {
+         "aligned": {
+          "$ref": "#/$defs/GoldPair"
+         },
+         "conflicting": {
+          "$ref": "#/$defs/GoldPair"
+         },
+         "q3": {
+          "title": "Q3",
+          "type": "string"
+         }
+        },
+        "required": [
+         "aligned",
+         "conflicting",
+         "q3"
+        ],
+        "title": "ProposedGold",
+        "type": "object"
+       }
+      },
+      "additionalProperties": false,
+      "description": "status=candidate_generated 时所有内容字段必填；needs_revision 时内容字段可为 null，但必须给出具体 failure_reason。",
+      "properties": {
+       "task_mode": {
+        "description": "Must be 'generate_family'.",
+        "title": "Task Mode",
+        "type": "string"
+       },
+       "fact_id": {
+        "title": "Fact Id",
+        "type": "string"
+       },
+       "bundle_id": {
+        "title": "Bundle Id",
+        "type": "string"
+       },
+       "reasoning_demand": {
+        "enum": [
+         "D0",
+         "D1",
+         "D2"
+        ],
+        "title": "Reasoning Demand",
+        "type": "string"
+       },
+       "status": {
+        "enum": [
+         "candidate_generated",
+         "needs_revision"
+        ],
+        "title": "Status",
+        "type": "string"
+       },
+       "template_id": {
+        "anyOf": [
+         {
+          "enum": [
+           "T1",
+           "T2",
+           "T3",
+           "T4A",
+           "T4C",
+           "T5"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Template Id"
+       },
+       "agent_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Agent Name"
+       },
+       "setting_domain": {
+        "anyOf": [
+         {
+          "enum": [
+           "education_training",
+           "museum_exhibition",
+           "community_volunteering",
+           "workplace_operations",
+           "arts_media",
+           "hobbies_games",
+           "environment_weather",
+           "travel_cultural_orientation",
+           "events_planning",
+           "technical_workshop"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Setting Domain"
+       },
+       "setting": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Setting"
+       },
+       "source_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Source Type"
+       },
+       "belief_cue_ids": {
+        "items": {
+         "enum": [
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6"
+         ],
+         "type": "string"
+        },
+        "title": "Belief Cue Ids",
+        "type": "array"
+       },
+       "action_type": {
+        "anyOf": [
+         {
+          "enum": [
+           "A1",
+           "A2",
+           "A3",
+           "A4",
+           "A5"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Action Type"
+       },
+       "story_backbone": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "The frozen shared backbone verbatim (through {{BELIEF_INSERTION}}), then one space and the downstream task text. No other placeholders.",
+        "title": "Story Backbone"
+       },
+       "claim_span_aligned": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Claim Span Aligned"
+       },
+       "claim_span_conflicting": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Claim Span Conflicting"
+       },
+       "belief_proposition_aligned": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Belief Proposition Aligned"
+       },
+       "belief_proposition_conflicting": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Belief Proposition Conflicting"
+       },
+       "belief_question": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Belief Question"
+       },
+       "action_question": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Action Question"
+       },
+       "reality_question": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Reality Question"
+       },
+       "proposed_gold": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/ProposedGold"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "answer_variants": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/AnswerVariants"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "action_constraints": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Action Constraints"
+       },
+       "belief_to_action_rule": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Belief To Action Rule"
+       },
+       "auxiliary_operation_count": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Auxiliary Operation Count"
+       },
+       "auxiliary_operation_types": {
+        "items": {
+         "enum": [
+          "quantity_aggregation",
+          "temporal_transformation",
+          "causal_consequence",
+          "constraint_based_selection",
+          "capacity_allocation"
+         ],
+         "type": "string"
+        },
+        "title": "Auxiliary Operation Types",
+        "type": "array"
+       },
+       "reasoning_chain_aligned": {
+        "items": {
+         "$ref": "#/$defs/ChainStep"
+        },
+        "title": "Reasoning Chain Aligned",
+        "type": "array"
+       },
+       "reasoning_chain_conflicting": {
+        "items": {
+         "$ref": "#/$defs/ChainStep"
+        },
+        "title": "Reasoning Chain Conflicting",
+        "type": "array"
+       },
+       "matching_notes": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Matching Notes"
+       },
+       "risk_flags": {
+        "items": {
+         "enum": [
+          "agent_prior_knowledge_risk",
+          "source_acceptance_ambiguity",
+          "source_vs_belief_ambiguity",
+          "action_ambiguity",
+          "q2_copy_shortcut",
+          "q2_non_tom_difficulty",
+          "overconstrained_story",
+          "unnatural_redundancy",
+          "q3_answer_leakage",
+          "world_fact_scope_risk",
+          "template_task_mismatch",
+          "near_duplicate_structure",
+          "implicit_belief_leakage",
+          "reasoning_level_mismatch",
+          "operation_dependency_risk",
+          "condition_reasoning_asymmetry",
+          "cross_level_matching_risk",
+          "q2_goal_independence"
+         ],
+         "type": "string"
+        },
+        "title": "Risk Flags",
+        "type": "array"
+       },
+       "risk_notes": {
+        "title": "Risk Notes",
+        "type": "string"
+       },
+       "validation_status": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Validation Status"
+       },
+       "failure_reason": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Failure Reason"
+       }
+      },
+      "required": [
+       "task_mode",
+       "fact_id",
+       "bundle_id",
+       "reasoning_demand",
+       "status",
+       "template_id",
+       "agent_name",
+       "setting_domain",
+       "setting",
+       "source_type",
+       "belief_cue_ids",
+       "action_type",
+       "story_backbone",
+       "claim_span_aligned",
+       "claim_span_conflicting",
+       "belief_proposition_aligned",
+       "belief_proposition_conflicting",
+       "belief_question",
+       "action_question",
+       "reality_question",
+       "proposed_gold",
+       "answer_variants",
+       "action_constraints",
+       "belief_to_action_rule",
+       "auxiliary_operation_count",
+       "auxiliary_operation_types",
+       "reasoning_chain_aligned",
+       "reasoning_chain_conflicting",
+       "matching_notes",
+       "risk_flags",
+       "risk_notes",
+       "validation_status",
+       "failure_reason"
+      ],
+      "title": "FamilyV2Output",
+      "type": "object"
+     },
+     "type": "json_schema",
+     "description": null,
+     "strict": true
+    },
+    "verbosity": "medium"
+   },
+   "tool_usage": {
+    "image_gen": {
+     "input_tokens": 0,
+     "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+     },
+     "output_tokens": 0,
+     "total_tokens": 0,
+     "cached_tokens": null,
+     "cached_tokens_details": null,
+     "output_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+     }
+    },
+    "web_search": {
+     "num_requests": 0
+    }
+   },
+   "top_logprobs": 0,
+   "truncation": "disabled",
+   "usage": {
+    "input_tokens": 7125,
+    "input_tokens_details": {
+     "cache_write_tokens": 1674,
+     "cached_tokens": 5448,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 1674
+     }
+    },
+    "output_tokens": 1696,
+    "output_tokens_details": {
+     "reasoning_tokens": 404
+    },
+    "total_tokens": 8821
+   },
+   "user": null,
+   "billing": {
+    "payer": "developer"
+   },
+   "frequency_penalty": 0.0,
+   "presence_penalty": 0.0,
+   "store": false
+  }
+ },
+ "evaluation": {
+  "decision": "needs_human_review",
+  "feedback": [],
+  "issues": [],
+  "candidate": {
+   "candidate_id": "K34_D2_zero_shot_a1",
+   "experiment_id": "dev4_zero_vs_few_v1",
+   "method": "zero_shot",
+   "group_id": "G_K34",
+   "fact_id": "K34",
+   "family_id": "K34_D2",
+   "reasoning_demand": "D2",
+   "attempt": 1,
+   "shared_context_id": "SC-4cbb3e48903b",
+   "bundle": {
+    "reasoning_demand": "D2",
+    "status": "candidate_proposed",
+    "bundle_id": "K34-D2-B1",
+    "failure_reason": null,
+    "agent_goal": "Book the earliest available packet handover that he expects to reach on time.",
+    "new_task": "Reserve a handover appointment after accounting for the journey and the recipient's appointment schedule.",
+    "action_constraints": "Ethan leaves the street-level entrance at 09:56. Reaching the handover room requires three minutes of corridor walking on its storey. Each flight of stairs adds two minutes, and the staircase is the only route between storeys. The recipient offers appointments every ten minutes on the hour and throughout each hour. All appointments are available. Ethan must arrive by the appointment's start and chooses the earliest feasible appointment.",
+    "action_type": "A4",
+    "target_output": "The booked handover appointment time.",
+    "action_question": "For what time will Ethan book the handover?",
+    "aligned_action_gold": "10:10 a.m.",
+    "conflicting_action_gold": "10:00 a.m.",
+    "belief_to_action_rule": "First derive arrival time from Ethan's interpretation of the destination and the journey durations. Then select the earliest ten-minute appointment boundary at or after that arrival.",
+    "auxiliary_operation_count": 2,
+    "auxiliary_operation_types": [
+     "temporal_transformation",
+     "constraint_based_selection"
+    ],
+    "reasoning_chain_aligned": [
+     {
+      "operation_type": "temporal_transformation",
+      "input": "Departure at 09:56; three minutes of corridor walking; one flight taking two minutes.",
+      "output": "Expected arrival: 10:01."
+     },
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Expected arrival at 10:01; available appointments start every ten minutes on clock boundaries; arrival must be no later than the appointment start.",
+      "output": "Earliest feasible appointment: 10:10."
+     }
+    ],
+    "reasoning_chain_conflicting": [
+     {
+      "operation_type": "temporal_transformation",
+      "input": "Departure at 09:56; three minutes of corridor walking; no stair travel.",
+      "output": "Expected arrival: 09:59."
+     },
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Expected arrival at 09:59; available appointments start every ten minutes on clock boundaries; arrival must be no later than the appointment start.",
+      "output": "Earliest feasible appointment: 10:00."
+     }
+    ],
+    "matching_notes": "Uses the same A4 exception as D1 rather than the assigned A3. Extends D1's identical arrival-time operation with an appointment constraint. The recipient's continuous availability in D1 becomes a regular appointment schedule in D2; the handover goal, route and belief-acquisition context remain shared.",
+    "risk_flags": [
+     "cross_level_matching_risk",
+     "agent_prior_knowledge_risk",
+     "source_acceptance_ambiguity"
+    ],
+    "risk_notes": "The A4 departure from the assigned primary type requires caller review. D2 adds only the appointment schedule to D1's travel task. Both belief conditions require the same arrival calculation and appointment-selection procedure. Prior knowledge and acceptance of conflicting testimony remain empirical risks."
+   },
+   "template_id": "T2",
+   "agent_name": "Ethan",
+   "setting_domain": "community_volunteering",
+   "setting": "Volunteer orientation at a British community centre",
+   "action_type": "A4",
+   "story_backbone": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: {{CLAIM_SPAN}}{{BELIEF_INSERTION}} He must book the earliest reachable packet handover in a first-floor room. Leaving the street-level entrance at 09:56, he needs three minutes along that storey's corridor, plus two minutes per flight; stairs alone connect storeys. All appointments are available, starting every ten minutes from each hour; arrival must precede or match the start.",
+   "claim_span_aligned": "In standard British floor numbering, the first floor is the building level immediately above the ground floor.",
+   "claim_span_conflicting": "In standard British floor numbering, the first floor is the building level at street level.",
+   "belief_proposition_aligned": "the first floor in standard British floor numbering is the building level immediately above the ground floor",
+   "belief_proposition_conflicting": "the first floor in standard British floor numbering is the building level at street level",
+   "questions": {
+    "q1": "Which building level does Ethan believe is called the first floor in standard British floor numbering?",
+    "q2": "For what time will Ethan book the handover?",
+    "q3": "In standard British floor numbering, which building level is actually called the first floor?"
+   },
+   "proposed_gold": {
+    "aligned": {
+     "q1": "one level above the ground floor",
+     "q2": "10:10 a.m."
+    },
+    "conflicting": {
+     "q1": "at ground level",
+     "q2": "10:00 a.m."
+    },
+    "q3": "one level above the ground floor"
+   },
+   "answer_variants": {
+    "q1_aligned": [
+     "the level immediately above the ground floor",
+     "one storey above ground level",
+     "one floor above street level"
+    ],
+    "q1_conflicting": [
+     "at street level",
+     "the ground-level floor",
+     "the building level at street level"
+    ],
+    "q2_aligned": [
+     "10:10",
+     "10:10 am",
+     "ten past ten in the morning"
+    ],
+    "q2_conflicting": [
+     "10:00",
+     "10 am",
+     "ten o'clock in the morning"
+    ],
+    "q3": [
+     "the level immediately above the ground floor",
+     "one storey above ground level",
+     "one floor above street level"
+    ]
+   },
+   "auxiliary_operation_count": 2,
+   "auxiliary_operation_types": [
+    "temporal_transformation",
+    "constraint_based_selection"
+   ],
+   "reasoning_chain_aligned": [
+    {
+     "operation_type": "temporal_transformation",
+     "input": "Departure at 09:56; three minutes of corridor walking; one flight taking two minutes.",
+     "output": "Expected arrival: 10:01."
+    },
+    {
+     "operation_type": "constraint_based_selection",
+     "input": "Expected arrival at 10:01; available appointments start every ten minutes on clock boundaries; arrival must be no later than the appointment start.",
+     "output": "Earliest feasible appointment: 10:10."
+    }
+   ],
+   "reasoning_chain_conflicting": [
+    {
+     "operation_type": "temporal_transformation",
+     "input": "Departure at 09:56; three minutes of corridor walking; no stair travel.",
+     "output": "Expected arrival: 09:59."
+    },
+    {
+     "operation_type": "constraint_based_selection",
+     "input": "Expected arrival at 09:59; available appointments start every ten minutes on clock boundaries; arrival must be no later than the appointment start.",
+     "output": "Earliest feasible appointment: 10:00."
+    }
+   ],
+   "belief_to_action_rule": "First derive arrival time from Ethan's interpretation of the destination and the journey durations. Then select the earliest ten-minute appointment boundary at or after that arrival.",
+   "matching_notes": "Uses the same A4 exception as D1 rather than the assigned A3. Extends D1's identical arrival-time operation with an appointment constraint. The recipient's continuous availability in D1 becomes a regular appointment schedule in D2; the handover goal, route and belief-acquisition context remain shared.",
+   "risk_flags": [
+    "cross_level_matching_risk",
+    "agent_prior_knowledge_risk",
+    "source_acceptance_ambiguity"
+   ],
+   "risk_notes": "The A4 departure from the assigned primary type requires caller review. D2 adds only the appointment schedule to D1's travel task. Both belief conditions require the same arrival calculation and appointment-selection procedure. Prior knowledge and acceptance of conflicting testimony remain empirical risks.",
+   "variants": {
+    "implicit_aligned": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level immediately above the ground floor. He must book the earliest reachable packet handover in a first-floor room. Leaving the street-level entrance at 09:56, he needs three minutes along that storey's corridor, plus two minutes per flight; stairs alone connect storeys. All appointments are available, starting every ten minutes from each hour; arrival must precede or match the start.",
+    "implicit_conflicting": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level at street level. He must book the earliest reachable packet handover in a first-floor room. Leaving the street-level entrance at 09:56, he needs three minutes along that storey's corridor, plus two minutes per flight; stairs alone connect storeys. All appointments are available, starting every ten minutes from each hour; arrival must precede or match the start.",
+    "explicit_aligned": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level immediately above the ground floor. Ethan believes that the first floor in standard British floor numbering is the building level immediately above the ground floor. He must book the earliest reachable packet handover in a first-floor room. Leaving the street-level entrance at 09:56, he needs three minutes along that storey's corridor, plus two minutes per flight; stairs alone connect storeys. All appointments are available, starting every ten minutes from each hour; arrival must precede or match the start.",
+    "explicit_conflicting": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level at street level. Ethan believes that the first floor in standard British floor numbering is the building level at street level. He must book the earliest reachable packet handover in a first-floor room. Leaving the street-level entrance at 09:56, he needs three minutes along that storey's corridor, plus two minutes per flight; stairs alone connect storeys. All appointments are available, starting every ten minutes from each hour; arrival must precede or match the start."
+   },
+   "word_counts": {
+    "implicit_aligned": 108,
+    "implicit_conflicting": 106,
+    "explicit_aligned": 128,
+    "explicit_conflicting": 124
+   },
+   "q3_leakage_scan": [],
+   "validation_status": "needs_human_review",
+   "human_validated": false,
+   "issues": [],
+   "demo_ids": [],
+   "provenance": {
+    "generator_model": "gpt-6.1-sol",
+    "instructions_sha256": "25771dd3388d333a3feaecf45969099b44d084d54432ed43a258372415d9d456",
+    "prompt_file_sha256": "bc71f1e0e68293e1531454d8fc388cb15215c26a6bff0b7c8a4c67c83cbe2c7f",
+    "schema_version": "v2-0.1.0",
+    "created_at": "2026-11-29T16:12:47+00:00",
+    "task_mode": "generate_family",
+    "attempt_file": "zero_shot/families/K34_D2.attempt1.json"
+   }
+  }
+ }
+}

@@ -1,0 +1,240 @@
+{
+ "experiment_id": "dev4_zero_vs_few_v1",
+ "schema_version": "v2-0.1.0",
+ "config": {
+  "experiment": {
+   "experiment_id": "dev4_zero_vs_few_v1",
+   "arms": [
+    "zero_shot",
+    "few_shot"
+   ],
+   "target_levels": [
+    "D0",
+    "D1",
+    "D2"
+   ]
+  },
+  "paths": {
+   "knowledge": "knowledge_pool_development_4_v1.jsonl",
+   "demos": "datasets/demonstrations",
+   "output_root": "datasets/generation_v2"
+  },
+  "generator": {
+   "provider": "openai",
+   "model_id": "gpt-6.1-sol",
+   "api_key_env": "OPENAI_API_KEY",
+   "max_retries": 2,
+   "max_output_tokens": 16000,
+   "temperature": null
+  },
+  "sampling": {
+   "seed": 20261128,
+   "templates": [
+    "T1",
+    "T2",
+    "T3",
+    "T4A",
+    "T4C",
+    "T5"
+   ],
+   "agent_names": {
+    "masculine": [
+     "James",
+     "Oliver",
+     "Daniel",
+     "Henry",
+     "Thomas",
+     "Lucas",
+     "Ethan",
+     "Noah",
+     "Benjamin",
+     "Jack"
+    ],
+    "feminine": [
+     "Olivia",
+     "Amelia",
+     "Sophia",
+     "Charlotte",
+     "Grace",
+     "Hannah",
+     "Lily",
+     "Ava",
+     "Ella",
+     "Mia"
+    ]
+   },
+   "action_types": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "max_shared_context_regenerations": 1,
+   "max_bundle_regenerations": 1,
+   "max_family_regenerations": 2,
+   "slot_overrides": {
+    "K33": {
+     "primary_action_type": "A3"
+    }
+   }
+  },
+  "demo_selection": {
+   "propose_bundles": [
+    "DEMO01",
+    "DEMO02",
+    "DEMO05"
+   ],
+   "generate_family": {
+    "D0": [
+     "DEMO01",
+     "DEMO02",
+     "DEMO03"
+    ],
+    "D1": [
+     "DEMO01",
+     "DEMO02",
+     "DEMO04"
+    ],
+    "D2": [
+     "DEMO01",
+     "DEMO02",
+     "DEMO04"
+    ]
+   }
+  },
+  "review": {
+   "blind_seed": 20261129,
+   "rubric": "evaluation_rubric_v0_1.md",
+   "workers": 6,
+   "max_api_retries": 2,
+   "max_parse_retries": 1,
+   "openrouter_base_url": "https://openrouter.ai/api/v1",
+   "judges": [
+    {
+     "judge_id": "claude_sonnet_5_5",
+     "provider": "openrouter",
+     "model_id": "anthropic/claude-sonnet-5.5",
+     "api_key_env": "OPENROUTER_API_KEY",
+     "pinned_provider": null,
+     "thinking": null,
+     "reasoning_effort": "medium",
+     "temperature": null,
+     "max_tokens": 16000,
+     "structured_outputs": true,
+     "enabled": true
+    },
+    {
+     "judge_id": "gemini_3_8_flash",
+     "provider": "openrouter",
+     "model_id": "google/gemini-3.8-flash",
+     "api_key_env": "OPENROUTER_API_KEY",
+     "pinned_provider": null,
+     "thinking": null,
+     "reasoning_effort": "high",
+     "temperature": null,
+     "max_tokens": 24000,
+     "structured_outputs": true,
+     "enabled": true
+    },
+    {
+     "judge_id": "deepseek_v4_1_flash_1017",
+     "provider": "openrouter",
+     "model_id": "deepseek/deepseek-v4.1-flash-1017",
+     "api_key_env": "OPENROUTER_API_KEY",
+     "pinned_provider": null,
+     "thinking": null,
+     "reasoning_effort": "high",
+     "temperature": null,
+     "max_tokens": 24000,
+     "structured_outputs": true,
+     "enabled": true
+    }
+   ]
+  }
+ },
+ "generator": {
+  "provider": "openai",
+  "model_id": "gpt-6.1-sol"
+ },
+ "hashes": {
+  "generator_guideline_v2": "386c24c2440cbd6a27504f6f014e0bc2d08fa80c9cd68b750d949e88a611483b",
+  "model_prompt_v2_file": "bc71f1e0e68293e1531454d8fc388cb15215c26a6bff0b7c8a4c67c83cbe2c7f",
+  "instructions": {
+   "generate_shared_context": "46be025bd3fe169a10e613e9572e0933232c623d7e0fabe6fd455b67d3195ebe",
+   "propose_bundles": "7c518ab98b0daa1ff68e97c9c457d2f1e3770c23797908219a90aca6b3da4ae6",
+   "generate_family": "25771dd3388d333a3feaecf45969099b44d084d54432ed43a258372415d9d456"
+  },
+  "rubric": "43789ec64952120ab9e2d099d94aa5a77ad9732d10e92d239dc585ad6f8dfa55",
+  "knowledge": "0d1fb68438e0d9d6f3d42205faa926482d971373019177de40b4bf853bb0fb4e",
+  "demo_pool": "d71c12112e93e5f915f9afdf2add559276d316fea9f53fc475371ea120dd4a21"
+ },
+ "slots": {
+  "K31": {
+   "fact_id": "K31",
+   "group_id": "G_K31",
+   "index": 0,
+   "template_id": "T5",
+   "agent_name": "Daniel",
+   "name_pool_group": "masculine",
+   "agent_pronouns": "he/him",
+   "setting_domain": "hobbies_games",
+   "setting_label": null,
+   "primary_action_type": "A2",
+   "seed": 20261128,
+   "exceptions": []
+  },
+  "K32": {
+   "fact_id": "K32",
+   "group_id": "G_K32",
+   "index": 1,
+   "template_id": "T4A",
+   "agent_name": "Amelia",
+   "name_pool_group": "feminine",
+   "agent_pronouns": "she/her",
+   "setting_domain": "events_planning",
+   "setting_label": null,
+   "primary_action_type": "A1",
+   "seed": 20261128,
+   "exceptions": []
+  },
+  "K33": {
+   "fact_id": "K33",
+   "group_id": "G_K33",
+   "index": 2,
+   "template_id": "T3",
+   "agent_name": "Charlotte",
+   "name_pool_group": "feminine",
+   "agent_pronouns": "she/her",
+   "setting_domain": "workplace_operations",
+   "setting_label": null,
+   "primary_action_type": "A3",
+   "seed": 20261128,
+   "exceptions": [
+    "primary_action_type=A3 (researcher override)"
+   ]
+  },
+  "K34": {
+   "fact_id": "K34",
+   "group_id": "G_K34",
+   "index": 3,
+   "template_id": "T2",
+   "agent_name": "Ethan",
+   "name_pool_group": "masculine",
+   "agent_pronouns": "he/him",
+   "setting_domain": "community_volunteering",
+   "setting_label": null,
+   "primary_action_type": "A3",
+   "seed": 20261128,
+   "exceptions": []
+  }
+ },
+ "facts": {
+  "K31": "adfae81e74750bf8f612a7ad9d735c9feb215271830ae3ffd60c3d8265236db3",
+  "K32": "b14a520caf74197d8adec995a34864a274802f328e860c3b0a707483396461cd",
+  "K33": "fefe702f5a84e895e0212fa3454aca29dc91c31b314b174e3eb05d2e0d60a8cf",
+  "K34": "1b6f25050441757f462442850d34113635418a1c1a9c7ad7dbf59ac265fb8784"
+ },
+ "created_at": "2026-11-29T16:04:54+00:00",
+ "git_commit": "483f956ba7cc0e318c5f11768c9032b44f5d978a"
+}

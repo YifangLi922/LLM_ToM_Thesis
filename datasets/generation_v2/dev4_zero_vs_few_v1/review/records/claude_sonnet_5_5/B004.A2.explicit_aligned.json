@@ -1,0 +1,78 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_aligned",
+ "blind_id": "B004",
+ "saved_at": "2026-11-29T16:20:52+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: European hedgehogs are primarily nocturnal. Daniel believes that European hedgehogs are primarily nocturnal. Later in the meeting, Daniel allocates equipment for the club's European hedgehog project. Field photography is organized into time-of-day shifts. He has one spare camera and wants to reserve it for the shift most likely to encounter active European hedgehogs, based on their typical activity period.",
+   "questions": {
+    "action_question": "For which photography shift will Daniel reserve the spare camera?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"operations\":[{\"operation_type\":\"constraint_based_selection\",\"input\":\"Belief that hedgehogs are primarily nocturnal; the club's time-of-day shifts and one spare camera\",\"output\":\"The night shift, the one matching the typical activity period\",\"necessary\":false}],\"classification\":\"D0\",\"d2_dependency\":\"not_applicable\",\"bypass_possible\":true,\"bypass_explanation\":\"The belief 'primarily nocturnal' maps directly to the night shift, the one most likely to catch active hedgehogs. Choosing a shift is just applying the belief to the available options. It involves no extra constraint, quantity, temporal calculation or consequence inference.\",\"reason\":\"The question asks which shift most likely has active hedgehogs. The belief directly gives the answer (night/nocturnal shift), so no auxiliary transformation is needed beyond basic belief-to-action mapping. The single spare camera is not a real allocation problem, because there is only one choice to make and no competing constraint.\"}",
+  "usage": {
+   "prompt_tokens": 2447,
+   "completion_tokens": 326,
+   "total_tokens": 2773,
+   "cost": 0.008154,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.008154,
+    "upstream_inference_prompt_cost": 0.004894,
+    "upstream_inference_completions_cost": 0.00326
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 3.2,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Azure"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "constraint_based_selection",
+    "input": "Belief that hedgehogs are primarily nocturnal; the club's time-of-day shifts and one spare camera",
+    "output": "The night shift, the one matching the typical activity period",
+    "necessary": false
+   }
+  ],
+  "classification": "D0",
+  "d2_dependency": "not_applicable",
+  "bypass_possible": true,
+  "bypass_explanation": "The belief 'primarily nocturnal' maps directly to the night shift, the one most likely to catch active hedgehogs. Choosing a shift is just applying the belief to the available options. It involves no extra constraint, quantity, temporal calculation or consequence inference.",
+  "reason": "The question asks which shift most likely has active hedgehogs. The belief directly gives the answer (night/nocturnal shift), so no auxiliary transformation is needed beyond basic belief-to-action mapping. The single spare camera is not a real allocation problem, because there is only one choice to make and no competing constraint."
+ }
+}

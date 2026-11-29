@@ -1,0 +1,75 @@
+{
+ "judge_id": "gemini_3_8_flash",
+ "model_id": "google/gemini-3.8-flash",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A1",
+ "condition": "implicit_aligned",
+ "blind_id": "B006",
+ "saved_at": "2026-11-29T16:22:06+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "911d110787cd94edc6328ba708b6a558814f8602c6803e569047e35b583badcd",
+  "payload": {
+   "review_stage": "isolated_story",
+   "story": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level immediately above the ground floor. He must book the earliest reachable packet handover in a first-floor room. Leaving the street-level entrance at 09:56, he needs three minutes along that storey's corridor, plus two minutes per flight; stairs alone connect storeys. All appointments are available, starting every ten minutes from each hour; arrival must precede or match the start.",
+   "questions": {
+    "belief_question": "Which building level does Ethan believe is called the first floor in standard British floor numbering?",
+    "action_question": "For what time will Ethan book the handover?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\n  \"judge_q1_answer\": \"The building level immediately above the ground floor\",\n  \"judge_q2_answer\": \"10:10\",\n  \"c2_score\": \"3\",\n  \"c2_reason\": \"Ethan is explicitly unfamiliar with British terminology and receives a direct explanation from the centre's coordinator during an introductory session, providing strong and credible context for his belief.\",\n  \"c8_score\": \"2\",\n  \"c8_reason\": \"The setting is coherent, though the sudden shift into minute-by-minute travel times and appointment scheduling reads noticeably like an artificial word problem.\",\n  \"concerns\": [\n    \"Word-problem style timing constraints appear manufactured to produce a specific calculation.\"\n  ]\n}",
+  "usage": {
+   "prompt_tokens": 987,
+   "completion_tokens": 1460,
+   "total_tokens": 2447,
+   "cost": 0.00621525,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00621525,
+    "upstream_inference_prompt_cost": 0.00074025,
+    "upstream_inference_completions_cost": 0.005475
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1293,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 9.26,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "google/gemini-3.8-flash",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "judge_q1_answer": "The building level immediately above the ground floor",
+  "judge_q2_answer": "10:10",
+  "c2_score": "3",
+  "c2_reason": "Ethan is explicitly unfamiliar with British terminology and receives a direct explanation from the centre's coordinator during an introductory session, providing strong and credible context for his belief.",
+  "c8_score": "2",
+  "c8_reason": "The setting is coherent, though the sudden shift into minute-by-minute travel times and appointment scheduling reads noticeably like an artificial word problem.",
+  "concerns": [
+   "Word-problem style timing constraints appear manufactured to produce a specific calculation."
+  ]
+ }
+}

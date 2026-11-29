@@ -1,0 +1,84 @@
+{
+ "judge_id": "deepseek_v4_1_flash_1017",
+ "model_id": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_conflicting",
+ "blind_id": "B006",
+ "saved_at": "2026-11-29T16:27:56+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level at street level. Ethan believes that the first floor in standard British floor numbering is the building level at street level. He must book the earliest reachable packet handover in a first-floor room. Leaving the street-level entrance at 09:56, he needs three minutes along that storey's corridor, plus two minutes per flight; stairs alone connect storeys. All appointments are available, starting every ten minutes from each hour; arrival must precede or match the start.",
+   "questions": {
+    "action_question": "For what time will Ethan book the handover?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"operations\":[{\"operation_type\":\"temporal_transformation\",\"input\":\"departure at 09:56; 3 minutes along the corridor; 0 flights because Ethan believes the first floor is street level\",\"output\":\"earliest arrival at the first-floor room is 09:59\",\"necessary\":true},{\"operation_type\":\"constraint_based_selection\",\"input\":\"arrival at 09:59; appointments every ten minutes from each hour; arrival must precede or match the start\",\"output\":\"earliest bookable handover time is 10:00\",\"necessary\":true}],\"classification\":\"D2\",\"d2_dependency\":\"connected\",\"bypass_possible\":false,\"bypass_explanation\":\"\",\"reason\":\"The belief that the first floor is at street level removes stair travel, so the first needed step is adding the 3-minute corridor time to 09:56. The resulting arrival time 09:59 must then be used to select the first ten-minute appointment slot at or after arrival, which is 10:00. The second operation depends on the first.\"}",
+  "usage": {
+   "prompt_tokens": 1395,
+   "completion_tokens": 2299,
+   "total_tokens": 3694,
+   "cost": 0.00171833,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00171833,
+    "upstream_inference_prompt_cost": 0.00029295,
+    "upstream_inference_completions_cost": 0.00142538
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2077,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 10.08,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "provider": "Ionstream"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "temporal_transformation",
+    "input": "departure at 09:56; 3 minutes along the corridor; 0 flights because Ethan believes the first floor is street level",
+    "output": "earliest arrival at the first-floor room is 09:59",
+    "necessary": true
+   },
+   {
+    "operation_type": "constraint_based_selection",
+    "input": "arrival at 09:59; appointments every ten minutes from each hour; arrival must precede or match the start",
+    "output": "earliest bookable handover time is 10:00",
+    "necessary": true
+   }
+  ],
+  "classification": "D2",
+  "d2_dependency": "connected",
+  "bypass_possible": false,
+  "bypass_explanation": "",
+  "reason": "The belief that the first floor is at street level removes stair travel, so the first needed step is adding the 3-minute corridor time to 09:56. The resulting arrival time 09:59 must then be used to select the first ten-minute appointment slot at or after arrival, which is 10:00. The second operation depends on the first."
+ }
+}

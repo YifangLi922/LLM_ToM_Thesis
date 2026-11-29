@@ -1,0 +1,13 @@
+fact_id,level,zero_shot_status,few_shot_status,zero_shot_effective,few_shot_effective,zero_shot_action_ops,few_shot_action_ops,zero_shot_level_compliance,few_shot_level_compliance,zero_shot_Q2_gold,few_shot_Q2_gold
+K31,D0,bundle_infeasible,needs_human_review,not_reviewed,pending,,A2 -,,match,,The overnight photography shift. | The daytime photography shift.
+K31,D1,needs_human_review,needs_human_review,pending,pending,A2 quantity_aggregation,A2 quantity_aggregation,mismatch,mismatch,8 cameras | 6 cameras,5 batteries. | 9 batteries.
+K31,D2,needs_human_review,needs_human_review,pending,pending,A2 quantity_aggregation→capacity_allocation,A2 quantity_aggregation→capacity_allocation,mismatch,mismatch,3 carrying cases | 2 carrying cases,2 cases. | 3 cases.
+K32,D0,needs_human_review,needs_human_review,pending,pending,A1 -,A1 -,mismatch,mismatch,Toward the image illustration. | Toward the object illustration.,Entrance side | Exit side
+K32,D1,needs_human_review,needs_human_review,pending,pending,A1 quantity_aggregation,A1 constraint_based_selection,mismatch,mismatch,7 pockets. | 5 pockets.,Bay 2 | Bay 6
+K32,D2,needs_human_review,needs_human_review,pending,pending,A1 quantity_aggregation→capacity_allocation,A1 constraint_based_selection→constraint_based_selection,mismatch,mismatch,3 columns. | 2 columns.,60 cm | 90 cm
+K33,D0,needs_human_review,needs_human_review,pending,pending,A3 -,A3 -,mismatch,mismatch,Metal-cutting snips. | Paper scissors.,Metal-cutting snips. | Paper-cutting scissors.
+K33,D1,bundle_infeasible,bundle_infeasible,not_reviewed,not_reviewed,,,,,,
+K33,D2,bundle_infeasible,bundle_infeasible,not_reviewed,not_reviewed,,,,,,
+K34,D0,needs_human_review,needs_human_review,pending,pending,A3 -,A3 -,mismatch,match,Go up one flight of stairs. | Walk along the entrance-level corridor.,Go up the staircase. | Walk along the entrance-level corridor.
+K34,D1,needs_human_review,bundle_infeasible,pending,not_reviewed,A4 temporal_transformation,,mismatch,,10:01 a.m. | 9:59 a.m.,
+K34,D2,needs_human_review,bundle_infeasible,pending,not_reviewed,A4 temporal_transformation→constraint_based_selection,,mismatch,,10:10 a.m. | 10:00 a.m.,

@@ -1,0 +1,78 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_aligned",
+ "blind_id": "B015",
+ "saved_at": "2026-11-29T16:21:40+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level immediately above the ground floor. Ethan believes that the first floor in standard British floor numbering is the building level immediately above the ground floor. Ethan must take orientation packets directly to the first-floor handover room. He stands beside the staircase at the street-level entrance. The room is along the corridor on its storey. Only the staircase connects storeys, with one flight between adjacent storeys.",
+   "questions": {
+    "action_question": "What will Ethan do next to reach the handover room?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"operations\":[{\"operation_type\":\"causal_consequence\",\"input\":\"Belief: first floor is the level immediately above ground floor; Ethan stands at street-level entrance (ground floor); only the staircase connects storeys, one flight between adjacent storeys\",\"output\":\"The handover room is one flight up, so Ethan climbs one flight of stairs, then goes along the corridor\",\"necessary\":true}],\"classification\":\"D1\",\"d2_dependency\":\"not_applicable\",\"bypass_possible\":false,\"bypass_explanation\":\"\",\"reason\":\"The belief maps the first floor to the level directly above ground. Combined with the street-level start and the staircase-only constraint, Ethan must infer a single new state: go up one flight, then walk the corridor. This is one qualitative inference with no second dependent operation. A direct belief-to-action mapping would not specify the staircase route on its own.\"}",
+  "usage": {
+   "prompt_tokens": 2453,
+   "completion_tokens": 286,
+   "total_tokens": 2739,
+   "cost": 0.007766,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.007766,
+    "upstream_inference_prompt_cost": 0.004906,
+    "upstream_inference_completions_cost": 0.00286
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 3.59,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Azure"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "causal_consequence",
+    "input": "Belief: first floor is the level immediately above ground floor; Ethan stands at street-level entrance (ground floor); only the staircase connects storeys, one flight between adjacent storeys",
+    "output": "The handover room is one flight up, so Ethan climbs one flight of stairs, then goes along the corridor",
+    "necessary": true
+   }
+  ],
+  "classification": "D1",
+  "d2_dependency": "not_applicable",
+  "bypass_possible": false,
+  "bypass_explanation": "",
+  "reason": "The belief maps the first floor to the level directly above ground. Combined with the street-level start and the staircase-only constraint, Ethan must infer a single new state: go up one flight, then walk the corridor. This is one qualitative inference with no second dependent operation. A direct belief-to-action mapping would not specify the staircase route on its own."
+ }
+}

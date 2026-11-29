@@ -87,7 +87,9 @@ def default_post(url: str, key: str, body: dict[str, Any], timeout: int = 300) -
 def build_openrouter_body(j: JudgeCfg, instructions: str, user_text: str, schema_model: Type[BaseModel], schema_name: str) -> dict[str, Any]:
     body: dict[str, Any] = {"model": j.model_id, "max_tokens": j.max_tokens,
                             "messages": [{"role": "system", "content": instructions}, {"role": "user", "content": user_text}]}
-    if j.thinking is not None:
+    if j.reasoning_effort:
+        body["reasoning"] = {"effort": j.reasoning_effort}
+    elif j.thinking is not None:
         body["reasoning"] = {"enabled": bool(j.thinking)}
     if j.pinned_provider:
         body["provider"] = {"order": [j.pinned_provider], "allow_fallbacks": False}

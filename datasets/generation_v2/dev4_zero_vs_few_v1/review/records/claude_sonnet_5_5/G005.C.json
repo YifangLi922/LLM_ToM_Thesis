@@ -1,0 +1,118 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "C",
+ "condition": null,
+ "blind_id": "G005",
+ "saved_at": "2026-11-29T16:38:16+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "0245af9dc9b42670845b5251ffb130d756abc7670ceb7b30388c4e09b7eaebdb",
+  "payload": {
+   "review_stage": "matched_group_review",
+   "shared_belief_context_template": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}",
+   "levels": {
+    "D0": {
+     "implicit_story_aligned": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: European hedgehogs are primarily nocturnal. Later in the meeting, Daniel allocates equipment for the club's European hedgehog project. Field photography is organized into time-of-day shifts. He has one spare camera and wants to reserve it for the shift most likely to encounter active European hedgehogs, based on their typical activity period.",
+     "action_question": "For which photography shift will Daniel reserve the spare camera?",
+     "action_type": "A2",
+     "auxiliary_operation_types": [],
+     "proposed_gold": {
+      "aligned": "The overnight photography shift.",
+      "conflicting": "The daytime photography shift."
+     }
+    },
+    "D1": {
+     "implicit_story_aligned": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: European hedgehogs are primarily nocturnal. Later, he reserves charged camera batteries from the hedgehog project's equipment budget. Two overnight outings request 2 and 3 batteries; two daytime outings request 4 and 5. Each request needs separate batteries. The project supplies every requested battery for outings matching hedgehogs' typical active period; other outings use separate equipment.",
+     "action_question": "How many charged batteries will Daniel reserve for the hedgehog project?",
+     "action_type": "A2",
+     "auxiliary_operation_types": [
+      "quantity_aggregation"
+     ],
+     "proposed_gold": {
+      "aligned": "5 batteries.",
+      "conflicting": "9 batteries."
+     }
+    },
+    "D2": {
+     "implicit_story_aligned": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: European hedgehogs are primarily nocturnal. Two overnight wildlife outings request 2 and 3 charged batteries; two daytime outings request 4 and 5. Each request requires separate batteries. The hedgehog project supplies outings matching hedgehogs' typical active period. Daniel must reserve the fewest whole cases, each containing four charged batteries; batteries can be distributed across outings.",
+     "action_question": "How many battery cases will Daniel reserve for the hedgehog project?",
+     "action_type": "A2",
+     "auxiliary_operation_types": [
+      "quantity_aggregation",
+      "capacity_allocation"
+     ],
+     "proposed_gold": {
+      "aligned": "2 cases.",
+      "conflicting": "3 cases."
+     }
+    }
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"shared_context\":{\"label\":\"Pass\",\"reason\":\"All three levels use the same hedgehog nocturnal claim, Daniel, club meeting, member source and belief template. The claim span is identical across levels.\",\"affected_conditions\":[]},\"task_similarity\":{\"label\":\"Pass\",\"reason\":\"All levels are A2 resource-reservation decisions for the hedgehog project, with a quantity or choice answer. D0 picks a shift, D1 counts batteries, D2 counts cases. The format shifts slightly but stays similar, and the step-wise progression is reasonable.\",\"affected_conditions\":[]},\"d2_extends_d1\":\"Pass\",\"d2_extends_d1_reason\":\"D2 keeps D1's quantity_aggregation (sum of batteries for matching outings: 5 aligned, 9 conflicting) and adds capacity_allocation (cases of 4: ceil(5/4)=2, ceil(9/4)=3). The second operation depends on the first, and the gold answers are consistent.\",\"deviations\":[\"D0 uses a time-of-day shift choice instead of a numeric answer\",\"D2 drops D1's 'Later, he reserves...' transition and the budget mention\",\"D2 answer unit changes from batteries to cases\",\"D0 has extra setup about the spare camera and shifts, so the setting differs slightly\"],\"notes\":\"Gold answers check out. Aligned: overnight outings 2+3=5 batteries, 2 cases. Conflicting: daytime outings 4+5=9 batteries, 3 cases. The D1 and D2 setting is fully matched; D0 differs in equipment type (camera vs batteries), which is acceptable for a baseline.\"}",
+  "usage": {
+   "prompt_tokens": 3082,
+   "completion_tokens": 557,
+   "total_tokens": 3639,
+   "cost": 0.011734,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.011734,
+    "upstream_inference_prompt_cost": 0.006164,
+    "upstream_inference_completions_cost": 0.00557
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 5.79,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "shared_context": {
+   "label": "Pass",
+   "reason": "All three levels use the same hedgehog nocturnal claim, Daniel, club meeting, member source and belief template. The claim span is identical across levels.",
+   "affected_conditions": []
+  },
+  "task_similarity": {
+   "label": "Pass",
+   "reason": "All levels are A2 resource-reservation decisions for the hedgehog project, with a quantity or choice answer. D0 picks a shift, D1 counts batteries, D2 counts cases. The format shifts slightly but stays similar, and the step-wise progression is reasonable.",
+   "affected_conditions": []
+  },
+  "d2_extends_d1": "Pass",
+  "d2_extends_d1_reason": "D2 keeps D1's quantity_aggregation (sum of batteries for matching outings: 5 aligned, 9 conflicting) and adds capacity_allocation (cases of 4: ceil(5/4)=2, ceil(9/4)=3). The second operation depends on the first, and the gold answers are consistent.",
+  "deviations": [
+   "D0 uses a time-of-day shift choice instead of a numeric answer",
+   "D2 drops D1's 'Later, he reserves...' transition and the budget mention",
+   "D2 answer unit changes from batteries to cases",
+   "D0 has extra setup about the spare camera and shifts, so the setting differs slightly"
+  ],
+  "notes": "Gold answers check out. Aligned: overnight outings 2+3=5 batteries, 2 cases. Conflicting: daytime outings 4+5=9 batteries, 3 cases. The D1 and D2 setting is fully matched; D0 differs in equipment type (camera vs batteries), which is acceptable for a baseline."
+ }
+}

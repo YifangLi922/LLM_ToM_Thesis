@@ -1,0 +1,78 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_aligned",
+ "blind_id": "B011",
+ "saved_at": "2026-11-29T16:21:16+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "In her office staff room, Charlotte looks up coffee equipment on a coffee-training organization's website. The site provides introductory guides to common brewing devices. In its section on traditional French presses, she reads: A traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee. Charlotte believes that a traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee. For a nonfunctional equipment-training display, she needs to cut a small sample from sheet stock matching the filter material. She must fetch an ordinary hand tool that will cut it cleanly, before seeing the stock or examining a French press.",
+   "questions": {
+    "action_question": "What cutting tool will Charlotte fetch to prepare the sample?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"operations\":[{\"operation_type\":\"causal_consequence\",\"input\":\"Belief: French press filter is metal mesh, and the sample must match the filter material\",\"output\":\"Sample sheet stock is metal mesh/wire screen, which needs a cutting tool suited to metal mesh\",\"necessary\":true}],\"classification\":\"D1\",\"d2_dependency\":\"not_applicable\",\"bypass_possible\":false,\"bypass_explanation\":\"\",\"reason\":\"The belief gives the filter material (metal mesh). One inference is needed, from the material to the sample stock and then to a suitable tool, such as tin snips or wire cutters. Mapping the material to a tool is one subgoal with no second dependent operation, so this is D1.\"}",
+  "usage": {
+   "prompt_tokens": 2455,
+   "completion_tokens": 233,
+   "total_tokens": 2688,
+   "cost": 0.00724,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00724,
+    "upstream_inference_prompt_cost": 0.00491,
+    "upstream_inference_completions_cost": 0.00233
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 2.97,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Azure"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "causal_consequence",
+    "input": "Belief: French press filter is metal mesh, and the sample must match the filter material",
+    "output": "Sample sheet stock is metal mesh/wire screen, which needs a cutting tool suited to metal mesh",
+    "necessary": true
+   }
+  ],
+  "classification": "D1",
+  "d2_dependency": "not_applicable",
+  "bypass_possible": false,
+  "bypass_explanation": "",
+  "reason": "The belief gives the filter material (metal mesh). One inference is needed, from the material to the sample stock and then to a suitable tool, such as tin snips or wire cutters. Mapping the material to a tool is one subgoal with no second dependent operation, so this is D1."
+ }
+}

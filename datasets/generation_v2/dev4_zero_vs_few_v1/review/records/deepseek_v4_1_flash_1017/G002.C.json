@@ -1,0 +1,122 @@
+{
+ "judge_id": "deepseek_v4_1_flash_1017",
+ "model_id": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "C",
+ "condition": null,
+ "blind_id": "G002",
+ "saved_at": "2026-11-29T16:38:42+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "0245af9dc9b42670845b5251ffb130d756abc7670ceb7b30388c4e09b7eaebdb",
+  "payload": {
+   "review_stage": "matched_group_review",
+   "shared_belief_context_template": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}",
+   "levels": {
+    "D0": {
+     "implicit_story_aligned": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level immediately above the ground floor. Ethan must take orientation packets directly to the first-floor handover room. He stands beside the staircase at the street-level entrance. The room is along the corridor on its storey. Only the staircase connects storeys, with one flight between adjacent storeys.",
+     "action_question": "What will Ethan do next to reach the handover room?",
+     "action_type": "A3",
+     "auxiliary_operation_types": [],
+     "proposed_gold": {
+      "aligned": "Go up one flight of stairs.",
+      "conflicting": "Walk along the entrance-level corridor."
+     }
+    },
+    "D1": {
+     "implicit_story_aligned": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level immediately above the ground floor. Later, he books a packet handover in a first-floor room using the volunteer booking system. Leaving the street-level entrance at 09:56, he needs three minutes' corridor walking on the destination storey, plus two minutes per stair flight. Stairs alone connect storeys. The recipient is always available; he books his earliest expected arrival.",
+     "action_question": "For what time will Ethan book the handover?",
+     "action_type": "A4",
+     "auxiliary_operation_types": [
+      "temporal_transformation"
+     ],
+     "proposed_gold": {
+      "aligned": "10:01 a.m.",
+      "conflicting": "9:59 a.m."
+     }
+    },
+    "D2": {
+     "implicit_story_aligned": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level immediately above the ground floor. He must book the earliest reachable packet handover in a first-floor room. Leaving the street-level entrance at 09:56, he needs three minutes along that storey's corridor, plus two minutes per flight; stairs alone connect storeys. All appointments are available, starting every ten minutes from each hour; arrival must precede or match the start.",
+     "action_question": "For what time will Ethan book the handover?",
+     "action_type": "A4",
+     "auxiliary_operation_types": [
+      "temporal_transformation",
+      "constraint_based_selection"
+     ],
+     "proposed_gold": {
+      "aligned": "10:10 a.m.",
+      "conflicting": "10:00 a.m."
+     }
+    }
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\n  \"d2_extends_d1\": \"Pass\",\n  \"d2_extends_d1_reason\": \"D2 keeps D1's temporal_transformation by computing the same travel time and arrival, then adds a connected constraint_based_selection step: choose the earliest available ten-minute appointment slot at or after arrival.\",\n  \"deviations\": [\n    \"D0 uses action type A3 with an imperative action answer, while D1/D2 use A4 with a time answer. This changes action type and answer format, but it is justified by adding temporal/scheduling operations.\",\n    \"D0 gives qualitative route cues (corridor on the storey, one flight between storeys); D1/D2 quantify corridor and stair times. This is a justified addition needed for temporal_transformation and constraint_based_selection.\",\n    \"D1 assumes the recipient is always available and books the exact earliest expected arrival; D2 replaces this with ten-minute appointment slots and an arrival-before-or-match constraint. This is a connected extension for constraint_based_selection, not an unrelated change.\",\n    \"D0's goal is to go directly to the handover room, while D1/D2 involve booking a handover time. This is a meaningful goal shift, but it is consistent with the level's intended action type and operations.\"\n  ],\n  \"notes\": \"No explicit false-belief sentence appears after the coordinator's claim in the shown aligned stories, but all levels share the same belief-acquisition setup: Ethan is unfamiliar with British building terms and hears the correct first-floor convention.\",\n  \"shared_context\": {\n    \"affected_conditions\": [\n      \"implicit_aligned\"\n    ],\n    \"label\": \"Pass\"\n  ,\n    \"reason\": \"All levels use the same opening, setting, agent, source of belief, and coordinator claim about first-floor numbering.\"\n  },\n  \"task_similarity\": {\n    \"affected_conditions\": [\n      \"implicit_aligned\"\n    ],\n    \"label\": \"Pass\",\n    \"reason\": \"D1 and D2 keep the same booking-time question, goal, and answer format. D0 differs in action type and answer format, but this is appropriate for the base level.\"\n  }\n}",
+  "usage": {
+   "prompt_tokens": 1030,
+   "completion_tokens": 4299,
+   "total_tokens": 5329,
+   "cost": 0.00300729,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00300729,
+    "upstream_inference_prompt_cost": 0.00016995,
+    "upstream_inference_completions_cost": 0.00283734
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3825,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 18.58,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "provider": "Novita"
+  }
+ },
+ "output": {
+  "shared_context": {
+   "label": "Pass",
+   "reason": "All levels use the same opening, setting, agent, source of belief, and coordinator claim about first-floor numbering.",
+   "affected_conditions": [
+    "implicit_aligned"
+   ]
+  },
+  "task_similarity": {
+   "label": "Pass",
+   "reason": "D1 and D2 keep the same booking-time question, goal, and answer format. D0 differs in action type and answer format, but this is appropriate for the base level.",
+   "affected_conditions": [
+    "implicit_aligned"
+   ]
+  },
+  "d2_extends_d1": "Pass",
+  "d2_extends_d1_reason": "D2 keeps D1's temporal_transformation by computing the same travel time and arrival, then adds a connected constraint_based_selection step: choose the earliest available ten-minute appointment slot at or after arrival.",
+  "deviations": [
+   "D0 uses action type A3 with an imperative action answer, while D1/D2 use A4 with a time answer. This changes action type and answer format, but it is justified by adding temporal/scheduling operations.",
+   "D0 gives qualitative route cues (corridor on the storey, one flight between storeys); D1/D2 quantify corridor and stair times. This is a justified addition needed for temporal_transformation and constraint_based_selection.",
+   "D1 assumes the recipient is always available and books the exact earliest expected arrival; D2 replaces this with ten-minute appointment slots and an arrival-before-or-match constraint. This is a connected extension for constraint_based_selection, not an unrelated change.",
+   "D0's goal is to go directly to the handover room, while D1/D2 involve booking a handover time. This is a meaningful goal shift, but it is consistent with the level's intended action type and operations."
+  ],
+  "notes": "No explicit false-belief sentence appears after the coordinator's claim in the shown aligned stories, but all levels share the same belief-acquisition setup: Ethan is unfamiliar with British building terms and hears the correct first-floor convention."
+ }
+}

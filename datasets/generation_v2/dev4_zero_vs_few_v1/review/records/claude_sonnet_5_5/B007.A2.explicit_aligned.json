@@ -1,0 +1,90 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_aligned",
+ "blind_id": "B007",
+ "saved_at": "2026-11-29T16:21:15+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: European hedgehogs are primarily nocturnal. Daniel believes that European hedgehogs are primarily nocturnal. Two overnight wildlife outings request 2 and 3 charged batteries; two daytime outings request 4 and 5. Each request requires separate batteries. The hedgehog project supplies outings matching hedgehogs' typical active period. Daniel must reserve the fewest whole cases, each containing four charged batteries; batteries can be distributed across outings.",
+   "questions": {
+    "action_question": "How many battery cases will Daniel reserve for the hedgehog project?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"operations\":[{\"operation_type\":\"constraint_based_selection\",\"input\":\"Belief that hedgehogs are primarily nocturnal; the project supplies outings matching their active period; two overnight and two daytime outings\",\"output\":\"Select the overnight outings (requests 2 and 3)\",\"necessary\":true},{\"operation_type\":\"quantity_aggregation\",\"input\":\"Overnight requests of 2 and 3 batteries\",\"output\":\"Total of 5 batteries needed\",\"necessary\":true},{\"operation_type\":\"capacity_allocation\",\"input\":\"5 batteries needed; cases of 4 batteries each, distributable across outings\",\"output\":\"2 whole cases (ceil(5/4))\",\"necessary\":true}],\"classification\":\"Other\",\"d2_dependency\":\"connected\",\"bypass_possible\":false,\"bypass_explanation\":\"\",\"reason\":\"Answering needs three chained steps: mapping the nocturnal belief to the overnight outings, summing 2+3=5, then rounding up to whole cases of 4, giving 2. This is more than two connected operations, so it falls outside D2 and is classified Other. The conflicting daytime branch would give 4+5=9, hence 3 cases, with the same structure. No simpler valid route skips any step.\"}",
+  "usage": {
+   "prompt_tokens": 2474,
+   "completion_tokens": 404,
+   "total_tokens": 2878,
+   "cost": 0.008988,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.008988,
+    "upstream_inference_prompt_cost": 0.004948,
+    "upstream_inference_completions_cost": 0.00404
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 3.74,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Azure"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "constraint_based_selection",
+    "input": "Belief that hedgehogs are primarily nocturnal; the project supplies outings matching their active period; two overnight and two daytime outings",
+    "output": "Select the overnight outings (requests 2 and 3)",
+    "necessary": true
+   },
+   {
+    "operation_type": "quantity_aggregation",
+    "input": "Overnight requests of 2 and 3 batteries",
+    "output": "Total of 5 batteries needed",
+    "necessary": true
+   },
+   {
+    "operation_type": "capacity_allocation",
+    "input": "5 batteries needed; cases of 4 batteries each, distributable across outings",
+    "output": "2 whole cases (ceil(5/4))",
+    "necessary": true
+   }
+  ],
+  "classification": "Other",
+  "d2_dependency": "connected",
+  "bypass_possible": false,
+  "bypass_explanation": "",
+  "reason": "Answering needs three chained steps: mapping the nocturnal belief to the overnight outings, summing 2+3=5, then rounding up to whole cases of 4, giving 2. This is more than two connected operations, so it falls outside D2 and is classified Other. The conflicting daytime branch would give 4+5=9, hence 3 cases, with the same structure. No simpler valid route skips any step."
+ }
+}

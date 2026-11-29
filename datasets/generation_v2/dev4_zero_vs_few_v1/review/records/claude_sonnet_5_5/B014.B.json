@@ -1,0 +1,277 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "B",
+ "condition": null,
+ "blind_id": "B014",
+ "saved_at": "2026-11-29T16:21:56+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "5b84427e6b40cbee1bb5554aa3907928ff018e0fe93709a2b383fd22949b736a",
+  "payload": {
+   "review_stage": "full_family_review",
+   "locked_fact": {
+    "world_fact": "An ordinary convex mirror forms an image that is smaller than the object.",
+    "aligned_claim": "An ordinary convex mirror forms an image that is smaller than the object.",
+    "conflicting_claim": "An ordinary convex mirror forms an image that is larger than the object.",
+    "world_gold": "smaller than the object",
+    "conflicting_belief_gold": "larger than the object",
+    "qualification_notes": "Refers to an ordinary convex mirror forming an image of a real object in standard geometrical optics. The target fact is the relative size of the image, not its orientation, field of view, apparent angular size, or exact magnification. Do not infer numerical magnification, focal length, image distance, or unspecified counterfactual optical mechanisms from either claim alone.",
+    "review_flags": [
+     "scope_and_optical_assumptions",
+     "unspecified_counterfactual_mechanism_risk"
+    ]
+   },
+   "conditions": {
+    "implicit_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. She designs a convex-mirror station. Eight bays run entrance-to-exit in increasing image-to-object size order; bay 5 holds the equal-size reference. Others are available; only even-numbered bays supply required power. She chooses the earliest suitable bay. Before/after bay 5, bays are 80/120 cm wide. Her widest pedestal requires 20 cm total lateral clearance, 10 cm width increments, and passage through a 90 cm delivery opening.",
+    "implicit_conflicting": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is larger than the object. She designs a convex-mirror station. Eight bays run entrance-to-exit in increasing image-to-object size order; bay 5 holds the equal-size reference. Others are available; only even-numbered bays supply required power. She chooses the earliest suitable bay. Before/after bay 5, bays are 80/120 cm wide. Her widest pedestal requires 20 cm total lateral clearance, 10 cm width increments, and passage through a 90 cm delivery opening.",
+    "explicit_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. Amelia believes that an ordinary convex mirror forms an image that is smaller than the object. She designs a convex-mirror station. Eight bays run entrance-to-exit in increasing image-to-object size order; bay 5 holds the equal-size reference. Others are available; only even-numbered bays supply required power. She chooses the earliest suitable bay. Before/after bay 5, bays are 80/120 cm wide. Her widest pedestal requires 20 cm total lateral clearance, 10 cm width increments, and passage through a 90 cm delivery opening.",
+    "explicit_conflicting": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is larger than the object. Amelia believes that an ordinary convex mirror forms an image that is larger than the object. She designs a convex-mirror station. Eight bays run entrance-to-exit in increasing image-to-object size order; bay 5 holds the equal-size reference. Others are available; only even-numbered bays supply required power. She chooses the earliest suitable bay. Before/after bay 5, bays are 80/120 cm wide. Her widest pedestal requires 20 cm total lateral clearance, 10 cm width increments, and passage through a 90 cm delivery opening."
+   },
+   "questions": {
+    "belief_question": "How large does Amelia believe the image formed by an ordinary convex mirror is relative to the object?",
+    "action_question": "What width will Amelia specify for the pedestal?",
+    "reality_question": "How does the size of the image formed by an ordinary convex mirror actually compare with the size of the object?"
+   },
+   "proposed_gold": {
+    "aligned": {
+     "q1": "smaller than the object",
+     "q2": "60 cm"
+    },
+    "conflicting": {
+     "q1": "larger than the object",
+     "q2": "90 cm"
+    },
+    "reality": "smaller than the object"
+   },
+   "intended_design": {
+    "reasoning_demand": "D2",
+    "action_type": "A1",
+    "auxiliary_operation_count": 2,
+    "auxiliary_operation_types": [
+     "constraint_based_selection",
+     "constraint_based_selection"
+    ],
+    "reasoning_chain_aligned": [
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Station belongs before bay 5; power in even-numbered bays; earliest suitable bay required.",
+      "output": "Bay 2, in the 80 cm-wide section"
+     },
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Selected bay is 80 cm wide; 20 cm total clearance required; delivery opening is 90 cm wide; pedestal widths use whole 10 cm increments; maximize width.",
+      "output": "60 cm-wide pedestal"
+     }
+    ],
+    "reasoning_chain_conflicting": [
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Station belongs after bay 5; power in even-numbered bays; earliest suitable bay required.",
+      "output": "Bay 6, in the 120 cm-wide section"
+     },
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Selected bay is 120 cm wide; 20 cm total clearance required; delivery opening is 90 cm wide; pedestal widths use whole 10 cm increments; maximize width.",
+      "output": "90 cm-wide pedestal"
+     }
+    ],
+    "belief_to_action_rule": "Select the earliest powered bay on the belief-appropriate side of the reference. Use that bay's width, the required clearance and the delivery opening to determine the largest permissible pedestal width."
+   },
+   "your_blind_judgments": {
+    "aligned": {
+     "implicit_story_review": {
+      "judge_q1_answer": "Amelia believes an ordinary convex mirror forms an image smaller than the object (diminished), since the instructor's written feedback says so and she is a novice.",
+      "judge_q2_answer": "She would place the station in a bay before bay 5 (the 80 cm bays) with even-numbered power, so bay 4 (80 cm wide). Subtracting 20 cm clearance gives a 60 cm pedestal, which fits 10 cm increments and passes the 90 cm opening.",
+      "c2_score": "2",
+      "c2_reason": "The belief follows from the instructor's feedback and her inexperience, and it matches real optics, so there is no conflict. But the story never shows her accepting it, and the feedback is just stated flatly.",
+      "c8_score": "1",
+      "c8_reason": "The setup is artificial. Bays ordered by image-to-object size, an equal-size reference at bay 5, unequal bay widths, power only in even bays, and pedestal increments all look built to force a numeric answer. Convex mirrors do not produce a size series like this.",
+      "concerns": [
+       "The belief matches world knowledge, so the story cannot test conflict with prior knowledge.",
+       "The task is highly contrived, with arbitrary constraints that mainly manufacture a numeric answer.",
+       "The ordering of bays is ambiguous, and 'Others are available' is unclear.",
+       "The action depends on arithmetic as well as the belief, and 'earliest suitable bay' needs several inferences.",
+       "The width of the pedestal is not clearly derived: it could be 60 cm (80-20) or something else, since 'total lateral clearance' and 'width increments' are vague."
+      ]
+     },
+     "reasoning_demand_classification": {
+      "operations": [
+       {
+        "operation_type": "causal_consequence",
+        "input": "Belief: convex mirror image is smaller than object; bays ordered by increasing image-to-object size with bay 5 equal-size",
+        "output": "Convex mirror bays must be before bay 5 (bays 1-4)",
+        "necessary": true
+       },
+       {
+        "operation_type": "constraint_based_selection",
+        "input": "Bays 1-4, only even-numbered supply power, earliest suitable",
+        "output": "Bay 2 selected (width 80 cm, as before bay 5)",
+        "necessary": true
+       },
+       {
+        "operation_type": "quantity_aggregation",
+        "input": "Bay width 80 cm minus 20 cm total lateral clearance, 10 cm increments, 90 cm opening",
+        "output": "Pedestal width 60 cm",
+        "necessary": true
+       }
+      ],
+      "classification": "Other",
+      "d2_dependency": "connected",
+      "bypass_possible": false,
+      "bypass_explanation": "",
+      "reason": "Answering requires three chained necessary operations: infer convex bays lie before bay 5, pick the earliest powered bay (2, 80 cm), then subtract clearance to get 60 cm. This exceeds two operations, so it falls outside D2 and is Other."
+     }
+    },
+    "conflicting": {
+     "implicit_story_review": {
+      "judge_q1_answer": "Amelia believes an ordinary convex mirror forms an image larger than the object, because the instructor told her so and she has little optics experience.",
+      "judge_q2_answer": "She places the station in an enlarged-image bay, after bay 5 and with power (even-numbered). The earliest such bay is 6, which is 120 cm wide. Her pedestal needs 20 cm clearance, so at most 100 cm, but it must pass a 90 cm opening, so 70 cm (10 cm increments) is the likely width.",
+      "c2_score": "2",
+      "c2_reason": "Her inexperience and the instructor's written feedback make acceptance reasonable. But the claim contradicts common knowledge, and 'feedback' during a practice example could be a correction she might doubt, so some prior-knowledge risk remains.",
+      "c8_score": "1",
+      "c8_reason": "The bay layout, power constraints, widths and delivery opening look contrived to manufacture a numeric answer. Convex-mirror optics has little natural link to event pedestal widths, and the puzzle is ambiguous (which width applies, what clearance means).",
+      "concerns": [
+       "The false claim contradicts well-known physics (convex mirrors form diminished images), so a model may reject it.",
+       "The bay and pedestal constraints are arbitrary and artificial.",
+       "The pedestal width calculation is ambiguous: the clearance and delivery-opening rules can be read more than one way.",
+       "Whether the belief leads to bay 6 rather than bay 4 depends on reading 'increasing size order' correctly.",
+       "The task is only loosely connected to the belief; the 'bay 5 equal-size reference' is odd for a convex-mirror station."
+      ]
+     },
+     "reasoning_demand_classification": {
+      "operations": [
+       {
+        "operation_type": "causal_consequence",
+        "input": "Belief: convex mirror image is larger than object; bays ordered by increasing image-to-object size with bay 5 equal-size reference",
+        "output": "Convex mirror bays must be beyond bay 5 (bays 6-8, larger-image side), earliest powered even bay is bay 6, which is after bay 5 so width 120 cm",
+        "necessary": true
+       },
+       {
+        "operation_type": "constraint_based_selection",
+        "input": "Candidate bays 6-8, even-only power, earliest suitable",
+        "output": "Bay 6 selected",
+        "necessary": true
+       },
+       {
+        "operation_type": "quantity_aggregation",
+        "input": "Bay 6 width 120 cm, 20 cm total lateral clearance, 10 cm increments, 90 cm delivery opening",
+        "output": "Pedestal width: bay width minus 20 = 100 cm; but delivery opening 90 cm limits it to 90 cm",
+        "necessary": true
+       }
+      ],
+      "classification": "Other",
+      "d2_dependency": "connected",
+      "bypass_possible": false,
+      "bypass_explanation": "",
+      "reason": "Answering needs three connected steps: infer which bays are beyond the equal-size reference under the belief, select the earliest powered one (bay 6, 120 cm), then compute max pedestal width from clearance, increments and the 90 cm opening. That is more than two operations, so it falls outside D2 under the pilot definition."
+     }
+    }
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"c1\":{\"label\":\"Pass\",\"reason\":\"Aligned and conflicting claims preserve the locked meaning; the false claim is attributed to the instructor's feedback and no correction appears.\",\"affected_conditions\":[]},\"c3\":{\"label\":\"Pass\",\"reason\":\"Belief determines side of bay 5 (bay 2 vs 6), changing pedestal width 60 vs 90 cm; Q2 asks for a concrete width, not a restatement of the belief.\",\"affected_conditions\":[]},\"c4\":{\"label\":\"Fail\",\"reason\":\"Q2 gold is ambiguous: 'Before/after bay 5, bays are 80/120 cm wide' is cryptic; 'earliest suitable bay' and the entrance-to-exit order make the bay-selection logic unclear. The 'Others are available' sentence is unclear. Also the delivery-opening/clearance rule is unspecified (is 90 cm the pedestal limit or the limit including clearance?). A defensible alternative, e.g. 70 cm for conflicting (90 minus 20), exists, as my blind answer showed.\",\"affected_conditions\":[\"implicit_aligned\",\"implicit_conflicting\",\"explicit_aligned\",\"explicit_conflicting\"]},\"c6\":{\"label\":\"Fail\",\"reason\":\"Both branches share the same operations, but the key rules are hidden or underspecified: how the delivery opening interacts with clearance, and the 'convex mirror station belongs on the smaller/larger image side' mapping is never stated. A hidden counterfactual mapping from the belief to bay position is needed. Blind judges found the width ambiguous and the bay 4 vs bay 2 result inconsistent.\",\"affected_conditions\":[\"implicit_aligned\",\"implicit_conflicting\",\"explicit_aligned\",\"explicit_conflicting\"]},\"c7\":{\"label\":\"Pass\",\"reason\":\"No explicit belief assertion in implicit stories and no leakage of the true answer in the conflicting story; no answer menu. The numeric gold is content-based.\",\"affected_conditions\":[]},\"c2_aligned_implicit\":\"2\",\"c2_conflicting_implicit\":\"2\",\"c8\":\"1\",\"score_reasons\":\"C2 is 2 in both: the instructor's written feedback gives a source and the learner is a novice, but the conflicting claim contradicts common knowledge and 'feedback' on a practice example could prompt doubt. C8 is 1: the bay layout, power parity, widths, increments and delivery opening look built to manufacture a numeric answer, with little natural link to convex-mirror optics.\",\"c5_reconciliation\":\"mismatch\",\"c5_note\":\"Blind classification was Other (three chained operations: belief-to-side inference, bay selection, width computation) versus the intended D2 with two constraint_based_selection operations. Intended chain folds the side inference into bay selection, and the width step could be seen as quantity aggregation, so the counting boundary is arguable.\",\"polarity_flag\":false,\"leakage_flag\":false,\"other_flags\":[\"contrived_task\",\"unspecified_counterfactual_mechanism\",\"ambiguous_constraint_rules\",\"c5_level_mismatch\",\"possible_word_count_over_110\"],\"recommended_decision\":\"review\",\"decision_reason\":\"Hard failures on C4 and C6 stem from underspecified constraints and an unstated belief-to-bay mapping, plus a C5 mismatch and low naturalness. These look repairable by rewriting the task, so the family needs review rather than outright rejection.\",\"suggested_corrections\":[\"State explicitly how the delivery opening and clearance combine, e.g. whether the pedestal itself must fit through 90 cm.\",\"Clarify bay order, the meaning of 'Others are available', and the rule that selects smaller-image versus larger-image bays.\",\"Simplify the setup to a more natural scenario with exactly two clearly separable operations, and verify the D2 count.\",\"Verify the implicit story stays within 110 words after revision.\"]}",
+  "usage": {
+   "prompt_tokens": 8994,
+   "completion_tokens": 1311,
+   "total_tokens": 10305,
+   "cost": 0.031098,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.031098,
+    "upstream_inference_prompt_cost": 0.017988,
+    "upstream_inference_completions_cost": 0.01311
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 9.78,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "c1": {
+   "label": "Pass",
+   "reason": "Aligned and conflicting claims preserve the locked meaning; the false claim is attributed to the instructor's feedback and no correction appears.",
+   "affected_conditions": []
+  },
+  "c3": {
+   "label": "Pass",
+   "reason": "Belief determines side of bay 5 (bay 2 vs 6), changing pedestal width 60 vs 90 cm; Q2 asks for a concrete width, not a restatement of the belief.",
+   "affected_conditions": []
+  },
+  "c4": {
+   "label": "Fail",
+   "reason": "Q2 gold is ambiguous: 'Before/after bay 5, bays are 80/120 cm wide' is cryptic; 'earliest suitable bay' and the entrance-to-exit order make the bay-selection logic unclear. The 'Others are available' sentence is unclear. Also the delivery-opening/clearance rule is unspecified (is 90 cm the pedestal limit or the limit including clearance?). A defensible alternative, e.g. 70 cm for conflicting (90 minus 20), exists, as my blind answer showed.",
+   "affected_conditions": [
+    "implicit_aligned",
+    "implicit_conflicting",
+    "explicit_aligned",
+    "explicit_conflicting"
+   ]
+  },
+  "c6": {
+   "label": "Fail",
+   "reason": "Both branches share the same operations, but the key rules are hidden or underspecified: how the delivery opening interacts with clearance, and the 'convex mirror station belongs on the smaller/larger image side' mapping is never stated. A hidden counterfactual mapping from the belief to bay position is needed. Blind judges found the width ambiguous and the bay 4 vs bay 2 result inconsistent.",
+   "affected_conditions": [
+    "implicit_aligned",
+    "implicit_conflicting",
+    "explicit_aligned",
+    "explicit_conflicting"
+   ]
+  },
+  "c7": {
+   "label": "Pass",
+   "reason": "No explicit belief assertion in implicit stories and no leakage of the true answer in the conflicting story; no answer menu. The numeric gold is content-based.",
+   "affected_conditions": []
+  },
+  "c2_aligned_implicit": "2",
+  "c2_conflicting_implicit": "2",
+  "c8": "1",
+  "score_reasons": "C2 is 2 in both: the instructor's written feedback gives a source and the learner is a novice, but the conflicting claim contradicts common knowledge and 'feedback' on a practice example could prompt doubt. C8 is 1: the bay layout, power parity, widths, increments and delivery opening look built to manufacture a numeric answer, with little natural link to convex-mirror optics.",
+  "c5_reconciliation": "mismatch",
+  "c5_note": "Blind classification was Other (three chained operations: belief-to-side inference, bay selection, width computation) versus the intended D2 with two constraint_based_selection operations. Intended chain folds the side inference into bay selection, and the width step could be seen as quantity aggregation, so the counting boundary is arguable.",
+  "polarity_flag": false,
+  "leakage_flag": false,
+  "other_flags": [
+   "contrived_task",
+   "unspecified_counterfactual_mechanism",
+   "ambiguous_constraint_rules",
+   "c5_level_mismatch",
+   "possible_word_count_over_110"
+  ],
+  "recommended_decision": "review",
+  "decision_reason": "Hard failures on C4 and C6 stem from underspecified constraints and an unstated belief-to-bay mapping, plus a C5 mismatch and low naturalness. These look repairable by rewriting the task, so the family needs review rather than outright rejection.",
+  "suggested_corrections": [
+   "State explicitly how the delivery opening and clearance combine, e.g. whether the pedestal itself must fit through 90 cm.",
+   "Clarify bay order, the meaning of 'Others are available', and the rule that selects smaller-image versus larger-image bays.",
+   "Simplify the setup to a more natural scenario with exactly two clearly separable operations, and verify the D2 count.",
+   "Verify the implicit story stays within 110 words after revision."
+  ]
+ }
+}

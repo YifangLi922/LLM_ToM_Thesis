@@ -1,0 +1,90 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_conflicting",
+ "blind_id": "B017",
+ "saved_at": "2026-11-29T16:21:44+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is larger than the object. Amelia believes that an ordinary convex mirror forms an image that is larger than the object. Later, she designs a display illustrating real objects and their images in ordinary convex mirrors. Two deliveries contain respectively three smaller-image and two larger-image illustrations, then four smaller-image and three larger-image illustrations. All are otherwise suitable. She includes exactly those she considers accurate, one per pocket, minimizing columns. Display height allows at most three pockets per column; the last may be partly filled.",
+   "questions": {
+    "action_question": "How many pocket columns will Amelia put in the display?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"operations\":[{\"operation_type\":\"constraint_based_selection\",\"input\":\"Belief that convex mirror images are larger; deliveries of 3+4 smaller-image and 2+3 larger-image illustrations\",\"output\":\"Accurate-by-her-belief illustrations are the larger-image ones (2+3)\",\"necessary\":true},{\"operation_type\":\"quantity_aggregation\",\"input\":\"2 larger-image in first delivery and 3 in second\",\"output\":\"5 illustrations total included\",\"necessary\":true},{\"operation_type\":\"capacity_allocation\",\"input\":\"5 illustrations, max 3 pockets per column\",\"output\":\"2 columns (ceil(5/3))\",\"necessary\":true}],\"classification\":\"Other\",\"d2_dependency\":\"connected\",\"bypass_possible\":false,\"bypass_explanation\":\"\",\"reason\":\"Answering requires selecting the larger-image items per belief, summing across deliveries (5), then allocating into columns of 3 (2 columns). That is three necessary chained operations, more than the two defined for D2.\"}",
+  "usage": {
+   "prompt_tokens": 2478,
+   "completion_tokens": 337,
+   "total_tokens": 2815,
+   "cost": 0.008326,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.008326,
+    "upstream_inference_prompt_cost": 0.004956,
+    "upstream_inference_completions_cost": 0.00337
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 3.16,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Azure"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "constraint_based_selection",
+    "input": "Belief that convex mirror images are larger; deliveries of 3+4 smaller-image and 2+3 larger-image illustrations",
+    "output": "Accurate-by-her-belief illustrations are the larger-image ones (2+3)",
+    "necessary": true
+   },
+   {
+    "operation_type": "quantity_aggregation",
+    "input": "2 larger-image in first delivery and 3 in second",
+    "output": "5 illustrations total included",
+    "necessary": true
+   },
+   {
+    "operation_type": "capacity_allocation",
+    "input": "5 illustrations, max 3 pockets per column",
+    "output": "2 columns (ceil(5/3))",
+    "necessary": true
+   }
+  ],
+  "classification": "Other",
+  "d2_dependency": "connected",
+  "bypass_possible": false,
+  "bypass_explanation": "",
+  "reason": "Answering requires selecting the larger-image items per belief, summing across deliveries (5), then allocating into columns of 3 (2 columns). That is three necessary chained operations, more than the two defined for D2."
+ }
+}

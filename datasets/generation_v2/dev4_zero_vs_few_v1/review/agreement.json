@@ -1,0 +1,82 @@
+{
+ "note": "Raw agreement among judges; not evidence of validity.",
+ "judges": [
+  "claude_sonnet_5_5",
+  "gemini_3_8_flash",
+  "deepseek_v4_1_flash_1017"
+ ],
+ "criteria": {
+  "c1": {
+   "n_units": 17,
+   "unanimous": 17,
+   "unanimous_rate": 1.0,
+   "mean_pairwise_agreement": 1.0
+  },
+  "c3": {
+   "n_units": 17,
+   "unanimous": 17,
+   "unanimous_rate": 1.0,
+   "mean_pairwise_agreement": 1.0
+  },
+  "c4": {
+   "n_units": 17,
+   "unanimous": 10,
+   "unanimous_rate": 0.5882352941176471,
+   "mean_pairwise_agreement": 0.7254901960784315
+  },
+  "c6": {
+   "n_units": 17,
+   "unanimous": 15,
+   "unanimous_rate": 0.8823529411764706,
+   "mean_pairwise_agreement": 0.9215686274509803
+  },
+  "c7": {
+   "n_units": 17,
+   "unanimous": 13,
+   "unanimous_rate": 0.7647058823529411,
+   "mean_pairwise_agreement": 0.8431372549019608
+  },
+  "c5_aligned_class": {
+   "n_units": 17,
+   "unanimous": 4,
+   "unanimous_rate": 0.23529411764705882,
+   "mean_pairwise_agreement": 0.4901960784313726
+  },
+  "c5_conflicting_class": {
+   "n_units": 17,
+   "unanimous": 3,
+   "unanimous_rate": 0.17647058823529413,
+   "mean_pairwise_agreement": 0.4509803921568627
+  },
+  "c5_status": {
+   "n_units": 17,
+   "unanimous": 4,
+   "unanimous_rate": 0.23529411764705882,
+   "mean_pairwise_agreement": 0.4901960784313726
+  },
+  "c8": {
+   "n_units": 17,
+   "unanimous": 7,
+   "unanimous_rate": 0.4117647058823529,
+   "mean_pairwise_agreement": 0.607843137254902
+  },
+  "c2_aligned_implicit": {
+   "n_units": 17,
+   "unanimous": 10,
+   "unanimous_rate": 0.5882352941176471,
+   "mean_pairwise_agreement": 0.6862745098039216
+  },
+  "c2_conflicting_implicit": {
+   "n_units": 17,
+   "unanimous": 2,
+   "unanimous_rate": 0.11764705882352941,
+   "mean_pairwise_agreement": 0.4117647058823529
+  },
+  "decision": {
+   "n_units": 17,
+   "unanimous": 1,
+   "unanimous_rate": 0.058823529411764705,
+   "mean_pairwise_agreement": 0.29411764705882354
+  }
+ }
+}

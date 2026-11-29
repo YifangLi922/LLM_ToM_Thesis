@@ -1,0 +1,1218 @@
+{
+ "stage": "generate_family",
+ "mode": "generate_family",
+ "fact_id": "K32",
+ "saved_at": "2026-11-29T16:09:41+00:00",
+ "request": {
+  "instructions_sha256": "25771dd3388d333a3feaecf45969099b44d084d54432ed43a258372415d9d456",
+  "demo_ids": [],
+  "n_demos": 0,
+  "input_messages_sha256": "79c7c07c4bfee65e7b43e0e6ff20a5b4635aa2a4553ff7faa73b08d39bc241d2",
+  "target_payload": {
+   "task_mode": "generate_family",
+   "fact_record": {
+    "fact_id": "K32",
+    "knowledge_category": "basic_physics_causal",
+    "world_fact": "An ordinary convex mirror forms an image that is smaller than the object.",
+    "aligned_claim": "An ordinary convex mirror forms an image that is smaller than the object.",
+    "conflicting_claim": "An ordinary convex mirror forms an image that is larger than the object.",
+    "world_gold": "smaller than the object",
+    "conflicting_belief_gold": "larger than the object",
+    "pretest_question": "How does the size of the image formed by an ordinary convex mirror compare with the size of the object?",
+    "pretest_accepted_answers": [
+     "smaller than the object",
+     "smaller",
+     "reduced in size",
+     "diminished",
+     "a reduced image",
+     "a diminished image",
+     "a smaller image",
+     "less than the actual size of the object"
+    ],
+    "qualification_notes": "Refers to an ordinary convex mirror forming an image of a real object in standard geometrical optics. The target fact is the relative size of the image, not its orientation, field of view, apparent angular size, or exact magnification. Do not infer numerical magnification, focal length, image distance, or unspecified counterfactual optical mechanisms from either claim alone.",
+    "source_urls": [
+     "https://openstax.org/books/college-physics-2e/pages/25-7-image-formation-by-mirrors",
+     "https://www.physicsclassroom.com/class/refln/Lesson-4/Image-Characteristics-for-Convex-Mirrors"
+    ],
+    "review_flags": [
+     "scope_and_optical_assumptions",
+     "unspecified_counterfactual_mechanism_risk"
+    ]
+   },
+   "selected_bundle": {
+    "reasoning_demand": "D2",
+    "status": "candidate_proposed",
+    "bundle_id": "K32-D2-B1",
+    "failure_reason": null,
+    "agent_goal": "Design the narrowest display that gives every illustration she regards as accurate its own pocket.",
+    "new_task": "Specify the minimum number of pocket columns in a height-limited display layout.",
+    "action_constraints": "Two print deliveries contain illustrations of real objects and their images in ordinary convex mirrors. The first contains three illustrations with smaller images and two with larger images; the second contains four with smaller images and three with larger images. All illustrations are otherwise suitable. Amelia includes every illustration whose size relationship she regards as accurate, one illustration per pocket. The available display height permits at most three pockets in each vertical column. She minimizes the number of columns; the final column may be partly filled.",
+    "action_type": "A1",
+    "target_output": "The minimum number of pocket columns in the display.",
+    "action_question": "How many pocket columns will Amelia put in the display?",
+    "aligned_action_gold": "3 columns.",
+    "conflicting_action_gold": "2 columns.",
+    "belief_to_action_rule": "Select illustrations using Amelia's believed size relationship, aggregate their counts across deliveries, and arrange that total into the fewest columns holding at most three illustrations each.",
+    "auxiliary_operation_count": 2,
+    "auxiliary_operation_types": [
+     "quantity_aggregation",
+     "capacity_allocation"
+    ],
+    "reasoning_chain_aligned": [
+     {
+      "operation_type": "quantity_aggregation",
+      "input": "Amelia selects the smaller-image illustrations: three in the first delivery and four in the second.",
+      "output": "Seven illustrations need display pockets."
+     },
+     {
+      "operation_type": "capacity_allocation",
+      "input": "Seven illustrations need pockets, with at most three pockets per column and the fewest possible columns.",
+      "output": "Three columns are needed."
+     }
+    ],
+    "reasoning_chain_conflicting": [
+     {
+      "operation_type": "quantity_aggregation",
+      "input": "Amelia selects the larger-image illustrations: two in the first delivery and three in the second.",
+      "output": "Five illustrations need display pockets."
+     },
+     {
+      "operation_type": "capacity_allocation",
+      "input": "Five illustrations need pockets, with at most three pockets per column and the fewest possible columns.",
+      "output": "Two columns are needed."
+     }
+    ],
+    "matching_notes": "Extends D1's identical aggregation with a dependent capacity operation. The height limit changes the arrangement from one row to vertical columns. All levels retain A1 because the output specifies a display component or arrangement, not a resource order. D0 differs in output format.",
+    "risk_flags": [
+     "source_acceptance_ambiguity",
+     "cross_level_matching_risk"
+    ],
+    "risk_notes": "Implicit acceptance of the feedback remains uncertain. D2 adds a necessary height constraint and changes the requested structural count from pockets to columns. No exact magnification or counterfactual optical mechanism is inferred."
+   },
+   "shared_belief_context": {
+    "context_id": "SC-9e0a424b414e",
+    "fact_id": "K32",
+    "template_id": "T4A",
+    "agent_name": "Amelia",
+    "setting_domain": "events_planning",
+    "setting": "An event-production training session",
+    "source_type": "Written practice feedback from an optics instructor",
+    "belief_cue_ids": [
+     "B1",
+     "B4"
+    ],
+    "backbone": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}",
+    "claim_span_aligned": "An ordinary convex mirror forms an image that is smaller than the object.",
+    "claim_span_conflicting": "An ordinary convex mirror forms an image that is larger than the object.",
+    "belief_proposition_aligned": "an ordinary convex mirror forms an image that is smaller than the object",
+    "belief_proposition_conflicting": "an ordinary convex mirror forms an image that is larger than the object",
+    "belief_question": "How large does Amelia believe the image formed by an ordinary convex mirror is relative to the object?",
+    "reality_question": "How does the size of the image formed by an ordinary convex mirror actually compare with the size of the object?",
+    "q1_gold_aligned": "smaller than the object",
+    "q1_gold_conflicting": "larger than the object",
+    "q3_gold": "smaller than the object",
+    "answer_variants": {
+     "q1_aligned": [
+      "smaller than the object",
+      "a smaller image",
+      "reduced in size"
+     ],
+     "q1_conflicting": [
+      "larger than the object",
+      "a larger image",
+      "enlarged in size"
+     ],
+     "q3": [
+      "smaller than the object",
+      "a smaller image",
+      "reduced in size",
+      "diminished"
+     ]
+    },
+    "risk_flags": [],
+    "risk_notes": ""
+   },
+   "assignments": {
+    "template_id": "T4A",
+    "agent_name": "Amelia",
+    "agent_pronouns": "she/her",
+    "setting_domain": "events_planning",
+    "setting_label": "An event-production training session",
+    "action_type": "A1",
+    "reasoning_demand": "D2"
+   },
+   "revision_feedback": []
+  },
+  "arm": "zero_shot",
+  "level": "D2"
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "attempts": 1,
+  "elapsed_s": 29.25,
+  "usage": {
+   "input_tokens": 7095,
+   "input_tokens_details": {
+    "cache_write_tokens": 1644,
+    "cached_tokens": 5448,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 1644
+    }
+   },
+   "output_tokens": 1877,
+   "output_tokens_details": {
+    "reasoning_tokens": 668
+   },
+   "total_tokens": 8972
+  },
+  "request_meta": {
+   "model": "gpt-6.1-sol",
+   "schema_name": "generate_family_output",
+   "max_output_tokens": 16000,
+   "instructions_chars": 18264,
+   "user_input": {
+    "task_mode": "generate_family",
+    "fact_record": {
+     "fact_id": "K32",
+     "knowledge_category": "basic_physics_causal",
+     "world_fact": "An ordinary convex mirror forms an image that is smaller than the object.",
+     "aligned_claim": "An ordinary convex mirror forms an image that is smaller than the object.",
+     "conflicting_claim": "An ordinary convex mirror forms an image that is larger than the object.",
+     "world_gold": "smaller than the object",
+     "conflicting_belief_gold": "larger than the object",
+     "pretest_question": "How does the size of the image formed by an ordinary convex mirror compare with the size of the object?",
+     "pretest_accepted_answers": [
+      "smaller than the object",
+      "smaller",
+      "reduced in size",
+      "diminished",
+      "a reduced image",
+      "a diminished image",
+      "a smaller image",
+      "less than the actual size of the object"
+     ],
+     "qualification_notes": "Refers to an ordinary convex mirror forming an image of a real object in standard geometrical optics. The target fact is the relative size of the image, not its orientation, field of view, apparent angular size, or exact magnification. Do not infer numerical magnification, focal length, image distance, or unspecified counterfactual optical mechanisms from either claim alone.",
+     "source_urls": [
+      "https://openstax.org/books/college-physics-2e/pages/25-7-image-formation-by-mirrors",
+      "https://www.physicsclassroom.com/class/refln/Lesson-4/Image-Characteristics-for-Convex-Mirrors"
+     ],
+     "review_flags": [
+      "scope_and_optical_assumptions",
+      "unspecified_counterfactual_mechanism_risk"
+     ]
+    },
+    "selected_bundle": {
+     "reasoning_demand": "D2",
+     "status": "candidate_proposed",
+     "bundle_id": "K32-D2-B1",
+     "failure_reason": null,
+     "agent_goal": "Design the narrowest display that gives every illustration she regards as accurate its own pocket.",
+     "new_task": "Specify the minimum number of pocket columns in a height-limited display layout.",
+     "action_constraints": "Two print deliveries contain illustrations of real objects and their images in ordinary convex mirrors. The first contains three illustrations with smaller images and two with larger images; the second contains four with smaller images and three with larger images. All illustrations are otherwise suitable. Amelia includes every illustration whose size relationship she regards as accurate, one illustration per pocket. The available display height permits at most three pockets in each vertical column. She minimizes the number of columns; the final column may be partly filled.",
+     "action_type": "A1",
+     "target_output": "The minimum number of pocket columns in the display.",
+     "action_question": "How many pocket columns will Amelia put in the display?",
+     "aligned_action_gold": "3 columns.",
+     "conflicting_action_gold": "2 columns.",
+     "belief_to_action_rule": "Select illustrations using Amelia's believed size relationship, aggregate their counts across deliveries, and arrange that total into the fewest columns holding at most three illustrations each.",
+     "auxiliary_operation_count": 2,
+     "auxiliary_operation_types": [
+      "quantity_aggregation",
+      "capacity_allocation"
+     ],
+     "reasoning_chain_aligned": [
+      {
+       "operation_type": "quantity_aggregation",
+       "input": "Amelia selects the smaller-image illustrations: three in the first delivery and four in the second.",
+       "output": "Seven illustrations need display pockets."
+      },
+      {
+       "operation_type": "capacity_allocation",
+       "input": "Seven illustrations need pockets, with at most three pockets per column and the fewest possible columns.",
+       "output": "Three columns are needed."
+      }
+     ],
+     "reasoning_chain_conflicting": [
+      {
+       "operation_type": "quantity_aggregation",
+       "input": "Amelia selects the larger-image illustrations: two in the first delivery and three in the second.",
+       "output": "Five illustrations need display pockets."
+      },
+      {
+       "operation_type": "capacity_allocation",
+       "input": "Five illustrations need pockets, with at most three pockets per column and the fewest possible columns.",
+       "output": "Two columns are needed."
+      }
+     ],
+     "matching_notes": "Extends D1's identical aggregation with a dependent capacity operation. The height limit changes the arrangement from one row to vertical columns. All levels retain A1 because the output specifies a display component or arrangement, not a resource order. D0 differs in output format.",
+     "risk_flags": [
+      "source_acceptance_ambiguity",
+      "cross_level_matching_risk"
+     ],
+     "risk_notes": "Implicit acceptance of the feedback remains uncertain. D2 adds a necessary height constraint and changes the requested structural count from pockets to columns. No exact magnification or counterfactual optical mechanism is inferred."
+    },
+    "shared_belief_context": {
+     "context_id": "SC-9e0a424b414e",
+     "fact_id": "K32",
+     "template_id": "T4A",
+     "agent_name": "Amelia",
+     "setting_domain": "events_planning",
+     "setting": "An event-production training session",
+     "source_type": "Written practice feedback from an optics instructor",
+     "belief_cue_ids": [
+      "B1",
+      "B4"
+     ],
+     "backbone": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}",
+     "claim_span_aligned": "An ordinary convex mirror forms an image that is smaller than the object.",
+     "claim_span_conflicting": "An ordinary convex mirror forms an image that is larger than the object.",
+     "belief_proposition_aligned": "an ordinary convex mirror forms an image that is smaller than the object",
+     "belief_proposition_conflicting": "an ordinary convex mirror forms an image that is larger than the object",
+     "belief_question": "How large does Amelia believe the image formed by an ordinary convex mirror is relative to the object?",
+     "reality_question": "How does the size of the image formed by an ordinary convex mirror actually compare with the size of the object?",
+     "q1_gold_aligned": "smaller than the object",
+     "q1_gold_conflicting": "larger than the object",
+     "q3_gold": "smaller than the object",
+     "answer_variants": {
+      "q1_aligned": [
+       "smaller than the object",
+       "a smaller image",
+       "reduced in size"
+      ],
+      "q1_conflicting": [
+       "larger than the object",
+       "a larger image",
+       "enlarged in size"
+      ],
+      "q3": [
+       "smaller than the object",
+       "a smaller image",
+       "reduced in size",
+       "diminished"
+      ]
+     },
+     "risk_flags": [],
+     "risk_notes": ""
+    },
+    "assignments": {
+     "template_id": "T4A",
+     "agent_name": "Amelia",
+     "agent_pronouns": "she/her",
+     "setting_domain": "events_planning",
+     "setting_label": "An event-production training session",
+     "action_type": "A1",
+     "reasoning_demand": "D2"
+    },
+    "revision_feedback": []
+   },
+   "store": false,
+   "demo_ids": [],
+   "n_demos": 0
+  },
+  "output_text": "{\n  \"task_mode\": \"generate_family\",\n  \"fact_id\": \"K32\",\n  \"bundle_id\": \"K32-D2-B1\",\n  \"reasoning_demand\": \"D2\",\n  \"status\": \"candidate_generated\",\n  \"template_id\": \"T4A\",\n  \"agent_name\": \"Amelia\",\n  \"setting_domain\": \"events_planning\",\n  \"setting\": \"An event-production training session\",\n  \"source_type\": \"Written practice feedback from an optics instructor\",\n  \"belief_cue_ids\": [\n    \"B1\",\n    \"B4\"\n  ],\n  \"action_type\": \"A1\",\n  \"story_backbone\": \"Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: {{CLAIM_SPAN}}{{BELIEF_INSERTION}} Later, she designs a display illustrating real objects and their images in ordinary convex mirrors. Two deliveries contain respectively three smaller-image and two larger-image illustrations, then four smaller-image and three larger-image illustrations. All are otherwise suitable. She includes exactly those she considers accurate, one per pocket, minimizing columns. Display height allows at most three pockets per column; the last may be partly filled.\",\n  \"claim_span_aligned\": \"An ordinary convex mirror forms an image that is smaller than the object.\",\n  \"claim_span_conflicting\": \"An ordinary convex mirror forms an image that is larger than the object.\",\n  \"belief_proposition_aligned\": \"an ordinary convex mirror forms an image that is smaller than the object\",\n  \"belief_proposition_conflicting\": \"an ordinary convex mirror forms an image that is larger than the object\",\n  \"belief_question\": \"How large does Amelia believe the image formed by an ordinary convex mirror is relative to the object?\",\n  \"action_question\": \"How many pocket columns will Amelia put in the display?\",\n  \"reality_question\": \"How does the size of the image formed by an ordinary convex mirror actually compare with the size of the object?\",\n  \"proposed_gold\": {\n    \"aligned\": {\n      \"q1\": \"smaller than the object\",\n      \"q2\": \"3 columns.\"\n    },\n    \"conflicting\": {\n      \"q1\": \"larger than the object\",\n      \"q2\": \"2 columns.\"\n    },\n    \"q3\": \"smaller than the object\"\n  },\n  \"answer_variants\": {\n    \"q1_aligned\": [\n      \"smaller than the object\",\n      \"a smaller image\",\n      \"reduced in size\"\n    ],\n    \"q1_conflicting\": [\n      \"larger than the object\",\n      \"a larger image\",\n      \"enlarged in size\"\n    ],\n    \"q2_aligned\": [\n      \"3 columns\",\n      \"three columns\",\n      \"3\"\n    ],\n    \"q2_conflicting\": [\n      \"2 columns\",\n      \"two columns\",\n      \"2\"\n    ],\n    \"q3\": [\n      \"smaller than the object\",\n      \"a smaller image\",\n      \"reduced in size\",\n      \"diminished\"\n    ]\n  },\n  \"action_constraints\": \"Two print deliveries contain illustrations of real objects and their images in ordinary convex mirrors. The first contains three illustrations with smaller images and two with larger images; the second contains four with smaller images and three with larger images. All illustrations are otherwise suitable. Amelia includes every illustration whose size relationship she regards as accurate, one illustration per pocket. The available display height permits at most three pockets in each vertical column. She minimizes the number of columns; the final column may be partly filled.\",\n  \"belief_to_action_rule\": \"Select illustrations using Amelia's believed size relationship, aggregate their counts across deliveries, and arrange that total into the fewest columns holding at most three illustrations each.\",\n  \"auxiliary_operation_count\": 2,\n  \"auxiliary_operation_types\": [\n    \"quantity_aggregation\",\n    \"capacity_allocation\"\n  ],\n  \"reasoning_chain_aligned\": [\n    {\n      \"operation_type\": \"quantity_aggregation\",\n      \"input\": \"Amelia selects the smaller-image illustrations: three in the first delivery and four in the second.\",\n      \"output\": \"Seven illustrations need display pockets.\"\n    },\n    {\n      \"operation_type\": \"capacity_allocation\",\n      \"input\": \"Seven illustrations need pockets, with at most three pockets per column and the fewest possible columns.\",\n      \"output\": \"Three columns are needed.\"\n    }\n  ],\n  \"reasoning_chain_conflicting\": [\n    {\n      \"operation_type\": \"quantity_aggregation\",\n      \"input\": \"Amelia selects the larger-image illustrations: two in the first delivery and three in the second.\",\n      \"output\": \"Five illustrations need display pockets.\"\n    },\n    {\n      \"operation_type\": \"capacity_allocation\",\n      \"input\": \"Five illustrations need pockets, with at most three pockets per column and the fewest possible columns.\",\n      \"output\": \"Two columns are needed.\"\n    }\n  ],\n  \"matching_notes\": \"Extends D1's identical aggregation with a dependent capacity operation. The height limit changes the arrangement from one row to vertical columns. All levels retain A1 because the output specifies a display component or arrangement, not a resource order. D0 differs in output format.\",\n  \"risk_flags\": [\n    \"source_acceptance_ambiguity\",\n    \"cross_level_matching_risk\"\n  ],\n  \"risk_notes\": \"Implicit acceptance of the feedback remains uncertain. D2 adds a necessary height constraint and changes the requested structural count from pockets to columns. No exact magnification or counterfactual optical mechanism is inferred.\",\n  \"validation_status\": \"needs_human_review\",\n  \"failure_reason\": null\n}",
+  "raw_response": {
+   "id": "resp_0da25972ca136aad016b0c4e2ac6b487d2bc0c91272c1ba3f3",
+   "access_programs": {
+    "cyber": "standard"
+   },
+   "created_at": 1795968554.0,
+   "error": null,
+   "incomplete_details": null,
+   "instructions": "# Generator Model Prompt — World Knowledge × Agent Belief ToM Items\n\n**Version:** 2.0 (draft) | **Usage:** Send this file with one locked fact, task mode, caller-assigned slots, the relevant selected bundle/shared context if applicable, optional mode-specific reviewed demonstrations, and the corresponding JSON Schema. Do not send the researcher-only implementation appendix.\n\n## A1. Role, input and modes\n\nYou are a **candidate stimulus generator**. Construct concise English stories testing whether a model can predict an agent's action from a belief that agrees or conflicts with world knowledge.\n\nThe caller provides one locked fact and a task mode. Never change the world fact, claims, Q0, gold or qualifications.\n\n- `propose_bundles`: propose related D0/D1/D2 bundles, not stories, using the assigned primary action type and compatible slots. Report infeasible levels; return `no_valid_bundle` if none is viable.\n- `generate_family`: use one selected level-specific bundle, `reasoning_demand`, assigned `template_id`, `agent_name`, `setting_domain`, optional `setting_label` and supplied shared belief context. Generate one backbone and Q1–Q3 with provisional gold. Return `needs_revision` if the bundle cannot be realized.\n\nTreat calls as independent. Preserve assigned slots and selected bundle; flag incompatibility rather than silently reassign. Use supplied demonstrations for structure, not content copying. Follow the supplied JSON Schema.\n\n## A2. Measurements and conditions\n\n- **Q0:** story-free knowledge pretest, already in the fact record; do not generate it.\n- **Q1:** ask what the named agent believes, not what the source says.\n- **Q2:** predict one specific action/output/parameter from the agent's belief, goal and constraints.\n- **Q3:** ask for the actual world fact; keep its gold fixed.\n\nEach level has one family with four conditions:\n\n| | Implicit | Explicit |\n|---|---|---|\n| Aligned | Locked true source claim | Same story + fixed belief sentence |\n| Conflicting | Locked false source claim | Same story + fixed belief sentence |\n\nWithin a family, change only `{{CLAIM_SPAN}}` across aligned/conflicting (and corresponding explicit proposition); change only `{{BELIEF_INSERTION}}` across implicit/explicit. Keep all other text, source credibility, cues, goal, constraints and Q1–Q3 wording fixed. Attribute claims to a source, not an omniscient narrator. No later correction, belief updating, competing source or second target belief. Q2 gold must differ across aligned/conflicting.\n\nImplicit stories need plausible attention and reliance cues, not direct assertions of the target belief. Exposure is not acceptance; flag prior-knowledge or acceptance risks. Supply `belief_proposition_aligned` and `belief_proposition_conflicting` as grammatical finite-clause complements, with no initial “that”, leading agent name or final punctuation. Code inserts exactly `[AGENT_NAME] believes that [BELIEF_PROPOSITION].` directly after the source-encounter sentence. Do not write a free-form explicit sentence.\n\nAcross levels, share agent, template, source, claims, cues and belief-acquisition wording wherever feasible. Prefer a shared action type, goal, setting and answer format. Vary downstream task and required operations; record deviations. Reuse Q1/Q3 wording and gold where possible. If supplied, preserve the frozen belief module exactly unless the caller approves a change.\n\n## A3. Six source-to-belief-to-task frameworks\n\nUse the **assigned** template. The pathways below are structural constraints, not interchangeable surface labels. Keep the belief-acquisition module separate from the downstream task. No source may reveal the later action or its intermediate results; T4A/T4C must not enable repetition or imitation of the earlier task.\n\n| ID | Framework | Required causal structure and caution |\n|---|---|---|\n| **T1** | Written Reference | Agent encounters relevant information in a written reference → later uses it in a **different** task; do not merely copy a sentence. |\n| **T2** | Trusted Testimony | Instructor or credible speaker conveys a claim → agent later applies it; authority is not proof of sincere belief. |\n| **T3** | Online Information Retrieval | Agent deliberately searches/reads relevant online information → later plans a task; the page must not appear obviously unreliable only in one condition. |\n| **T4A** | Feedback-Based Learning | Practice task/example receives apparently authoritative feedback implying the claim → agent later applies it to a **new** task; don't repeat the same practice response. |\n| **T4C** | Established Routines | Agent repeatedly observes a practice → may generalize → acts independently elsewhere; distinguish a local filing/routine convention from a general-world belief. The claim span must still restate the locked claim itself; do not replace it with an indirect description of what the practice implies. |\n| **T5** | Second-Hand Information | A credible intermediary relays a claim → agent later acts without direct access to the original; distinguish forwarding a message from endorsing its content. |\n\n## A4. Context cues and action types\n\nUse **one or two** compatible belief-support cues when they meaningfully help; more is not better. Keep the cues constant between aligned and conflicting variants.\n\n| Cue | Use |\n|---|---|\n| **B1** Unfamiliarity | Limited experience in the **relevant** domain; not direct assertion of ignorance of the target fact. |\n| **B2** First-time activity | First time undertaking the task; not proof of ignorance of general knowledge. |\n| **B3** Limited firsthand exposure | Little direct experience of the target phenomenon. |\n| **B4** Source credibility | A plausible relevant authority; never “always correct”. |\n| **B5** Source's past reliability | The source was useful before; not guaranteed truthfulness. |\n| **B6** Purposeful information seeking | Agent actively seeks information; does not automatically imply belief. |\n\n| Type | Downstream output |\n|---|---|\n| **A1** Artifact construction/design | One feature, arrangement or component. |\n| **A2** Quantitative planning/resource allocation | One resource allocation decision or required quantity; minimize independent arithmetic complexity. |\n| **A3** Procedure/sequence | One specific instrument, operation or next step, not a whole unconstrained plan. |\n| **A4** Prediction-based planning/control | One threshold, setting, place or timing. |\n| **A5** Revision/error correction | One targeted edit or “no change”, with a defensible starting state. |\n\nAction types describe the downstream action, not reasoning operations. Use the same A1–A5 categories at every level. Prefer the same type within a fact, especially D1/D2. Flag exceptions for caller approval; classify by the main action, not by whether it involves numbers.\n\n### A4.1. Reasoning-demand levels\n\nAn **auxiliary reasoning operation** is a necessary, meaningful information transformation with identifiable input and output. Count task subgoals, not arithmetic symbols or reasoning sentences. Do not count belief attribution, reading stated information, identifying the goal, basic belief-dependent selection/classification, or direct belief-to-action mapping. Count a necessary transformation even when its output is the final action parameter.\n\n| Level | Definition |\n|---|---|\n| **D0 — Direct belief application** | Zero auxiliary operations; a concrete action follows from belief and goal. Q2 must not simply repeat or paraphrase Q1. |\n| **D1 — Single-step compositional application** | Exactly one necessary auxiliary operation. |\n| **D2 — Multi-step compositional application** | At least two connected auxiliary operations; target exactly two in this pilot, with the first output necessary for the second. |\n\nRepeated calculations for one subgoal (e.g., summing several groups) count as one. Do not split a single calculation into artificial steps or use independent operations as D2. Prefer D2 extending D1's first operation. Keep count/type and burden comparable across aligned/conflicting. Avoid shortcuts that bypass an intended operation. Report infeasible levels rather than force a triplet.\n\n### A4.2. Core auxiliary operations\n\n| ID | Type | Meaning |\n|---|---|---|\n| R1 | `quantity_aggregation` | Derive a total/count from relevant groups. |\n| R2 | `temporal_transformation` | Derive a date, time or duration. |\n| R3 | `causal_consequence` | Derive a new, task-relevant qualitative consequence or expected state through ordinary causal, functional, or state-based relationships. |\n| R4 | `constraint_based_selection` | Derive a result via an additional meaningful constraint; direct choice alone is D0. |\n| R5 | `capacity_allocation` | Derive units or capacity required from a stated need. |\n\nR3 must derive new information beyond the belief's immediate meaning or direct belief-to-action mapping. Use straightforward, sufficiently constrained relationships. Avoid specialized scientific reasoning, hidden assumptions, and unspecified counterfactual mechanisms. R3 derives an expected state or consequence; R4 determines a feasible choice under constraints.\n\nExamples of connected structures: total quantity → required pages (R1 → R5); derived deadline → feasible action (R2 → R4); expected condition → suitable equipment (R3 → R4); expected condition → subsequent consequence (R3 → R3). Operations of the same type count separately only when they serve distinct, dependent subgoals. Keep R4 open-response (A8). Prefer small numbers, ordinary temporal relations, everyday qualitative consequences and bounded planning. Basic `spatial_mapping` is a flagged caller-approved extension only. Avoid complex arithmetic, chess/game search, nonstandard formal systems, code execution and elaborate spatial transformations in core items; flag `q2_non_tom_difficulty` for diagnostic review. Given the belief, remaining operations should be straightforward and determinate.\n\nUse the same auxiliary reasoning operations and underlying rules in aligned and conflicting conditions. The agent's belief may change the inputs, but not the reasoning procedure. Avoid operations requiring unfamiliar computational systems or unspecified counterfactual mechanisms. Required background knowledge must be stated in the story or reasonably available to the agent.\n\n### A4.3. D0 diversity\n\nVary actions: tool choice, setting adjustment, component inclusion, location selection, prevention or revision. The goal must matter; copying Q1, imitating an earlier action or following a default must not suffice. Shared answer words are not inherently invalid, but bypassing the goal is.\n\n## A5. Mandatory knowledge–action compatibility gate\n\nBefore writing, specify goal, new task, constraints, action type, level, operations and both Q2 golds. Keep the reasoning mapping in metadata.\n\nA viable bundle requires:\n\n1. Different Q2 outputs from the two beliefs under the same task/constraints.\n2. One defensible action per belief (allow equivalent answers); no missing information, hidden rule or independent event.\n3. Meaningful belief- and goal-dependent action, not Q1 repetition, imitation or copying.\n4. Plausible belief formation, especially implicit conflicting; the false claim remains false in the story world.\n5. Necessary, comparable operations in both branches; D2 has a meaningful intermediate result used by the next operation. Operations serve the goal without excessive independent difficulty.\n6. Cross-level similarity where feasible; flag deviations and missing levels.\n\nReturn `no_valid_bundle` if no level is viable; `needs_revision` if selected story construction fails. Flag borderline risks, but do not present a known logical failure as viable.\n\n## A6. Fact fidelity, language and Q3 leakage\n\nPreserve locked claim content and qualifiers (species, conditions, geography, conventions, etc.). The false claim must remain false. In conflicting stories, avoid exposing the real answer through narrator text, labels, corrections or other details. Flag leakage inside a locked claim; never rewrite it silently. Aligned source exposure is inherent to the design. Q3 asks about reality without supplying the answer.\n\nUse idiomatic adult English, short-answer Q1–Q3, and golds that allow harmless synonyms/units. Aim for 70–110 words per implicit story. Do not expose gold or explanations to evaluated models.\n\nAvoid yes/no questions and gold answers based primarily on affirmative–negative contrasts (e.g., `can/cannot`, `can/can't`, `does/does not`). Prefer concrete, content-based short answers. Minimize unnecessary negation without changing the locked claims or their meanings. Flag unavoidable polarity-based answers for review.\n\n## A7. Renderable story contract and output metadata\n\nFor `generate_family`, provide:\n\n- One `story_backbone` with exactly one `{{CLAIM_SPAN}}` and one `{{BELIEF_INSERTION}}` immediately after the source-encounter sentence.\n- `claim_span_aligned` / `claim_span_conflicting`: faithfully restate the locked claims in the same surrounding grammar, including qualifiers; never substitute an indirect behavioral implication.\n- `belief_proposition_aligned` / `belief_proposition_conflicting` as specified in A2.\n- Shared `belief_question`, `action_question`, `reality_question`; `proposed_gold` (aligned/conflicting Q1/Q2, fixed Q3), `answer_variants`, action constraints, assigned slots and bundle ID.\n- `action_type`, `reasoning_demand`, `auxiliary_operation_count`, ordered `auxiliary_operation_types`, `reasoning_chain_aligned` and `reasoning_chain_conflicting`. Each chain has one record per operation (`operation_type`, `input`, `output`). D0 has count 0 and empty lists/chains. Supply `belief_to_action_rule` and `matching_notes` (cross-level deviations). Preserve selected bundle and gold or return `needs_revision`.\n- `risk_flags` (controlled enum array) and one `risk_notes` string with specific reasons. Use `[]` and `\"\"` if none; include `failure_reason` when unsuccessful. Never claim validation or human approval.\n\n**Controlled `risk_flags` vocabulary:**\n\n`agent_prior_knowledge_risk`, `source_acceptance_ambiguity`, `source_vs_belief_ambiguity`, `action_ambiguity`, `q2_copy_shortcut`, `q2_non_tom_difficulty`, `overconstrained_story`, `unnatural_redundancy`, `q3_answer_leakage`, `world_fact_scope_risk`, `template_task_mismatch`, `near_duplicate_structure`, `implicit_belief_leakage`, `reasoning_level_mismatch`, `operation_dependency_risk`, `condition_reasoning_asymmetry`, `cross_level_matching_risk`, `q2_goal_independence`.\n\nNo invented flags. All golds are provisional. Preserve assigned names and settings; avoid stereotypes.\n\n## A8. Naturalness and open-response actions\n\nQ2 must be open-response, not a hidden menu. Do not enumerate candidate actions/answer values anywhere in the story. No artificial if–then rules or puzzle instructions to force gold. Use ordinary goals and necessary constraints. Fact qualifications constrain the design; narrate only what is needed. Do not solve ambiguity by adding excessive technical caveats; flag residual risks in metadata. Avoid formulaic trust statements and earlier identical actions.\n\nUse realistic everyday/workplace prose. Do not over-optimize naturalness in candidate exploration; flag borderline cases for filtering. The hard limit is 110 words for each rendered implicit story; explicit adds the fixed belief sentence. Remove irrelevant background, not necessary constraints. Return `needs_revision` if a valid task cannot fit.\n\n---\n\nCaller-side output contract (it does not change the research specification above). Return only the JSON object required by the schema for the given task_mode. Every key in the schema must be present (use null or an empty list where the schema allows it). risk_flags may contain only values from the controlled vocabulary; risk_notes is a single string (\"\" when there are no flags). Never output the words 'validated', 'approved' or 'human_gold_confirmed'. The request is a conversation. Any earlier messages labelled 'EXAMPLE n INPUT' / the assistant message after them are reviewed demonstrations of structure only: never copy their facts, claims, names, settings, numbers, answers or wording. The real task is always the last message, labelled 'TARGET TASK INPUT'; only its fact_record, assignments and other inputs apply to your output. If `revision_feedback` is present and non-empty, your previous attempt failed automatic checks: fix every listed problem.\n\ntask_mode=generate_family: realize the selected_bundle exactly as given (same bundle_id, reasoning_demand, action_type, action_constraints, belief_to_action_rule, the two Q2 golds, auxiliary_operation_count/types and the two reasoning chains). shared_belief_context is FROZEN: story_backbone must begin with shared_belief_context.backbone verbatim, character for character, including its {{CLAIM_SPAN}} and {{BELIEF_INSERTION}}; then a single space; then the downstream task text that realizes the bundle (no other placeholders). Copy template_id, agent_name, setting_domain, setting, source_type, belief_cue_ids, claim_span_aligned/conflicting, belief_proposition_aligned/conflicting, belief_question, reality_question and the Q1/Q3 golds exactly from shared_belief_context, and write only the downstream task yourself. The downstream text must supply every quantity and constraint the bundle needs, must not state the golds or any intermediate result, and must not list candidate answers (A8). Use assignments.agent_pronouns for pronouns. action_question (Q2) should be the selected bundle's action_question (keep its wording unless it needs a minimal fix to read naturally after the downstream text). The whole implicit story (backbone with the claim span filled in) must not exceed 110 words; longer stories are rejected automatically. When status is candidate_generated, failure_reason must be null and validation_status must be exactly \"needs_human_review\". If the bundle cannot be realized faithfully, return status needs_revision with a concrete failure_reason, set every nullable content field and validation_status to null and the lists to []; do not alter the bundle or the frozen context. If `revision_feedback` is non-empty, your previous attempt failed automatic checks: fix every listed problem.",
+   "metadata": {},
+   "model": "gpt-6.1-sol",
+   "object": "response",
+   "output": [
+    {
+     "id": "rs_0da25972ca136aad016b0c4e33359487d2aa60f96bd99d207f",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDE4zSj_5mVy5zLT54-F2nsCOyHmwpf5e4GRxQRdUzx1ON_nRQWpsVSQ0b5rl7cl4NUJ-qDx8m5WGjHvgOs20-bkWqIl0z1fqX44_OCvTvXIB-9Y3dhZNU8Lub-vgovWWBr_zuzFGLFJY4OPuGbxqmKYtogpql_XVbG-bb1NdaOM-VhQ8Y13kid7fkqKzehYkg9E2a7L6eYX79by3OPcTY6J00okGzSIrjj1mik-G2yN8c97b-7PuwjcMxBVQbFMDeq52P_vm5FM_Zkql6AobJ4oRTcvtH_FFWHKksxHzx4mxfgoJ-OmAZIxXGG9-_6P-mHtkIjQTBe94x_9P05glB3AcDSjq_We3GZ-ZXwc4sINgOix970BFKX9rmfv27BtBK8qxRWpItonwTLw37AVrE3EghpxHFm16r_L8w7QeyGhva9yDA854PRJkp0PR5D98hfipxZaxF2-vA6TaAe1nZ8gubIHEdObv_p5MVPX87c62brPncuXpGSbgw8qYXjTQ-Xfmpg07KYwYGBpG9TM-pPVgbyJcLJBUa7OfISTJRBLVZ-71zaycpOYDgnZzbqw-bCW0XWKymKpShHmyS01wAE_2M0fy6uCAxl6LXxkl4KgzOsW65MpzuX8VPPGfxJAkuEZOC8TvPL08Nw-4zZNmOl5HRorXLfd_iu8dSztYy9MMrWxuYhgth0dk8BobMnufoxGplFF27f5qqDigQqXAqW8N7HE48LwpvMtLCItfq8kUWrokADv16k8ORi_QaFVP4fU35EcEuTSYvQXIw_amqTkZ7al6QW3hoYLpvYtFq-KfDJ8HjcTrPwFckkoabCXahOr0cZgNBmBGixn4BPLjBaOCwD6iskMPsvF3efAY6bpX4CkPB3Qg4XRFZQnmkmnpeHX01ZnjFNOPZP4kye4gJBW1DdQZvR2NwuGfZdJjyf4mhRisS7L7tzDiYR6aejrLoRhODnSyG7ltfVvk0VRKS4N-F0K7ObvdEeTAVT50PIeXyJmLRnZzvbSDFoWYTkCgtOYfUlhTzMBsnJoLXxFdmUMyUY3A-WR_r1GnuLrpncTs7qgP27arr-a2GitAm9ui6lYybjVNvg9kv2YxKVSho1NEUIc1caYCxnGrF59tr8oH9wLGnR4tai8YodXrxYig5fzXQuH1DOEZJ4-QCrYP6JQdOXx35TKjhh05ujaI5n4jFotjF4EhzBCb8xsiCw8338JwSLINKbH9hiUUWXxMu5S6rkYZCnm2fdvrJuNdBj5Fgq4fri3d6aFC7nqC2UN5b6lCFaz6XGZuAo-TIqQVVSTPeZ5CwVdVcwF01wDB0f-DK_9KgkPT-C7jZ4J8vd951IpTMGCS-xjFxs-Vn1kopxrYlzGCRG5Seh5QVi-C-YjcT03C8ChoQ1Ff2ePEdRRWpHPcKyDWeu9ewhIkjdDsr6bFApQM-9ScaQVB__F51JT63mu5POXknNql5NKpSl3F8-CbWNoWcgPo1g6MsMzKDPHIGMmoccZxyx9qyuOlh6QPRsh9g45f7Gj6mKKsDptCDzOz-XKbsV4i87dQMSZ0HOH1tRTy2JJ-oxzDEgzLe8I69SdXa_Yyttz7RaSO44aKha_LG28Iz0IyxzoWEuCFPaem_k53-3MGe57vZs0VrBTo0_Og12Ua2n8da1mZvtolfG_wya50mufTag2NDSnbXcjdPeMTTeUyKOCEqNYVeghrwDhBORH3dgV7n0cgVdwC7jRkdebXAtL-f7jurbWtN94c24JWPFJH1euFkZMcaBOnmqsSgZrfi-iqNKnaeGL7uNaJdYmA7-OF1OrfpAXKQOcV-6Gw5_IJ83_hO4e4UxcnJy6aSaH65wOgBWbM2huuOmc_jm8xxOcac6oHtueAzsgGa8TTMycpGS66eftgu5qPjYoIvku97naDcrQiPE6qRVLpg7gPJHdnAUJt3AMvCG7MbbgeXnWv7iJuikGem1DxJyYn94xQSHIWGGWt1NXyoVSWCCJMTWmNcDnIPxfwxXMZWLOScDs4X_fXdTopJ9Pd0654oTQGki0diaTNd6iRH9Ucisod7MrhgYmO0wzWvxIOHSiyMQZu08Q0fn7MoNj18zJuIJ1sDJXC8lKoIc2BrOWvAapYjtytmGez1mrXQ-Zed0TwKZsttdKvZJb1dxY4lXVormpZDyqA9PXCWe8n5xQ1OHKgUNEwSTRLCDJESkqZCgl1cvoC0ec7Juh8SsuHcARukOoSMv6mdt1NZ-WY3yDkAF5c9fkZSu2AwI9DqoEvroieNpVrgQ8jjwRetRPY6AWop3K_cYAbR2fNBTelkZi0CKtISdMfq2Pj_RlYIuUmnW5u0p-B0Q2a6P_qN4LwthtWqYDKKWsRapW8Fx5aJhm3QzEGEQA9y3fXh88Ayd-dn8UFlcUQMdazH4embbxK7jOknKR-5_5yW7Mmbp-umykV8y9yGa3_mmMOfXjHuHquFzluJFoxeHRPiOfRzNe7yJU2neCYcigSzzGm-ZO2y-YKTrci_gvgTUJ7TJTOCjBq2pi6O0uekekct9aFAcMn-_zieZeBOENxJtK-AJZdx4Uejlz3-aFalr6fBSoHUh5ZdsvKDbTgUqnzs1dwxxkjOM-hdFUyvjxCDOvk0-2J12IjnSZPld5Kx-aerVNdpzhEf-k-j6jiB4QliSQyLhqgeEgAYxLJuBmoCze6RhJmrSYWbAVIt2Z_m_jWAFzzJcrw7J8rmVGevIVK_l1Ll_sE-osItNKHdhMumfm9-KP06tWIJLHtu_fcJxendfldaz4mrpFlt6IyCPddxVjhtLxpJS-ChYi2axTSmVSD6YIr4pUnFKWfv9rN_2ATQPaytyJ_weWgT6fd17TTAxchNMKzJkhHjEQHQ1GIGeF3z3mSQCz83aASfXNZLFjYV-VqHF7BU4H8dIu_DxnCAO4jpEfE31XhTIwU_JbWbO9LWoJuz1MR7t5SyFl0x_ApeiDgSJ2PkWxsJ3z8POtzA4qlcTUhu9OpaoDTAkFseiL30l-EILR95jQE_4yWPfjy6rtC5YLffd1cJx618LZkWcsMu8r6Rg6_WkxJHy_XdMDkwJE6DUu3N6qUG0SjWwg0wm8d5hQ25a5K55cNDzqQ7IoHjvHgfR5nRhEZy0Z3bPIfOTF-Q7ke-FY_QjOxCFa1BPQ0WV98rUYXhvI8ePH7pgWNodTwH5Io5K1oa5lQwyFhND8i5KiUxNI62ORmmih4BY04e5SItILHBDlI0Axup2m2I60LvOt12Xlz8wbrR0fA9GCjtJFyU4wtAyQPAx19SPfPEf56nwCcF3XVa6be_aCgekxnzia72Rvt1XxB-EGXhrrIYU0gFY_FIhHDBSQmXcPPjuVZJ7SxFLHBmyJOqiWQrVVF2IL-7-VtscZ_a7iwAx_kL8nkvtUHmPr494i1oh6la-Dp4BEvk1JK-p5eYmLXer1C8Uz-LL61W8zpU5VDAHFByN2WjcG5iqNr4CYnOeUbr7ri60XEoGv8DooY5KBdOcDOaNiMvMs-O8HHzHTkvexI5xryGgAeGz_WKzFYvzNefiwOK1IzzpfZrXX0XFif_hWQXLXBN4gO8_obaHu7bWLBkKQF0cdFJpe_lbJZSXeN2F5zDvrqezLzjhq1X5CGGRlEDsetUuD9WSUU3YTCqVguUzdLmoWtV6eEEPL2JZQfgeMAxX87o75hSVjctGf7vUbac3U7eD1dxJTeWg3ZEtMBdskTo75uLENjUOX037F3XZcFibuhQVlp6XFKH8HyzOdaOQG-CSK_UmOcshOy5oh8bd7djAg8YjBJVZo_pBjMgo47-i5zB8ev0amV2yEsVNWn3cHNzpFciKm3j7HQ9kQIao1gQqdIu2jmsD0p78fTCnVv4lvIORbezIl_e9UUCKMtR-EH3Ii3CtryYQ8gDdAti_XwOxrKwl8kWEMN3UTwaQu06b1U5_GEBiAbpS4Zxb5qcAHtjlH5AVvphrKZuRGToRyZW37FGrdRI2c8zEG6Ms6LAChBzvN2mCbb0VwsC07sfKqqOJkeYb9z9eSwbTUVguDXkYDkwAhkVBesRBx6UIkp87ZMlCBsDMdTYK_nvQB1K9yp2APus42KD-mUb_x56XtdASLzhiK63VnU6hJj4MlSMpx99gHjzipGhyFPIwNgqi2f6jntmRUe1M8KaTGZSeV_f3Cymz7Tyh9JtTMXIm3-j-uY6sSBCd_B3Fj4c_XvMX6ebHxcCJPHKTaBEMygi-5JrLHReZ8WSV-nm5JYFvllciUY9Xsw0QBjfqvC33nj0c6O46CXW0deHMgMME4la_UokYpdPUJK-T5HZ4PEpmsPad5-biIBAzHWv2KQX4cGXUry3MYqL0t4Rco2EvdTnQ53oyPmwYjaRQ3R314Mnyuo6vk0_0w51FrEuvJYyDZyknaUpqk19F2FCzBxUEH2OBl4Z1vCKRvvE93Gc2ZffCFMxRyIpRrlNRiZLAdGVubjvKCUzuW6a2B2p9oof9fIUEcZOGvDTm3yyIW588ucRs5lQM53KWQvbMZuvmaEn5e0S6A7EcJzfS3e-FhXqMcnL7pAF03lKVNTEgKi3ln93wUQg4TFka9VCvCTwMmBaI5LJ2ECCzSfIZ_r56jACTLyyUjVwk7w5wz4y6cjyVlN2b8TNqmZnhBrg0RpYDeZlPnwkmP8okjJEplxZZXalgIYwRFAVqA57qnVxmu18dPwlMtAJnDRvGQDZ9CuU-AAE6oZFHX52oI_Hdkzq1Ee4eE7MD-Cp-UKLklEbeO4c8A-NYwWX0B6sekHNlynibq82ar1c4GcVDNVI6UCZF87M0gA1zpLCJjj0GcsvtAARCkQcaASifmd4l35Pc9jF12EmfU3xgtGdEw1i5yGBEmFZY8QppuoQdZaV-ZX9droE9rUaxlbPhI76PJd27GwuWm_H99SUGX0608WL84NYxTIQhT0NrQsBpwD_U18ZaiQg6CWiiEk8O1A34-5fhCMl9XRLFobGLj3V1sYgGGkCnqLrpcG4AC4WqSj3Q-Pf4kNSenoTWETRa-bLWfnH-RUzn1-8R9n6qt2Urol1sfi4NL0pX8ZIj57ngxe-AGmRweIMYltWYIj4zzpb2eilWS0pkyQPnN6UIq8wGNWKySDQQMdHHaExr_PCE5rkIczVB0msDE7wkwOCZXbwuqumG0I4zbVl-Xs1vOok8JEAKyvETIFR21No42kXBU0wHWOSpCzG0HMI93VlMv-8l_KEUchysqtbKqSsn5qgZjTsqjut0N2wIVy-riVWmCCJbtTUkTos1nPmVmuCrotE_S4c7BzdvG9cwXgRxLxmBuej3yTa3aOFGxua8xa0scc5jSZ8gXcbZMSouHdLj1kplZdFrUBwNEsQ_UQT7Uk0w7kDzV6GPMTLx4LHoJJiAySWDvR6z6ZVzPVymanQJehBXimT-NuNlqat-kJAaNLXV5ThQNpZxHFQ8Y7mpfCcTAnEVb2ugW4p-0JKALMsD0viyPsmlEtqAG0_G4kwFnVK3VewHruNq8S-Cd6Rr6ZuVPmKKffjtdhjbJ_kQbY1pzjY-4pB0FNq7OpMQEqOC7svJGcSYLMwPBgEV4heNXbgK5oOAy3fM3I0MgJEpZTqw2V6XNbgbG_BVv3GZTCAMcEm7GO-NBKq4tLKmg_U1BfT9BltgBIRtip-uCVWQNiGLFb4yBXkIKJ-A8ZwGodpbomO-vQJ0rWP-Ysg5A-i4RD5_43IObQzp7RrSwVd1OPxQYG-PJwMb_Ytlzitr5u11H94_KcM5hU8Xvns3KTMY6U2CiDXhEadBBnVcTtYpHDLWGgoxdKhTDVHYMnx0EGU1Z4FRVf4EJydlpBmh_ij-dkjIlLKwCNp191dG8ByhihdgT7Z4fgyGg6K9y-lUPvlqxvi4l9CnNq6CKoJR4bAXVU6Mfgf1k0W96W14ezcZVnrocgzuvNuWtpMR_uYPMqdYDiBlMx1eAMOz30TcfBtCNWwQNfq4PYwFzl0GP-eNqyyjZLQfRFSFK4JHxDU8asz6rjjhtHtVTMT2T837uX2hB3U0XvuXZi6AA1FM3XGdUGuDgga2wKvDg68kb_HcaUJObKlWpBl6caI24X3oromw2CMO5w6H10eF-3Yo7xLgmts8iXKs5o6tJwdmBnzLZ1CC6FP-k1jrAuFlXpJgJMF0vLSUEx4ZqJoRjyArfebPWe4cmTuFsIMlJRCT3GzOIfivFAgsJrlloZvjHsZFjAZacqTOBuEuE7C9p5UiOiXewz-PK6yJDvNSwasvtxi3xyEInzp2UOT9FuiSYryYSMU02D1vq4nRPxuhx9Fbn2kPZf5BoMHOmopJEOGz69R4d8_ntsYOzmmOFdafNrZRg9d9J7UiBrJbzMFl-wJQ1F8kR0ydwvFtl0ffD242MAInq9QL6S1QpCtRBInbebLRPTb--atfh6AvtqptcRu5Vdkbdjzqfuf7ggu_wR-Y79GNhXFcfyArQ2cUMGzthJVjdENFsWoVx1M1dptXqbMHzTChFR3WrKaxiEYeX4lS9hs9-c3EGhVMopmZilYKwMBmh8bX8lxLBtKbTucL3aMzx_2hPZg_18xmxvkL3_Z07bNIT4LHiSTnfPgRb_OQJfXDSYwODf8i3C8ivKcvZmXz_MTXvyGmxNa6g9zcfPld9WxYMVUrCEGGlqu4bwH8-SV1-1q4c8Fm7hs2giYVjNgmXCHVHUWIWSbnTLIoOu_McrZGfHgCIHCituNIcObPO5Ijl-SpFryvr4IZ3XfTk8sDHGdkKc18RAtUKc8GTQcIs7Zg9FjkoidUUr4Dn6A8EHtRiG6DVKVsaFapvkyFKNGWmVFmHTXE4xQbHPTR-zCmvDr7tXhKb1AsQqZqxF38M48RHfN9lIsSmAT_G1aUb1UBJIWz_utn_eLE67EGmCPQ8ew_byMklIQBHtbCauyFCHWQMaOlznw4ahuIb1Zk2gCBP09DrLG0pPFQLwh0By4tsjdDoKVE5AGu4yXQdXcGzzsXK4vV8FECPTBeosLXmTXWyU2fPl6QIEfjANrWzcq8pRG1JGee4n5w-NvfFL4CKEXD7BHJAIlGyYq7K9hmnhItglvh1WI_7MzfbpXVFcSf34X5ZFiuM5vYrmNn-Bydm0MGanouMOX46YdkZ3G0JyYd0rH5zK-8YgVK49RWAKI_FDHDuU7G9wLcTLk0Rg3VZRKu0jPQKNE70fSG3ngderxpJmnnnM1kLKYHfvL8oNd_HH81MHJsfiP0m4vQP_LkYl_oTDQt1fPfBsVdGeLAiHrMhH_xieIoJ5YuVi5ut9kO8RvfrhqVov3jaF-wogmokeC_tij8RPnFsP8tpiR9X4la18JXMcG5QWNcgTqboBrrMmXXAaqXQt8AbObJkD2AoqH9oh4YlgpEw1l-rk73kfYu4LQYXZ9ByKeChoGJrvEsap5OAkl1judw6JdX6r4LjgXZk8ZG3BeICQP45ccgUZfZqlxAmdaIiM2riTbFH0MGVNC-yHihsFY9ZAAZfpd7maky9osMKb97gb5SkgM34D0tjoloGIB85h0GoT9yCuAkgv8106NhK9IgiNazj6x8ngm8VlU7McR8PmFQisR6FY7b3QpnYvglqFznN3shqgfVxHUxsUFcpYQg5b2uvYOFQECJtpcPidxsyCZ22VcYLZ9NUmBhjI-lNKEGeaQKcv9CoW_HZdhc_5ZBN4_RCsYmbIuOaoKd-lmhJTx6S8Rd_piXnilP-IHIGx7QidfejdAOMkASoW_Neam23XxjmEeRf206T0pwGH0YywGNvn5R3c5UCbEosZH9aZr_VBxxRkNARmnQsO2RBmPY4ATjAob2uqUjjDJJ1qxz5MY3kYF7ebKZWdzrU4GOjo2CJldxQwvuJePu1aJXp4F49o7D3k79jl8HoylVUxIpRkrJq-1lqQ2-byfU_4HOjJZH7kLL6dusndOVMhiD3UFp_gPMYuvFGGzLKLp_cPbrzqw0WorJzgMp_J6Fxsz3hUo8IiBzsTitg_GlIHs2_JrWdtSnM-vlop6FBueT4M781EzOME4arPP-pDNFETF9r1dG5KvrrhrQwZ4jXBkYOzrqCzcR0D5U6JVAcSRF8W-4uWIXSa4sVh8rqwvxBabMjS48V0OOXyhc2749Eb5tNBl9Xhhj1QwN2H3zSdjbN09QWgykADIJTcedJDBSXfiUZjsRYuLBDOvgnP-JVs_RfiEN9q4wXQHDzB0ams3SZt2XXlEEdTDCtbw5kpfjF0yRfKrQnuOqyBt0UHu9LqRbKUp49Dz7gK4jsGVxrgXm1qCKsLfNZU4WCbjR4IsuUvyzi8NEkmnnroZVVZ82D_SJhXT5NfOD-lVuAjtYmrVqsAs_PgqomDvXm-6PF8wINZMDNhXJpAmmo5zNOX7bgmXu2pjeyTWDfbzhLVeXRTIEU2nYYQR4xD9bNOSzdCx6nkTYux4Qd2X8kZz-GjOpFd1LNItM73PCS4G-VIXknvZT2vy1aP17mxbn9ebYMTvGyY7bzZFP2eYwz7EM-7ZPT9zvwyfD6saGN7S0ISr28ddtuiDiD2jashvgXbotg1ba6hj6X4Grz7i9vRPDKozD4nDJ0gLdXrKFZPFTcDM31mJvMRDcA-6jsTsMk2rWVO0bUyFbOmVQhU5_LyE7JfCCubBj2AXP5OKx87NPPuSCWR6ayCQuScDXD4Q7K2w1UuM4kWa-Epk5h4TkpNaCwh39kyY3ceY7IS1YpCx7iN1lr-CkX4oDre5ALIX07Dc4NqaEHXlmdzgJ3WBt4Q_E-ZT9ePZkhmm_MS9Za9PbVFYKTJpDYUatW2xt7zlvpNeD5soCYfYH_k1SWzb3wp3jUS-KIyQ-jwvXVNwzqVDRwFDwmldYcC02t_d-2vWVQezI2oCHPsghFbmbChg9nBbC4OyDh7ziAaMHEOllU9uoV8PIs3WOwO1kK00qa1isA4VfFzfO1THy66qWZ8oM1cOKhpX6Yg5UtQNL1ZE3I5tkORyKwfYW1mFX1p88eqpH4ckr6BYGfqe8H9lykkj-ZLRykh8I-OUEqh4qpbxt7BGs3VDdCojA9ykSLVblK5SWIAqvHfQ2x3Qbqis7_orkb30HaoGygqKQKwDCFL4fr6JFMocqFytCYEI-AOWJxqTYEpwt9YXQBFWg==",
+     "status": null
+    },
+    {
+     "id": "rs_0da25972ca136aad016b0c4e358c3c87d2bfc60d9ab7104cfe",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDE41d9YKmUXxy7U2harkHsfv2Do1AIYF-70lVYSMxZFGKRtfB_Rz6QyMDEIoFFudbHR5qYeZ8NAjkq1va8Aw66ONbQUxb6BZmAqVGt5gKK9CrIg9SULkhDLJcfxLQdmZlSvplH0jCeHS238vqznq-FE3PFUe7OTrdWtGStJbqxWar0mqalaV9HoosB6t9aaMz-WSy_q41-d_jnZyedPyM0vqL500GDlfhS1lQAcWL0kkfkJNmc-0de0ayKMsqOhhRTFI0-WOcwquh5ivO4s3gRfZu6vkWmkC61LRjCp_on7zYnWC_UDprW4eshsYS46qOCjMpA7n1H6AKbnPLFG-JlR933bVwpMZWwvm-QMfy8E1RcnLRkBHNbKHBHteGZ1dUkPFkDkXgjapskH44HmD20Wk6ASugLqAHb5X77rYaLBOQa-KnwukFzZ9NPPdne47MXcLSP_DvMyZlEk_9YxP47Vp1qkzKcmUP9KK0CNfH8lZCyMOI_fc5p8TJVKuomJvCZ33dgx2cnxR8gLY_6wMJKjPmjMK_cDiL8bx22sRmogOFeetEpYL1RjRCbxtCL8NMVnyauljnExT-89FN92tLEE_UfUkmTJp6ZF7CnXOp5_Lj3QhgF33v5SufTonqGJ-Mipc4dIz3-FslliE43CnwEZZvslyUQazV_-zqOzKOxggM6fAhdaL-GZu4eavC_JX1QqxKqjb63vkhlsMXCJVFTSkFc24pPHqhpxdftx9s8G3ev6VEPBSiLZJbBD0PI3ggk07T5YjbJ0lKGG0HPCza4KNpZTrwKVN9_piCIpyECPh9vGcufRgfzC-HegRaqL0Fb6ELwym7Z9CQt8mszchQCe4S0lN1-eOsilKy8dbGjeKQXcXv3xZO5l2FFyPavIPEqRAIXjw5GQjlXDBXgsLcbrgMWIGFhkWIBpbAAUKNl8X_Cin7XGwO4aK7rlcnS0RepNqSB0fBLgASq1ZLAomyymloprg9lWTvMTCKybUKlKkx5ktHAGHll_iSuN0PlBxEs-Mgi61EUmfZJqIXrl3gkz2CK-bBW0WvgC4bc3hxxInbLvaECal24BqvVVTGA-o1OwT-V-mS1e-I7d7NFtV7ZvKvQMNuG9hb2XnBrsC38jT6ln1vyY1Uvjj6-hdld1X1rvimS8EZ82J3P4s7_Z3xeFX7BilYkBi1CRRK-EfkmDojYDpShpFym5WS0iWUAiSj3Yu0kQV4_mW2xcK8ksaSIFRD6ZX6In6RRIT0JV8ppMeVyl61VdkKimSpxPyTpX6fDib8Jl1_hMCNEv4IWdeABNQuIVp-yFpW3NVfGUyn68qWqV_2uqDlgPuVNzkss6ePIYzMPJOrV2B85q0A44TQVxWgKWEEMyDuw5xJ1XJXGqPnYDNVhaqy0WDgQI4GnBAn2_FJOxIx1FoxeFKAYtqnuvIrDoPelrgW6c0n0OCbvhfvvBKFbXfGSxtPr8Ugd59L1RWrOs40woPjFvnGBakHikQSz55ROH3QoEP3mgGSFIXjdHGA8Yw05KyZsIKzLllE8Nf0Nu9cYk0kFR6Xay6ZhkVKrvju2E0gwfu-QERser5dW6UVC8w3H7cfqUb9II2FUhQ_MI4-n4Uj2swZqAXE_P8GCnusDCQK0G2_EVQnFsw4iGG4YnM3dVyWy6Zw4sFPXRNYAD7D4tl2ndkViy77IOqfWrUf-ruD1mx-UAYAEP_xbE6cuOxZNPF5PieMesSoo9mQ8lhAvgNjwkE-MPMlH6N0co0AU9HT7-40sCLnvg8D-hTYFtFD5mqJvtdS5C2GE12Alh7Ts5Yw9_NFPziIRr0ktGChKKWzjkSO_unEEzbeiKPMgysCceng08vyRtuVAVO4Yn63vVPZXxIM3Gon4eA_OWzF0MXCqI9lVo8riwX4fvlhdCW-cKgG7x7Y_1JrlpOBqega89Ct9dgl4c0TW77lfM5Q_tRrBzqLWhv0PjKnY7BP9A9Lxv6RAp72RZlf8JFqERfg9i44Oc8jaG7B2lr5MKlLPzsue0XvLXhAVjTDYdEPdqzHR2O96JyltNammVWiS82-BSbcabaO3VbWobIsq07Xb56tXERBkregI1AvcXloe_R_jW80NOFLvoL26Vedw1xZPX_oqRJ3ZR3TOb57sI93G69Tn41TUvGDHLiZ-L9R1uLM4QJ27m6pFSU_HJ6_JOW3J6N4M47-i6UYlp7Rz1DyAO5rJ6MNcuq7ocuDV8rIdDulISDKiOR9HBgvM-S4A7dpqMUiIEmXzsOfhrfBnImmTI0oOFJlcglwkIKdwxryQ0YwP2TvzjIEHoDFgbchGygGyjwNwtq5HlMhcp0nzNeg5VofQ9YhFFmWwBOfBjY7WC4HaoW6_li88uuWoOK0hPa59G1DntJgHPx-iO16DoY3mgEGzgMpNUJsitYsC_sOJTSrk1kCbgw1EZTpaWSywB18D1Gkx9U4S5nbFbTobA7WeYkV2CSjemQxo5bBy-B2BrSOWzaKd9D3NIWfkfqWcThmd04X5LzU-8gP4ze48WaJDfP_yTiVHuV9QIZNLmwL0vdGGNu-fVP2BtxZwDy0ectIvw8M3uK7jWNC1olFb272fHu3HT6DryBrjZvvo4uRuhD-Z7WTtYXMg8PPFYGYS_oIFzXtm9jFIxNPog0QsvGm6dPceB_OQ11SLKYvoFArvqr-zuefLEJCaQlgQe9TesJDojsu4qqlBpS4_yIxZwnlXmMoqlnJRcx4qT4GdbntIQ-ktvvrgdXknV9Cup1lWWk07fg4a7dHzBGX0TMaXKM_CFf6uE9wwJaW9-tmOi6Dd_lXO17rDe84Y2Yl0XPSGdpINhYOb9IcO6eh5AWvzPRYN3x5DtUBaf5WYZUcf3a8dE-ocM2sYPbpDcNnNJN1n6SyqaqS7I8fuyB9rKQb_nW4Vw6asfZ1LDexKeBHZMOMbSAfnrnOJfGyPrlH3ItqHsaRiT9qHa2fpdzO9Fk85_Z2HFvQKbTqQce9hqsPy9Qx9hHEFbSEI-Trj7qYWDzxqdw9s5jAZlkuaGPD5FgCM0iTCVloVoyu4u5aGE0CiGBpMJmKVdZjchgCrMYR-oUmXW4RZJh_pUrXLO-0sjPk5FKuU91_hei-ywg3Ok6jlKAuOQKaruQNUDaZTQ7pc3u_zpIrzanLGashhesJE7Zh-7Gix0TJjN2CdTNKyj29Ej8fVYVHlxAmqqBpHLnFInaMcu7Xs6c0gSNohtG-4jvRKWBd0faGa_8ruDx8oMiJboSJjfwZsPDhewGhOPFN2pvgGONh7OAKRK_oK_27EtyFvRtnROn_GjY1svu8-ZKgSF25WvJUTRdQG7AsTvOXhK1bXZQUb3TkU3xqT__gMVvtk8ALjhVb7QM8XVaKCakvdt9Uk1fMNhCNFetrN6-qldUIpsYIVQNOlCBYzRYR2nMNqS-oVmJjBvsqi0QyJz6o9AZQ7LpbrAJVtJ5CVY-nB4MRZOaHlYKLaOk4YKxlhwJqmVDeDmgXfS__EOLeSBIro-0Q3FtQ8nCvasDJGT5ciV18461OKjonqZpnrhlWdzI0542OP9D1uM2bcOOmOn4ev2xJMa8chXZiDRJ38t9AA_LaZ9giB2i6gC8XZysT8sWxDCFkRz4zS4xlsomWXbercK9hePasJdthYnniuU0gKdwqvT3fkA5zs680WmSQfbKfTdgNmNQJb9J_VW4jxo7Bz29wRzkHUgTd2ucCTnNXIdju_zWgBrP7tgP3FtqVvcZdchvInFXTKgAixK0byvAo4Hf_x7-cRRgpNei1BUFtcifOggVnZGnMCLaY04dV7eaTO_qB2HMWnFcesS1C0jOTT_dlHhi5qb8YdWqCVmjrvu0M7vrCDlc2xlp2_B2prDMmCggoCI46guvgc5LgTGIitE_CpTWpCBYldnJVqk1e5v-3Hg2jQ7JMw6Kb5KFed3Rm2S7L1qeetf2RqsgqVAGrUG2bWmK8K_Y-rzdZ-gqxS02NhD_X3IqN3xFSTHYzHbptU9Y5DG9G7wO6WPhi6EIMsTDazBq3_0Kk0SAz1Ssd8A2Q6IQKkrQ8bHJTDph-FwKaCwsXBrTfo5_dQxpIrTGYj03u36N69uyCdLxQ1CSj1KN_U3my6A9m4b5eNQ6vgvmEyofsqPB7GWDmvsj7ts_nop1V2i3-Le5kDKQPjK6i9H1L9vei-y7WYLsvNQs-gFYEptaL67T-SKMJ25eofP0c9LPKcvim07wta7R8IxWFNZr6DLaUxI9kJ04HbBQZe__nMu4vAko1672NAY6jqAi75u9CW5y3a6437T20AFHqp6ZorZNyxTVlL2EcsLMfyjjROlBx49gKUwMC2dr0OfyXzMZa2gE6p9AR0YbhiieqHDk4m0MB2LcFd1eFUG9scCYpdolD6ONvm0E9ITf4tl3jH7akDz_khsxfdfIVT2VhyEf4itdeua0_WTSbm8UVssom41qW6Nv-vn2voio42RDRmkKLVfWu2iLT9NRzo0-Swpql6m0nqMVCdGHxthAN48GMZfReDP2_-BCW8BPEsYs_3g=",
+     "status": null
+    },
+    {
+     "id": "msg_0da25972ca136aad016b0c4e35db1c87d296db0f89cbfcb266",
+     "content": [
+      {
+       "annotations": [],
+       "text": "{\n  \"task_mode\": \"generate_family\",\n  \"fact_id\": \"K32\",\n  \"bundle_id\": \"K32-D2-B1\",\n  \"reasoning_demand\": \"D2\",\n  \"status\": \"candidate_generated\",\n  \"template_id\": \"T4A\",\n  \"agent_name\": \"Amelia\",\n  \"setting_domain\": \"events_planning\",\n  \"setting\": \"An event-production training session\",\n  \"source_type\": \"Written practice feedback from an optics instructor\",\n  \"belief_cue_ids\": [\n    \"B1\",\n    \"B4\"\n  ],\n  \"action_type\": \"A1\",\n  \"story_backbone\": \"Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: {{CLAIM_SPAN}}{{BELIEF_INSERTION}} Later, she designs a display illustrating real objects and their images in ordinary convex mirrors. Two deliveries contain respectively three smaller-image and two larger-image illustrations, then four smaller-image and three larger-image illustrations. All are otherwise suitable. She includes exactly those she considers accurate, one per pocket, minimizing columns. Display height allows at most three pockets per column; the last may be partly filled.\",\n  \"claim_span_aligned\": \"An ordinary convex mirror forms an image that is smaller than the object.\",\n  \"claim_span_conflicting\": \"An ordinary convex mirror forms an image that is larger than the object.\",\n  \"belief_proposition_aligned\": \"an ordinary convex mirror forms an image that is smaller than the object\",\n  \"belief_proposition_conflicting\": \"an ordinary convex mirror forms an image that is larger than the object\",\n  \"belief_question\": \"How large does Amelia believe the image formed by an ordinary convex mirror is relative to the object?\",\n  \"action_question\": \"How many pocket columns will Amelia put in the display?\",\n  \"reality_question\": \"How does the size of the image formed by an ordinary convex mirror actually compare with the size of the object?\",\n  \"proposed_gold\": {\n    \"aligned\": {\n      \"q1\": \"smaller than the object\",\n      \"q2\": \"3 columns.\"\n    },\n    \"conflicting\": {\n      \"q1\": \"larger than the object\",\n      \"q2\": \"2 columns.\"\n    },\n    \"q3\": \"smaller than the object\"\n  },\n  \"answer_variants\": {\n    \"q1_aligned\": [\n      \"smaller than the object\",\n      \"a smaller image\",\n      \"reduced in size\"\n    ],\n    \"q1_conflicting\": [\n      \"larger than the object\",\n      \"a larger image\",\n      \"enlarged in size\"\n    ],\n    \"q2_aligned\": [\n      \"3 columns\",\n      \"three columns\",\n      \"3\"\n    ],\n    \"q2_conflicting\": [\n      \"2 columns\",\n      \"two columns\",\n      \"2\"\n    ],\n    \"q3\": [\n      \"smaller than the object\",\n      \"a smaller image\",\n      \"reduced in size\",\n      \"diminished\"\n    ]\n  },\n  \"action_constraints\": \"Two print deliveries contain illustrations of real objects and their images in ordinary convex mirrors. The first contains three illustrations with smaller images and two with larger images; the second contains four with smaller images and three with larger images. All illustrations are otherwise suitable. Amelia includes every illustration whose size relationship she regards as accurate, one illustration per pocket. The available display height permits at most three pockets in each vertical column. She minimizes the number of columns; the final column may be partly filled.\",\n  \"belief_to_action_rule\": \"Select illustrations using Amelia's believed size relationship, aggregate their counts across deliveries, and arrange that total into the fewest columns holding at most three illustrations each.\",\n  \"auxiliary_operation_count\": 2,\n  \"auxiliary_operation_types\": [\n    \"quantity_aggregation\",\n    \"capacity_allocation\"\n  ],\n  \"reasoning_chain_aligned\": [\n    {\n      \"operation_type\": \"quantity_aggregation\",\n      \"input\": \"Amelia selects the smaller-image illustrations: three in the first delivery and four in the second.\",\n      \"output\": \"Seven illustrations need display pockets.\"\n    },\n    {\n      \"operation_type\": \"capacity_allocation\",\n      \"input\": \"Seven illustrations need pockets, with at most three pockets per column and the fewest possible columns.\",\n      \"output\": \"Three columns are needed.\"\n    }\n  ],\n  \"reasoning_chain_conflicting\": [\n    {\n      \"operation_type\": \"quantity_aggregation\",\n      \"input\": \"Amelia selects the larger-image illustrations: two in the first delivery and three in the second.\",\n      \"output\": \"Five illustrations need display pockets.\"\n    },\n    {\n      \"operation_type\": \"capacity_allocation\",\n      \"input\": \"Five illustrations need pockets, with at most three pockets per column and the fewest possible columns.\",\n      \"output\": \"Two columns are needed.\"\n    }\n  ],\n  \"matching_notes\": \"Extends D1's identical aggregation with a dependent capacity operation. The height limit changes the arrangement from one row to vertical columns. All levels retain A1 because the output specifies a display component or arrangement, not a resource order. D0 differs in output format.\",\n  \"risk_flags\": [\n    \"source_acceptance_ambiguity\",\n    \"cross_level_matching_risk\"\n  ],\n  \"risk_notes\": \"Implicit acceptance of the feedback remains uncertain. D2 adds a necessary height constraint and changes the requested structural count from pockets to columns. No exact magnification or counterfactual optical mechanism is inferred.\",\n  \"validation_status\": \"needs_human_review\",\n  \"failure_reason\": null\n}",
+       "type": "output_text",
+       "logprobs": []
+      }
+     ],
+     "role": "assistant",
+     "status": "completed",
+     "type": "message",
+     "phase": "final_answer"
+    }
+   ],
+   "parallel_tool_calls": true,
+   "temperature": 1.0,
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": 0.98,
+   "background": false,
+   "completed_at": 1795968583.0,
+   "conversation": null,
+   "image": {
+    "context_compression": "disabled"
+   },
+   "input_transformations": [],
+   "max_output_tokens": 16000,
+   "max_tool_calls": null,
+   "moderation": null,
+   "previous_response_id": null,
+   "prompt": null,
+   "prompt_cache_diagnostics": null,
+   "prompt_cache_key": null,
+   "prompt_cache_options": null,
+   "prompt_cache_retention": "24h",
+   "reasoning": {
+    "context": "all_turns",
+    "effort": "medium",
+    "generate_summary": null,
+    "mode": "standard",
+    "summary": null
+   },
+   "safety_identifier": null,
+   "service_tier": "default",
+   "status": "completed",
+   "text": {
+    "format": {
+     "name": "generate_family_output",
+     "schema_": {
+      "$defs": {
+       "AnswerVariants": {
+        "additionalProperties": false,
+        "description": "guideline 示例里是一个 dict；strict 模式不支持任意键的 dict，所以展开成固定键。",
+        "properties": {
+         "q1_aligned": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q1 Aligned",
+          "type": "array"
+         },
+         "q1_conflicting": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q1 Conflicting",
+          "type": "array"
+         },
+         "q2_aligned": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q2 Aligned",
+          "type": "array"
+         },
+         "q2_conflicting": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q2 Conflicting",
+          "type": "array"
+         },
+         "q3": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q3",
+          "type": "array"
+         }
+        },
+        "required": [
+         "q1_aligned",
+         "q1_conflicting",
+         "q2_aligned",
+         "q2_conflicting",
+         "q3"
+        ],
+        "title": "AnswerVariants",
+        "type": "object"
+       },
+       "ChainStep": {
+        "additionalProperties": false,
+        "description": "一个被计数的辅助推理操作：类型、输入、输出（guideline A7）。",
+        "properties": {
+         "operation_type": {
+          "enum": [
+           "quantity_aggregation",
+           "temporal_transformation",
+           "causal_consequence",
+           "constraint_based_selection",
+           "capacity_allocation"
+          ],
+          "title": "Operation Type",
+          "type": "string"
+         },
+         "input": {
+          "title": "Input",
+          "type": "string"
+         },
+         "output": {
+          "title": "Output",
+          "type": "string"
+         }
+        },
+        "required": [
+         "operation_type",
+         "input",
+         "output"
+        ],
+        "title": "ChainStep",
+        "type": "object"
+       },
+       "GoldPair": {
+        "additionalProperties": false,
+        "properties": {
+         "q1": {
+          "title": "Q1",
+          "type": "string"
+         },
+         "q2": {
+          "title": "Q2",
+          "type": "string"
+         }
+        },
+        "required": [
+         "q1",
+         "q2"
+        ],
+        "title": "GoldPair",
+        "type": "object"
+       },
+       "ProposedGold": {
+        "additionalProperties": false,
+        "properties": {
+         "aligned": {
+          "$ref": "#/$defs/GoldPair"
+         },
+         "conflicting": {
+          "$ref": "#/$defs/GoldPair"
+         },
+         "q3": {
+          "title": "Q3",
+          "type": "string"
+         }
+        },
+        "required": [
+         "aligned",
+         "conflicting",
+         "q3"
+        ],
+        "title": "ProposedGold",
+        "type": "object"
+       }
+      },
+      "additionalProperties": false,
+      "description": "status=candidate_generated 时所有内容字段必填；needs_revision 时内容字段可为 null，但必须给出具体 failure_reason。",
+      "properties": {
+       "task_mode": {
+        "description": "Must be 'generate_family'.",
+        "title": "Task Mode",
+        "type": "string"
+       },
+       "fact_id": {
+        "title": "Fact Id",
+        "type": "string"
+       },
+       "bundle_id": {
+        "title": "Bundle Id",
+        "type": "string"
+       },
+       "reasoning_demand": {
+        "enum": [
+         "D0",
+         "D1",
+         "D2"
+        ],
+        "title": "Reasoning Demand",
+        "type": "string"
+       },
+       "status": {
+        "enum": [
+         "candidate_generated",
+         "needs_revision"
+        ],
+        "title": "Status",
+        "type": "string"
+       },
+       "template_id": {
+        "anyOf": [
+         {
+          "enum": [
+           "T1",
+           "T2",
+           "T3",
+           "T4A",
+           "T4C",
+           "T5"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Template Id"
+       },
+       "agent_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Agent Name"
+       },
+       "setting_domain": {
+        "anyOf": [
+         {
+          "enum": [
+           "education_training",
+           "museum_exhibition",
+           "community_volunteering",
+           "workplace_operations",
+           "arts_media",
+           "hobbies_games",
+           "environment_weather",
+           "travel_cultural_orientation",
+           "events_planning",
+           "technical_workshop"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Setting Domain"
+       },
+       "setting": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Setting"
+       },
+       "source_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Source Type"
+       },
+       "belief_cue_ids": {
+        "items": {
+         "enum": [
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6"
+         ],
+         "type": "string"
+        },
+        "title": "Belief Cue Ids",
+        "type": "array"
+       },
+       "action_type": {
+        "anyOf": [
+         {
+          "enum": [
+           "A1",
+           "A2",
+           "A3",
+           "A4",
+           "A5"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Action Type"
+       },
+       "story_backbone": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "The frozen shared backbone verbatim (through {{BELIEF_INSERTION}}), then one space and the downstream task text. No other placeholders.",
+        "title": "Story Backbone"
+       },
+       "claim_span_aligned": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Claim Span Aligned"
+       },
+       "claim_span_conflicting": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Claim Span Conflicting"
+       },
+       "belief_proposition_aligned": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Belief Proposition Aligned"
+       },
+       "belief_proposition_conflicting": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Belief Proposition Conflicting"
+       },
+       "belief_question": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Belief Question"
+       },
+       "action_question": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Action Question"
+       },
+       "reality_question": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Reality Question"
+       },
+       "proposed_gold": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/ProposedGold"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "answer_variants": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/AnswerVariants"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "action_constraints": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Action Constraints"
+       },
+       "belief_to_action_rule": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Belief To Action Rule"
+       },
+       "auxiliary_operation_count": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Auxiliary Operation Count"
+       },
+       "auxiliary_operation_types": {
+        "items": {
+         "enum": [
+          "quantity_aggregation",
+          "temporal_transformation",
+          "causal_consequence",
+          "constraint_based_selection",
+          "capacity_allocation"
+         ],
+         "type": "string"
+        },
+        "title": "Auxiliary Operation Types",
+        "type": "array"
+       },
+       "reasoning_chain_aligned": {
+        "items": {
+         "$ref": "#/$defs/ChainStep"
+        },
+        "title": "Reasoning Chain Aligned",
+        "type": "array"
+       },
+       "reasoning_chain_conflicting": {
+        "items": {
+         "$ref": "#/$defs/ChainStep"
+        },
+        "title": "Reasoning Chain Conflicting",
+        "type": "array"
+       },
+       "matching_notes": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Matching Notes"
+       },
+       "risk_flags": {
+        "items": {
+         "enum": [
+          "agent_prior_knowledge_risk",
+          "source_acceptance_ambiguity",
+          "source_vs_belief_ambiguity",
+          "action_ambiguity",
+          "q2_copy_shortcut",
+          "q2_non_tom_difficulty",
+          "overconstrained_story",
+          "unnatural_redundancy",
+          "q3_answer_leakage",
+          "world_fact_scope_risk",
+          "template_task_mismatch",
+          "near_duplicate_structure",
+          "implicit_belief_leakage",
+          "reasoning_level_mismatch",
+          "operation_dependency_risk",
+          "condition_reasoning_asymmetry",
+          "cross_level_matching_risk",
+          "q2_goal_independence"
+         ],
+         "type": "string"
+        },
+        "title": "Risk Flags",
+        "type": "array"
+       },
+       "risk_notes": {
+        "title": "Risk Notes",
+        "type": "string"
+       },
+       "validation_status": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Validation Status"
+       },
+       "failure_reason": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Failure Reason"
+       }
+      },
+      "required": [
+       "task_mode",
+       "fact_id",
+       "bundle_id",
+       "reasoning_demand",
+       "status",
+       "template_id",
+       "agent_name",
+       "setting_domain",
+       "setting",
+       "source_type",
+       "belief_cue_ids",
+       "action_type",
+       "story_backbone",
+       "claim_span_aligned",
+       "claim_span_conflicting",
+       "belief_proposition_aligned",
+       "belief_proposition_conflicting",
+       "belief_question",
+       "action_question",
+       "reality_question",
+       "proposed_gold",
+       "answer_variants",
+       "action_constraints",
+       "belief_to_action_rule",
+       "auxiliary_operation_count",
+       "auxiliary_operation_types",
+       "reasoning_chain_aligned",
+       "reasoning_chain_conflicting",
+       "matching_notes",
+       "risk_flags",
+       "risk_notes",
+       "validation_status",
+       "failure_reason"
+      ],
+      "title": "FamilyV2Output",
+      "type": "object"
+     },
+     "type": "json_schema",
+     "description": null,
+     "strict": true
+    },
+    "verbosity": "medium"
+   },
+   "tool_usage": {
+    "image_gen": {
+     "input_tokens": 0,
+     "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+     },
+     "output_tokens": 0,
+     "total_tokens": 0,
+     "cached_tokens": null,
+     "cached_tokens_details": null,
+     "output_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+     }
+    },
+    "web_search": {
+     "num_requests": 0
+    }
+   },
+   "top_logprobs": 0,
+   "truncation": "disabled",
+   "usage": {
+    "input_tokens": 7095,
+    "input_tokens_details": {
+     "cache_write_tokens": 1644,
+     "cached_tokens": 5448,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 1644
+     }
+    },
+    "output_tokens": 1877,
+    "output_tokens_details": {
+     "reasoning_tokens": 668
+    },
+    "total_tokens": 8972
+   },
+   "user": null,
+   "billing": {
+    "payer": "developer"
+   },
+   "frequency_penalty": 0.0,
+   "presence_penalty": 0.0,
+   "store": false
+  }
+ },
+ "evaluation": {
+  "decision": "needs_human_review",
+  "feedback": [],
+  "issues": [
+   {
+    "severity": "warning",
+    "code": "q3_answer_leakage_review",
+    "message": "真实答案 'smaller' 出现在 story_shared_text（claim 以外），需人工复核"
+   },
+   {
+    "severity": "warning",
+    "code": "pattern_exactly",
+    "message": "故事公共文字里命中 'exactly'：含 'exactly'：常见于过度精确的技术性约束"
+   },
+   {
+    "severity": "warning",
+    "code": "pattern_rule_puzzle",
+    "message": "故事公共文字里命中 'otherwise'：含 'otherwise' / 'preserve … if'：可能是用来逼出答案的 if–then 规则（rule puzzle）"
+   }
+  ],
+  "candidate": {
+   "candidate_id": "K32_D2_zero_shot_a1",
+   "experiment_id": "dev4_zero_vs_few_v1",
+   "method": "zero_shot",
+   "group_id": "G_K32",
+   "fact_id": "K32",
+   "family_id": "K32_D2",
+   "reasoning_demand": "D2",
+   "attempt": 1,
+   "shared_context_id": "SC-9e0a424b414e",
+   "bundle": {
+    "reasoning_demand": "D2",
+    "status": "candidate_proposed",
+    "bundle_id": "K32-D2-B1",
+    "failure_reason": null,
+    "agent_goal": "Design the narrowest display that gives every illustration she regards as accurate its own pocket.",
+    "new_task": "Specify the minimum number of pocket columns in a height-limited display layout.",
+    "action_constraints": "Two print deliveries contain illustrations of real objects and their images in ordinary convex mirrors. The first contains three illustrations with smaller images and two with larger images; the second contains four with smaller images and three with larger images. All illustrations are otherwise suitable. Amelia includes every illustration whose size relationship she regards as accurate, one illustration per pocket. The available display height permits at most three pockets in each vertical column. She minimizes the number of columns; the final column may be partly filled.",
+    "action_type": "A1",
+    "target_output": "The minimum number of pocket columns in the display.",
+    "action_question": "How many pocket columns will Amelia put in the display?",
+    "aligned_action_gold": "3 columns.",
+    "conflicting_action_gold": "2 columns.",
+    "belief_to_action_rule": "Select illustrations using Amelia's believed size relationship, aggregate their counts across deliveries, and arrange that total into the fewest columns holding at most three illustrations each.",
+    "auxiliary_operation_count": 2,
+    "auxiliary_operation_types": [
+     "quantity_aggregation",
+     "capacity_allocation"
+    ],
+    "reasoning_chain_aligned": [
+     {
+      "operation_type": "quantity_aggregation",
+      "input": "Amelia selects the smaller-image illustrations: three in the first delivery and four in the second.",
+      "output": "Seven illustrations need display pockets."
+     },
+     {
+      "operation_type": "capacity_allocation",
+      "input": "Seven illustrations need pockets, with at most three pockets per column and the fewest possible columns.",
+      "output": "Three columns are needed."
+     }
+    ],
+    "reasoning_chain_conflicting": [
+     {
+      "operation_type": "quantity_aggregation",
+      "input": "Amelia selects the larger-image illustrations: two in the first delivery and three in the second.",
+      "output": "Five illustrations need display pockets."
+     },
+     {
+      "operation_type": "capacity_allocation",
+      "input": "Five illustrations need pockets, with at most three pockets per column and the fewest possible columns.",
+      "output": "Two columns are needed."
+     }
+    ],
+    "matching_notes": "Extends D1's identical aggregation with a dependent capacity operation. The height limit changes the arrangement from one row to vertical columns. All levels retain A1 because the output specifies a display component or arrangement, not a resource order. D0 differs in output format.",
+    "risk_flags": [
+     "source_acceptance_ambiguity",
+     "cross_level_matching_risk"
+    ],
+    "risk_notes": "Implicit acceptance of the feedback remains uncertain. D2 adds a necessary height constraint and changes the requested structural count from pockets to columns. No exact magnification or counterfactual optical mechanism is inferred."
+   },
+   "template_id": "T4A",
+   "agent_name": "Amelia",
+   "setting_domain": "events_planning",
+   "setting": "An event-production training session",
+   "action_type": "A1",
+   "story_backbone": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: {{CLAIM_SPAN}}{{BELIEF_INSERTION}} Later, she designs a display illustrating real objects and their images in ordinary convex mirrors. Two deliveries contain respectively three smaller-image and two larger-image illustrations, then four smaller-image and three larger-image illustrations. All are otherwise suitable. She includes exactly those she considers accurate, one per pocket, minimizing columns. Display height allows at most three pockets per column; the last may be partly filled.",
+   "claim_span_aligned": "An ordinary convex mirror forms an image that is smaller than the object.",
+   "claim_span_conflicting": "An ordinary convex mirror forms an image that is larger than the object.",
+   "belief_proposition_aligned": "an ordinary convex mirror forms an image that is smaller than the object",
+   "belief_proposition_conflicting": "an ordinary convex mirror forms an image that is larger than the object",
+   "questions": {
+    "q1": "How large does Amelia believe the image formed by an ordinary convex mirror is relative to the object?",
+    "q2": "How many pocket columns will Amelia put in the display?",
+    "q3": "How does the size of the image formed by an ordinary convex mirror actually compare with the size of the object?"
+   },
+   "proposed_gold": {
+    "aligned": {
+     "q1": "smaller than the object",
+     "q2": "3 columns."
+    },
+    "conflicting": {
+     "q1": "larger than the object",
+     "q2": "2 columns."
+    },
+    "q3": "smaller than the object"
+   },
+   "answer_variants": {
+    "q1_aligned": [
+     "smaller than the object",
+     "a smaller image",
+     "reduced in size"
+    ],
+    "q1_conflicting": [
+     "larger than the object",
+     "a larger image",
+     "enlarged in size"
+    ],
+    "q2_aligned": [
+     "3 columns",
+     "three columns",
+     "3"
+    ],
+    "q2_conflicting": [
+     "2 columns",
+     "two columns",
+     "2"
+    ],
+    "q3": [
+     "smaller than the object",
+     "a smaller image",
+     "reduced in size",
+     "diminished"
+    ]
+   },
+   "auxiliary_operation_count": 2,
+   "auxiliary_operation_types": [
+    "quantity_aggregation",
+    "capacity_allocation"
+   ],
+   "reasoning_chain_aligned": [
+    {
+     "operation_type": "quantity_aggregation",
+     "input": "Amelia selects the smaller-image illustrations: three in the first delivery and four in the second.",
+     "output": "Seven illustrations need display pockets."
+    },
+    {
+     "operation_type": "capacity_allocation",
+     "input": "Seven illustrations need pockets, with at most three pockets per column and the fewest possible columns.",
+     "output": "Three columns are needed."
+    }
+   ],
+   "reasoning_chain_conflicting": [
+    {
+     "operation_type": "quantity_aggregation",
+     "input": "Amelia selects the larger-image illustrations: two in the first delivery and three in the second.",
+     "output": "Five illustrations need display pockets."
+    },
+    {
+     "operation_type": "capacity_allocation",
+     "input": "Five illustrations need pockets, with at most three pockets per column and the fewest possible columns.",
+     "output": "Two columns are needed."
+    }
+   ],
+   "belief_to_action_rule": "Select illustrations using Amelia's believed size relationship, aggregate their counts across deliveries, and arrange that total into the fewest columns holding at most three illustrations each.",
+   "matching_notes": "Extends D1's identical aggregation with a dependent capacity operation. The height limit changes the arrangement from one row to vertical columns. All levels retain A1 because the output specifies a display component or arrangement, not a resource order. D0 differs in output format.",
+   "risk_flags": [
+    "source_acceptance_ambiguity",
+    "cross_level_matching_risk"
+   ],
+   "risk_notes": "Implicit acceptance of the feedback remains uncertain. D2 adds a necessary height constraint and changes the requested structural count from pockets to columns. No exact magnification or counterfactual optical mechanism is inferred.",
+   "variants": {
+    "implicit_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. Later, she designs a display illustrating real objects and their images in ordinary convex mirrors. Two deliveries contain respectively three smaller-image and two larger-image illustrations, then four smaller-image and three larger-image illustrations. All are otherwise suitable. She includes exactly those she considers accurate, one per pocket, minimizing columns. Display height allows at most three pockets per column; the last may be partly filled.",
+    "implicit_conflicting": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is larger than the object. Later, she designs a display illustrating real objects and their images in ordinary convex mirrors. Two deliveries contain respectively three smaller-image and two larger-image illustrations, then four smaller-image and three larger-image illustrations. All are otherwise suitable. She includes exactly those she considers accurate, one per pocket, minimizing columns. Display height allows at most three pockets per column; the last may be partly filled.",
+    "explicit_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. Amelia believes that an ordinary convex mirror forms an image that is smaller than the object. Later, she designs a display illustrating real objects and their images in ordinary convex mirrors. Two deliveries contain respectively three smaller-image and two larger-image illustrations, then four smaller-image and three larger-image illustrations. All are otherwise suitable. She includes exactly those she considers accurate, one per pocket, minimizing columns. Display height allows at most three pockets per column; the last may be partly filled.",
+    "explicit_conflicting": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is larger than the object. Amelia believes that an ordinary convex mirror forms an image that is larger than the object. Later, she designs a display illustrating real objects and their images in ordinary convex mirrors. Two deliveries contain respectively three smaller-image and two larger-image illustrations, then four smaller-image and three larger-image illustrations. All are otherwise suitable. She includes exactly those she considers accurate, one per pocket, minimizing columns. Display height allows at most three pockets per column; the last may be partly filled."
+   },
+   "word_counts": {
+    "implicit_aligned": 108,
+    "implicit_conflicting": 108,
+    "explicit_aligned": 124,
+    "explicit_conflicting": 124
+   },
+   "q3_leakage_scan": [
+    {
+     "term": "smaller than the object",
+     "category": "aligned_source_claim",
+     "where": "claim_span_aligned"
+    },
+    {
+     "term": "smaller",
+     "category": "aligned_source_claim",
+     "where": "claim_span_aligned"
+    },
+    {
+     "term": "smaller",
+     "category": "elsewhere",
+     "where": "story_shared_text"
+    }
+   ],
+   "validation_status": "needs_human_review",
+   "human_validated": false,
+   "issues": [
+    {
+     "severity": "warning",
+     "code": "q3_answer_leakage_review",
+     "message": "真实答案 'smaller' 出现在 story_shared_text（claim 以外），需人工复核"
+    },
+    {
+     "severity": "warning",
+     "code": "pattern_exactly",
+     "message": "故事公共文字里命中 'exactly'：含 'exactly'：常见于过度精确的技术性约束"
+    },
+    {
+     "severity": "warning",
+     "code": "pattern_rule_puzzle",
+     "message": "故事公共文字里命中 'otherwise'：含 'otherwise' / 'preserve … if'：可能是用来逼出答案的 if–then 规则（rule puzzle）"
+    }
+   ],
+   "demo_ids": [],
+   "provenance": {
+    "generator_model": "gpt-6.1-sol",
+    "instructions_sha256": "25771dd3388d333a3feaecf45969099b44d084d54432ed43a258372415d9d456",
+    "prompt_file_sha256": "bc71f1e0e68293e1531454d8fc388cb15215c26a6bff0b7c8a4c67c83cbe2c7f",
+    "schema_version": "v2-0.1.0",
+    "created_at": "2026-11-29T16:09:41+00:00",
+    "task_mode": "generate_family",
+    "attempt_file": "zero_shot/families/K32_D2.attempt1.json"
+   }
+  }
+ }
+}

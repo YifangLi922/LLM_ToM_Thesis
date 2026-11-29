@@ -1,0 +1,78 @@
+{
+ "judge_id": "deepseek_v4_1_flash_1017",
+ "model_id": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_aligned",
+ "blind_id": "B009",
+ "saved_at": "2026-11-29T16:28:16+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "In her office staff room, Charlotte looks up coffee equipment on a coffee-training organization's website. The site provides introductory guides to common brewing devices. In its section on traditional French presses, she reads: A traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee. Charlotte believes that a traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee. Later, she prepares the staff-room equipment reference board. An unused replacement filter for a standard traditional French press awaits sampling in opaque wrapping. Before opening it, she must bring a manual tool designed for its material to cut a small swatch. The filter need not remain usable for brewing.",
+   "questions": {
+    "action_question": "What cutting tool will Charlotte bring to cut the filter sample?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\n  \"operations\": [\n    {\n      \"operation_type\": \"constraint_based_selection\",\n      \"input\": \"Traditional French press filter is a metal mesh filter (from Charlotte's belief); task requires a manual cutting tool to cut a small swatch.\",\n      \"output\": \"A manual cutting tool designed for metal (e.g., wire cutters/tin snips).\",\n      \"necessary\": true\n    }\n  ],\n  \"classification\": \"D1\"\n  ,\n  \"d2_dependency\": \"not_applicable\",\n  \"bypass_possible\": false\n  ,\n  \"bypass_explanation\": \"The question cannot be answered without using the filter's material to choose the cutting tool; the 'need not remain usable' and opaque wrapping do not remove the material constraint.\",\n  \"reason\": \"One necessary auxiliary operation beyond basic belief application: select a cutting tool under the material constraint. Deriving that the replacement filter is metal mesh is direct application of the stated belief, not a separate counted operation.\"\n}",
+  "usage": {
+   "prompt_tokens": 883,
+   "completion_tokens": 2507,
+   "total_tokens": 3390,
+   "cost": 0.00196398,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00196398,
+    "upstream_inference_prompt_cost": 0.00015894,
+    "upstream_inference_completions_cost": 0.00180504
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2290,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 8.44,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "provider": "Nebius"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "constraint_based_selection",
+    "input": "Traditional French press filter is a metal mesh filter (from Charlotte's belief); task requires a manual cutting tool to cut a small swatch.",
+    "output": "A manual cutting tool designed for metal (e.g., wire cutters/tin snips).",
+    "necessary": true
+   }
+  ],
+  "classification": "D1",
+  "d2_dependency": "not_applicable",
+  "bypass_possible": false,
+  "bypass_explanation": "The question cannot be answered without using the filter's material to choose the cutting tool; the 'need not remain usable' and opaque wrapping do not remove the material constraint.",
+  "reason": "One necessary auxiliary operation beyond basic belief application: select a cutting tool under the material constraint. Deriving that the replacement filter is metal mesh is direct application of the stated belief, not a separate counted operation."
+ }
+}

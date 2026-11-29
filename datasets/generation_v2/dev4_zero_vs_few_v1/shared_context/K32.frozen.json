@@ -1,0 +1,44 @@
+{
+ "context_id": "SC-9e0a424b414e",
+ "fact_id": "K32",
+ "template_id": "T4A",
+ "agent_name": "Amelia",
+ "name_pool_group": "feminine",
+ "setting_domain": "events_planning",
+ "setting": "An event-production training session",
+ "source_type": "Written practice feedback from an optics instructor",
+ "belief_cue_ids": [
+  "B1",
+  "B4"
+ ],
+ "backbone": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}",
+ "claim_span_aligned": "An ordinary convex mirror forms an image that is smaller than the object.",
+ "claim_span_conflicting": "An ordinary convex mirror forms an image that is larger than the object.",
+ "belief_proposition_aligned": "an ordinary convex mirror forms an image that is smaller than the object",
+ "belief_proposition_conflicting": "an ordinary convex mirror forms an image that is larger than the object",
+ "belief_question": "How large does Amelia believe the image formed by an ordinary convex mirror is relative to the object?",
+ "reality_question": "How does the size of the image formed by an ordinary convex mirror actually compare with the size of the object?",
+ "q1_gold_aligned": "smaller than the object",
+ "q1_gold_conflicting": "larger than the object",
+ "q3_gold": "smaller than the object",
+ "answer_variants": {
+  "q1_aligned": [
+   "smaller than the object",
+   "a smaller image",
+   "reduced in size"
+  ],
+  "q1_conflicting": [
+   "larger than the object",
+   "a larger image",
+   "enlarged in size"
+  ],
+  "q3": [
+   "smaller than the object",
+   "a smaller image",
+   "reduced in size",
+   "diminished"
+  ]
+ },
+ "risk_flags": [],
+ "risk_notes": ""
+}

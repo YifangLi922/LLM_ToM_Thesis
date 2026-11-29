@@ -1,0 +1,90 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_conflicting",
+ "blind_id": "B006",
+ "saved_at": "2026-11-29T16:20:56+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level at street level. Ethan believes that the first floor in standard British floor numbering is the building level at street level. He must book the earliest reachable packet handover in a first-floor room. Leaving the street-level entrance at 09:56, he needs three minutes along that storey's corridor, plus two minutes per flight; stairs alone connect storeys. All appointments are available, starting every ten minutes from each hour; arrival must precede or match the start.",
+   "questions": {
+    "action_question": "For what time will Ethan book the handover?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"operations\":[{\"operation_type\":\"causal_consequence\",\"input\":\"Belief: first floor = street-level; Ethan enters at street level\",\"output\":\"Zero flights of stairs needed to reach the first-floor room\",\"necessary\":true},{\"operation_type\":\"quantity_aggregation\",\"input\":\"3 minutes corridor + 0 flights x 2 minutes; departure 09:56\",\"output\":\"Arrival at 09:59\",\"necessary\":true},{\"operation_type\":\"temporal_transformation\",\"input\":\"Arrival 09:59; slots start every ten minutes from each hour\",\"output\":\"Earliest slot 10:00\",\"necessary\":true}],\"classification\":\"Other\",\"d2_dependency\":\"connected\",\"bypass_possible\":false,\"bypass_explanation\":\"\",\"reason\":\"Answering needs three chained steps: belief to flights (0), travel time sum to arrival 09:59, then rounding up to slot 10:00. That is more than two operations, so it falls outside D2.\"}",
+  "usage": {
+   "prompt_tokens": 2466,
+   "completion_tokens": 317,
+   "total_tokens": 2783,
+   "cost": 0.008102,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.008102,
+    "upstream_inference_prompt_cost": 0.004932,
+    "upstream_inference_completions_cost": 0.00317
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 3.61,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "causal_consequence",
+    "input": "Belief: first floor = street-level; Ethan enters at street level",
+    "output": "Zero flights of stairs needed to reach the first-floor room",
+    "necessary": true
+   },
+   {
+    "operation_type": "quantity_aggregation",
+    "input": "3 minutes corridor + 0 flights x 2 minutes; departure 09:56",
+    "output": "Arrival at 09:59",
+    "necessary": true
+   },
+   {
+    "operation_type": "temporal_transformation",
+    "input": "Arrival 09:59; slots start every ten minutes from each hour",
+    "output": "Earliest slot 10:00",
+    "necessary": true
+   }
+  ],
+  "classification": "Other",
+  "d2_dependency": "connected",
+  "bypass_possible": false,
+  "bypass_explanation": "",
+  "reason": "Answering needs three chained steps: belief to flights (0), travel time sum to arrival 09:59, then rounding up to slot 10:00. That is more than two operations, so it falls outside D2."
+ }
+}

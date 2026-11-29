@@ -512,6 +512,13 @@ def test_openrouter_body_pins_provider_and_can_request_strict_schema():
     assert b["response_format"]["json_schema"]["strict"] is True and b["temperature"] == 0.0
 
 
+def test_reasoning_effort_is_sent_and_validated():
+    j = JudgeCfg(judge_id="x", provider="openrouter", model_id="m", api_key_env="K", reasoning_effort="high", thinking=False)
+    assert build_openrouter_body(j, "i", "u", A1Output, "n")["reasoning"] == {"effort": "high"}          # effort 优先于 thinking
+    with pytest.raises(Exception):
+        JudgeCfg(judge_id="x", provider="openrouter", model_id="m", api_key_env="K", reasoning_effort="extreme")
+
+
 def test_missing_key_is_reported_without_leaking(monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     monkeypatch.setattr("review.judge_client._api_key", lambda env: (_ for _ in ()).throw(RuntimeError(f"环境变量 {env} 未设置")))
@@ -525,3 +532,15 @@ def test_review_config_validation():
     with pytest.raises(Exception):
         JudgeCfg(judge_id="x", provider="other", model_id="m", api_key_env="K")
     assert [j.judge_id for j in ReviewCfg(judges=[J1, JudgeCfg(judge_id="off", provider="openai", model_id="m", api_key_env="K", enabled=False)]).enabled_judges()] == ["judge_a"]
+
+
+def test_story_sheet_lists_both_arms_stories_and_every_judges_view(exp, cfg, facts, base):
+    from review.review_report import build_story_sheet, merged_story
+    prepared(exp, cfg, facts)
+    run_all(exp, cfg, FakeJudges([(lambda j, s, p: s == "B" and j.judge_id == "judge_b", lambda j, s, p: _b(c7=fail("c7")))]))
+    text = build_story_sheet(exp, cfg).read_text(encoding="utf-8")
+    assert "#### zero_shot" in text and "#### few_shot" in text and "**[European hedgehogs are primarily nocturnal. ｜ European hedgehogs are primarily diurnal.]**" in text
+    assert "⟨Daniel believes that" in text and "**judge_a**" in text and "**judge_b**" in text and "C7：c7 fails" in text
+    assert "程序检查未通过" in text                      # zero-shot 的 D2 被程序检查拒绝，也要列出
+    c = json.loads((exp / "few_shot" / "candidates.jsonl").read_text(encoding="utf-8").splitlines()[0])
+    assert merged_story(c).count("⟨") == 1 and "{{" not in merged_story(c)

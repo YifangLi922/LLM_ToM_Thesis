@@ -1,0 +1,117 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "C",
+ "condition": null,
+ "blind_id": "G002",
+ "saved_at": "2026-11-29T16:38:17+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "0245af9dc9b42670845b5251ffb130d756abc7670ceb7b30388c4e09b7eaebdb",
+  "payload": {
+   "review_stage": "matched_group_review",
+   "shared_belief_context_template": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}",
+   "levels": {
+    "D0": {
+     "implicit_story_aligned": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level immediately above the ground floor. Ethan must take orientation packets directly to the first-floor handover room. He stands beside the staircase at the street-level entrance. The room is along the corridor on its storey. Only the staircase connects storeys, with one flight between adjacent storeys.",
+     "action_question": "What will Ethan do next to reach the handover room?",
+     "action_type": "A3",
+     "auxiliary_operation_types": [],
+     "proposed_gold": {
+      "aligned": "Go up one flight of stairs.",
+      "conflicting": "Walk along the entrance-level corridor."
+     }
+    },
+    "D1": {
+     "implicit_story_aligned": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level immediately above the ground floor. Later, he books a packet handover in a first-floor room using the volunteer booking system. Leaving the street-level entrance at 09:56, he needs three minutes' corridor walking on the destination storey, plus two minutes per stair flight. Stairs alone connect storeys. The recipient is always available; he books his earliest expected arrival.",
+     "action_question": "For what time will Ethan book the handover?",
+     "action_type": "A4",
+     "auxiliary_operation_types": [
+      "temporal_transformation"
+     ],
+     "proposed_gold": {
+      "aligned": "10:01 a.m.",
+      "conflicting": "9:59 a.m."
+     }
+    },
+    "D2": {
+     "implicit_story_aligned": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level immediately above the ground floor. He must book the earliest reachable packet handover in a first-floor room. Leaving the street-level entrance at 09:56, he needs three minutes along that storey's corridor, plus two minutes per flight; stairs alone connect storeys. All appointments are available, starting every ten minutes from each hour; arrival must precede or match the start.",
+     "action_question": "For what time will Ethan book the handover?",
+     "action_type": "A4",
+     "auxiliary_operation_types": [
+      "temporal_transformation",
+      "constraint_based_selection"
+     ],
+     "proposed_gold": {
+      "aligned": "10:10 a.m.",
+      "conflicting": "10:00 a.m."
+     }
+    }
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"shared_context\":{\"label\":\"Pass\",\"reason\":\"Same fact (British first floor = one above ground), agent Ethan, template, source (coordinator) and claim span across D0-D2; the street-level entrance and stairs setup is consistent.\",\"affected_conditions\":[]},\"task_similarity\":{\"label\":\"Pass\",\"reason\":\"All three involve Ethan taking stairs/corridor to a first-floor handover room. D0 asks for a physical action (A3), while D1 and D2 ask for a booking time (A4) with the same format. The shift from A3 to A4 is an expected escalation in action type.\",\"affected_conditions\":[]},\"d2_extends_d1\":\"Pass\",\"d2_extends_d1_reason\":\"D2 keeps D1's temporal transformation (09:56 departure plus 3 min corridor plus 2 min per flight, giving 10:01 aligned or 9:59 conflicting) and adds constraint-based selection (earliest slot starting every 10 min with arrival at or before start, giving 10:10 or 10:00). The second operation depends on the first one's output.\",\"deviations\":[\"D0 uses A3 (physical action, brief answer) while D1/D2 use A4 (booking time); likely intended escalation.\",\"D1 adds 'Later' and a booking-system framing absent from D0; D2 drops 'recipient always available' and replaces it with the 10-minute slot rule.\",\"D0 conflicting answer 'walk along entrance-level corridor' assumes the agent believes the first floor is ground level; this is consistent.\"],\"notes\":\"Gold answers check out. D1 aligned: 1 flight (2) + 3 = 5 min, so 10:01. Conflicting: 0 flights + 3 min, so 9:59. D2 aligned arrival 10:01, so slot 10:10. Conflicting arrival 9:59, so slot 10:00. Both slots are distinct and the conflicting answer is valid. Minor: in D2 the conflicting belief gives arrival 9:59 and slot 10:00, which is correct.\"}",
+  "usage": {
+   "prompt_tokens": 3088,
+   "completion_tokens": 679,
+   "total_tokens": 3767,
+   "cost": 0.012966,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.012966,
+    "upstream_inference_prompt_cost": 0.006176,
+    "upstream_inference_completions_cost": 0.00679
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 6.83,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Azure"
+  }
+ },
+ "output": {
+  "shared_context": {
+   "label": "Pass",
+   "reason": "Same fact (British first floor = one above ground), agent Ethan, template, source (coordinator) and claim span across D0-D2; the street-level entrance and stairs setup is consistent.",
+   "affected_conditions": []
+  },
+  "task_similarity": {
+   "label": "Pass",
+   "reason": "All three involve Ethan taking stairs/corridor to a first-floor handover room. D0 asks for a physical action (A3), while D1 and D2 ask for a booking time (A4) with the same format. The shift from A3 to A4 is an expected escalation in action type.",
+   "affected_conditions": []
+  },
+  "d2_extends_d1": "Pass",
+  "d2_extends_d1_reason": "D2 keeps D1's temporal transformation (09:56 departure plus 3 min corridor plus 2 min per flight, giving 10:01 aligned or 9:59 conflicting) and adds constraint-based selection (earliest slot starting every 10 min with arrival at or before start, giving 10:10 or 10:00). The second operation depends on the first one's output.",
+  "deviations": [
+   "D0 uses A3 (physical action, brief answer) while D1/D2 use A4 (booking time); likely intended escalation.",
+   "D1 adds 'Later' and a booking-system framing absent from D0; D2 drops 'recipient always available' and replaces it with the 10-minute slot rule.",
+   "D0 conflicting answer 'walk along entrance-level corridor' assumes the agent believes the first floor is ground level; this is consistent."
+  ],
+  "notes": "Gold answers check out. D1 aligned: 1 flight (2) + 3 = 5 min, so 10:01. Conflicting: 0 flights + 3 min, so 9:59. D2 aligned arrival 10:01, so slot 10:10. Conflicting arrival 9:59, so slot 10:00. Both slots are distinct and the conflicting answer is valid. Minor: in D2 the conflicting belief gives arrival 9:59 and slot 10:00, which is correct."
+ }
+}

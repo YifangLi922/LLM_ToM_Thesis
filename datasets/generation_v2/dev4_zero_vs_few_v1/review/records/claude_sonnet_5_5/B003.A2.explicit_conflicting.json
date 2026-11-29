@@ -1,0 +1,84 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_conflicting",
+ "blind_id": "B003",
+ "saved_at": "2026-11-29T16:20:55+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: European hedgehogs are primarily diurnal. Daniel believes that European hedgehogs are primarily diurnal. Later, he reserves charged camera batteries from the hedgehog project's equipment budget. Two overnight outings request 2 and 3 batteries; two daytime outings request 4 and 5. Each request needs separate batteries. The project supplies every requested battery for outings matching hedgehogs' typical active period; other outings use separate equipment.",
+   "questions": {
+    "action_question": "How many charged batteries will Daniel reserve for the hedgehog project?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"operations\":[{\"operation_type\":\"constraint_based_selection\",\"input\":\"Belief that hedgehogs are primarily diurnal; rule that the project supplies batteries only for outings matching the typical active period; four outings (overnight and daytime)\",\"output\":\"Daytime outings (4 and 5 batteries) are the ones that qualify for project supply\",\"necessary\":true},{\"operation_type\":\"quantity_aggregation\",\"input\":\"Battery requests of the qualifying daytime outings: 4 and 5, each needing separate batteries\",\"output\":\"Total of 9 batteries to reserve\",\"necessary\":true}],\"classification\":\"D2\",\"d2_dependency\":\"connected\",\"bypass_possible\":false,\"bypass_explanation\":\"\",\"reason\":\"Daniel must first select which outings match the believed active period (daytime, from the diurnal belief), then sum only those requests (4+5=9). The sum depends on the selection output, and no shortcut avoids either step.\"}",
+  "usage": {
+   "prompt_tokens": 2468,
+   "completion_tokens": 310,
+   "total_tokens": 2778,
+   "cost": 0.008036,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.008036,
+    "upstream_inference_prompt_cost": 0.004936,
+    "upstream_inference_completions_cost": 0.0031
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 3.39,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "constraint_based_selection",
+    "input": "Belief that hedgehogs are primarily diurnal; rule that the project supplies batteries only for outings matching the typical active period; four outings (overnight and daytime)",
+    "output": "Daytime outings (4 and 5 batteries) are the ones that qualify for project supply",
+    "necessary": true
+   },
+   {
+    "operation_type": "quantity_aggregation",
+    "input": "Battery requests of the qualifying daytime outings: 4 and 5, each needing separate batteries",
+    "output": "Total of 9 batteries to reserve",
+    "necessary": true
+   }
+  ],
+  "classification": "D2",
+  "d2_dependency": "connected",
+  "bypass_possible": false,
+  "bypass_explanation": "",
+  "reason": "Daniel must first select which outings match the believed active period (daytime, from the diurnal belief), then sum only those requests (4+5=9). The sum depends on the selection output, and no shortcut avoids either step."
+ }
+}

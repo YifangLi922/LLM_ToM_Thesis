@@ -54,7 +54,11 @@ demo_selection:
 review:
   blind_seed: 20261129
   rubric: evaluation_rubric_v0_1.md
-  workers: 2
+  workers: 6
   max_api_retries: 2
   max_parse_retries: 1
-  judges: []
+  judges:
+    # 三个评审员（均经 OpenRouter 调用；模型 ID 已在 OpenRouter 模型列表核对）。不同模型家族，且都不是 generator（gpt-6.1-sol）。
+    - {judge_id: claude_sonnet_5_5, provider: openrouter, model_id: anthropic/claude-sonnet-5.5, api_key_env: OPENROUTER_API_KEY, reasoning_effort: medium, max_tokens: 16000, structured_outputs: true}
+    - {judge_id: gemini_3_8_flash, provider: openrouter, model_id: google/gemini-3.8-flash, api_key_env: OPENROUTER_API_KEY, reasoning_effort: high, max_tokens: 24000, structured_outputs: true}
+    - {judge_id: deepseek_v4_1_flash_1017, provider: openrouter, model_id: deepseek/deepseek-v4.1-flash-1017, api_key_env: OPENROUTER_API_KEY, reasoning_effort: high, max_tokens: 24000, structured_outputs: true}

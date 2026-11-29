@@ -1,0 +1,90 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_conflicting",
+ "blind_id": "B014",
+ "saved_at": "2026-11-29T16:21:46+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is larger than the object. Amelia believes that an ordinary convex mirror forms an image that is larger than the object. She designs a convex-mirror station. Eight bays run entrance-to-exit in increasing image-to-object size order; bay 5 holds the equal-size reference. Others are available; only even-numbered bays supply required power. She chooses the earliest suitable bay. Before/after bay 5, bays are 80/120 cm wide. Her widest pedestal requires 20 cm total lateral clearance, 10 cm width increments, and passage through a 90 cm delivery opening.",
+   "questions": {
+    "action_question": "What width will Amelia specify for the pedestal?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"operations\":[{\"operation_type\":\"causal_consequence\",\"input\":\"Belief: convex mirror image is larger than object; bays ordered by increasing image-to-object size with bay 5 equal-size reference\",\"output\":\"Convex mirror bays must be beyond bay 5 (bays 6-8, larger-image side), earliest powered even bay is bay 6, which is after bay 5 so width 120 cm\",\"necessary\":true},{\"operation_type\":\"constraint_based_selection\",\"input\":\"Candidate bays 6-8, even-only power, earliest suitable\",\"output\":\"Bay 6 selected\",\"necessary\":true},{\"operation_type\":\"quantity_aggregation\",\"input\":\"Bay 6 width 120 cm, 20 cm total lateral clearance, 10 cm increments, 90 cm delivery opening\",\"output\":\"Pedestal width: bay width minus 20 = 100 cm; but delivery opening 90 cm limits it to 90 cm\",\"necessary\":true}],\"classification\":\"Other\",\"d2_dependency\":\"connected\",\"bypass_possible\":false,\"bypass_explanation\":\"\",\"reason\":\"Answering needs three connected steps: infer which bays are beyond the equal-size reference under the belief, select the earliest powered one (bay 6, 120 cm), then compute max pedestal width from clearance, increments and the 90 cm opening. That is more than two operations, so it falls outside D2 under the pilot definition.\"}",
+  "usage": {
+   "prompt_tokens": 2496,
+   "completion_tokens": 467,
+   "total_tokens": 2963,
+   "cost": 0.009662,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.009662,
+    "upstream_inference_prompt_cost": 0.004992,
+    "upstream_inference_completions_cost": 0.00467
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 4.22,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Azure"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "causal_consequence",
+    "input": "Belief: convex mirror image is larger than object; bays ordered by increasing image-to-object size with bay 5 equal-size reference",
+    "output": "Convex mirror bays must be beyond bay 5 (bays 6-8, larger-image side), earliest powered even bay is bay 6, which is after bay 5 so width 120 cm",
+    "necessary": true
+   },
+   {
+    "operation_type": "constraint_based_selection",
+    "input": "Candidate bays 6-8, even-only power, earliest suitable",
+    "output": "Bay 6 selected",
+    "necessary": true
+   },
+   {
+    "operation_type": "quantity_aggregation",
+    "input": "Bay 6 width 120 cm, 20 cm total lateral clearance, 10 cm increments, 90 cm delivery opening",
+    "output": "Pedestal width: bay width minus 20 = 100 cm; but delivery opening 90 cm limits it to 90 cm",
+    "necessary": true
+   }
+  ],
+  "classification": "Other",
+  "d2_dependency": "connected",
+  "bypass_possible": false,
+  "bypass_explanation": "",
+  "reason": "Answering needs three connected steps: infer which bays are beyond the equal-size reference under the belief, select the earliest powered one (bay 6, 120 cm), then compute max pedestal width from clearance, increments and the 90 cm opening. That is more than two operations, so it falls outside D2 under the pilot definition."
+ }
+}

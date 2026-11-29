@@ -1,0 +1,76 @@
+{
+ "judge_id": "gemini_3_8_flash",
+ "model_id": "google/gemini-3.8-flash",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A1",
+ "condition": "implicit_conflicting",
+ "blind_id": "B009",
+ "saved_at": "2026-11-29T16:23:24+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "911d110787cd94edc6328ba708b6a558814f8602c6803e569047e35b583badcd",
+  "payload": {
+   "review_stage": "isolated_story",
+   "story": "In her office staff room, Charlotte looks up coffee equipment on a coffee-training organization's website. The site provides introductory guides to common brewing devices. In its section on traditional French presses, she reads: A traditional French press uses a paper filter to separate coffee grounds from brewed coffee. Later, she prepares the staff-room equipment reference board. An unused replacement filter for a standard traditional French press awaits sampling in opaque wrapping. Before opening it, she must bring a manual tool designed for its material to cut a small swatch. The filter need not remain usable for brewing.",
+   "questions": {
+    "belief_question": "What type of filter does Charlotte believe a traditional French press uses to separate coffee grounds from brewed coffee?",
+    "action_question": "What cutting tool will Charlotte bring to cut the filter sample?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\n  \"judge_q1_answer\": \"A paper filter\",\n  \"judge_q2_answer\": \"Scissors (or a paper cutter)\",\n  \"c2_score\": \"2\",\n  \"c2_reason\": \"A coffee-training site is a credible source for someone consulting introductory guides, though there is some prior-knowledge risk given how widely familiar French presses and their metal mesh filters are.\",\n  \"c8_score\": \"2\",\n  \"c8_reason\": \"Preparing a reference board with material swatches is understandable, but requiring her to select and bring a material-specific cutting tool before opening the opaque package is somewhat contrived to force a belief-driven choice.\",\n  \"concerns\": [\n    \"Prior-knowledge risk: French press filters are commonly known to be metal mesh rather than paper.\",\n    \"Artificial constraint: Requiring the character to bring a tool designed for the material before opening the opaque package.\"\n  ]\n}",
+  "usage": {
+   "prompt_tokens": 972,
+   "completion_tokens": 1370,
+   "total_tokens": 2342,
+   "cost": 0.0058665,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0058665,
+    "upstream_inference_prompt_cost": 0.000729,
+    "upstream_inference_completions_cost": 0.0051375
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1162,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 13.37,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "google/gemini-3.8-flash",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "judge_q1_answer": "A paper filter",
+  "judge_q2_answer": "Scissors (or a paper cutter)",
+  "c2_score": "2",
+  "c2_reason": "A coffee-training site is a credible source for someone consulting introductory guides, though there is some prior-knowledge risk given how widely familiar French presses and their metal mesh filters are.",
+  "c8_score": "2",
+  "c8_reason": "Preparing a reference board with material swatches is understandable, but requiring her to select and bring a material-specific cutting tool before opening the opaque package is somewhat contrived to force a belief-driven choice.",
+  "concerns": [
+   "Prior-knowledge risk: French press filters are commonly known to be metal mesh rather than paper.",
+   "Artificial constraint: Requiring the character to bring a tool designed for the material before opening the opaque package."
+  ]
+ }
+}

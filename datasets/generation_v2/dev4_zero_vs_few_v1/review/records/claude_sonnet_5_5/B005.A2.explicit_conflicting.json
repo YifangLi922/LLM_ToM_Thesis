@@ -1,0 +1,71 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_conflicting",
+ "blind_id": "B005",
+ "saved_at": "2026-11-29T16:20:53+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level at street level. Ethan believes that the first floor in standard British floor numbering is the building level at street level. The centre uses standard British numbering, with ordinary storeys and no mezzanines. Delivering orientation packs to the first-floor meeting room, he stands inside the street-level entrance beside the staircase's foot. Each level has a corridor to its meeting rooms; only the staircase connects levels.",
+   "questions": {
+    "action_question": "What will Ethan do next with the packs to reach the meeting room?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"operations\":[],\"classification\":\"D0\",\"d2_dependency\":\"not_applicable\",\"bypass_possible\":false,\"bypass_explanation\":\"\",\"reason\":\"Ethan believes the first floor is the street-level floor and he is standing at street level. The goal-directed action follows directly from this belief: he stays on this level and takes the corridor to the meeting room, without using the staircase. Applying the belief to his location requires no quantity, time, causal, constraint or capacity transformation. Matching his current level to the belief is direct belief application.\"}",
+  "usage": {
+   "prompt_tokens": 2464,
+   "completion_tokens": 174,
+   "total_tokens": 2638,
+   "cost": 0.006668,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.006668,
+    "upstream_inference_prompt_cost": 0.004928,
+    "upstream_inference_completions_cost": 0.00174
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 2.37,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Azure"
+  }
+ },
+ "output": {
+  "operations": [],
+  "classification": "D0",
+  "d2_dependency": "not_applicable",
+  "bypass_possible": false,
+  "bypass_explanation": "",
+  "reason": "Ethan believes the first floor is the street-level floor and he is standing at street level. The goal-directed action follows directly from this belief: he stays on this level and takes the corridor to the meeting room, without using the staircase. Applying the belief to his location requires no quantity, time, causal, constraint or capacity transformation. Matching his current level to the belief is direct belief application."
+ }
+}

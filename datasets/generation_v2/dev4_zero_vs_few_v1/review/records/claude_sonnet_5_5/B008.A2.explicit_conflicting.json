@@ -1,0 +1,84 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_conflicting",
+ "blind_id": "B008",
+ "saved_at": "2026-11-29T16:21:18+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level at street level. Ethan believes that the first floor in standard British floor numbering is the building level at street level. Later, he books a packet handover in a first-floor room using the volunteer booking system. Leaving the street-level entrance at 09:56, he needs three minutes' corridor walking on the destination storey, plus two minutes per stair flight. Stairs alone connect storeys. The recipient is always available; he books his earliest expected arrival.",
+   "questions": {
+    "action_question": "For what time will Ethan book the handover?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"operations\":[{\"operation_type\":\"causal_consequence\",\"input\":\"Belief: first floor = street level, so a first-floor room is on the street-level storey\",\"output\":\"Zero stair flights needed; only corridor walking on the same storey\",\"necessary\":true},{\"operation_type\":\"temporal_transformation\",\"input\":\"Leave 09:56 + 3 minutes corridor walking + 0 stair flights (2 min each)\",\"output\":\"Earliest arrival/booking time 09:59\",\"necessary\":true}],\"classification\":\"D2\",\"d2_dependency\":\"connected\",\"bypass_possible\":false,\"bypass_explanation\":\"\",\"reason\":\"Ethan's belief puts the first-floor room at street level, so the number of stair flights must be derived (0) before the arrival time can be computed (09:56 + 3 min = 09:59). The second operation needs the first one's output. A possible argument that the flight count is just direct belief application is weak, since the belief only gives the floor's location and the stair count and time follow from it.\"}",
+  "usage": {
+   "prompt_tokens": 2467,
+   "completion_tokens": 325,
+   "total_tokens": 2792,
+   "cost": 0.008184,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.008184,
+    "upstream_inference_prompt_cost": 0.004934,
+    "upstream_inference_completions_cost": 0.00325
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 3.13,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "causal_consequence",
+    "input": "Belief: first floor = street level, so a first-floor room is on the street-level storey",
+    "output": "Zero stair flights needed; only corridor walking on the same storey",
+    "necessary": true
+   },
+   {
+    "operation_type": "temporal_transformation",
+    "input": "Leave 09:56 + 3 minutes corridor walking + 0 stair flights (2 min each)",
+    "output": "Earliest arrival/booking time 09:59",
+    "necessary": true
+   }
+  ],
+  "classification": "D2",
+  "d2_dependency": "connected",
+  "bypass_possible": false,
+  "bypass_explanation": "",
+  "reason": "Ethan's belief puts the first-floor room at street level, so the number of stair flights must be derived (0) before the arrival time can be computed (09:56 + 3 min = 09:59). The second operation needs the first one's output. A possible argument that the flight count is just direct belief application is weak, since the belief only gives the floor's location and the stair count and time follow from it."
+ }
+}

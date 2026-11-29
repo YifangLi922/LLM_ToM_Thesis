@@ -1,0 +1,622 @@
+{
+ "stage": "shared_context",
+ "mode": "generate_shared_context",
+ "fact_id": "K34",
+ "saved_at": "2026-11-29T16:05:55+00:00",
+ "request": {
+  "instructions_sha256": "46be025bd3fe169a10e613e9572e0933232c623d7e0fabe6fd455b67d3195ebe",
+  "demo_ids": [],
+  "n_demos": 0,
+  "input_messages_sha256": "42f026548588f5287702a372d95e196c4d8c8117b1deeb9a5c6f3eae707874a0",
+  "target_payload": {
+   "task_mode": "generate_shared_context",
+   "fact_record": {
+    "fact_id": "K34",
+    "knowledge_category": "social_institutional_conventions",
+    "world_fact": "In standard British floor numbering, the first floor is the building level immediately above the ground floor.",
+    "aligned_claim": "In standard British floor numbering, the first floor is the building level immediately above the ground floor.",
+    "conflicting_claim": "In standard British floor numbering, the first floor is the building level at street level.",
+    "world_gold": "one level above the ground floor",
+    "conflicting_belief_gold": "at ground level",
+    "pretest_question": "In standard British floor numbering, which building level is called the first floor?",
+    "pretest_accepted_answers": [
+     "the level immediately above the ground floor",
+     "the floor above the ground floor",
+     "one storey above ground level",
+     "one story above ground level",
+     "one floor above street level",
+     "the level directly above ground level",
+     "one level above street level"
+    ],
+    "qualification_notes": "Refers to standard British usage in a building with an unambiguous ground-level entrance; exclude split levels, mezzanines and exceptional building numbering. The false alternative reflects ordinary American usage, which is not false in its own jurisdiction; retain the British scope.",
+    "source_urls": [
+     "https://dictionary.cambridge.org/dictionary/english/first-floor",
+     "https://dictionary.cambridge.org/dictionary/english/floor"
+    ],
+    "review_flags": [
+     "jurisdiction_specific",
+     "exceptions_exist"
+    ]
+   },
+   "assignments": {
+    "template_id": "T2",
+    "agent_name": "Ethan",
+    "agent_pronouns": "he/him",
+    "setting_domain": "community_volunteering",
+    "setting_label": null
+   }
+  },
+  "slots": {
+   "fact_id": "K34",
+   "group_id": "G_K34",
+   "index": 3,
+   "template_id": "T2",
+   "agent_name": "Ethan",
+   "name_pool_group": "masculine",
+   "agent_pronouns": "he/him",
+   "setting_domain": "community_volunteering",
+   "setting_label": null,
+   "primary_action_type": "A3",
+   "seed": 20261128,
+   "exceptions": []
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "attempts": 1,
+  "elapsed_s": 14.5,
+  "usage": {
+   "input_tokens": 5721,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 5718,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 816,
+   "output_tokens_details": {
+    "reasoning_tokens": 302
+   },
+   "total_tokens": 6537
+  },
+  "request_meta": {
+   "model": "gpt-6.1-sol",
+   "schema_name": "generate_shared_context_output",
+   "max_output_tokens": 16000,
+   "instructions_chars": 18814,
+   "user_input": {
+    "task_mode": "generate_shared_context",
+    "fact_record": {
+     "fact_id": "K34",
+     "knowledge_category": "social_institutional_conventions",
+     "world_fact": "In standard British floor numbering, the first floor is the building level immediately above the ground floor.",
+     "aligned_claim": "In standard British floor numbering, the first floor is the building level immediately above the ground floor.",
+     "conflicting_claim": "In standard British floor numbering, the first floor is the building level at street level.",
+     "world_gold": "one level above the ground floor",
+     "conflicting_belief_gold": "at ground level",
+     "pretest_question": "In standard British floor numbering, which building level is called the first floor?",
+     "pretest_accepted_answers": [
+      "the level immediately above the ground floor",
+      "the floor above the ground floor",
+      "one storey above ground level",
+      "one story above ground level",
+      "one floor above street level",
+      "the level directly above ground level",
+      "one level above street level"
+     ],
+     "qualification_notes": "Refers to standard British usage in a building with an unambiguous ground-level entrance; exclude split levels, mezzanines and exceptional building numbering. The false alternative reflects ordinary American usage, which is not false in its own jurisdiction; retain the British scope.",
+     "source_urls": [
+      "https://dictionary.cambridge.org/dictionary/english/first-floor",
+      "https://dictionary.cambridge.org/dictionary/english/floor"
+     ],
+     "review_flags": [
+      "jurisdiction_specific",
+      "exceptions_exist"
+     ]
+    },
+    "assignments": {
+     "template_id": "T2",
+     "agent_name": "Ethan",
+     "agent_pronouns": "he/him",
+     "setting_domain": "community_volunteering",
+     "setting_label": null
+    }
+   },
+   "store": false,
+   "demo_ids": [],
+   "n_demos": 0
+  },
+  "output_text": "{\n  \"task_mode\": \"generate_shared_context\",\n  \"fact_id\": \"K34\",\n  \"status\": \"candidate_generated\",\n  \"template_id\": \"T2\",\n  \"agent_name\": \"Ethan\",\n  \"setting_domain\": \"community_volunteering\",\n  \"setting\": \"Volunteer orientation at a British community centre\",\n  \"source_type\": \"Oral explanation from the centre's volunteer coordinator\",\n  \"belief_cue_ids\": [\"B1\", \"B4\"],\n  \"shared_context_backbone\": \"Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}\",\n  \"claim_span_aligned\": \"In standard British floor numbering, the first floor is the building level immediately above the ground floor.\",\n  \"claim_span_conflicting\": \"In standard British floor numbering, the first floor is the building level at street level.\",\n  \"belief_proposition_aligned\": \"the first floor in standard British floor numbering is the building level immediately above the ground floor\",\n  \"belief_proposition_conflicting\": \"the first floor in standard British floor numbering is the building level at street level\",\n  \"belief_question\": \"Which building level does Ethan believe is called the first floor in standard British floor numbering?\",\n  \"reality_question\": \"In standard British floor numbering, which building level is actually called the first floor?\",\n  \"q1_gold_aligned\": \"one level above the ground floor\",\n  \"q1_gold_conflicting\": \"at ground level\",\n  \"q3_gold\": \"one level above the ground floor\",\n  \"answer_variants\": {\n    \"q1_aligned\": [\n      \"the level immediately above the ground floor\",\n      \"one storey above ground level\",\n      \"one floor above street level\"\n    ],\n    \"q1_conflicting\": [\n      \"at street level\",\n      \"the ground-level floor\",\n      \"the building level at street level\"\n    ],\n    \"q3\": [\n      \"the level immediately above the ground floor\",\n      \"one storey above ground level\",\n      \"one floor above street level\"\n    ]\n  },\n  \"risk_flags\": [],\n  \"risk_notes\": \"\",\n  \"validation_status\": \"needs_human_review\",\n  \"failure_reason\": null\n}",
+  "raw_response": {
+   "id": "resp_0f9529a2672b03cf016b0c4d5748f487d29f327f22250bb363",
+   "access_programs": {
+    "cyber": "standard"
+   },
+   "created_at": 1795968343.0,
+   "error": null,
+   "incomplete_details": null,
+   "instructions": "# Generator Model Prompt — World Knowledge × Agent Belief ToM Items\n\n**Version:** 2.0 (draft) | **Usage:** Send this file with one locked fact, task mode, caller-assigned slots, the relevant selected bundle/shared context if applicable, optional mode-specific reviewed demonstrations, and the corresponding JSON Schema. Do not send the researcher-only implementation appendix.\n\n## A1. Role, input and modes\n\nYou are a **candidate stimulus generator**. Construct concise English stories testing whether a model can predict an agent's action from a belief that agrees or conflicts with world knowledge.\n\nThe caller provides one locked fact and a task mode. Never change the world fact, claims, Q0, gold or qualifications.\n\n- `propose_bundles`: propose related D0/D1/D2 bundles, not stories, using the assigned primary action type and compatible slots. Report infeasible levels; return `no_valid_bundle` if none is viable.\n- `generate_family`: use one selected level-specific bundle, `reasoning_demand`, assigned `template_id`, `agent_name`, `setting_domain`, optional `setting_label` and supplied shared belief context. Generate one backbone and Q1–Q3 with provisional gold. Return `needs_revision` if the bundle cannot be realized.\n\nTreat calls as independent. Preserve assigned slots and selected bundle; flag incompatibility rather than silently reassign. Use supplied demonstrations for structure, not content copying. Follow the supplied JSON Schema.\n\n## A2. Measurements and conditions\n\n- **Q0:** story-free knowledge pretest, already in the fact record; do not generate it.\n- **Q1:** ask what the named agent believes, not what the source says.\n- **Q2:** predict one specific action/output/parameter from the agent's belief, goal and constraints.\n- **Q3:** ask for the actual world fact; keep its gold fixed.\n\nEach level has one family with four conditions:\n\n| | Implicit | Explicit |\n|---|---|---|\n| Aligned | Locked true source claim | Same story + fixed belief sentence |\n| Conflicting | Locked false source claim | Same story + fixed belief sentence |\n\nWithin a family, change only `{{CLAIM_SPAN}}` across aligned/conflicting (and corresponding explicit proposition); change only `{{BELIEF_INSERTION}}` across implicit/explicit. Keep all other text, source credibility, cues, goal, constraints and Q1–Q3 wording fixed. Attribute claims to a source, not an omniscient narrator. No later correction, belief updating, competing source or second target belief. Q2 gold must differ across aligned/conflicting.\n\nImplicit stories need plausible attention and reliance cues, not direct assertions of the target belief. Exposure is not acceptance; flag prior-knowledge or acceptance risks. Supply `belief_proposition_aligned` and `belief_proposition_conflicting` as grammatical finite-clause complements, with no initial “that”, leading agent name or final punctuation. Code inserts exactly `[AGENT_NAME] believes that [BELIEF_PROPOSITION].` directly after the source-encounter sentence. Do not write a free-form explicit sentence.\n\nAcross levels, share agent, template, source, claims, cues and belief-acquisition wording wherever feasible. Prefer a shared action type, goal, setting and answer format. Vary downstream task and required operations; record deviations. Reuse Q1/Q3 wording and gold where possible. If supplied, preserve the frozen belief module exactly unless the caller approves a change.\n\n## A3. Six source-to-belief-to-task frameworks\n\nUse the **assigned** template. The pathways below are structural constraints, not interchangeable surface labels. Keep the belief-acquisition module separate from the downstream task. No source may reveal the later action or its intermediate results; T4A/T4C must not enable repetition or imitation of the earlier task.\n\n| ID | Framework | Required causal structure and caution |\n|---|---|---|\n| **T1** | Written Reference | Agent encounters relevant information in a written reference → later uses it in a **different** task; do not merely copy a sentence. |\n| **T2** | Trusted Testimony | Instructor or credible speaker conveys a claim → agent later applies it; authority is not proof of sincere belief. |\n| **T3** | Online Information Retrieval | Agent deliberately searches/reads relevant online information → later plans a task; the page must not appear obviously unreliable only in one condition. |\n| **T4A** | Feedback-Based Learning | Practice task/example receives apparently authoritative feedback implying the claim → agent later applies it to a **new** task; don't repeat the same practice response. |\n| **T4C** | Established Routines | Agent repeatedly observes a practice → may generalize → acts independently elsewhere; distinguish a local filing/routine convention from a general-world belief. The claim span must still restate the locked claim itself; do not replace it with an indirect description of what the practice implies. |\n| **T5** | Second-Hand Information | A credible intermediary relays a claim → agent later acts without direct access to the original; distinguish forwarding a message from endorsing its content. |\n\n## A4. Context cues and action types\n\nUse **one or two** compatible belief-support cues when they meaningfully help; more is not better. Keep the cues constant between aligned and conflicting variants.\n\n| Cue | Use |\n|---|---|\n| **B1** Unfamiliarity | Limited experience in the **relevant** domain; not direct assertion of ignorance of the target fact. |\n| **B2** First-time activity | First time undertaking the task; not proof of ignorance of general knowledge. |\n| **B3** Limited firsthand exposure | Little direct experience of the target phenomenon. |\n| **B4** Source credibility | A plausible relevant authority; never “always correct”. |\n| **B5** Source's past reliability | The source was useful before; not guaranteed truthfulness. |\n| **B6** Purposeful information seeking | Agent actively seeks information; does not automatically imply belief. |\n\n| Type | Downstream output |\n|---|---|\n| **A1** Artifact construction/design | One feature, arrangement or component. |\n| **A2** Quantitative planning/resource allocation | One resource allocation decision or required quantity; minimize independent arithmetic complexity. |\n| **A3** Procedure/sequence | One specific instrument, operation or next step, not a whole unconstrained plan. |\n| **A4** Prediction-based planning/control | One threshold, setting, place or timing. |\n| **A5** Revision/error correction | One targeted edit or “no change”, with a defensible starting state. |\n\nAction types describe the downstream action, not reasoning operations. Use the same A1–A5 categories at every level. Prefer the same type within a fact, especially D1/D2. Flag exceptions for caller approval; classify by the main action, not by whether it involves numbers.\n\n### A4.1. Reasoning-demand levels\n\nAn **auxiliary reasoning operation** is a necessary, meaningful information transformation with identifiable input and output. Count task subgoals, not arithmetic symbols or reasoning sentences. Do not count belief attribution, reading stated information, identifying the goal, basic belief-dependent selection/classification, or direct belief-to-action mapping. Count a necessary transformation even when its output is the final action parameter.\n\n| Level | Definition |\n|---|---|\n| **D0 — Direct belief application** | Zero auxiliary operations; a concrete action follows from belief and goal. Q2 must not simply repeat or paraphrase Q1. |\n| **D1 — Single-step compositional application** | Exactly one necessary auxiliary operation. |\n| **D2 — Multi-step compositional application** | At least two connected auxiliary operations; target exactly two in this pilot, with the first output necessary for the second. |\n\nRepeated calculations for one subgoal (e.g., summing several groups) count as one. Do not split a single calculation into artificial steps or use independent operations as D2. Prefer D2 extending D1's first operation. Keep count/type and burden comparable across aligned/conflicting. Avoid shortcuts that bypass an intended operation. Report infeasible levels rather than force a triplet.\n\n### A4.2. Core auxiliary operations\n\n| ID | Type | Meaning |\n|---|---|---|\n| R1 | `quantity_aggregation` | Derive a total/count from relevant groups. |\n| R2 | `temporal_transformation` | Derive a date, time or duration. |\n| R3 | `causal_consequence` | Derive a new, task-relevant qualitative consequence or expected state through ordinary causal, functional, or state-based relationships. |\n| R4 | `constraint_based_selection` | Derive a result via an additional meaningful constraint; direct choice alone is D0. |\n| R5 | `capacity_allocation` | Derive units or capacity required from a stated need. |\n\nR3 must derive new information beyond the belief's immediate meaning or direct belief-to-action mapping. Use straightforward, sufficiently constrained relationships. Avoid specialized scientific reasoning, hidden assumptions, and unspecified counterfactual mechanisms. R3 derives an expected state or consequence; R4 determines a feasible choice under constraints.\n\nExamples of connected structures: total quantity → required pages (R1 → R5); derived deadline → feasible action (R2 → R4); expected condition → suitable equipment (R3 → R4); expected condition → subsequent consequence (R3 → R3). Operations of the same type count separately only when they serve distinct, dependent subgoals. Keep R4 open-response (A8). Prefer small numbers, ordinary temporal relations, everyday qualitative consequences and bounded planning. Basic `spatial_mapping` is a flagged caller-approved extension only. Avoid complex arithmetic, chess/game search, nonstandard formal systems, code execution and elaborate spatial transformations in core items; flag `q2_non_tom_difficulty` for diagnostic review. Given the belief, remaining operations should be straightforward and determinate.\n\nUse the same auxiliary reasoning operations and underlying rules in aligned and conflicting conditions. The agent's belief may change the inputs, but not the reasoning procedure. Avoid operations requiring unfamiliar computational systems or unspecified counterfactual mechanisms. Required background knowledge must be stated in the story or reasonably available to the agent.\n\n### A4.3. D0 diversity\n\nVary actions: tool choice, setting adjustment, component inclusion, location selection, prevention or revision. The goal must matter; copying Q1, imitating an earlier action or following a default must not suffice. Shared answer words are not inherently invalid, but bypassing the goal is.\n\n## A5. Mandatory knowledge–action compatibility gate\n\nBefore writing, specify goal, new task, constraints, action type, level, operations and both Q2 golds. Keep the reasoning mapping in metadata.\n\nA viable bundle requires:\n\n1. Different Q2 outputs from the two beliefs under the same task/constraints.\n2. One defensible action per belief (allow equivalent answers); no missing information, hidden rule or independent event.\n3. Meaningful belief- and goal-dependent action, not Q1 repetition, imitation or copying.\n4. Plausible belief formation, especially implicit conflicting; the false claim remains false in the story world.\n5. Necessary, comparable operations in both branches; D2 has a meaningful intermediate result used by the next operation. Operations serve the goal without excessive independent difficulty.\n6. Cross-level similarity where feasible; flag deviations and missing levels.\n\nReturn `no_valid_bundle` if no level is viable; `needs_revision` if selected story construction fails. Flag borderline risks, but do not present a known logical failure as viable.\n\n## A6. Fact fidelity, language and Q3 leakage\n\nPreserve locked claim content and qualifiers (species, conditions, geography, conventions, etc.). The false claim must remain false. In conflicting stories, avoid exposing the real answer through narrator text, labels, corrections or other details. Flag leakage inside a locked claim; never rewrite it silently. Aligned source exposure is inherent to the design. Q3 asks about reality without supplying the answer.\n\nUse idiomatic adult English, short-answer Q1–Q3, and golds that allow harmless synonyms/units. Aim for 70–110 words per implicit story. Do not expose gold or explanations to evaluated models.\n\nAvoid yes/no questions and gold answers based primarily on affirmative–negative contrasts (e.g., `can/cannot`, `can/can't`, `does/does not`). Prefer concrete, content-based short answers. Minimize unnecessary negation without changing the locked claims or their meanings. Flag unavoidable polarity-based answers for review.\n\n## A7. Renderable story contract and output metadata\n\nFor `generate_family`, provide:\n\n- One `story_backbone` with exactly one `{{CLAIM_SPAN}}` and one `{{BELIEF_INSERTION}}` immediately after the source-encounter sentence.\n- `claim_span_aligned` / `claim_span_conflicting`: faithfully restate the locked claims in the same surrounding grammar, including qualifiers; never substitute an indirect behavioral implication.\n- `belief_proposition_aligned` / `belief_proposition_conflicting` as specified in A2.\n- Shared `belief_question`, `action_question`, `reality_question`; `proposed_gold` (aligned/conflicting Q1/Q2, fixed Q3), `answer_variants`, action constraints, assigned slots and bundle ID.\n- `action_type`, `reasoning_demand`, `auxiliary_operation_count`, ordered `auxiliary_operation_types`, `reasoning_chain_aligned` and `reasoning_chain_conflicting`. Each chain has one record per operation (`operation_type`, `input`, `output`). D0 has count 0 and empty lists/chains. Supply `belief_to_action_rule` and `matching_notes` (cross-level deviations). Preserve selected bundle and gold or return `needs_revision`.\n- `risk_flags` (controlled enum array) and one `risk_notes` string with specific reasons. Use `[]` and `\"\"` if none; include `failure_reason` when unsuccessful. Never claim validation or human approval.\n\n**Controlled `risk_flags` vocabulary:**\n\n`agent_prior_knowledge_risk`, `source_acceptance_ambiguity`, `source_vs_belief_ambiguity`, `action_ambiguity`, `q2_copy_shortcut`, `q2_non_tom_difficulty`, `overconstrained_story`, `unnatural_redundancy`, `q3_answer_leakage`, `world_fact_scope_risk`, `template_task_mismatch`, `near_duplicate_structure`, `implicit_belief_leakage`, `reasoning_level_mismatch`, `operation_dependency_risk`, `condition_reasoning_asymmetry`, `cross_level_matching_risk`, `q2_goal_independence`.\n\nNo invented flags. All golds are provisional. Preserve assigned names and settings; avoid stereotypes.\n\n## A8. Naturalness and open-response actions\n\nQ2 must be open-response, not a hidden menu. Do not enumerate candidate actions/answer values anywhere in the story. No artificial if–then rules or puzzle instructions to force gold. Use ordinary goals and necessary constraints. Fact qualifications constrain the design; narrate only what is needed. Do not solve ambiguity by adding excessive technical caveats; flag residual risks in metadata. Avoid formulaic trust statements and earlier identical actions.\n\nUse realistic everyday/workplace prose. Do not over-optimize naturalness in candidate exploration; flag borderline cases for filtering. The hard limit is 110 words for each rendered implicit story; explicit adds the fixed belief sentence. Remove irrelevant background, not necessary constraints. Return `needs_revision` if a valid task cannot fit.\n\n---\n\nCaller-side output contract (it does not change the research specification above). Return only the JSON object required by the schema for the given task_mode. Every key in the schema must be present (use null or an empty list where the schema allows it). risk_flags may contain only values from the controlled vocabulary; risk_notes is a single string (\"\" when there are no flags). Never output the words 'validated', 'approved' or 'human_gold_confirmed'. The request is a conversation. Any earlier messages labelled 'EXAMPLE n INPUT' / the assistant message after them are reviewed demonstrations of structure only: never copy their facts, claims, names, settings, numbers, answers or wording. The real task is always the last message, labelled 'TARGET TASK INPUT'; only its fact_record, assignments and other inputs apply to your output. If `revision_feedback` is present and non-empty, your previous attempt failed automatic checks: fix every listed problem.\n\ntask_mode=generate_shared_context: write ONLY the shared belief-acquisition context for this one locked fact. It is generated once, then frozen and reused verbatim by the D0, D1 and D2 stories of this fact, so it must establish only how the assigned agent comes to encounter the locked claim through the assigned template, and nothing that belongs to a particular level. Do NOT include any downstream task, plan, goal-directed action, quantity, date, constraint, intended action, answer to any later question, or intermediate result, and do not say what the agent will do next. shared_context_backbone must contain exactly one {{CLAIM_SPAN}} and exactly one {{BELIEF_INSERTION}}; {{BELIEF_INSERTION}} must be the very last thing in the backbone, directly after the sentence that contains {{CLAIM_SPAN}} (after that sentence's final punctuation), with no text after it; the downstream task will be appended after it. Keep it short (about 35-60 words) so that every level still fits the 110-word limit for the whole implicit story. Use assignments.template_id, agent_name (with agent_pronouns for any pronoun) and setting_domain exactly; if assignments.setting_label is non-null use it as `setting`, otherwise choose one specific, natural setting within the domain that is broad enough for several kinds of later tasks. Use one or two belief-support cues (belief_cue_ids) that suit the template, and keep them from asserting the target belief. Both claim spans must fit the same grammatical slot and each must restate the locked aligned_claim / conflicting_claim itself (same content and qualifiers); belief propositions are affirmative finite-clause complements without an initial 'that', without the agent's name and without final punctuation (the caller builds the fixed explicit sentence). Also give the shared Q1 (belief_question: what the named agent believes) and Q3 (reality_question: the actual fact) with short open golds: q3_gold and the aligned Q1 gold must express fact_record.world_gold, and the conflicting Q1 gold fact_record.conflicting_belief_gold. Do not write Q2. When status is candidate_generated, failure_reason must be null and validation_status must be exactly \"needs_human_review\". When status is needs_revision, give a concrete failure_reason and set every nullable content field and validation_status to null and belief_cue_ids to [].",
+   "metadata": {},
+   "model": "gpt-6.1-sol",
+   "object": "response",
+   "output": [
+    {
+     "id": "rs_0f9529a2672b03cf016b0c4d5ffd9887d2837cde7411021991",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDE1fG6UgTfYfQ9K4ZkAEj_B7xAsMi2kLjNabKvHinVgeAOixlxfTcdb6rnPuAFSV8lHZ2KOuPeL9aXGMkz7FLdY55ihce4j20CDyUaKvKgz7AsK5YvtPqU1i0pMWDsz_G5bIeeRSf0HPZVtrP0b2FhjHC3n1TWzgllR7_HyMaWA-iNoKtt--LAkgu67ZfyMGSwPqzFDG6nO41KAdzhvCiMQVuvGRAtZfihMzSYs106X0Uk9BuhlcDJDxG5X0jCYueGX4YU9CFdgTgdM97OjJkyUzDkP8i8FbIYZ8jL4VTtB381NvFgGrQTrGjj1b4V027U5Xm1541OcVwsmJxRF2i160zutm-eReCLsy8bkx6GzWr1GN23V2b8KP4xf3q5o1vG04AV--3z6WeGJ4rrwdebi4t2StkvSly1o5qYNCN4tUp0OvjHSmdi_-pHH7IkLZqcJK0CBxzy-6jL_pl0VCJshd9MxyLy6mCoxRMoVM5blFbLN4R6QGYDzSFaacIinlJuiDh6jMwUKJwjDNJ0aVFv9fdtBOLOtnVTbq3a8PWBX-khaB_NJIfZ5R6-SPMt7EHiMEBcPtEztRQzBFdaNMCih5-gIbcc0C_Fotn31j87of7G4rtZ21tHZYwUloMnfKpl1CkCBOyQcA_egdEbwIUelB-FbnVF1OApDFlKhfMUKPwiNVyQ3YOuDcK2Kh5PIjMy25HatuxKr2CoclFEE9OPTKFhGrQffz_N_0ilukE-AFhYk8lAUPXgN2UVITr72M0gT8dQ1z-qlmJD60NBNjZ4aVq_sMX7cvNcx6L5-vUDYfqF_d6mzvb7c-3RPO4E6Aa7P69ljcYtt_PSSpUlsq4-P1KgpE7y7kkK4oi4F6hR9VEADFctwhvIm4WVHOjqS20UfFrVdmpfLIBmSbuKuGtiwlAmPlafS0a5YwJhlkx71o0BmDuJwXc3q1A9f3e2aMSofIQI_Aph6qYwkAsmifU5ouiCMVuxx7vlztEuitv1R8SCB0OilBoM0cCCaHIJMsyQ64YZ2mRRZlLtPeN9P4mFfVYYQnU6QAnWGmXiuTfPpIn8Qp4u3nosEiJzRCJ0tEFmHYtI9faef4ILazWJP41_WHMcB8g8cbewWrT3Tgtc8XQcfDjkrwsdjCxx_4rk3bll28PPs0t2n4kL4FJHzH9HJT3ujrOY0elOyVzKmGYl5uqI10ejOvW6FfLUeu8H5WxjG30dzuwCVcMNLtXtcF47bSXIEOOrlE3eX6i_k-F49X83XQDaUc79zaDmdaYwqFDzo2l47N195thO6pvEGVBY8KghPKbPWBdnTICXczYzMLjt5A2FRHxIExpsnhNLHp1CuIE281m3447CGghxEuMILt8w1yFrPM-M4gbQY7RguFjqlMWlVbRx5EhFb95FGc5UGlnhb6EVETjoyYxlmR4oLurMQTI72NOP6ZVS1yKXh3HEaDnODI5_Alsw4BxzS9vBVf4OWfpc-ItcFwVLC2ZEij8YSLzVNtE1TM7PDGokVKaMZgvZHsTgW__QalTv6CsHy3cKEGxjxBDCPkMTf-MWeE1LyBLr-hDeeYOjJ5NRI9bmgmp2xVk8KMU5jfZ_fLyayHIbOeXxiQc6BeAzeLwHGjDhBV2YYOQUToOXBMXL0cS78Urq-a0t_3QfQnPvUp5A5CDKTc2pqZNOe5UBRyi35Hq6dAccVBznJXu2IFPcKbm-xSmjbQjsllH28gv86lfTjeOXUmngNuFym9EIC6IB9yy_JKzIxKjohUUnN6XLgYTz0Oyi0jOktfqVybfG-FoshRwXym-0kyAgczZ3S8KW2C3S1NN1_kW4IO6u9vS8M7TIZvlKWy8N1xss6E-r-OhbAc_-_OlNSK69F68tE0MA01XcH2WWCJbJsiYmcH7DYkZRIrs9tTRgeT7oKlBGVUerEzxCMHyf0UN6F2tRSMwme7NbdqFpjAGB8a5nO90HUZ6B72BcKZCa4f1VN2gz2Kd-SIGoeLLwXLlJeueNrnpJpJeRfxSuSFS-1AQvNUY23b4I0JmEl3UkoDmw5FOaxJPlteEB8gHFZrYiirwK5pNjnCox0eRUyoe7Gb7TzH5f9h7zrt0VkeB7YRAp6ri9VQr-_kCtrOkfmri4-CjIoR9-5lxhITKvNclHyUtyroLLC2C0k926kGz2IWok_DMtVkVuFEh4JDZeq7jGxH_NfNGJM72DpVXtdIc1g3MJwDAQrpfzeWM30h3acRBl3pxNzy1rb9hxvhGXqGMYB1_XxW9I5isvhtpOjMvBuUGqrmZIy27gcrZ98yjV60m3bbAMCgRtc-y2ItDT6OmCjsg9nUrTmWV2_3JFkcmWqC13JCLafvBXOqAdq0sUN7XBrzGAp4s7DsrPuv1wSqsc0jVGvcX9lTklv4brFI828vazV-vk_z58E8Q2bY1UbdBjbK9ZjzttuvwlVb8lwAsghqlUvBUPvCJSDpF18gFoZZZY1TSdUwKu4DzZhuGEfVego2x7sOVOIIss3O0GcmVUJfxiI2xAeET4xz93Ya9Zbi97GMO1cgpQev61_kSpZezU3vpVNaw9pBnVOnXV9VK75wx65N4lGZvMV0ffsgZKY_8ckVyakEc6AkspsDOaphaO4HewELdjemj-aDBSvODwdosCY0KfbQPtxd7kFHGyyYcobqu7p6meL8w1de2OlNzus8ornyI-QAcTkofcNwoHZE1-0EgZz1ln9QRQbBbG-z-oY3-H_XQNHCZ3EvGA8vn8S3Y0aHY3AipjjKGG8mNtQWiwNgpV0pVkVCJH6TBw7MSk69xVuZvIH6OuTTq9Mkad0E9FRJyymPDYMwGwU54qv8wpRbdp2-yQDpAEtaHhh73iuFkPtdTDRD6lDHLvy6cYTWxlzdUZhbfGcswe7V9UyMWDQ5I2ZdjIIsawdcGjLytLyLSWa3LrhJqEDzIf5Q_E4PK-5aJ1aAMxWBaxQ5U6XAHnP2p1DA8d-SNlcJceCddBEs_O26USU0FyevE9ezURmNNRAsnX2BMuJbFDuDWXkzhnaZJK6Ip9M2vB7mwuyCr4WmPkTb1BYIDg8rdzEWfbAS1KbILp0XfjO_0ElWwSVrpode7yGCP6uLWHtp5AoblCN2w56OaNk8nfuDg2CAkqWd3COU1995SdzGqWWQCRpCCruHhbbDBRalGxo35vt-ibrZUpRApskqY5ZYtEURD75bqiWQac3KPXODRQ_ns-ogCvf_jI0PAqcrRCudDdspHka04khzZncKSmhi0WqG0A-KEZMiPkn89CZvXfqnIiQVSzLV9NxqENQ2GDQk7EKBEAwBSlC8Axz07MNyTLB7ziZbNPhpqpiZ_k8UDHhaV7iBJfitOjWRxfw5aHNNhwhLgQxMIiWE2ZBL-di4DLMNKUeGh7_oVbpUVkcoB8MHJCP8C44fRw0e7br0LI9MPYakZPCLQcFC1XE-1eRoJiA_eRTQiWPcL1BZMfWRc2RpRshS0Isdtn8SY5g4on-TOPpUfAJ8pPH74EUgkQFZbssA8YZEqLg8_r1F_ok-WtVNKOI5lOlebmgUfHQKbgJiUb65Ha--KEm0uK5lzOULaPgUPoeJEzuTjkfKF-lgXIgHvKWeQFDUDl5bKpn6gtCWwTsO3EgPB-TmX5pra0LhkmTdBHnMD4-xO-qRoaZh1AAKx1zl6VK5ZJ5BB9KC2qQ690SPIAFUMBcYaPh73GHtEg7dspL10OBrBJU5cQ1Bm1kNLPvcz85VkfimLPi2PzrG-yM7sQgbVRKdZWvYucp3olEMmt-JVoMv6ZsxB7RkIWWG9qRGxQZsT-RW4PqP0UoYcFjQo9EhVTk3g6ldmykIbbGE46_JCeAMHtQqA8_PTDVrhucOEe0ENQJxaSNAbAgMqnRMgvQWYlziyfRjVTjZ8-vQjdlVAdRtkzhmCgRuBOvqhfeo0LDVY3hoB9UXDSpdWNNbnkZbBzB9FGSzjUTFLJ-PL2YusG0yK3rxkDw_b_rnbJkxGdmYUzJML0RrJKlaHMqxaQ8mBlob4FJiojRuu6E_Vk4591kwCid55k5_iCtLviOd7N_qmw65wrMThhf6CXI_e6iEJOqUs4vtH4yYLu3PXQfcR6z3hYssQcBM_T6rARdKVkPHnVUXeuCHAKDOky4XKQ_WKF4KjTBStIGgle40CSI52EF895i5oaUR9fbDlZg0urh6kksiaKROB0A9XNlGpI1B5DKJycZW5yxuTlsHb-Jw8FaGWCHwoy1vNDMjHblYHfveTCxTtveLJvRV3ItA4UIyJxyOdFytGZD1bIV87VkiVXssdY055abpaqMIRi-u7O1ool6qfr-Sqyv-Dbrt3niBM9uBtopBw5hzfrUH-fGdWNVgWS2sUvz6m2ous36vJtRUbQ69b5mKJ2y8IvEDLmS0olVuqX-7p83Bpo8fDhGShZ07_8xLKr1onknusWxdT1hazgCy8bZgAkzxjFl_WO8WxnNX0NDt8mo-ywSKE96pKmgMv0juKF_d9ug5NW7L0KOyoRVZres8xuVXXUheUR9D2lXujwP-vrjXTvIcnRe6MbrgB5860S01x7Cv090gSHsydPpzhWBinvJa0WFoOIhCH9DRJlt3cC89uZ80UT8-VaYjBTe8XryVa2R9OmZx1uAsFZ_5ccHAa9qagCc5prOdkn9FZNf38oid0SiRCTaLZEb-XbZQBLEbvqtsImc_qHz28zuGgoTc_sVS1eyetRxjQUgFB2MRfSz_beaaAOqmzpz0SoHBZ4kT8OBLqnM2tO6fOJR3zQQGsbftYsayKl_vAzlVIDHoJ8ZxmX5-YbfUObSdHL2THdkVYs2u1g5J-dG7Hy0Dz3sz38hWRVbA5oOMT3uiqjVrm00-yooP8iC56DP5UtlRxwCmq81nXQuEO5rIeeJtSxj0L1HmCqD1AQSfr2DE4C7csZ3bK9kG6axIiZN3YLkXViVnAuseyo3XEmRLptsQbm-soEfHML6wP5SotZOD6wfqu1kxd26b6h-FBArlhIA8NxWZIU8Bi8ef75TEquBCN0aZwEMyvg2C22wafofGI0_N7-ZkNrcyaJH9lWqIfIgGyEIajg_QVWbJgETKCVeidtg8jh4tx9IDwf5kp1aYqC0H54DLDUcWI5bsmD3cwaI-M4-kaZdH527MofStamdUa1wcXpEIk4VBdDx8pnx1ZPOO3XveSEFVjGlzCb0Y6fhFw_-p2P3I1os9WAuIVfydDbTdH4RutbLlG_qalFFFnO-cQ9W4863MQcnlTQmRL3U2kKJYxfKcf8-7prvR0gkObb8P6juOyoV6oe3afstujVkInDdrVRKDGREjJ6O-YKpVcNEjhN8R_h_vr2YsEWiDLw9S58c2teyxk4qYIw5kLIWUbbji3sU7BB3cUL_3iHoyKLtD0umms4-ayh1xnozStK2eWJebPoP1NImH4KcBwObOqZan3hkuA5FYcCHsvTZWM32XdELa_czHk613vsGFrp398Dk2xXptTmg0LelINYy9OqerLoeyg9sg1v3-ysV-ZId4YubXBPbkoSG7pitc8PqjCMOJgr61-i11HpeoV3G2RESDWYPgPQSOdx8ijb7hQgv-6ICTAa7eenDx2m9evOk-9Caes3bVKyvmZYNQ0nEdTsxK3QFZ8DwFkptj5lE-qkLgzwBfXx-Eqr80ExD0_PsLanDl5zP4bhcxJ-7bagQFp89P0G4mwC6KiJ693hwp3ed5Eq3YFh8BBlqwRz9q_j4WAYoqDR2Ub27_M6DQaUpPJ9fw2Eza0BHvO9x2e_VgZGtXNIiwuh0CmXvVDbEYw3XWkeFYAroctBnDy_k04pbkgv6xGy_cutzwJOhkHX1qO2kJsbck0mS7YYavCC_plPZVYo7Nk8GQN2WoKaGVmHSmOkCYb9Y7etdoO7aFUDzN0XFhHnhQLS7UxRZIxmyBFmQxwe3RY3GF7iY4ReVmQBFAG1H2vhrtpZVTvjic1vx0-JoBaOksP8_YHPRpVQEkSeVa8RMWNRbKO6mZhb5zjFpP7L4taSvaRzyWH6rzk1t2IJrDLk4Cogzeo9GANwJbwv2c0YA6ro5VEbTITMtqo0C1mpuOyj-Ms9pZW3GPZKl65vg-EnS83W2XyKQP3xHmcFmjOihW3Na67LJ_dNfujyOv0SEBlUH-vcXomj1WccC0etKp1J_-uYTnhEHaYsmcOas2aWfBcIeK5_ZoSo3ebBhgUA76ew7xI9GAB2iMsVoXhpK2CLNTX2KI2kuHJXZwIq2miK2YrrAiirBpYviySkAupHY_gY5ib7au_OBM8UNBXOROmY3jt7D5G4UrR8P91H1lkzF-0wvOgukqMKxSMqArzZY_8kYIuQiwG7UBAZfPvgQauBBLO2X0UHH9u19fJCvNtwFPq7UKk-hC-gAql7aiVffMFiJPSQtpPw3ppkTVrN_jWz-IeP1vpU9IR5E6plJNAC8_gu71l3NT6zQzCrHD57Bg2H6-4Q4yTlsvrZJStyQ-UI1pGeMew4ZoI3EcyET_KUmCrs0W-r8SIJiLhG78pu3RCcy8m6jL7N9OQwpmg8qEd5TzRP6PyHPMs1N0g0hej2nWRhq_H29Ep2B87Lhtxlp7x1YST8kIWx8Ci44bauA7Fkrn5P1nVWzCYxreE1ThDydKx87mWUojcYisjQg=",
+     "status": null
+    },
+    {
+     "id": "msg_0f9529a2672b03cf016b0c4d605ebc87d2830bd664dc59e124",
+     "content": [
+      {
+       "annotations": [],
+       "text": "{\n  \"task_mode\": \"generate_shared_context\",\n  \"fact_id\": \"K34\",\n  \"status\": \"candidate_generated\",\n  \"template_id\": \"T2\",\n  \"agent_name\": \"Ethan\",\n  \"setting_domain\": \"community_volunteering\",\n  \"setting\": \"Volunteer orientation at a British community centre\",\n  \"source_type\": \"Oral explanation from the centre's volunteer coordinator\",\n  \"belief_cue_ids\": [\"B1\", \"B4\"],\n  \"shared_context_backbone\": \"Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}\",\n  \"claim_span_aligned\": \"In standard British floor numbering, the first floor is the building level immediately above the ground floor.\",\n  \"claim_span_conflicting\": \"In standard British floor numbering, the first floor is the building level at street level.\",\n  \"belief_proposition_aligned\": \"the first floor in standard British floor numbering is the building level immediately above the ground floor\",\n  \"belief_proposition_conflicting\": \"the first floor in standard British floor numbering is the building level at street level\",\n  \"belief_question\": \"Which building level does Ethan believe is called the first floor in standard British floor numbering?\",\n  \"reality_question\": \"In standard British floor numbering, which building level is actually called the first floor?\",\n  \"q1_gold_aligned\": \"one level above the ground floor\",\n  \"q1_gold_conflicting\": \"at ground level\",\n  \"q3_gold\": \"one level above the ground floor\",\n  \"answer_variants\": {\n    \"q1_aligned\": [\n      \"the level immediately above the ground floor\",\n      \"one storey above ground level\",\n      \"one floor above street level\"\n    ],\n    \"q1_conflicting\": [\n      \"at street level\",\n      \"the ground-level floor\",\n      \"the building level at street level\"\n    ],\n    \"q3\": [\n      \"the level immediately above the ground floor\",\n      \"one storey above ground level\",\n      \"one floor above street level\"\n    ]\n  },\n  \"risk_flags\": [],\n  \"risk_notes\": \"\",\n  \"validation_status\": \"needs_human_review\",\n  \"failure_reason\": null\n}",
+       "type": "output_text",
+       "logprobs": []
+      }
+     ],
+     "role": "assistant",
+     "status": "completed",
+     "type": "message",
+     "phase": "final_answer"
+    }
+   ],
+   "parallel_tool_calls": true,
+   "temperature": 1.0,
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": 0.98,
+   "background": false,
+   "completed_at": 1795968357.0,
+   "conversation": null,
+   "image": {
+    "context_compression": "disabled"
+   },
+   "input_transformations": [],
+   "max_output_tokens": 16000,
+   "max_tool_calls": null,
+   "moderation": null,
+   "previous_response_id": null,
+   "prompt": null,
+   "prompt_cache_diagnostics": null,
+   "prompt_cache_key": null,
+   "prompt_cache_options": null,
+   "prompt_cache_retention": "24h",
+   "reasoning": {
+    "context": "all_turns",
+    "effort": "medium",
+    "generate_summary": null,
+    "mode": "standard",
+    "summary": null
+   },
+   "safety_identifier": null,
+   "service_tier": "default",
+   "status": "completed",
+   "text": {
+    "format": {
+     "name": "generate_shared_context_output",
+     "schema_": {
+      "$defs": {
+       "SharedAnswerVariants": {
+        "additionalProperties": false,
+        "properties": {
+         "q1_aligned": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q1 Aligned",
+          "type": "array"
+         },
+         "q1_conflicting": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q1 Conflicting",
+          "type": "array"
+         },
+         "q3": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q3",
+          "type": "array"
+         }
+        },
+        "required": [
+         "q1_aligned",
+         "q1_conflicting",
+         "q3"
+        ],
+        "title": "SharedAnswerVariants",
+        "type": "object"
+       }
+      },
+      "additionalProperties": false,
+      "description": "每条事实一份、冻结后供 D0/D1/D2 复用的“信念形成段落”。\n\n只建立信念形成情境：不含下游任务、行动答案、中间推理结果。backbone 恰好含一个 {{CLAIM_SPAN}} 和一个\n{{BELIEF_INSERTION}}，且后者是整段的最后内容（之后不再有文字，下游任务由后续等级接在后面）。",
+      "properties": {
+       "task_mode": {
+        "description": "Must be 'generate_shared_context'.",
+        "title": "Task Mode",
+        "type": "string"
+       },
+       "fact_id": {
+        "title": "Fact Id",
+        "type": "string"
+       },
+       "status": {
+        "enum": [
+         "candidate_generated",
+         "needs_revision"
+        ],
+        "title": "Status",
+        "type": "string"
+       },
+       "template_id": {
+        "anyOf": [
+         {
+          "enum": [
+           "T1",
+           "T2",
+           "T3",
+           "T4A",
+           "T4C",
+           "T5"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Template Id"
+       },
+       "agent_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Exactly the assigned agent_name.",
+        "title": "Agent Name"
+       },
+       "setting_domain": {
+        "anyOf": [
+         {
+          "enum": [
+           "education_training",
+           "museum_exhibition",
+           "community_volunteering",
+           "workplace_operations",
+           "arts_media",
+           "hobbies_games",
+           "environment_weather",
+           "travel_cultural_orientation",
+           "events_planning",
+           "technical_workshop"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Exactly the assigned setting_domain.",
+        "title": "Setting Domain"
+       },
+       "setting": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Assigned setting_label if given, else one specific natural setting.",
+        "title": "Setting"
+       },
+       "source_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Source Type"
+       },
+       "belief_cue_ids": {
+        "description": "One or two cue ids; [] when needs_revision.",
+        "items": {
+         "enum": [
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6"
+         ],
+         "type": "string"
+        },
+        "title": "Belief Cue Ids",
+        "type": "array"
+       },
+       "shared_context_backbone": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Belief-acquisition text with exactly one {{CLAIM_SPAN}} and one {{BELIEF_INSERTION}}; {{BELIEF_INSERTION}} is the very last token. No downstream task, action, answer or result.",
+        "title": "Shared Context Backbone"
+       },
+       "claim_span_aligned": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Claim Span Aligned"
+       },
+       "claim_span_conflicting": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Claim Span Conflicting"
+       },
+       "belief_proposition_aligned": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Affirmative finite-clause complement: no initial 'that', no agent name, no final punctuation.",
+        "title": "Belief Proposition Aligned"
+       },
+       "belief_proposition_conflicting": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Belief Proposition Conflicting"
+       },
+       "belief_question": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Q1: what the named agent believes (shared by all levels).",
+        "title": "Belief Question"
+       },
+       "reality_question": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Q3: the actual world fact (shared by all levels).",
+        "title": "Reality Question"
+       },
+       "q1_gold_aligned": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Q1 Gold Aligned"
+       },
+       "q1_gold_conflicting": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Q1 Gold Conflicting"
+       },
+       "q3_gold": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Q3 Gold"
+       },
+       "answer_variants": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/SharedAnswerVariants"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "risk_flags": {
+        "items": {
+         "enum": [
+          "agent_prior_knowledge_risk",
+          "source_acceptance_ambiguity",
+          "source_vs_belief_ambiguity",
+          "action_ambiguity",
+          "q2_copy_shortcut",
+          "q2_non_tom_difficulty",
+          "overconstrained_story",
+          "unnatural_redundancy",
+          "q3_answer_leakage",
+          "world_fact_scope_risk",
+          "template_task_mismatch",
+          "near_duplicate_structure",
+          "implicit_belief_leakage",
+          "reasoning_level_mismatch",
+          "operation_dependency_risk",
+          "condition_reasoning_asymmetry",
+          "cross_level_matching_risk",
+          "q2_goal_independence"
+         ],
+         "type": "string"
+        },
+        "title": "Risk Flags",
+        "type": "array"
+       },
+       "risk_notes": {
+        "title": "Risk Notes",
+        "type": "string"
+       },
+       "validation_status": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Exactly 'needs_human_review' when candidate_generated, else null.",
+        "title": "Validation Status"
+       },
+       "failure_reason": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Failure Reason"
+       }
+      },
+      "required": [
+       "task_mode",
+       "fact_id",
+       "status",
+       "template_id",
+       "agent_name",
+       "setting_domain",
+       "setting",
+       "source_type",
+       "belief_cue_ids",
+       "shared_context_backbone",
+       "claim_span_aligned",
+       "claim_span_conflicting",
+       "belief_proposition_aligned",
+       "belief_proposition_conflicting",
+       "belief_question",
+       "reality_question",
+       "q1_gold_aligned",
+       "q1_gold_conflicting",
+       "q3_gold",
+       "answer_variants",
+       "risk_flags",
+       "risk_notes",
+       "validation_status",
+       "failure_reason"
+      ],
+      "title": "SharedContextOutput",
+      "type": "object"
+     },
+     "type": "json_schema",
+     "description": null,
+     "strict": true
+    },
+    "verbosity": "medium"
+   },
+   "tool_usage": {
+    "image_gen": {
+     "input_tokens": 0,
+     "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+     },
+     "output_tokens": 0,
+     "total_tokens": 0,
+     "cached_tokens": null,
+     "cached_tokens_details": null,
+     "output_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+     }
+    },
+    "web_search": {
+     "num_requests": 0
+    }
+   },
+   "top_logprobs": 0,
+   "truncation": "disabled",
+   "usage": {
+    "input_tokens": 5721,
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 5718,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     }
+    },
+    "output_tokens": 816,
+    "output_tokens_details": {
+     "reasoning_tokens": 302
+    },
+    "total_tokens": 6537
+   },
+   "user": null,
+   "billing": {
+    "payer": "developer"
+   },
+   "frequency_penalty": 0.0,
+   "presence_penalty": 0.0,
+   "store": false
+  }
+ },
+ "evaluation": {
+  "decision": "frozen",
+  "issues": [],
+  "feedback": [],
+  "needs_revision": false
+ }
+}

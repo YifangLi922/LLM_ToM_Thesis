@@ -1,0 +1,106 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "C",
+ "condition": null,
+ "blind_id": "G004",
+ "saved_at": "2026-11-29T16:38:16+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "0245af9dc9b42670845b5251ffb130d756abc7670ceb7b30388c4e09b7eaebdb",
+  "payload": {
+   "review_stage": "matched_group_review",
+   "shared_belief_context_template": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}",
+   "levels": {
+    "D1": {
+     "implicit_story_aligned": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: European hedgehogs are primarily nocturnal. For a hedgehog outing, he uses this information to equip the groups whose timing offers better opportunities for active-animal photographs. The club's two daytime groups request two and four cameras; its two after-dark groups request three and five. He must reserve exactly the requested cameras for the groups he equips.",
+     "action_question": "How many cameras will Daniel reserve for the outing?",
+     "action_type": "A2",
+     "auxiliary_operation_types": [
+      "quantity_aggregation"
+     ],
+     "proposed_gold": {
+      "aligned": "8 cameras",
+      "conflicting": "6 cameras"
+     }
+    },
+    "D2": {
+     "implicit_story_aligned": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: European hedgehogs are primarily nocturnal. He schedules his outing for better chances of active-hedgehog photos and equips that period's groups. Daytime groups request two and four cameras; after-dark groups request three and five. He supplies every requested camera without extras. Each carrying case holds at most three cameras; groups can share cases. He reserves the fewest cases needed.",
+     "action_question": "How many carrying cases will Daniel reserve for the outing?",
+     "action_type": "A2",
+     "auxiliary_operation_types": [
+      "quantity_aggregation",
+      "capacity_allocation"
+     ],
+     "proposed_gold": {
+      "aligned": "3 carrying cases",
+      "conflicting": "2 carrying cases"
+     }
+    }
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"shared_context\":{\"label\":\"Pass\",\"reason\":\"D1 and D2 use the same fact (hedgehogs nocturnal), agent Daniel, template, source (member relaying talk) and identical camera request numbers (2,4 day; 3,5 night).\",\"affected_conditions\":[]},\"task_similarity\":{\"label\":\"Pass\",\"reason\":\"Same goal (hedgehog outing equipment), same A2 action type, and numeric answer format. The D1 question asks for cameras and D2 for carrying cases, which is a reasonable shift because D2 adds a step.\",\"affected_conditions\":[]},\"d2_extends_d1\":\"Pass\",\"d2_extends_d1_reason\":\"D2 keeps D1's quantity_aggregation (sum cameras: aligned 8 = 3+5, conflicting 6 = 2+4) and adds a connected capacity_allocation (cases of 3: 8 cameras -> 3 cases, 6 -> 2).\",\"deviations\":[\"D1 asks for camera count, D2 asks for carrying case count (justified by the added operation).\",\"D2 gives no sentence on camera-reservation framing that D1 gives, but its wording is equivalent.\"],\"notes\":\"Math checks out: aligned 3+5=8 -> ceil(8/3)=3; conflicting 2+4=6 -> 2. The two conditions give different answers in both levels. D0 is missing, which is not a failure. Only the implicit aligned story is shown, so conflicting and explicit variants could not be checked.\"}",
+  "usage": {
+   "prompt_tokens": 2731,
+   "completion_tokens": 503,
+   "total_tokens": 3234,
+   "cost": 0.010492,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.010492,
+    "upstream_inference_prompt_cost": 0.005462,
+    "upstream_inference_completions_cost": 0.00503
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 5.42,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "shared_context": {
+   "label": "Pass",
+   "reason": "D1 and D2 use the same fact (hedgehogs nocturnal), agent Daniel, template, source (member relaying talk) and identical camera request numbers (2,4 day; 3,5 night).",
+   "affected_conditions": []
+  },
+  "task_similarity": {
+   "label": "Pass",
+   "reason": "Same goal (hedgehog outing equipment), same A2 action type, and numeric answer format. The D1 question asks for cameras and D2 for carrying cases, which is a reasonable shift because D2 adds a step.",
+   "affected_conditions": []
+  },
+  "d2_extends_d1": "Pass",
+  "d2_extends_d1_reason": "D2 keeps D1's quantity_aggregation (sum cameras: aligned 8 = 3+5, conflicting 6 = 2+4) and adds a connected capacity_allocation (cases of 3: 8 cameras -> 3 cases, 6 -> 2).",
+  "deviations": [
+   "D1 asks for camera count, D2 asks for carrying case count (justified by the added operation).",
+   "D2 gives no sentence on camera-reservation framing that D1 gives, but its wording is equivalent."
+  ],
+  "notes": "Math checks out: aligned 3+5=8 -> ceil(8/3)=3; conflicting 2+4=6 -> 2. The two conditions give different answers in both levels. D0 is missing, which is not a failure. Only the implicit aligned story is shown, so conflicting and explicit variants could not be checked."
+ }
+}

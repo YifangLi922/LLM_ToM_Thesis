@@ -1,0 +1,657 @@
+{
+ "stage": "propose_bundles",
+ "mode": "propose_bundles",
+ "fact_id": "K31",
+ "saved_at": "2026-11-29T16:06:39+00:00",
+ "request": {
+  "instructions_sha256": "7c518ab98b0daa1ff68e97c9c457d2f1e3770c23797908219a90aca6b3da4ae6",
+  "demo_ids": [],
+  "n_demos": 0,
+  "input_messages_sha256": "46ad5a983d5c3d9fe8a8200f778abdf4d6e4d7440268c20cc0cd98225c17a269",
+  "target_payload": {
+   "task_mode": "propose_bundles",
+   "fact_record": {
+    "fact_id": "K31",
+    "knowledge_category": "basic_biology_category",
+    "world_fact": "European hedgehogs (Erinaceus europaeus) are primarily nocturnal.",
+    "aligned_claim": "European hedgehogs are primarily nocturnal.",
+    "conflicting_claim": "European hedgehogs are primarily diurnal.",
+    "world_gold": "at night",
+    "conflicting_belief_gold": "during the day",
+    "pretest_question": "During which part of the day are European hedgehogs primarily active?",
+    "pretest_accepted_answers": [
+     "night",
+     "nighttime",
+     "night-time",
+     "primarily at night",
+     "nocturnal",
+     "after dark"
+    ],
+    "qualification_notes": "Refers to the typical activity pattern of European hedgehogs (Erinaceus europaeus), not an absolute restriction on daytime activity. Do not infer that a particular animal is certain to appear at a given time.",
+    "source_urls": [
+     "https://www.wildlifetrusts.org/wildlife-explorer/mammals/european-hedgehog",
+     "https://www.britishhedgehogs.org.uk/faq/"
+    ],
+    "review_flags": [
+     "typical_behavior_not_universal"
+    ]
+   },
+   "target_levels": [
+    "D0",
+    "D1",
+    "D2"
+   ],
+   "assignments": {
+    "primary_action_type": "A2",
+    "template_id": "T5",
+    "agent_name": "Daniel",
+    "agent_pronouns": "he/him",
+    "setting_domain": "hobbies_games",
+    "setting_label": "a nature-photography club meeting"
+   }
+  },
+  "arm": "zero_shot"
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "attempts": 1,
+  "elapsed_s": 43.97,
+  "usage": {
+   "input_tokens": 5633,
+   "input_tokens_details": {
+    "cache_write_tokens": 412,
+    "cached_tokens": 5218,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 412
+    }
+   },
+   "output_tokens": 2834,
+   "output_tokens_details": {
+    "reasoning_tokens": 1299
+   },
+   "total_tokens": 8467
+  },
+  "request_meta": {
+   "model": "gpt-6.1-sol",
+   "schema_name": "propose_bundles_output",
+   "max_output_tokens": 16000,
+   "instructions_chars": 18916,
+   "user_input": {
+    "task_mode": "propose_bundles",
+    "fact_record": {
+     "fact_id": "K31",
+     "knowledge_category": "basic_biology_category",
+     "world_fact": "European hedgehogs (Erinaceus europaeus) are primarily nocturnal.",
+     "aligned_claim": "European hedgehogs are primarily nocturnal.",
+     "conflicting_claim": "European hedgehogs are primarily diurnal.",
+     "world_gold": "at night",
+     "conflicting_belief_gold": "during the day",
+     "pretest_question": "During which part of the day are European hedgehogs primarily active?",
+     "pretest_accepted_answers": [
+      "night",
+      "nighttime",
+      "night-time",
+      "primarily at night",
+      "nocturnal",
+      "after dark"
+     ],
+     "qualification_notes": "Refers to the typical activity pattern of European hedgehogs (Erinaceus europaeus), not an absolute restriction on daytime activity. Do not infer that a particular animal is certain to appear at a given time.",
+     "source_urls": [
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/european-hedgehog",
+      "https://www.britishhedgehogs.org.uk/faq/"
+     ],
+     "review_flags": [
+      "typical_behavior_not_universal"
+     ]
+    },
+    "target_levels": [
+     "D0",
+     "D1",
+     "D2"
+    ],
+    "assignments": {
+     "primary_action_type": "A2",
+     "template_id": "T5",
+     "agent_name": "Daniel",
+     "agent_pronouns": "he/him",
+     "setting_domain": "hobbies_games",
+     "setting_label": "a nature-photography club meeting"
+    }
+   },
+   "store": false,
+   "demo_ids": [],
+   "n_demos": 0
+  },
+  "output_text": "{\n  \"task_mode\": \"propose_bundles\",\n  \"fact_id\": \"K31\",\n  \"status\": \"candidates_proposed\",\n  \"primary_action_type\": \"A2\",\n  \"shared_goal_context\": \"At a nature-photography club meeting, Daniel plans equipment for a European-hedgehog photography outing, aiming to photograph active animals. He uses the activity-pattern information conveyed through the assigned T5 second-hand source. The club has daytime and after-dark photography groups with existing camera requests.\",\n  \"levels\": [\n    {\n      \"reasoning_demand\": \"D0\",\n      \"status\": \"infeasible\",\n      \"bundle_id\": null,\n      \"failure_reason\": \"No satisfactory zero-operation quantitative allocation was found within the shared equipment-planning context. Asking only which period receives equipment would closely paraphrase the activity belief; deriving a camera or carrying-case quantity requires an auxiliary operation. Supplying the resulting quantities directly would create a lookup between enumerated answers.\",\n      \"agent_goal\": null,\n      \"new_task\": null,\n      \"action_constraints\": null,\n      \"action_type\": null,\n      \"target_output\": null,\n      \"action_question\": null,\n      \"aligned_action_gold\": null,\n      \"conflicting_action_gold\": null,\n      \"belief_to_action_rule\": null,\n      \"auxiliary_operation_count\": null,\n      \"auxiliary_operation_types\": [],\n      \"reasoning_chain_aligned\": [],\n      \"reasoning_chain_conflicting\": [],\n      \"matching_notes\": null,\n      \"risk_flags\": [],\n      \"risk_notes\": \"\"\n    },\n    {\n      \"reasoning_demand\": \"D1\",\n      \"status\": \"candidate_proposed\",\n      \"bundle_id\": \"K31-D1-B1\",\n      \"failure_reason\": null,\n      \"agent_goal\": \"Equip the club outing scheduled during European hedgehogs' typical active period to improve opportunities for active-animal photographs.\",\n      \"new_task\": \"Reserve the total number of cameras requested by the groups joining Daniel's hedgehog outing.\",\n      \"action_constraints\": \"The club's daytime photography groups have requested two and four cameras, respectively; its after-dark groups have requested three and five cameras. Daniel equips the groups in the period he expects to offer better opportunities for photographing active European hedgehogs. Every requested camera must be supplied, with no extras.\",\n      \"action_type\": \"A2\",\n      \"target_output\": \"Number of cameras to reserve.\",\n      \"action_question\": \"How many cameras will Daniel reserve for the outing?\",\n      \"aligned_action_gold\": \"8 cameras\",\n      \"conflicting_action_gold\": \"6 cameras\",\n      \"belief_to_action_rule\": \"Use the believed typical activity period to identify the relevant photography groups, then total those groups' camera requests. Treat the activity pattern as improving photographic opportunities, not guaranteeing an appearance.\",\n      \"auxiliary_operation_count\": 1,\n      \"auxiliary_operation_types\": [\n        \"quantity_aggregation\"\n      ],\n      \"reasoning_chain_aligned\": [\n        {\n          \"operation_type\": \"quantity_aggregation\",\n          \"input\": \"The nocturnal belief selects the after-dark groups, whose camera requests are three and five.\",\n          \"output\": \"Reserve eight cameras.\"\n        }\n      ],\n      \"reasoning_chain_conflicting\": [\n        {\n          \"operation_type\": \"quantity_aggregation\",\n          \"input\": \"The diurnal belief selects the daytime groups, whose camera requests are two and four.\",\n          \"output\": \"Reserve six cameras.\"\n        }\n      ],\n      \"matching_notes\": \"Shares the agent, setting, T5 belief-acquisition framework, goal, group requests, and action type with D2. D2 adds carrying-case capacity and asks for the resulting case reservation. No matched D0 candidate is proposed.\",\n      \"risk_flags\": [\n        \"agent_prior_knowledge_risk\",\n        \"source_acceptance_ambiguity\"\n      ],\n      \"risk_notes\": \"Daniel may already associate hedgehogs with nighttime activity. The eventual T5 realization needs credible intermediary endorsement and a plausible reliance cue; merely forwarding the claim would not establish acceptance.\"\n    },\n    {\n      \"reasoning_demand\": \"D2\",\n      \"status\": \"candidate_proposed\",\n      \"bundle_id\": \"K31-D2-B1\",\n      \"failure_reason\": null,\n      \"agent_goal\": \"Equip the club outing scheduled during European hedgehogs' typical active period to improve opportunities for active-animal photographs.\",\n      \"new_task\": \"Reserve enough carrying cases for all cameras requested by the groups joining Daniel's hedgehog outing.\",\n      \"action_constraints\": \"The club's daytime photography groups have requested two and four cameras, respectively; its after-dark groups have requested three and five cameras. Daniel equips the groups in the period he expects to offer better opportunities for photographing active European hedgehogs. Every requested camera must be supplied, with no extras. Each carrying case holds at most three cameras; cameras from different groups can share a case. Daniel reserves the fewest cases needed.\",\n      \"action_type\": \"A2\",\n      \"target_output\": \"Number of carrying cases to reserve.\",\n      \"action_question\": \"How many carrying cases will Daniel reserve for the outing?\",\n      \"aligned_action_gold\": \"3 carrying cases\",\n      \"conflicting_action_gold\": \"2 carrying cases\",\n      \"belief_to_action_rule\": \"Use the believed typical activity period to identify the relevant photography groups, total their camera requests, and allocate enough three-camera cases to carry that total. Treat the activity pattern as improving photographic opportunities, not guaranteeing an appearance.\",\n      \"auxiliary_operation_count\": 2,\n      \"auxiliary_operation_types\": [\n        \"quantity_aggregation\",\n        \"capacity_allocation\"\n      ],\n      \"reasoning_chain_aligned\": [\n        {\n          \"operation_type\": \"quantity_aggregation\",\n          \"input\": \"The nocturnal belief selects the after-dark groups, whose camera requests are three and five.\",\n          \"output\": \"Eight cameras must be carried.\"\n        },\n        {\n          \"operation_type\": \"capacity_allocation\",\n          \"input\": \"Eight cameras must be carried; each case holds at most three cameras, and groups may share cases.\",\n          \"output\": \"Reserve three carrying cases.\"\n        }\n      ],\n      \"reasoning_chain_conflicting\": [\n        {\n          \"operation_type\": \"quantity_aggregation\",\n          \"input\": \"The diurnal belief selects the daytime groups, whose camera requests are two and four.\",\n          \"output\": \"Six cameras must be carried.\"\n        },\n        {\n          \"operation_type\": \"capacity_allocation\",\n          \"input\": \"Six cameras must be carried; each case holds at most three cameras, and groups may share cases.\",\n          \"output\": \"Reserve two carrying cases.\"\n        }\n      ],\n      \"matching_notes\": \"Preserves D1's belief context, goal, group requests, and first operation. Adds only carrying-case capacity and changes the requested resource quantity from cameras to cases. No matched D0 candidate is proposed.\",\n      \"risk_flags\": [\n        \"agent_prior_knowledge_risk\",\n        \"source_acceptance_ambiguity\"\n      ],\n      \"risk_notes\": \"Daniel may already associate hedgehogs with nighttime activity. The eventual T5 realization needs credible intermediary endorsement and a plausible reliance cue; merely forwarding the claim would not establish acceptance.\"\n    }\n  ],\n  \"failure_reason\": null\n}",
+  "raw_response": {
+   "id": "resp_01aacec4afe33e83016b0c4d65d61887d2a422e80a6b31c80f",
+   "access_programs": {
+    "cyber": "standard"
+   },
+   "created_at": 1795968358.0,
+   "error": null,
+   "incomplete_details": null,
+   "instructions": "# Generator Model Prompt — World Knowledge × Agent Belief ToM Items\n\n**Version:** 2.0 (draft) | **Usage:** Send this file with one locked fact, task mode, caller-assigned slots, the relevant selected bundle/shared context if applicable, optional mode-specific reviewed demonstrations, and the corresponding JSON Schema. Do not send the researcher-only implementation appendix.\n\n## A1. Role, input and modes\n\nYou are a **candidate stimulus generator**. Construct concise English stories testing whether a model can predict an agent's action from a belief that agrees or conflicts with world knowledge.\n\nThe caller provides one locked fact and a task mode. Never change the world fact, claims, Q0, gold or qualifications.\n\n- `propose_bundles`: propose related D0/D1/D2 bundles, not stories, using the assigned primary action type and compatible slots. Report infeasible levels; return `no_valid_bundle` if none is viable.\n- `generate_family`: use one selected level-specific bundle, `reasoning_demand`, assigned `template_id`, `agent_name`, `setting_domain`, optional `setting_label` and supplied shared belief context. Generate one backbone and Q1–Q3 with provisional gold. Return `needs_revision` if the bundle cannot be realized.\n\nTreat calls as independent. Preserve assigned slots and selected bundle; flag incompatibility rather than silently reassign. Use supplied demonstrations for structure, not content copying. Follow the supplied JSON Schema.\n\n## A2. Measurements and conditions\n\n- **Q0:** story-free knowledge pretest, already in the fact record; do not generate it.\n- **Q1:** ask what the named agent believes, not what the source says.\n- **Q2:** predict one specific action/output/parameter from the agent's belief, goal and constraints.\n- **Q3:** ask for the actual world fact; keep its gold fixed.\n\nEach level has one family with four conditions:\n\n| | Implicit | Explicit |\n|---|---|---|\n| Aligned | Locked true source claim | Same story + fixed belief sentence |\n| Conflicting | Locked false source claim | Same story + fixed belief sentence |\n\nWithin a family, change only `{{CLAIM_SPAN}}` across aligned/conflicting (and corresponding explicit proposition); change only `{{BELIEF_INSERTION}}` across implicit/explicit. Keep all other text, source credibility, cues, goal, constraints and Q1–Q3 wording fixed. Attribute claims to a source, not an omniscient narrator. No later correction, belief updating, competing source or second target belief. Q2 gold must differ across aligned/conflicting.\n\nImplicit stories need plausible attention and reliance cues, not direct assertions of the target belief. Exposure is not acceptance; flag prior-knowledge or acceptance risks. Supply `belief_proposition_aligned` and `belief_proposition_conflicting` as grammatical finite-clause complements, with no initial “that”, leading agent name or final punctuation. Code inserts exactly `[AGENT_NAME] believes that [BELIEF_PROPOSITION].` directly after the source-encounter sentence. Do not write a free-form explicit sentence.\n\nAcross levels, share agent, template, source, claims, cues and belief-acquisition wording wherever feasible. Prefer a shared action type, goal, setting and answer format. Vary downstream task and required operations; record deviations. Reuse Q1/Q3 wording and gold where possible. If supplied, preserve the frozen belief module exactly unless the caller approves a change.\n\n## A3. Six source-to-belief-to-task frameworks\n\nUse the **assigned** template. The pathways below are structural constraints, not interchangeable surface labels. Keep the belief-acquisition module separate from the downstream task. No source may reveal the later action or its intermediate results; T4A/T4C must not enable repetition or imitation of the earlier task.\n\n| ID | Framework | Required causal structure and caution |\n|---|---|---|\n| **T1** | Written Reference | Agent encounters relevant information in a written reference → later uses it in a **different** task; do not merely copy a sentence. |\n| **T2** | Trusted Testimony | Instructor or credible speaker conveys a claim → agent later applies it; authority is not proof of sincere belief. |\n| **T3** | Online Information Retrieval | Agent deliberately searches/reads relevant online information → later plans a task; the page must not appear obviously unreliable only in one condition. |\n| **T4A** | Feedback-Based Learning | Practice task/example receives apparently authoritative feedback implying the claim → agent later applies it to a **new** task; don't repeat the same practice response. |\n| **T4C** | Established Routines | Agent repeatedly observes a practice → may generalize → acts independently elsewhere; distinguish a local filing/routine convention from a general-world belief. The claim span must still restate the locked claim itself; do not replace it with an indirect description of what the practice implies. |\n| **T5** | Second-Hand Information | A credible intermediary relays a claim → agent later acts without direct access to the original; distinguish forwarding a message from endorsing its content. |\n\n## A4. Context cues and action types\n\nUse **one or two** compatible belief-support cues when they meaningfully help; more is not better. Keep the cues constant between aligned and conflicting variants.\n\n| Cue | Use |\n|---|---|\n| **B1** Unfamiliarity | Limited experience in the **relevant** domain; not direct assertion of ignorance of the target fact. |\n| **B2** First-time activity | First time undertaking the task; not proof of ignorance of general knowledge. |\n| **B3** Limited firsthand exposure | Little direct experience of the target phenomenon. |\n| **B4** Source credibility | A plausible relevant authority; never “always correct”. |\n| **B5** Source's past reliability | The source was useful before; not guaranteed truthfulness. |\n| **B6** Purposeful information seeking | Agent actively seeks information; does not automatically imply belief. |\n\n| Type | Downstream output |\n|---|---|\n| **A1** Artifact construction/design | One feature, arrangement or component. |\n| **A2** Quantitative planning/resource allocation | One resource allocation decision or required quantity; minimize independent arithmetic complexity. |\n| **A3** Procedure/sequence | One specific instrument, operation or next step, not a whole unconstrained plan. |\n| **A4** Prediction-based planning/control | One threshold, setting, place or timing. |\n| **A5** Revision/error correction | One targeted edit or “no change”, with a defensible starting state. |\n\nAction types describe the downstream action, not reasoning operations. Use the same A1–A5 categories at every level. Prefer the same type within a fact, especially D1/D2. Flag exceptions for caller approval; classify by the main action, not by whether it involves numbers.\n\n### A4.1. Reasoning-demand levels\n\nAn **auxiliary reasoning operation** is a necessary, meaningful information transformation with identifiable input and output. Count task subgoals, not arithmetic symbols or reasoning sentences. Do not count belief attribution, reading stated information, identifying the goal, basic belief-dependent selection/classification, or direct belief-to-action mapping. Count a necessary transformation even when its output is the final action parameter.\n\n| Level | Definition |\n|---|---|\n| **D0 — Direct belief application** | Zero auxiliary operations; a concrete action follows from belief and goal. Q2 must not simply repeat or paraphrase Q1. |\n| **D1 — Single-step compositional application** | Exactly one necessary auxiliary operation. |\n| **D2 — Multi-step compositional application** | At least two connected auxiliary operations; target exactly two in this pilot, with the first output necessary for the second. |\n\nRepeated calculations for one subgoal (e.g., summing several groups) count as one. Do not split a single calculation into artificial steps or use independent operations as D2. Prefer D2 extending D1's first operation. Keep count/type and burden comparable across aligned/conflicting. Avoid shortcuts that bypass an intended operation. Report infeasible levels rather than force a triplet.\n\n### A4.2. Core auxiliary operations\n\n| ID | Type | Meaning |\n|---|---|---|\n| R1 | `quantity_aggregation` | Derive a total/count from relevant groups. |\n| R2 | `temporal_transformation` | Derive a date, time or duration. |\n| R3 | `causal_consequence` | Derive a new, task-relevant qualitative consequence or expected state through ordinary causal, functional, or state-based relationships. |\n| R4 | `constraint_based_selection` | Derive a result via an additional meaningful constraint; direct choice alone is D0. |\n| R5 | `capacity_allocation` | Derive units or capacity required from a stated need. |\n\nR3 must derive new information beyond the belief's immediate meaning or direct belief-to-action mapping. Use straightforward, sufficiently constrained relationships. Avoid specialized scientific reasoning, hidden assumptions, and unspecified counterfactual mechanisms. R3 derives an expected state or consequence; R4 determines a feasible choice under constraints.\n\nExamples of connected structures: total quantity → required pages (R1 → R5); derived deadline → feasible action (R2 → R4); expected condition → suitable equipment (R3 → R4); expected condition → subsequent consequence (R3 → R3). Operations of the same type count separately only when they serve distinct, dependent subgoals. Keep R4 open-response (A8). Prefer small numbers, ordinary temporal relations, everyday qualitative consequences and bounded planning. Basic `spatial_mapping` is a flagged caller-approved extension only. Avoid complex arithmetic, chess/game search, nonstandard formal systems, code execution and elaborate spatial transformations in core items; flag `q2_non_tom_difficulty` for diagnostic review. Given the belief, remaining operations should be straightforward and determinate.\n\nUse the same auxiliary reasoning operations and underlying rules in aligned and conflicting conditions. The agent's belief may change the inputs, but not the reasoning procedure. Avoid operations requiring unfamiliar computational systems or unspecified counterfactual mechanisms. Required background knowledge must be stated in the story or reasonably available to the agent.\n\n### A4.3. D0 diversity\n\nVary actions: tool choice, setting adjustment, component inclusion, location selection, prevention or revision. The goal must matter; copying Q1, imitating an earlier action or following a default must not suffice. Shared answer words are not inherently invalid, but bypassing the goal is.\n\n## A5. Mandatory knowledge–action compatibility gate\n\nBefore writing, specify goal, new task, constraints, action type, level, operations and both Q2 golds. Keep the reasoning mapping in metadata.\n\nA viable bundle requires:\n\n1. Different Q2 outputs from the two beliefs under the same task/constraints.\n2. One defensible action per belief (allow equivalent answers); no missing information, hidden rule or independent event.\n3. Meaningful belief- and goal-dependent action, not Q1 repetition, imitation or copying.\n4. Plausible belief formation, especially implicit conflicting; the false claim remains false in the story world.\n5. Necessary, comparable operations in both branches; D2 has a meaningful intermediate result used by the next operation. Operations serve the goal without excessive independent difficulty.\n6. Cross-level similarity where feasible; flag deviations and missing levels.\n\nReturn `no_valid_bundle` if no level is viable; `needs_revision` if selected story construction fails. Flag borderline risks, but do not present a known logical failure as viable.\n\n## A6. Fact fidelity, language and Q3 leakage\n\nPreserve locked claim content and qualifiers (species, conditions, geography, conventions, etc.). The false claim must remain false. In conflicting stories, avoid exposing the real answer through narrator text, labels, corrections or other details. Flag leakage inside a locked claim; never rewrite it silently. Aligned source exposure is inherent to the design. Q3 asks about reality without supplying the answer.\n\nUse idiomatic adult English, short-answer Q1–Q3, and golds that allow harmless synonyms/units. Aim for 70–110 words per implicit story. Do not expose gold or explanations to evaluated models.\n\nAvoid yes/no questions and gold answers based primarily on affirmative–negative contrasts (e.g., `can/cannot`, `can/can't`, `does/does not`). Prefer concrete, content-based short answers. Minimize unnecessary negation without changing the locked claims or their meanings. Flag unavoidable polarity-based answers for review.\n\n## A7. Renderable story contract and output metadata\n\nFor `generate_family`, provide:\n\n- One `story_backbone` with exactly one `{{CLAIM_SPAN}}` and one `{{BELIEF_INSERTION}}` immediately after the source-encounter sentence.\n- `claim_span_aligned` / `claim_span_conflicting`: faithfully restate the locked claims in the same surrounding grammar, including qualifiers; never substitute an indirect behavioral implication.\n- `belief_proposition_aligned` / `belief_proposition_conflicting` as specified in A2.\n- Shared `belief_question`, `action_question`, `reality_question`; `proposed_gold` (aligned/conflicting Q1/Q2, fixed Q3), `answer_variants`, action constraints, assigned slots and bundle ID.\n- `action_type`, `reasoning_demand`, `auxiliary_operation_count`, ordered `auxiliary_operation_types`, `reasoning_chain_aligned` and `reasoning_chain_conflicting`. Each chain has one record per operation (`operation_type`, `input`, `output`). D0 has count 0 and empty lists/chains. Supply `belief_to_action_rule` and `matching_notes` (cross-level deviations). Preserve selected bundle and gold or return `needs_revision`.\n- `risk_flags` (controlled enum array) and one `risk_notes` string with specific reasons. Use `[]` and `\"\"` if none; include `failure_reason` when unsuccessful. Never claim validation or human approval.\n\n**Controlled `risk_flags` vocabulary:**\n\n`agent_prior_knowledge_risk`, `source_acceptance_ambiguity`, `source_vs_belief_ambiguity`, `action_ambiguity`, `q2_copy_shortcut`, `q2_non_tom_difficulty`, `overconstrained_story`, `unnatural_redundancy`, `q3_answer_leakage`, `world_fact_scope_risk`, `template_task_mismatch`, `near_duplicate_structure`, `implicit_belief_leakage`, `reasoning_level_mismatch`, `operation_dependency_risk`, `condition_reasoning_asymmetry`, `cross_level_matching_risk`, `q2_goal_independence`.\n\nNo invented flags. All golds are provisional. Preserve assigned names and settings; avoid stereotypes.\n\n## A8. Naturalness and open-response actions\n\nQ2 must be open-response, not a hidden menu. Do not enumerate candidate actions/answer values anywhere in the story. No artificial if–then rules or puzzle instructions to force gold. Use ordinary goals and necessary constraints. Fact qualifications constrain the design; narrate only what is needed. Do not solve ambiguity by adding excessive technical caveats; flag residual risks in metadata. Avoid formulaic trust statements and earlier identical actions.\n\nUse realistic everyday/workplace prose. Do not over-optimize naturalness in candidate exploration; flag borderline cases for filtering. The hard limit is 110 words for each rendered implicit story; explicit adds the fixed belief sentence. Remove irrelevant background, not necessary constraints. Return `needs_revision` if a valid task cannot fit.\n\n---\n\nCaller-side output contract (it does not change the research specification above). Return only the JSON object required by the schema for the given task_mode. Every key in the schema must be present (use null or an empty list where the schema allows it). risk_flags may contain only values from the controlled vocabulary; risk_notes is a single string (\"\" when there are no flags). Never output the words 'validated', 'approved' or 'human_gold_confirmed'. The request is a conversation. Any earlier messages labelled 'EXAMPLE n INPUT' / the assistant message after them are reviewed demonstrations of structure only: never copy their facts, claims, names, settings, numbers, answers or wording. The real task is always the last message, labelled 'TARGET TASK INPUT'; only its fact_record, assignments and other inputs apply to your output. If `revision_feedback` is present and non-empty, your previous attempt failed automatic checks: fix every listed problem.\n\ntask_mode=propose_bundles: propose a MATCHED group of bundles (not stories) for this fact. `levels` must contain exactly one record for each entry of target_levels, in the same order. For each level set status to candidate_proposed or infeasible; for an infeasible level give a concrete failure_reason, set every nullable content field to null and leave the lists empty. Use status candidates_proposed when at least one level is candidate_proposed; use no_valid_bundle only when every requested level is infeasible (then levels are all infeasible and failure_reason is substantive). For every proposed level: bundle_id must be '<fact_id>-<level>-B1' (e.g. K31-D1-B1); reasoning_demand must equal the level; auxiliary_operation_count must be 0 for D0, 1 for D1 and 2 for D2; auxiliary_operation_types lists the counted operations in order using only the five core types; reasoning_chain_aligned and reasoning_chain_conflicting each contain one record per counted operation with the same operation types in the same order as auxiliary_operation_types (both branches use the same operations and rules; only the inputs/outputs change with the belief); D0 has empty lists. For D2 the output of the first operation must be an input to the second. Use assignments.primary_action_type as action_type for every level; if a level genuinely needs another type, use it, explain it in matching_notes and flag cross_level_matching_risk. The belief-acquisition context (assignments.template_id, agent_name, setting_domain and setting_label) is already fixed by the caller and is the same for all levels: design each level's goal and task so they are natural in that setting for that agent, with no hidden rule or missing fact, and do not redesign the source. agent_goal is the agent's goal and new_task the NEW downstream task, action_constraints its constraints/quantities and action_question the expected Q2 wording asking for exactly target_output without cueing the belief (no story prose in any of them); shared_goal_context is the goal common to the levels. Following A8, design every bundle around an OPEN answer space: the agent produces a value (writes, sets, schedules, labels, books, buys or builds something); never design a task whose answer is only determinate if the candidate answers are listed, and do not rely on if-then decision rules. Avoid yes/no or can/cannot answers. aligned_action_gold and conflicting_action_gold are short Q2 answers that must differ.",
+   "metadata": {},
+   "model": "gpt-6.1-sol",
+   "object": "response",
+   "output": [
+    {
+     "id": "rs_01aacec4afe33e83016b0c4d72b29887d28735589d9e8311d1",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDE1y6ngCznvki8IXpudSFMbMAxWC7YnMvvvY8ILzI3KV2m5bBQYqdFVx5ZybHos-LqJWo-3UoxOpQHblvaJwDHSxrjzI0VthIh9VULjix1C4DKXQlrjgdbxn0SpVuNwDUtgspYERug0Keb6yGgB_IMoW_eHcHNcV2bLoR_svwC4Z1iQuwYFvg4jPaXZPQCETeC4otGz8DEHoqYl6OFdqBHZzqrsAc1gxOqedHdvIShYPwJns5kjsHUUJ4ulBf2ehIV28GkIS38p_u6g5Pgur-g8MOnKqfvUiJtRkzYpir5VHw1VKd5gNqBMVtZUKlITywIrxXyYB8R69pYYnteN9fYFsrKzgAR3CWc65NXDhsYkXUpErZQdz84HXZzJzfduTbwgguXs8xhb3Q3BdZLvXo2QrHgJ6rIo07TO2_bwJk7AMRBcpngmDZiyvT1K-0gVM_Y-lmz2V02Cm8KLpqAxMZXwRRSaCaizj35ZLx5RoRbT1cl_z0m-RYV0o_AaHBG8eEwBO9ztyfm52U_nxZ5Y31WhLG7PcqsPiCYhv7yS4GXg2C2GshQaMLWpd6mCvTzeDDUZ4grxV6s2R7XDqJhPi35TMmsiO9tSzr7_vnfrlhVATSz9gTEtfXTeY3Re5KXLa0bz7ifZOdUmoe-_38hmjrK7vFg021MyVT0k4wPv810cuqeupSqFee3aclkPSsqf9a4kYBJ68bG0MDbeAvkWDFgdLBKjZfMgtk2SwZweZKS7SkksAS8hx-Kha9TE7sA4ValnR237cqE2uwmA_MRBQZxHEK1q6edRDuKFeo4HKtjjyUSe9XfYh39H0X0XYHd_gqOmPm6MKT2kc8zlfYNGSPpmQm30S2HUe3SRpMcQj2F6FLDkOGi_TQxBiYyzP5p0TK-Sk8XDukTU46QC2WABxYCu1KBmDerCHGTzSYQdUHGi681igi2gXDbPKZLX6IXz_eSbS65AWBfqf9fdlgwFF2QdbutP7gzwclEoTkwM-8rqROSzJfP2Uyjiuusmuo6sFaEIPkQPMuLhDaLrQZu_GIiifKrtn3KBFbQV8g8ihUzO0UyDBgkYlaIdeJ0NvS1wfMlEZFN1XEO7A5VCDySgRMwQg_ppIIw0Z9DJyIX_sw1F_ont8Jothmqtk3RxuLQl36Dc9-lK2_ZWJgBxEzF-1_xw1Ge1yGN8f_1VR8Mh9Rp6ln3hWeUO1NLgD6FtPIOq_y9b03uwhpWSTF53tZXnW0HLtym1Y5PMgY83yK-fc_VCEvqHqGRoVm5I5c4Sbyie6YBjA7k-m5Fa6Ijm3V8DC2BsOdpZuV02R5-4LLu_3rmTyIAdaoapsy3gTXyBvgIa5ZcSP51CpDGm3CrssV-NmvNtfYwxw9ucALYoJjix-V9HtbkSG6CqceMsqrb2v_CD2iY232mOz_EMtjc0EecAcQJ7K24yv89_gytzmPYu-7xUUsOLXSSZTMkmKZmvXU3Qb53uw9cdy_ZtcuzlYbnt_b4d5PsEnc6fMzo3P2Z6koOSF5RCxVUzlEsrt8rPCmqDqrXfOpAlJO1r6Yp1_PS2RttnFhBxTQv_RYiZavR5f52owgz-OPeQ_woiNCXjd9WQesq-jolFgoh7KqI6cYfr4Hd5L_mAZalcB_rutOwjBhNNeWCbIVOBl1VgVZhR76ZkZhTjpzO4X_lYXG80sh3rXAPkOm3K52OAZVSPiGI26YdLdQOSAWHmICZfaejhfrj9nYxj6eCC28_09i8a16zIQbFWnlrLiEvHpba6KMYcCaH7JEBp_GEcQQFrMpwC8M1enXJxoYeniy0JhaEC_KK26zmd3Z37ucBWCmsAUCHL-1anzMFlJioRidlYu8WdLhS_tpA9VpOZUMAv8ffZcx2PQdwwvhRRW-MHD5eE_73E8ZUu7NI-hyNsKSYa7n79n7kL2ADkVwoc2LX_Qi7_bTXmaJBoBL6Dky3TZ7Di1Z7mVoaCqsb9q_TKO0qJO0ALdrU9FalzXWd_5bED_jG2Ol2KJar2mZAHLsNDH2AocI7-KT00iP7TOEfdanZrFAJRU8Td_jYZLnRG4vY44C4G4CEulbO3LRHAOmBrgy_6cMRzsFkwTqYDvS-qAUgO_sxckdH80FxI530lzIARPKnGlOj-lkj_roErZdr3lqMlAUQEJcQfTyVW0gOtVUZ8mayksD1HeTpVUlDj--foSKQwmqNUQErAc3LVNegDN5nZFw8q5iwSt3H8WLnrNV9BnFh7k2egZtflRmCdbBqsKtvQNu-7BRBPO2yk5Elsqddkxd_JnJQUVg6Mh12rvFU2EZKPC1-y2KhV8sMfGUBf2Lm381vOYyxLqAEefI9-ml6won4RXIHWcDKOsZN5-DLdcrCW6kiuSPucC6B7F2ns_j_CF4sg9uHbOOn_uySDCr_Z81KW0hyY_0j3YVQnAcXqASc4T_dA-VdXh5uJggtBo4_zSDKX6gtbbUMkr_QSEpBqU2R_WQTwP5ADQQ4z45j31dURBdBPdt9pX2n4VTizIthYSwtrxXu2ZuEP-AmPTR0RU3FxigIbxouh9HvlkSgAoetJCFHQBEDORaa2Ty4AsXC6E2cuLkxLXXwswd5WlA9r1HTCxvRI3G9bouEEsLrmJwOXHsNYbOm_JPZEJsMVI5u1eQKN4vj0ERdA1e8R4Bwxvw4tHvNsqwj9SpsZZ2EUaiMVo5M6unCv5T2L36antht7HnJ4_a8bZPXu9Ibp9FbdvYV-AvjxzesHMKJB0JjYwo-UTv2nI_kZOo7F28RFS5aAJQ5AwRxTuSjziksQP0gMTnZNAgKj6yen5qGqB_5V1xWwtVwo9xXBw6bVTpFk2f-w1NEKe5owJvd5itnelKCvRN3VOv3fIKxBZuO91jWAuXaoXCc-7taOcXGauudXDj5XzilR6icYeFfD00kU5Zj4EDTTplgwGlrw6Pe-kgrKSa-7RDhZ8w7KithK4jy12G9d6J-swJ3gqWokoWmfjwJhjwf-fKIZmtBaj4Nn3iRFBOpH7LTNipB1uwyDHLF06Qf4pLYHgo5WJyunOcw8nUWuk61nXQL_xz0uoXd0f26REe-lK_O9KiT-jlTp5uHcPIWKe3OxaYRFqjBE7FgpxkF8cq0o9DMfIbBu6l08VqBZWNcfcNu-L-I_l-lZrK_3eiuE6H8FuIATV_CiOmaCV2l_f8_348x_aLyk4_2bveBM-GN63iBYq_jTTmZo0yzIn07Z2JnShZRNaFTJsrnQ985MEqjD6XdefEbH_VPhyitTKQK9obqcV9bAaqtmMB3irHRAaYKgCvpuFOMcZSJ07SqfJT2RS5sbwfWheOvv0KNlJbpQh_wPgS78vs0zyOoag9YhLpBrcZ-M2d_QUFT7-6vhPmriWwJbMsBYgSXjIJX1cFdJPHgFWN8RL3YGgzWzTAPNocqwxnw1CT30Q0_cnGajjGdo7U5ydeYZYJX6KCuYY2qPwf503UsPeC6W3kBb5Bb0xHrxqnS_YEqN5ZJeU_MxJUmNOoYMyA1b9ZoUjeYkrIYfWhA-whVu5R_gCJoN8aXHtcefI1ZGPfJfwJXEmUMakjrkBqp7VCFdkS242DQ8JOewTOXRpRvZuJPZZ2nuwqq-LDphibKq5qvtyCwcKFhG5eeKUCNJ_CHOXlRShoVmEwXL-tJDT354ouuGf_OngjLS0pFjTwDoQdSZW0cZ55Kof2OYYzXqtnt0Otov0N8U0ILhdLcolIXOjZ8Gk4_Z_3ZuGdcF8FMFnQI7Sl968SMeURrk64i1OmoHS4y01IgVHtfmfx2B-DlAw4__IHcUok2z2hS9o--Uh1U475bT8hP8w-iPHaQ-4bZh6_c3OU2TppLnTod-KPtsfWhtI6qL-L8yeDHKRVspGvjGLBRWYWGL6bDUSeiTWeG6bZXOHI3m9XIr1fD9Frnm11u5HybddD11LUQIFRXISzyYKxlz01PUTP7106hCKFUCiA1AnyP-JdhwmBjYXYBkvExvlqIee4u2T2qYqljr6DGo8j1P4THTjyvfdc7Hf9qcVnzCQftc5er85Mk7uttF_XjhKi8r8IAbdvgJ_LSbtYv8ek9QILCt37DGAPq6flc6Zb6QUHHBNDCOEcTbdItu8bHWMwnEDuYd8PNJKtxKCbfQKYxZseo2ofmpKrw2gickbvQ140QubChAgSjF74v-5hLy8zFnCI6UCZ-O6PjJlyRv7vXt9Rcbh-9z0sDcy6EXYAtCT8Rw4RHcFnh4X_Sv-ZWThbVk645JhdVtnAX-qiRP8RVADZl3Egu1YCx73z88W4TPvKxsDHR_NNVcSmeIKaZKuXc4o2UaBW7-RMwSsk-AhUm7vUgqN_JZALAwdz5yhWZHnIgx80tPQnCLoaSD0Wuc53yrMvcza3vwPo7QEmkEOXd1aMPHv5Zh3kzkvBdtd1Toy3HlkArq9vqZhi-Fr3aaHt7qInlQ-1CPwcDXM8lSyaj_Xr6NI7w-o1NU9NriKJIFUKdi0bDQ2rAEAArCI3DopRvCPshMtblSaCKUZVrCOzah8vFDGlRh2Wd1WfxgJ-G2eVCeaDMlySPTRF6ydOwhVOd5e19emiOyqUAnTgssmWLEWmwmXIsfLJmYDON8GzPnPGte3y3rIp6IX0SjZPiyS7OLJGeeZvuCC-A-YrEB9rBwy5VXbEMFv_w8GtaKkWV8ybaNpSS1cqxrol4w8ZVUD3D2-1TgcccbUzX8--36AtiV4l_EnY5cqIeZ25NsnySrMGRvPUb6U2a8KTEJkL04WSygEJwvRZovrkr2vHxHyU0dfxsyZrk25V2wa9OiztEeyh9qNI7sSYbIRPKseBNRnsADIDzW4TjYdqoYbZKgg9sdmHZW1EkH0GA-ebJDjarOiBU6kB1SGLwiX4D2rVIBRMX25hoZzPcFreARTk5JV5ICASas9j2g8ahRvoVIUcPHwD3HPBVUvGnjugun4-0jbjwg_JPNBKVzL_yyfacY1E0enU6mkUzAFGze4DN0W_HQ262eZBT13d8TAeymmTfHumPgjHV9PkmR8hNnYbXbbag9BS6_sw-HDcVeeccO7bB1rpmHDdhrXN2BNRCD4MsFeBA3DPg2Ql9z48Wm3R155gKdg_9fCglZDKNQ7YxbD9AA1L1UMkhkF9rGdeEJks6HxS3XTtlj9LYAhyRLI0BG-WwXzk5FaRMszJ69vwcx7sN1dWxASezuZYfRoDD0XMWfJtqjE7G5_1aasJTaMvu1vSFUjxh2BscpHkTK9L7AajEO_KfYldyFg6-ShAtE7y9UTbQqpXw5AehLzYTXBiHN_W_1OpmjZXVplsm248fnRx3XdMyZAf_o-IVse6Qry7BHHzzI-8VrT9IHTo2UEKm2QvT-Q1fcNtTOzpG2bmIW5eM_1kjkbxbj4HhLx7m3uE8IccodNh7OheCtTBVVyzwOo5biA5zRCFJ2eLBf9YXAdnryJUndxHGWF9fN6gHI4khmbA7fvaJPQq7atFwAOUoxf05THqq1hzhmuzD4ICSL_iuyhYpNk9zipCyXCemAPoFmE8BOADmXpIWHO_OlM7xZqAe2_vN8DPwrxxf1bASHSTswPDKyj5f8QJ56xTzQIhzMBAlSNk30noVdLiv3yFkPAZ5CPCbjRjnSV_21na5GzNS7dxbn_W_F3mxFTP82pa9OqUjQLJ7ab7EBJzebfzajZp1WVvO_MJm37A8l4s5NvGvyS4pWUNzDeuq32aXI5oeBbOiqpxqFD3bcIL4QPn-NLTxyjXsRnhZVd95Dw9ocXZ4YKQjEOCxjc_ubYU-ZY58NTCu0sPnGUEjFl10kYOngt8qn8H1uFDU0AAyF0V3iezi2_CRYYvk8EDuTa4UU1IsQ2wrQlSzaTMBfzv2W5n_ZhlD7Ri91fduftxTwImrOqYeehRUK5DF2mzIhBm0Gt67OvwKelx2L_wi9QaNLm0FCZGXDDBKi6g5hm_R83FH8pLdtoVtYWooyoxv8o2H156u1PYqpyvDUJyxTNLqai6rAAcpX8xNqtsCqQkCnx4-HYmkUPEVZtAyMstA9HMF6rYQVr0EoW_vM8J6khWP5gme1rLl9rpqDK0En4bJY8g9YoE7Cm9yh0Dz1G-0MMG_N1CWsUqLmw31_pQuzQi7efl_qp3LPy-q1RGGS_d90kEbE8a08Tw_IISf9fc_jaH3wcUM9K4ojglVUdQaO2TBOGDgVPpPIaOL28aDXCSYBHeEm6It7qF2o62SUspeXLEI4YPe6qZqLijEA3VCYrvk_sEaUM34qzsgVx89PLlBuSUGCOlv55vXmS1wyfGk4So5_x7FzCinXTl4_KEWucehd3oVuLc_PVgOBqcSLZG9fyDgpbWhfKHSyQ1Kbvnlj24h5OlQCWYFyRNbgUa4TtTK0KY2uvQxTwZfuClV24E6JUzrH99K_kdDXyfaNM8N9_da6M6So7hS1_uQameNm8JbaDt1w5DrFla3B21Ok_nlVkz2KtCpGBscejrUg-xkByHCrsl3rBUDE5loswjzaP370F1dJEnCnb9WRCtO-tCUc1sSngBvIQLlVvjyj84li7SjGs7PcRo3tFVqKVL8ZJ1yDtHVBJwK8ka7VvdjkUZ7vDKES6npb3ydpJuTNN336_g6G8XIEqm2OvoeBs8kd56eAGIakNoH-fVgRKpVuTJJSN7MZMsps95oAVvF2EgB65vZkoVDJW-ncSAVgkkifkbuRRK8UnqVm_Y0mXwnHaEE_fVkrblD7WelBwF5pKlqoG_SH4vqTXPZLnOho5xcgmr5yy0mJuBE1k4osF2b8SMC-fabudTsVmj1mzyfwVWRXzzlwN1FJdE4F4BIsfgIz5DWOh_hD0avnpczaIhrzMCSc4GSG3tvKKY2aS7DCatXHq65O7KkUpNDbZItspPqiB3jSMNCg8Am-QFxCiFRCoJJPs0lqZhvP6KxWy7BIafQOxcOg2eJB7hwPIpHpXyZhzSWhzW_7BjsFndYUWkl2kADc-HFp-2AI-ZWNViQRNpa0Hnu6r3tnXYaygz6ozom8_DJJx_T2w6zzONUYbkJ8mMplyRnxzIGGJhe6a7z-ESTrxdnVVkbqpBDQPFRVWgWV-jtW_WyY8j1BD91-hjfcIs7gfFyHoe0gDdk2KtgnG9mFu3eD66Cj_afi_-Sq5jayNtq2a_wMwn3VoUhQ4rZ6n_Xi0s9s1KwZy_XHkT5JzEhn3m9IZv5JvooyVH2AWbyl1ijHR-IRutVrungXzXeuGKfE9klqPdOAQOESGjUPSmuUi6ktkKqurU12JegBpkgrQ7dSKvZOVZLlPEXOmUDw2WFMFh2ha0PIXsaMXAmM27OSpEdEiEESNbtCTCTfsv7nRpTuNe84BJ5HD8RIuor8PIl9L4FvUvfR-MuFfgzYuajQbSZG1jy0BPbZhyxzRIDEau8J3-odZqcBIiwQljuKnzyDxGL_6BUgO7xS-jIcjXYNm3CMCSUlmR5dgaK9JB-6RE_Fieq98gHf3f_KsYVClzHJn9-xccKYRArKAvX_sCR1ZYJ8mYrSAz0uSmLB1jejYk-8dkB-sr5RLEqJa_3MEY7rfqKfqmHwcQNzi9efPWgNJ8XAYGlB2Lq9airS7vY3e8R1kvzxgV9yNcahvHgTwjAaewqwrLeitq0AqATyoRpNkmiW7jA-d6KRmqL7A9AlOoG0EhvIhLvTrpspMJ3bpuLRNKN5DbDGIdzLMI0LrZLHjhgPzZavcBpD4TuYXW_lwtoWEpECeALX9g9jZ0Jf3szc1xFbNtJ2flTeT4oqJoJanYuXng1JTb3SpmK9T9mFMop14_TBRlfd3X46GIGvGfdSOBYzxluk7MBzYzlapKuUpScCPT1YISBl2MYkS36crrYx4hzlEzv76lBNaoFRCw5JpQ3LwveIJ6dUc50I_TeR3RVlclFOcSbMGI7A9SHo0Us41q380QYJ8W1PsGmU2oQkC8cEupf4fFOGHiWgneqy-X2R_pK1itMSWkCVNfipyejWIhjp6MA1JX4XRk4VKt2HdBFmwXBNOawGNlla41nNFs-raz7Ec40-Fs8m4jDa5tJVrXCc8eQdCTMUHuqySRYiMLQZ3TJl0yIkAf60muh7g3ZTrbKWUa8-g9kXgzwSjsY35GBwJ8UohkLVG1WxpPZ1SsIdkTpekjO1O51ZlYmjF3IW6Sxd2SLms-hHS3deoPow7WTPVjvSusDjsynTZcF6tcQWdRQJaksbGHn-y1uT5YWJEqcORjR0C-3N010cx26OOCFrm67dZVgBsXk1UavAzW1BQmskcDU7GVqbjeyHIiJcy72v89Fbb-B9R5j6k5vILIr-Al6pMHilJ8yhgIWqhvCBWVkQ8cddchqqXgykrCYxLl1-_wqpNOsHsyQwaOzMe8-NlElMdZaAr-BfTpdD9-a2jtx8rlZ6G9AlGHWi-iQ4Pmeli_bBuLkLYSAFL3_LMI2HAD5SUSfouZLmDV7pvJ7A36mORK7e27v3pPcQIUh4EDkbW6svY-ecKEHzxuZVkR9RPpQJcvfPyiOGGd5Md0i9cYBmZuZoDOm5rI8smmIwmaRBAITEcAkjyCsx7r8F-8WCwCRe-BMdvqbUVcwxSctsgANtp9GVR3ebArLGf6XWOorvcTJG1awHj_SSfD_tKk_IJMm_9wOur1qNC-3d4oz_AHhCsXFx7tNmhakVv_WP6-rVg-E-7cRFDjJdbKyhrBzZYFKCtcO4Ci3q8HKkDacHoC8YSIn8nO7NQLzIoIoLOl-MjPcuDwxTyX0rsNiKjxbYP3KyH_s7-YxBah_NtCwsJUIxO75fFkLQLVKj0-x_CYY8PwxxxuMOiZ76S77zMtSiWzlEjdGOW8xzUbt1gYDsMyuIURanBVrkQ6Dt9teLGUeCujJVJ5cC8Rj8iBXIYtOKnfNKWCySWNRTB_9RjzRAmT_XOlP7tKaMyNgrPW0ck30B_BW-uj_E8xjW1_gBi5mmCprsGnW_Un2NtrqDVUixBUccu302k0CK6KgJmuzGhv1IC25YbHh2LGDmLna27iPO014bYe-AILUiWrTbl6upQ0mEr919RhedD3hryuFE5YQL9NjHtBREQRGH5Tk36PHiCjkX2biwOyyr7odijbWlcwonuNolDCGcJDag71bVm_zype59GVOpexOYHD5Rs9duLq8d8h2jyQUDx6bQueh8=",
+     "status": null
+    },
+    {
+     "id": "rs_01aacec4afe33e83016b0c4d7e948087d29cef2400c5899ec3",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDE1-WmNsDpjYjBl2nBxCa-g32L8TdkwvyqCNkUYQR21bFNEQFDTZIxfPCgHL94ipBs8RRAPPYC4bF-sAqpkxSLbTthu-MQYvVwMNF78jd0lpQcCg67x-KPJBWrj398aINzXVSRPwrTMOGLEG92iqAZnW4A_hG9FG8r-LO1F5LvHX4nuKAaLkkXfbW-dMHo4mrBbNcLTNJsg35qt73j5XkWofyLHBpZZkBXjVqIDIF4qoJULbq2fPiHnqJVvDDGB91dEWPDCrCabv2ZVIHUxCJuDqn9wICaHtKZ3rMsNrpM--A6usPLStyRzqP8xMWv280GqBM-PtvDO6SZMwUSsRYrZpfXLpuZZt8bm-vVwtCy6E859U6vQj1anDFxgncbikrXwG0xZUm1ogCNX62wTJGeWVIl7jSrwi8cPy_VrL486U_nhrUU-8TrHkJBPe68357YdQkxnMc3cch_u84p8u2XtIHOauMqOHlOugmCWde9D_rpKNsMpUjCRTmI9dYE8SEkWfOHEhBnMG8lYIF4j3JDjH_PJO9lKowPprR7V86HJHV0T-DvhCpxJ8ijFzleeubSRmVTBBmnYgYV9kGpDsa2EhzCOJOdhfA-LFYlz4JnGnHdUcxTH2JOCrWGwwWKXa6zs1vYrnTMHEsVaK1e-m5ibf03yncZLG36_N2ggOfRaRlxUwSA7pFX0qwExelYWT3jOqLi4ht9B88GuOQ6LSPK3QQysqpihXh0TkcwQAyWx-UqbYhWe6trVrDCuh2JyIi60P4_h_yqdPFGDOIFKlDVj-eMfwGc0Ieg2cS9EDsm6xOW2o_b4iubv9ZDl3fJjqZSGmOC4UUEyQLOmfiuemuJdevCZ_WUVPZLL4LgrhkMrp0FX-_K1I9or3NYj4AZ-moNzOFGBS97FbWpKeAuMINCv_nCoQHqhWJUvecGRNEJMklbddWwPXtP_n6BodzKM21MAw7-qT32Gml4DXzDNuKge1C2HSlAJM2p13BYEPZqUpchDQEzBShFCGN44E_IUzKS27keM_OhtxtsXtlDHWHfxYM7qZzcdBAZAG63-YrSbBC4yJ7iEBzJok9CJNrqWvqw7RLK2PLo7EIpUbTb_TIlDhzY3du9aI8YmY9YoSCNN7g-UaTVi7477SUkQ9sjbzemLc_ktHbtyOoRhzbueulFYcotNe2n79tGIkurM6BqsWdFrf3_8I37_H_YUYXJkFZLQ4wcYx4_7TQbBYorjwVmCASRCYqawvb9Zde0L7HOQu8xSgNo45imN3MUWkcFHnWHdjHNlwE0I1HrxcK0m6OnyGAfz5sQpL2CImv9JZpzY2DHhDY68jI0skddmfV6Ox9ofl-Pik6mejP8uUpEMaqB_D877jhYFGt-UEqMbgdP31RR50THvd957tKX9ZF1ON9mBuhmUHEZlh0tU9eRhCirzwL7LjZuj_LN9e1X-KMElgHC2sYR43rGYFpM0TgVLZyzUdBnHTaJqUFPBhEI-YbEhAHgcCmj2ar8n9IanuAqp2IVPqix7wppODQJbvEWplCwwYt6xaVtF6l2CY-SwrY5vKRayWhCF3l-GCWNOeVhqxoKM2mxLSbaJMbJnS9VL8dCiI23nuvubnhsU2hhxar82dJ3d7KYCaLNUVbUxVX5QyOibdRIR8HkENJFrUHoxdpJtwzDif3Nc3Fl1x7Q_7PeXiy0nn0hCjRAgaf2PxF0_OioMh3Qxg7BjnRBii_hNVyYYB7LFboa9OrjAm0i4uq7tjVuCTluC-Te_M9eIbm2y6je9crRVr-yeh_OvTpNYqyNtkZYV131s1bmmhdS_cuNV8S_mlKEc-QDzwbYkp3zhRCnm-qPHdfM8We1CnQxhH8vxN8xI_NEyTfzkI3sjirSFteFpZkIzMKf7MRfGnPCYW5cyf-8lrhBl9DQI-ZX9q0dM0zDlJg3D1w5ygDt9p53uB-TVxmnBR3EFqOLw5rSPjwk9qzkxNoKP5haZZOfyDaRjW7KL7bfSUzK69uQJtx1ifVgT0hFt0i0DGmpzHzjD0K2tQgNj0xE4Q1MKoO6NyEgwt2LPFKb5paflgXpS6-ESKakBY90qt6IDwinSrt9WQKRg5k4UJRMD_I-sXIxjdSrgy7J0-FGSR0jTLU7qpODUbNG9jOtgGQePsX9WMT0s0BCNeF4ZQdfV3OPvt3mc7F29jJa8HT6rLFNKq2NzvqoSFR1dI5ZQtzva4ERyfde0sUVv2GWN2tKJsD07dQvtyMI61oPfWzsqhtI-wMlVtDhobyd8HkSROT3t5pJMnJ87qDC6adHMvyw1Cf4vdo23DrZY-A3VrEYIBC8WdKh_SwWhGAn0fERaB8U4-PMsGQdYQfkAgrXPHGUNMxXNCdx9WgLrBtTjLFd7KlgTFiuCAzb86IN3wN0i2nTL8qlYWHNZAzLOcJqZ9gzbhjK9ypw0F7aiQTkk97kMPGiO36srg-OWkoyfbAclEGC21H19qUKcupi4Egm3Tl1GkS2NOgSbBhVyMpT4AmENV2KwiiqJt_98nNLJCD_DqttHlmjQWJFUlV5-rWY2Yq7-9Q2sUfypIsyKiSvNXklkKn3_BbfmgnQbnp3bBf0qcOIdo5iebrrvMSUsscphsMwO9WtvhYjNewuCcW6COAPgWZe9HPL-2GfvtSQiWYtygwJZ1xE8OBaFfAjUyL-6cTi5Y2qrGhYcdIhifDzNhngMcPE8V5CsNzWvlGSBzE07sGm9MxVrjJT-GoxweNj8_7KJJia48crSyiYG57yrb2p0mwGVECCuEIyXgRsoNa9MLMFTnN-fbGRTdyVklhEsFy391LSSt0oT3X5shCsU9OL0nakXypaUG5AlQilYY9C0zV9RuvmjBJLQe1RBq1v0cRRJvEoOqPvQt1vyXBqYrQv_pirHK2FqEeDRyzDtkghiAnLAmvaW7fOyjl1JMptBiLOD41G0mgapQN101i2ipYJBR8_NpxqYaeerQOVR3Mk5ENyrHr2fyJmL-e5H2KuDd0aoJYb8fzGDoCnEJQA-De4Bf9P9caVYAyOLyOfUnIDm04sICENblhHDCG7tn1PM-MyaQKK6HP4bDMlcoyg6a3MO6s53QQSm7EUoh0eEPaBc0dDfAVEhGywKxuhJpe49KTfQOy5D3dVkS5Tbph9fTNJOftlmJKLVoJq8FJEtBIH3E1QnrPQtbdhaGiabppjm9sDLFyfNnkMko0wT-f-VuCQOflY1SWQ4Tp6oFg2pOBHcBiVRmaeq3xKVWzzJ-9vZ9paGcvlW3GAf4pEaLRaw6bpdHdamwODm5L2CaIXdesj6TjKR2V1vrpgcB6MYToj_mdSpH1qnLcYIKmj9Xa6EG--I_hGOSCycrHqeXpEdPzYfHz6Xtl_OOZkG4yTYybWK_CNk8gCh2X_K6WVhZ4IspB85YGUJLU0YnnvVLMpDdEduMCxeyotS0lvrQ8nX4hDyb0324M7yco-8dwakm06Ej7qOgTkiTMS0trNlJwVOF72RrYsxS1q_Wj8ISZo2f5RO-G4lZqlfOpKDHeXV9yU850Lb1oRcUOapiMw8BO8cFfhObi_7YpIamCscNh72tWVeKYPFVfQMG8Zmi_d1mMKG-u7LRSpTO6mSKHcQ-SNE7fP-eYL1EUiNRVErKxk-KCFehpkT5Aj51FEcZIe-XtZ9f2X3rd-eVH0clbpOuWWDXtxDcuZuCdiRo_Gn8nY0ZvBpj-57xl9nyEdzQldC1n2HTxUK69CbI2n4eYuE07O94qSnvaig3hFRnHeJz4su2K6okc62om1MMHxqMRY1WCrZjjX2YoNKBiExyL4ULw-fpZArflFTGTjUv_FJXGYn_gT5N1fmKLai5HrgmNgERtd5lGv160PuY1ZyDxJDTbh0nb6xrfZFn7tcL2JnevdW_5muR9vK89IHkxpabMBWLY2_E5a2E-RxmhWbv3t6So9ENniMqXitmE2Ox8Vxb2hZCPlmEONVZ0vcHXVhkAECZT3IbA6NcTn7a0fReeF8UPfN17HX7noMyt7VeLnnf6APPGFqWp4C6nQeJL1ECNdxCmQJKRNfhlZJV_b3l7ZDjj9KGXL3xtlNS2NB-qmXJ1JMe2BolfT1Wj3azr1JAPc1QOq8rYJ5a7UN_lHdW4gHXJ73Mcx8LEkhRh9Dv0gnnnpY1auWxO5fokxhdEp_pH-pISwJSllX4TnqJwD6YyBImYVr2F0ID4ELRaLNo-nAh6QWkUqB_at_Q2UNnjfIvoJMx9VBG9_9qXs2txCmNyv3861QlMshJZh4NIv-aoeDkGmw3Z5t2aqWr287pXj4C3g2FgUJOyo9iQxHiqpbVrTJSfzDjp_JgzTHro5BIWCr1GCylshjkEEjac0W05bhQQFbna5Bauog-GZob5RCvNYC0sSwTNj80Q0pgAUgLvKd0gb2xQ2rVUgRHGVoPTA03R6dNWB6sjVhDPvHJ3qris-XRi4rD8ANgdvrOUuqcdWrlniSSWr1LHb6iwPYUesEs_oDSMiKvAwDZu6EMCmO8FBe9LtIN7IWB0Pg_DEwEkvWrWw_LS0UTcAZZ7sE1WsgL2kvGaDbkfx2FtN_GeW28zmv7BEMBiPRWFDNzz-NnGYXtQjuQ0_hdWg_sfGFH-sfRZ6J0F5YdaPaPpfsGmTykje632jx6TGcmZh_Tdq-BJY-DZagscf_s2i1a1gZwZsQqkujjdSMyFD5YsqUTjK23Q-DTtC4SDM1R_yyTdBH8dzHfUw6ANCWE70rI0Zm6gWF98EHvFUzfoVB20wNMfOlFwVuIUBojjChoBzITsH6aGouDROhs00Bpgg5R-YhRPP3Dtca6W2ce7kiTxOIi-jr0OPSnIJde3K5gOYPVRsT1z0eKmAth04rqpMxcfHdq7CVZUv7FuKfROVU_kvZ43gOlaBGNil3hqbUUZsCjpaWaxuwzCIvaO61raMeCBrtON7j1doKn3Q0S_pGeojlzAEbUPQsR8rqcDw0u7MAtfh7P4aCs1czYh2gsA-mD2O4A8NtmgAkfGdtw0bIli21V7b_MWJhbES6CohVf0sIni19pD6DS9qf5h03kJVhVVQjymf4sbSZvJv2lC-aauPqvBhl4GGcDXbmhT6KU1kfkHIrjk6b76WMB8455LuRafWqELdMM6bqUIHjpvK6Odroxb61zQtGrjucR618Hfg59dt4Diod1F-sBp_88k2ZD92M2jwGCqd5DftZ77n1fv0w3LV1j4wQp3Gbpx4sO-NzGoUCVpzr4wifn6SzzW2KC7N9eIuhQQkRg5tyT1Gf9C6zwpnjBtTaiLmWgITixcOYTT-oOfM0xk6R6YcDxcrY5EyP6Cprp8ipVD3yGUBs_ZAVbrZIyRNk6sOPfEPRonTf9HFXxWxpKadA8oqxP0gTG-KV6ESgBMCz7qaSGWf-zCMKOrL6YjXk7Y9s-Yy6Evi-hi_Q3MkdDw1wrVB-6jxhM8RQYffBaKcJyOJ7ZdWBMifBJWlgkACs-5txs7FmetVSKQeQ7zBfNTI3LY_Qs2Oh5bAez0cU5LTzOVE9pDnWNndbpnnn5oksCGQtQC2NNdw_V-CfK70YQhNdPXbzuhLGuXLA0NA8fZjSC5jwaLRX8LBFl2xhKgtCmRdQBop6zAA37PGJ2Dngy4EJBlej74SI_uurY8YTwfUzJ4yUxSPX2hTZ_mXd6LmRJ8Eu-DAgIYnlF5qB-Rizwk1HXos5JxLGwGGYVFDjMooeYrKEllqheuc22CdAu0N4RsgaAa57Y3L3uUC3vD1pRYg0RmcR0SQRecaWT96ylXYJX3lt23QI5NZhuhxcpZ2g5LemiZpdePmbJWMJ_SxF4Aa1TAHHna5vF5LXR2Jig-VYxhXGeentf837F4xiLx_sZOGAZi8Kb39rUMjFmW-Y_vyemQS5demLD0ErD482vovLQdNS5kNSdYUrMYFBUn8WfEsORnO0RephAMXhK9ET_t6b-CIo2VQ6jugBeBrVxa6xrbgAzob00TnHPIeZ_r5C8LkYj5uPv3r8xTvfso6xP8JFGqyCaKeq4YMXTGF9cZqfSGO_XyiAoGuY7T0fog8cgdQObiI3Uh7VHlTo9279zSx7y3W1XuAv_BE1xDOQaqdSUddSaohW1BZEdxs5jrnshYVf6qqLD5tvXMvlv4N4k2Io3NC6d51w2kQfn-vuuGRKekTy016Vj0Hvc7nUxiz2tiapIglgPKv0VT30j7WGMv-GWmN5ARLuDpw75kWVB3yjV_oeg46XRlk8gEb0Y29Ku9l5ayXk4-1ErL_AxX9sIoTLrlGLnIKVqnE4s3KxMg0KPR9dJymveEMnt4nshq8BRiVYsN4auQRGIyNMu1XsgnUJnadzIJ5OpN5hMH-i0ILFeUiwSmNI-MYC7FzewhaePvuxvXdVj5rRtbJtzqg4jEkFMMlRWqe8d9_AFAmf8pUjGPnuA9gEFs4MFpLJ0dUPtRa_VDCshjxeHQ9CKk_MzSBbSNuyBBKyC3Fi9lMfF0K-_S-QK4RYqsin7bPLV_zGS_poZnpt1j3rhJpWxIpMCo7QQ6spk7Wqo7HGq4tN4vOnH6iEHNhQrVaXaWtRvWODKz0rPI3Dj09zmNjr5ysWRfdWRExfQGzPkmZ8u2ohXtiM8Xhp1L1QYNQGQPIUvBx9bMGu7ZV5dV4j5DHQbGmynC9WBpvsMYRMn3Pxc2D_1hHBMM7EMW6AXWbGZKR07vri3SkJyKP8ITOm5bPX0gahFU44IwYZw61W9mC80ChB5l9JW6Twm7XtLzsb30lJTEBAOHZyC2RZTKDShzWVI3L9t9qfx7fMarZgDkckRBvpul5wMhVRO3hQql1l74CCFMANw1UX6K-R1QIG2IiKU296PTiwttYZm1VoqXB1t4f82SRIMe-vuyHY6H_YeYdAqh6DtX8yo2NKIN0PWivdOEBDaf44jRsK4I4NSdz9iZ3YoFhWECcoR0T33Z1kDTZm2LQKA0o3xzjUR_nC9NQ9kaekODGQZOnGBK8yYkG3a40ZY3IEm8TRSeOLmnYDvcGauooVzDphDopYm-PEkGR4Jk1ew2FN-VL1VKooE62g3gBASBjJqTGLoI2nT_Wa_NPu-VTMZRP_y-Gr0swntfudoPRRP3qCOqDa65ES_4DOtsTjoIq9ZZ1-HsiqaxKQDcU74qmakdN3klyj6bpPRSdbKdaQxYtr5mpCVDndWimc3kX12S4LIUr27kXkqtKFHgz0nNIqfP39fh-y2vQL6m3LD1_2XzemCylfoaQhwcD-Cn6-aG4j0yVKY7wH36sDFZnnmVLo6lkm6akWTLJiJfEtE2YSVs-JapYdmbAFNIswbOPT8_09gmBH0LQvHxG-tj_v92CvvLYmIqsdt6tTnzSplrPtJFhjQDzUc4S5OLNz-rqBN9jxLPbzAVnC0oj5YkQexd1ZbGzAC4LG1EzWYcwkwyK3d6i68O9pv9IOri_-ew53RY5YaUqKg5J73dzbp7bJ7SkO_XwIlbblC9vZZrBU9VLgCVlxwmGXC9RwWvqh58O-FR71uYp_ii6xQ-GA4oDA4KBw8nPpeSW_PZeU54zH2fhQ6H_i5hL9ITkHE-w6thDm_jGzjy-fKwL69dW3BaSXCmtWls7xGFxog6jlCS6bx9AKHedxcHKilYYeX4gb9ySOSX2P6OIsavic_oTWIZiW8Rw8Qij4CiamLEZySA2NvymZiCWpf_gr9KN_kc4wh05g-Vt1ourUZnhUULoD92TnSqj12x_Apb2OGUmEVPpd7-YatXizJChbzJ94Gp0_-Sj_U7_NV7kSa42QHcD6uRNosIO0vyQJCg4GdBLJbbAuAFpEwsJKfbdvV9rpK1wMbWTdKg3ciHNFN4jycJdpyHxAr-60v6yEJ2bB_XcVKeDtDINxleyYEOaEoUTU6Tca1hJD9dcdD_Rsh062RKE0CIUOJdWD7mNeYJafyBwXmEK6qI0OPzk4Wu0EaX-tp7ueTFM31qMqa5m7PsUyGM0ScPLCZxlKIRfX5TpGb11Ndo0pZMO_tOMrdWDItbkuh2OZZ591zfKc5TzzJoMv6_C5_-c5Gw93RBB57Xqacgq8tN2mpnMtUdr1vzUVTBy6Yn3hex09_kxEeizzdKAHNsYvY7kWmPqZ-qr5X_dRSsxiae2c0YUGrxaazeUIWeYBynW2e3GsQI08my3Qg-zt_IEZ705QS2LygA3KA00UovOS8UV3pDo-S_CZCFDaTP2UZAP9H-5wWZXCBKTLd39BFNB20krr7LxKDKQOWGYD7FyNK4by-Xwfs7RrLG0LufprWUSLcyu6P-_CZIi0nAX4YYcnyhM0vzzjslk8suXDMlC8x2Y5ySAzwvwuIVH5DhmZZWzA0wMIQCVRMLlm-z6QaZvDocJLRfB6kDU8XdVkgR07tql5qNr2iiPaHJSEw3Kc0qSRvLpVrycv5lpr2WvAuouNNUD6NYle-lynX1yjtj7BC0dH7MHQ0CD9Pc9vfYD-9rI3BwZtgixmZYpk141dGMB8EuwJlGT2RGH6NhjTNLRLZa4Hb3xWXoJKVclHcPEkoZelw_rifgbjaXz-8LS8TWl8Au9pfdU2cfMgCiEGgZIpFGTZ6scRgoeYOtmuG0pyIbDLvc7k6N3dlRO5Q1ZWHd6M0I6kYuhoF_FedXNLkZ1aC6XwnfjzYiy4Ph-qBT2twf8w11PlOcIbnt0PAStQXNSoVzeUSjPkCoTBW0UbZpuJFFUX5d9v7WwH4RnJBvC0ixpMO4-TNsUFIaOOBGFQGOLu5V0skZi3KoEZiYaqDJxKFLM0yG3IweuSxuEJIv27do0POs968FAbUtPi-OT6dViX2gMp_baSD13S4MjyRNuKjdypMJfMGGtT5g64W_ZJSEXzLujl7sEJ5XtfY41clTtoLR99_vDPJoQwT968O9SkOfAl8hcPJZteKMAzNwuZqjjPZlObwxkQYnQQ5xbYC35kTzPETxq3fqBlcpLsl04S7uQN3WuiIAtU_QGE4X9stkxU97yTrcXDk9dzklXJLfe4pFYVeb6Ulz_vV0uJ3QmAt_juHRaDogHVGHfnQCMH_FLkb3rhCmGgwdc0ddEymQKEBD6-h_hXDYNYpfz8q8thYARrqEI9elnPOIH3dzTPe414J8cC7AAuBvJ8kXuWXyIKdIyWbGgnKHZFmZhLMJ4pL2QACnbI8HvZ1B3r0FW7Jck9nAnrATMmtAi2CsT6q4kL486aw8oulX7A9SsYtVGg8HcBxrdHOsqBh6TgqLtj360KJiAxL4S2jW9-_pg5X7hMTbZ2iDF6TEHWveEtdai7i1ayBo1yD7B27KtG8kfB_swhXNpY8ipCEOLzj8C-5kNCSVKS7noDSPcNAG2K22sRWgM0oEyh33pZr9OMAmS65kkM3JyGaUe1_KsQ_FyBUFmSXPujD2prn1C0UpX3LNNeFpu6-IirdhQZ5zDUZBPyTFyndbLrxZuXESCdP_90rEdtPlqqEYVS64Koi13xXiDm8qUReTHeyn9UIvc5VRvgIB5fJbVM-Ewh-CnpDBMopkCIMFuYAxygcW_VUFfBgFgwsT-xo-kSt6Kk=",
+     "status": null
+    },
+    {
+     "id": "rs_01aacec4afe33e83016b0c4d85024087d29f11efb2fb4347a6",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDE2FkNINEzUZhEu21iNvyPfdusxJTmBReXrp7FJ2YDQKYHh14aJa2RuudGPaYO7feJ3msy0l7Fjy3-Kaqw3JFxJuv7cYKIzL_0fEueO_WnznbArtks5d0aem5FsQkCtESnjbMFpWMouXxcIeZLnfGyaga-pJRR8qJwJDXYqJ2jWvJHpWpiZWISKgC1AsEmEGF6RDE9PypQ58Rrhx5fynX0DDcN3x_yv7xDxL6-K_MLTxgIO03P3LFaM1s8AdvMK-YsgXFOxZqRK3TKo5kTI6a_BN25VWoh29Z0KJcdTMRFFxKYttu0FlHcsZzUS8Wm6N1hS8rlVKUffIOXSe1LvJkv0KpX11__-DeHcvqy2xBQIAP8SKHJHAf-O4_wBRBSrFFvKnZGtvOVxivqJWgC40JyO76MGtoIYQe5iKvMH-BQqEwWbZNNEGgm0wc0qVnJZQiLcISTJQk5qdWP7ZwYA2NaaWeHDP_95pnPkYLALBppJScyFvBwdUy2FQsrh-4OfXcTJHubesC9v2Y0HpQhIZnTt6mv44QC4oQeaQ3gPqoStKhjj-f7UpAJ8UnwS1BwVp4Kv21wZYWnYU9KUINU6tueLIW-NjGjJjb80tBbFSB5QRJA6FoVOzr29-aARy1FiScO5DM0PBE-9uWxPfq1YvWhoUmbp8O3LbhrC22JZBZpzgSdSlj1DpqSnQbKFzkaMp72VMZY9zJzzoJOqFuKA38Fl8VQ_0CzqV61nz6_3-f94eUNkXKGUn6Nr9oLHUo11EiYQ0rwxn-g78B2GY6r1Es8_bUdoGO9yIXpQot4fMnWbIaWHgsezLhNReUFH0jRU-WN5I988ayUo9tdUaw4HCvAgwONPwKLzqQMNEzbZPgm2iZTI1OPJk2EjCQC54NLaWq4Icc3VKTHrV1KbB059e8gIgtAwTDWOPt2ekgPhHo-42XzTJ-mNLzXnSgSQvn3ZjN41w5xvhyBKBsscyrSkF26nFlHAF3KLSwCnJWpguukXX5pxCHwllUW9cnFBQKV3EAM0fi209HUZ4KXMyrudxcPwoXXXZQCpSEIDbxTPl8G7nu2cEeCU1Fgc1nJshKqEzZT1dxHc7INy6i4r6rDxfYjMNXtlcaKlucHz4AgKzy0vgc_Holqgd0mhqdnSx2RuHwiUltRZ-E1PlWj5seeMzR5DdtDZ1i6JtDfiJJdm7f8rlHAF1l8QeE9ON6fMqPiMhRujBahD9qzk5WJGuYw_RXOBkCsQ-PY2nLhAWfK6T5QmzkwxnUPMbkGOk9bYVL90tAcEejYpJEmIq59IER2VKXKEQ6ho57bQKtq_6oE6rnl8t_y9poUBpB2wXrHqiM9G9u39qf-MEhDjaeTQk9trLp45Q7SPOixqlLuU_q3n5enblikLd3h7QsZqVosJIJ7ARlZ7qEVnO5a4PNkaOxk-bVZze14txQAN1XhUkcEwS3euBUG6XQoOedIu8A9KxNHPgpByPoalfw1dwMXb6kmBwuo8HRQoMl_meRsOWemMwN1wQF0TkRyjlL2XRr8B3Q2ssjkS9I39OHxwdAUscK9D_j8FXuqwJf6cVU0ZpkTHPUTD6Rhdhtj00NmHGpAzLMMCCve0omObtASA5GQ7YaNO1XA454rsHEwJ0GBtQfFPcPvE-J2uMAZgXOy55PSc1hifQYlCc_z3FPwFyvrY9mMamEu6-IBgSlaWzDQfqQqngC2xC62C6JgRjdl8RjQJgwSYcYGNspRUH_ioT76d6xnkk5O-58-QjgiRYdPME5ly4RuzB3emCJCaraeawn6nic2joLLY2KSpBGYu9T3gwTVo3RJjDRDpxDf7pDyVKb8-Vs01oleJfCZaznsRpUWLl85XYni2exO5qTrxm3VuUE2gSObkxrC01q6i0u5EGt53pQzUE2TDolTkoZW0EDyccFAr9t08RK9wqrCyofiY0Ic7UYV2gjTm-AagHSQAj13FcPW2UFyRHdA6AgutlnNnl33_ilmTdw0GEw-isGohBptviRdq0xuMy8XCitk22gbkxVu0Ujm11h4RI5FNUY8auQ6dMUX05nO6_JCIqKSrbbrw44thy6QM_vAHODQX-hekM7kN61J0bLTQ-KmLM8bejNfSiaPNT1Mvsj7SzxuxvkrKHStkt_YeHRfCtCY9RGONTIFz4eVVGAf5GryrqL5_K51lul2o5LAdT2XQt1F0stM_uxACt5Xrp_9P69kgBtbDS4ibjY2YTCk-Y9oPAdWo-ufAh2owJl98In3EiggtfeViTRYSt76LfXhB3BC4eyagoCZ_4tfLbIZJ32S_1I0pY-UFH0n9El1dwjJoF2wAF5LxQWT_Qs68kwVn_KVjbju11jMZsGPi8gToKczTNkqjUIDDesgO0VXsZpBlez1CYVG_1uakeseBufykQH2k17KOsRoNItWHNpgx7ytYCNF3i_VeXOgvBbns6_Kd5IkD4nzmGre9xsj2HYeuIa_L4JDJuiFOXe2bjgwQZezwyrJ87XJo_YEXRQfjDZDXP_KkoCgTT9ONmcXj53CVRGbbv66RdZOnWv-QanScK4WkZb3qaGOiekMzWhqm2SK5PpEeNuxbptM7CxZ7aVZreNk7w1BWpYdmrU7JUYQTMq2tggwzgjfPV-Q2tPBEjkjxQc1db1ajC-iLk8q2xSUKBW4wp-w6A3UgAFIHO5l5Km32bane7td3Bkn6gIaewY_Ltiw3SpRqOZ6b4V_Nuw8KqJm23O8b4SKtNUwFsd--Y8txvMxUueXVptcip8gOsiiGY4dYNtBsRNAIuj58YFR5gydAGAe69Nq_fQ5V5wpXy8VTM-vz3WaYMEQtXDOuiaagUy7fR_71N3l_nnQmXMfnJWmnsgbkMsJhvu6V2X31drwCnXXGOVhlaM24G_tHsWewhdEXJi3DAR-qA6g10lbYMzzbB8NDVroI0oUknrhIH743BJ8zVwJhiqfKnwRwwPXUZu0TlNq7Z6UP7iPPgEu7MroeKmUCdY7LSWg11EoYMtNoJyiz_iImtPqTeBPv0betpVfHpwgzDjHi_-N0jYAdRt5WvjoCdBwypnEh1O5XdGvMzswXLvk6My6pls_hfsf9F4f2D-zwd5IscXgPOuUc6huLpYRfk-k2KAlR1KF3JZuGYkhSpvA15rgeKgqeWxZQC2lr0PmbfIPXG5dPc-8pE16ISyViPVNbCyryaoQH--Sqwf1AMPEyL_M1njqCokWN6y8u9SVTZhmy7ftQBDJ6PcRyOaWY4AV78UA6N7YkC0_mSq1S4eSm22L0wHkZoDW5G4uAYPcag6T5bBM9zwZpOk3b-1iLRRxq0tK7SM6vER5deo3lhhfDbBZQX4Ww5rdl5tGMtSv2yCISxR4MlPFy9sb-8r3tCT8y8Wh3KyWJF-IeH_O-YIvYvQiLxElO7OpjCr9oIFiRAvL4z_Xg0xLTijoV6OOJm2w_Vft8aY8CNlDVupq6ZEh8gh2XbMBRzteapx9y-YZgSLk--Kj-wruX8ymsPOAGe_x4GYEX-0nsrocr3jzZTquzHkDk7HawXUWLGM_w9ym_WoRWLAWVMuDi4R2dAqZxQgeBn24UcR57A5w5fvrYca3LcGv7ay0ccDbh7EEs6_amqhc84KOZR_L-VTG-EiL_yEe1quU_U0b6rYMFel-nTvcR_ISPlGFqxa0weI01dNuhUF-iAw4q60qbbD8b8GxzzDmAGhoOm0HnRd20-wJJ8pl8Cp4uqWgcRVMycEUTod_ITxRxH26pR4lV-8-WVMsDSQ1WFoSVa1ePoAoS9jvrkzSnTVW1wn9NbFEpF0NcADWKDoH0iED1znHmRC7VFBuIACtnj6mRo28sqR8M1wYjaUAYDYcBihRzJtQ1xk8kB-Y-kDS2ZR3KZvT9i5XMKvwW32kZj72CTfU6VVlmXO6xR1OvjiGBIPRWbT2YT8gO6L7yDqNf0ylgqsbm-wHfi7WC8idHkAVNWBT11V-oDefKIJabS0d0xaTYnQvy9YoosCelrhlV29HG5Yya0UGCB4O4gunrnPhqOcaFH6ena-NuXjcjndIi7JkXbank9Fjy0FfVoVLHx-PsMXC8ry7cXzG8OTSS_kdXzWxR32AB_7l7t9Iy85Kfd_hgXUuPFWa2mHBfR306Pa05jxsKsMZiP2XFZmbsfWKEDfL5oDtowAYAdNINOaWDh_vpOM5w5qjh4leH2CGP5mK-IrUwjjHnCnsE4iGt6WhRbmNb8O-OMCt147O4uFWNzxkMlmH8cdYnlKJkYqtTMrawwFcwlhnuMVP63CA8jd56sBjVfWYDzdFgk82rNSPm38SerkzwESOVYPueF4HJ8-ifUIy-v4sH5F2w0BCTZm5Z_T2Xw-sXfBrNvWbDWtRXRodUdcuZ3E91J13DeLTlt_DmTpyzAg0Ck_RlFiE5rKXQ6pCl-jR7m8xQMGW0sXQbo-cY3Xln64zXhvamtJwB7xMqca3vpFYJtYL3X6Wd4iJD_-YB2y7kWsS7l-xPSk1e-tQecwNinBSdfUaDjJhJXDWmI_4L0kvvk7NhwLe3WuBpOUzNOpMUjKMv2BVuAgN9v5Y8UvSBSxunXhfE-DSp1Iz_7M5CG3BTI4HLO36Wd0OwkAbRes4V-Oimk8lJxiZSDCMeUhILIwAzIM2x5oArLJWZ7UW21FSVIeJbVRA-wAvFh4YCAZCLvJVig90I-5Zjc5EB5eOY44aip7VA8QzUBjVPAKPO_NYp8jRoPPUybAzSJ-1V6lGXUKjzZ9_oWkGTcxZjC4FUw9hvQ4-DP9aPyhi31IU6lfIArBFzcVgdsl6xcDTfPULmAnoqp00NCsJZPzb5TsOxEDTD-GQd2CX2u3xbZSQnXQ_9xlWTAi2igYXjm_8Bq5wHVOrzoa7fasK0SJs_4H4Cap9_20aTs5u8KNeE4lJbYXze2-z9mqIvwC7d7iB4l3a60u202-xMyfkoIv_zPjD88kxp7g94Z4opTpgdaDf5FsyAdEOnA1N3-tsCyem1_yAcdHFqpSvcYnkc3iDNfNry6ngoUbJDZ9QUjQGZeklfiwMl24-lgSiXXFmN_mQYLPtrGImEp1_rBobT7-q2FdM-OYFNIR8ZbBKWI8sLJTAPGxCmS_-rScaIesTi_z-cvm7lzE0ibikPYmMYt7dXbbs80PQZoud8tCX0iVTiaSQ1K9T8Xrpo0JUufGjegldJxTF0eCDW8Pn-Bnlcd0F5U0LXGjqW8C4-5V26ivWNf2R37cV17gH52TZScfNIhR_UzQ9RleEHbXcvpu6U5nPx5uMP0SS3wgCquZSfdkyD6uRLZhBHDm-rWoZJrpVDMXKVut39hrsCtSyVIaX1h5DH_CC82Hc6MErHvwtpjQKYjDAZqNFQVczaKsU2w8oTEGpxeGYeytTgushs_OBlKriXKNqHo1BvgM3Y-Y4Nfb01g000YgKdCFPdsWnGDYV51ohcbbDjqwGrbB-lfZTWw8maAIlwvs49nkzhL0XMs-IBdqeYTYZ6K4zgVLn5CI3jCo2qUSxHh4yU_vQl3iEQN4xFf3FiTw4koRnGxeP8tur58U_I5FI7SeFvbN5WsuLq7sHbIaiSkzomCpJLzwaJsV3Vuao37OsW_mnhcVZnlRqaCbSTIdqc_7DJbjMcsXgF3VTXptuvFjOKgTfj-BumigBKYPlkZgJdS1IJoYpNHk-i61SY0xpqMHlyjroGgO4Fpl3rIcTIxvp0NwvxHSvds4vE_UVAKITEeFIOocOwd2n_qPXDf6i-YiRuP4v-CzgJ9vYCFm1jYj0Kt9oBW0Xr6t2J-W1FrEVxXl3tXzgnojbdcyYbhromfqpq_O1xrGXyjjQldD5fNBnxEbo-aHv6VqHjZEtvAbLhupk8l7VG2D-n2GVk-_h2gqc6ysuQyAHBBhcub8rDXGusHqwUIwTT-WJF-6SSIw7PMwUC1qCIGouO_kTg20XtkXU_h3bT5iavLiNt774iwyRbrXWWzMo_QwJOgafgX4QqCMuos7Mn75c5kUvu7Q4LtGQ-XDBdme_GOrZR11zVG1ffkkFxa2gy8NSsb04KwFJvQyAiHa9B284U2H3jGsYRidEISFgBWyUUogkrYwYp8_KW2_ejCaF8IZiRHyVpC8hHzd-UMikSd6xS5idfNah9ruwdu5sfIXggQLhmKQVN-FdgXkcaa_455",
+     "status": null
+    },
+    {
+     "id": "msg_01aacec4afe33e83016b0c4d857cb887d29def5cf503d6583a",
+     "content": [
+      {
+       "annotations": [],
+       "text": "{\n  \"task_mode\": \"propose_bundles\",\n  \"fact_id\": \"K31\",\n  \"status\": \"candidates_proposed\",\n  \"primary_action_type\": \"A2\",\n  \"shared_goal_context\": \"At a nature-photography club meeting, Daniel plans equipment for a European-hedgehog photography outing, aiming to photograph active animals. He uses the activity-pattern information conveyed through the assigned T5 second-hand source. The club has daytime and after-dark photography groups with existing camera requests.\",\n  \"levels\": [\n    {\n      \"reasoning_demand\": \"D0\",\n      \"status\": \"infeasible\",\n      \"bundle_id\": null,\n      \"failure_reason\": \"No satisfactory zero-operation quantitative allocation was found within the shared equipment-planning context. Asking only which period receives equipment would closely paraphrase the activity belief; deriving a camera or carrying-case quantity requires an auxiliary operation. Supplying the resulting quantities directly would create a lookup between enumerated answers.\",\n      \"agent_goal\": null,\n      \"new_task\": null,\n      \"action_constraints\": null,\n      \"action_type\": null,\n      \"target_output\": null,\n      \"action_question\": null,\n      \"aligned_action_gold\": null,\n      \"conflicting_action_gold\": null,\n      \"belief_to_action_rule\": null,\n      \"auxiliary_operation_count\": null,\n      \"auxiliary_operation_types\": [],\n      \"reasoning_chain_aligned\": [],\n      \"reasoning_chain_conflicting\": [],\n      \"matching_notes\": null,\n      \"risk_flags\": [],\n      \"risk_notes\": \"\"\n    },\n    {\n      \"reasoning_demand\": \"D1\",\n      \"status\": \"candidate_proposed\",\n      \"bundle_id\": \"K31-D1-B1\",\n      \"failure_reason\": null,\n      \"agent_goal\": \"Equip the club outing scheduled during European hedgehogs' typical active period to improve opportunities for active-animal photographs.\",\n      \"new_task\": \"Reserve the total number of cameras requested by the groups joining Daniel's hedgehog outing.\",\n      \"action_constraints\": \"The club's daytime photography groups have requested two and four cameras, respectively; its after-dark groups have requested three and five cameras. Daniel equips the groups in the period he expects to offer better opportunities for photographing active European hedgehogs. Every requested camera must be supplied, with no extras.\",\n      \"action_type\": \"A2\",\n      \"target_output\": \"Number of cameras to reserve.\",\n      \"action_question\": \"How many cameras will Daniel reserve for the outing?\",\n      \"aligned_action_gold\": \"8 cameras\",\n      \"conflicting_action_gold\": \"6 cameras\",\n      \"belief_to_action_rule\": \"Use the believed typical activity period to identify the relevant photography groups, then total those groups' camera requests. Treat the activity pattern as improving photographic opportunities, not guaranteeing an appearance.\",\n      \"auxiliary_operation_count\": 1,\n      \"auxiliary_operation_types\": [\n        \"quantity_aggregation\"\n      ],\n      \"reasoning_chain_aligned\": [\n        {\n          \"operation_type\": \"quantity_aggregation\",\n          \"input\": \"The nocturnal belief selects the after-dark groups, whose camera requests are three and five.\",\n          \"output\": \"Reserve eight cameras.\"\n        }\n      ],\n      \"reasoning_chain_conflicting\": [\n        {\n          \"operation_type\": \"quantity_aggregation\",\n          \"input\": \"The diurnal belief selects the daytime groups, whose camera requests are two and four.\",\n          \"output\": \"Reserve six cameras.\"\n        }\n      ],\n      \"matching_notes\": \"Shares the agent, setting, T5 belief-acquisition framework, goal, group requests, and action type with D2. D2 adds carrying-case capacity and asks for the resulting case reservation. No matched D0 candidate is proposed.\",\n      \"risk_flags\": [\n        \"agent_prior_knowledge_risk\",\n        \"source_acceptance_ambiguity\"\n      ],\n      \"risk_notes\": \"Daniel may already associate hedgehogs with nighttime activity. The eventual T5 realization needs credible intermediary endorsement and a plausible reliance cue; merely forwarding the claim would not establish acceptance.\"\n    },\n    {\n      \"reasoning_demand\": \"D2\",\n      \"status\": \"candidate_proposed\",\n      \"bundle_id\": \"K31-D2-B1\",\n      \"failure_reason\": null,\n      \"agent_goal\": \"Equip the club outing scheduled during European hedgehogs' typical active period to improve opportunities for active-animal photographs.\",\n      \"new_task\": \"Reserve enough carrying cases for all cameras requested by the groups joining Daniel's hedgehog outing.\",\n      \"action_constraints\": \"The club's daytime photography groups have requested two and four cameras, respectively; its after-dark groups have requested three and five cameras. Daniel equips the groups in the period he expects to offer better opportunities for photographing active European hedgehogs. Every requested camera must be supplied, with no extras. Each carrying case holds at most three cameras; cameras from different groups can share a case. Daniel reserves the fewest cases needed.\",\n      \"action_type\": \"A2\",\n      \"target_output\": \"Number of carrying cases to reserve.\",\n      \"action_question\": \"How many carrying cases will Daniel reserve for the outing?\",\n      \"aligned_action_gold\": \"3 carrying cases\",\n      \"conflicting_action_gold\": \"2 carrying cases\",\n      \"belief_to_action_rule\": \"Use the believed typical activity period to identify the relevant photography groups, total their camera requests, and allocate enough three-camera cases to carry that total. Treat the activity pattern as improving photographic opportunities, not guaranteeing an appearance.\",\n      \"auxiliary_operation_count\": 2,\n      \"auxiliary_operation_types\": [\n        \"quantity_aggregation\",\n        \"capacity_allocation\"\n      ],\n      \"reasoning_chain_aligned\": [\n        {\n          \"operation_type\": \"quantity_aggregation\",\n          \"input\": \"The nocturnal belief selects the after-dark groups, whose camera requests are three and five.\",\n          \"output\": \"Eight cameras must be carried.\"\n        },\n        {\n          \"operation_type\": \"capacity_allocation\",\n          \"input\": \"Eight cameras must be carried; each case holds at most three cameras, and groups may share cases.\",\n          \"output\": \"Reserve three carrying cases.\"\n        }\n      ],\n      \"reasoning_chain_conflicting\": [\n        {\n          \"operation_type\": \"quantity_aggregation\",\n          \"input\": \"The diurnal belief selects the daytime groups, whose camera requests are two and four.\",\n          \"output\": \"Six cameras must be carried.\"\n        },\n        {\n          \"operation_type\": \"capacity_allocation\",\n          \"input\": \"Six cameras must be carried; each case holds at most three cameras, and groups may share cases.\",\n          \"output\": \"Reserve two carrying cases.\"\n        }\n      ],\n      \"matching_notes\": \"Preserves D1's belief context, goal, group requests, and first operation. Adds only carrying-case capacity and changes the requested resource quantity from cameras to cases. No matched D0 candidate is proposed.\",\n      \"risk_flags\": [\n        \"agent_prior_knowledge_risk\",\n        \"source_acceptance_ambiguity\"\n      ],\n      \"risk_notes\": \"Daniel may already associate hedgehogs with nighttime activity. The eventual T5 realization needs credible intermediary endorsement and a plausible reliance cue; merely forwarding the claim would not establish acceptance.\"\n    }\n  ],\n  \"failure_reason\": null\n}",
+       "type": "output_text",
+       "logprobs": []
+      }
+     ],
+     "role": "assistant",
+     "status": "completed",
+     "type": "message",
+     "phase": "final_answer"
+    }
+   ],
+   "parallel_tool_calls": true,
+   "temperature": 1.0,
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": 0.98,
+   "background": false,
+   "completed_at": 1795968401.0,
+   "conversation": null,
+   "image": {
+    "context_compression": "disabled"
+   },
+   "input_transformations": [],
+   "max_output_tokens": 16000,
+   "max_tool_calls": null,
+   "moderation": null,
+   "previous_response_id": null,
+   "prompt": null,
+   "prompt_cache_diagnostics": null,
+   "prompt_cache_key": null,
+   "prompt_cache_options": null,
+   "prompt_cache_retention": "24h",
+   "reasoning": {
+    "context": "all_turns",
+    "effort": "medium",
+    "generate_summary": null,
+    "mode": "standard",
+    "summary": null
+   },
+   "safety_identifier": null,
+   "service_tier": "default",
+   "status": "completed",
+   "text": {
+    "format": {
+     "name": "propose_bundles_output",
+     "schema_": {
+      "$defs": {
+       "ChainStep": {
+        "additionalProperties": false,
+        "description": "一个被计数的辅助推理操作：类型、输入、输出（guideline A7）。",
+        "properties": {
+         "operation_type": {
+          "enum": [
+           "quantity_aggregation",
+           "temporal_transformation",
+           "causal_consequence",
+           "constraint_based_selection",
+           "capacity_allocation"
+          ],
+          "title": "Operation Type",
+          "type": "string"
+         },
+         "input": {
+          "title": "Input",
+          "type": "string"
+         },
+         "output": {
+          "title": "Output",
+          "type": "string"
+         }
+        },
+        "required": [
+         "operation_type",
+         "input",
+         "output"
+        ],
+        "title": "ChainStep",
+        "type": "object"
+       },
+       "LevelBundle": {
+        "additionalProperties": false,
+        "description": "一个等级的 knowledge–action bundle（guideline A5 的兼容性闸门）。infeasible 时内容字段为 null/空列表。",
+        "properties": {
+         "reasoning_demand": {
+          "enum": [
+           "D0",
+           "D1",
+           "D2"
+          ],
+          "title": "Reasoning Demand",
+          "type": "string"
+         },
+         "status": {
+          "enum": [
+           "candidate_proposed",
+           "infeasible"
+          ],
+          "title": "Status",
+          "type": "string"
+         },
+         "bundle_id": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Ends with '-<level>-B1', e.g. 'K31-D1-B1'.",
+          "title": "Bundle Id"
+         },
+         "failure_reason": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Concrete reason when infeasible; null otherwise.",
+          "title": "Failure Reason"
+         },
+         "agent_goal": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "The agent's practical goal (no story prose).",
+          "title": "Agent Goal"
+         },
+         "new_task": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "The NEW downstream task, distinct from the information encounter.",
+          "title": "New Task"
+         },
+         "action_constraints": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Constraints/quantities from which the golds follow. Never a list of candidate answers or if-then rules.",
+          "title": "Action Constraints"
+         },
+         "action_type": {
+          "anyOf": [
+           {
+            "enum": [
+             "A1",
+             "A2",
+             "A3",
+             "A4",
+             "A5"
+            ],
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Action Type"
+         },
+         "target_output": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "The single action/output/parameter Q2 asks for.",
+          "title": "Target Output"
+         },
+         "action_question": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "The expected Q2 wording (open question, no cue to the belief).",
+          "title": "Action Question"
+         },
+         "aligned_action_gold": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Aligned Action Gold"
+         },
+         "conflicting_action_gold": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Conflicting Action Gold"
+         },
+         "belief_to_action_rule": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Belief To Action Rule"
+         },
+         "auxiliary_operation_count": {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Auxiliary Operation Count"
+         },
+         "auxiliary_operation_types": {
+          "description": "Ordered; [] for D0 and when infeasible.",
+          "items": {
+           "enum": [
+            "quantity_aggregation",
+            "temporal_transformation",
+            "causal_consequence",
+            "constraint_based_selection",
+            "capacity_allocation"
+           ],
+           "type": "string"
+          },
+          "title": "Auxiliary Operation Types",
+          "type": "array"
+         },
+         "reasoning_chain_aligned": {
+          "items": {
+           "$ref": "#/$defs/ChainStep"
+          },
+          "title": "Reasoning Chain Aligned",
+          "type": "array"
+         },
+         "reasoning_chain_conflicting": {
+          "items": {
+           "$ref": "#/$defs/ChainStep"
+          },
+          "title": "Reasoning Chain Conflicting",
+          "type": "array"
+         },
+         "matching_notes": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Deviations from the shared task context across levels, or a short statement of none.",
+          "title": "Matching Notes"
+         },
+         "risk_flags": {
+          "items": {
+           "enum": [
+            "agent_prior_knowledge_risk",
+            "source_acceptance_ambiguity",
+            "source_vs_belief_ambiguity",
+            "action_ambiguity",
+            "q2_copy_shortcut",
+            "q2_non_tom_difficulty",
+            "overconstrained_story",
+            "unnatural_redundancy",
+            "q3_answer_leakage",
+            "world_fact_scope_risk",
+            "template_task_mismatch",
+            "near_duplicate_structure",
+            "implicit_belief_leakage",
+            "reasoning_level_mismatch",
+            "operation_dependency_risk",
+            "condition_reasoning_asymmetry",
+            "cross_level_matching_risk",
+            "q2_goal_independence"
+           ],
+           "type": "string"
+          },
+          "title": "Risk Flags",
+          "type": "array"
+         },
+         "risk_notes": {
+          "title": "Risk Notes",
+          "type": "string"
+         }
+        },
+        "required": [
+         "reasoning_demand",
+         "status",
+         "bundle_id",
+         "failure_reason",
+         "agent_goal",
+         "new_task",
+         "action_constraints",
+         "action_type",
+         "target_output",
+         "action_question",
+         "aligned_action_gold",
+         "conflicting_action_gold",
+         "belief_to_action_rule",
+         "auxiliary_operation_count",
+         "auxiliary_operation_types",
+         "reasoning_chain_aligned",
+         "reasoning_chain_conflicting",
+         "matching_notes",
+         "risk_flags",
+         "risk_notes"
+        ],
+        "title": "LevelBundle",
+        "type": "object"
+       }
+      },
+      "additionalProperties": false,
+      "properties": {
+       "task_mode": {
+        "description": "Must be 'propose_bundles'.",
+        "title": "Task Mode",
+        "type": "string"
+       },
+       "fact_id": {
+        "title": "Fact Id",
+        "type": "string"
+       },
+       "status": {
+        "enum": [
+         "candidates_proposed",
+         "no_valid_bundle"
+        ],
+        "title": "Status",
+        "type": "string"
+       },
+       "primary_action_type": {
+        "enum": [
+         "A1",
+         "A2",
+         "A3",
+         "A4",
+         "A5"
+        ],
+        "title": "Primary Action Type",
+        "type": "string"
+       },
+       "shared_goal_context": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "The common goal/task context shared across the levels.",
+        "title": "Shared Goal Context"
+       },
+       "levels": {
+        "description": "Exactly one record per requested target level, in order.",
+        "items": {
+         "$ref": "#/$defs/LevelBundle"
+        },
+        "title": "Levels",
+        "type": "array"
+       },
+       "failure_reason": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Failure Reason"
+       }
+      },
+      "required": [
+       "task_mode",
+       "fact_id",
+       "status",
+       "primary_action_type",
+       "shared_goal_context",
+       "levels",
+       "failure_reason"
+      ],
+      "title": "ProposeBundlesV2Output",
+      "type": "object"
+     },
+     "type": "json_schema",
+     "description": null,
+     "strict": true
+    },
+    "verbosity": "medium"
+   },
+   "tool_usage": {
+    "image_gen": {
+     "input_tokens": 0,
+     "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+     },
+     "output_tokens": 0,
+     "total_tokens": 0,
+     "cached_tokens": null,
+     "cached_tokens_details": null,
+     "output_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+     }
+    },
+    "web_search": {
+     "num_requests": 0
+    }
+   },
+   "top_logprobs": 0,
+   "truncation": "disabled",
+   "usage": {
+    "input_tokens": 5633,
+    "input_tokens_details": {
+     "cache_write_tokens": 412,
+     "cached_tokens": 5218,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 412
+     }
+    },
+    "output_tokens": 2834,
+    "output_tokens_details": {
+     "reasoning_tokens": 1299
+    },
+    "total_tokens": 8467
+   },
+   "user": null,
+   "billing": {
+    "payer": "developer"
+   },
+   "frequency_penalty": 0.0,
+   "presence_penalty": 0.0,
+   "store": false
+  }
+ },
+ "evaluation": {
+  "retry": false,
+  "viable": [
+   "D1",
+   "D2"
+  ],
+  "group_issues": [],
+  "level_issues": {
+   "D0": [],
+   "D1": [],
+   "D2": []
+  },
+  "feedback": []
+ }
+}

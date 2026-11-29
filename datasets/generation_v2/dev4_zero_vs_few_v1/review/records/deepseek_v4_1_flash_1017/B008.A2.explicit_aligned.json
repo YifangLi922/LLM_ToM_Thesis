@@ -1,0 +1,84 @@
+{
+ "judge_id": "deepseek_v4_1_flash_1017",
+ "model_id": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_aligned",
+ "blind_id": "B008",
+ "saved_at": "2026-11-29T16:28:09+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level immediately above the ground floor. Ethan believes that the first floor in standard British floor numbering is the building level immediately above the ground floor. Later, he books a packet handover in a first-floor room using the volunteer booking system. Leaving the street-level entrance at 09:56, he needs three minutes' corridor walking on the destination storey, plus two minutes per stair flight. Stairs alone connect storeys. The recipient is always available; he books his earliest expected arrival.",
+   "questions": {
+    "action_question": "For what time will Ethan book the handover?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"operations\":[{\"operation_type\":\"quantity_aggregation\",\"input\":\"3 minutes' corridor walking plus 2 minutes for the single stair flight from ground/street level to the first floor\",\"output\":\"5 minutes total travel time\",\"necessary\":true},{\"operation_type\":\"temporal_transformation\",\"input\":\"09:56 departure time plus 5 minutes total travel time\",\"output\":\"10:01 arrival/booking time\",\"necessary\":true}],\"classification\":\"D2\",\"d2_dependency\":\"connected\",\"bypass_possible\":false,\"bypass_explanation\":\"\",\"reason\":\"The belief directly places the first floor one storey above ground, so one stair flight is needed; this is basic belief application, not counted. The answer then requires summing the walking and stair-flight durations (3 + 2 = 5 min) and adding that total to 09:56, yielding 10:01. The aggregation output is required by the temporal transformation.\"}",
+  "usage": {
+   "prompt_tokens": 1398,
+   "completion_tokens": 3337,
+   "total_tokens": 4735,
+   "cost": 0.0044238,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0044238,
+    "upstream_inference_prompt_cost": 0.0004194,
+    "upstream_inference_completions_cost": 0.0040044
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3142,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 17.72,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "provider": "Fireworks"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "quantity_aggregation",
+    "input": "3 minutes' corridor walking plus 2 minutes for the single stair flight from ground/street level to the first floor",
+    "output": "5 minutes total travel time",
+    "necessary": true
+   },
+   {
+    "operation_type": "temporal_transformation",
+    "input": "09:56 departure time plus 5 minutes total travel time",
+    "output": "10:01 arrival/booking time",
+    "necessary": true
+   }
+  ],
+  "classification": "D2",
+  "d2_dependency": "connected",
+  "bypass_possible": false,
+  "bypass_explanation": "",
+  "reason": "The belief directly places the first floor one storey above ground, so one stair flight is needed; this is basic belief application, not counted. The answer then requires summing the walking and stair-flight durations (3 + 2 = 5 min) and adding that total to 09:56, yielding 10:01. The aggregation output is required by the temporal transformation."
+ }
+}

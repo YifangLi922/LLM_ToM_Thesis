@@ -1,0 +1,116 @@
+{
+ "judge_id": "deepseek_v4_1_flash_1017",
+ "model_id": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "C",
+ "condition": null,
+ "blind_id": "G003",
+ "saved_at": "2026-11-29T16:39:11+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "0245af9dc9b42670845b5251ffb130d756abc7670ceb7b30388c4e09b7eaebdb",
+  "payload": {
+   "review_stage": "matched_group_review",
+   "shared_belief_context_template": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}",
+   "levels": {
+    "D0": {
+     "implicit_story_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. Later, she specifies artwork for a display comparing a real object with its image in an ordinary convex mirror. Before either illustration is drawn, she must orient a single comparison arrow connecting the two illustrations so visitors follow it from the larger depicted item to the smaller one.",
+     "action_question": "Toward which illustration will Amelia point the comparison arrow?",
+     "action_type": "A1",
+     "auxiliary_operation_types": [],
+     "proposed_gold": {
+      "aligned": "Toward the image illustration.",
+      "conflicting": "Toward the object illustration."
+     }
+    },
+    "D1": {
+     "implicit_story_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. Later, she designs a single-row display of illustrations showing real objects and their images in ordinary convex mirrors. Delivery one has three smaller-image and two larger-image illustrations; delivery two has four smaller-image and three larger-image illustrations. All are otherwise suitable. She gives every illustration she regards as accurate one pocket, with no spares.",
+     "action_question": "How many pockets will Amelia put in the display row?",
+     "action_type": "A1",
+     "auxiliary_operation_types": [
+      "quantity_aggregation"
+     ],
+     "proposed_gold": {
+      "aligned": "7 pockets.",
+      "conflicting": "5 pockets."
+     }
+    },
+    "D2": {
+     "implicit_story_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. Later, she designs a display illustrating real objects and their images in ordinary convex mirrors. Two deliveries contain respectively three smaller-image and two larger-image illustrations, then four smaller-image and three larger-image illustrations. All are otherwise suitable. She includes exactly those she considers accurate, one per pocket, minimizing columns. Display height allows at most three pockets per column; the last may be partly filled.",
+     "action_question": "How many pocket columns will Amelia put in the display?",
+     "action_type": "A1",
+     "auxiliary_operation_types": [
+      "quantity_aggregation",
+      "capacity_allocation"
+     ],
+     "proposed_gold": {
+      "aligned": "3 columns.",
+      "conflicting": "2 columns."
+     }
+    }
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\n  \"shared_context\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Belief context is present but minimally explicit; no contradiction with the claim.\"\n , \"affected_conditions\": [\"implicit_aligned\", \"implicit_conflicting\"]\n  },\n  \"task_similarity\": {\n    \"label\": \"Pass\",\n    \"reason\": \"All levels ask for a numeric or quantitative inference about what Amelia will do; D1/D2 are closely matched.\"\n  , \"affected_conditions\": []\n  },\n  \"d2_extends_d1\": \"Pass\",\n  \"d2_extends_d1_reason\": \"D2 preserves D1's counting step and adds a consistent packing step.\",\n  \"deviations\": [],\n  \"notes\": \"The three levels use the same agent, source, claim, and display scenario. D0 is a simpler quantitative variant; D1 and D2 form a matched pair with D2 extending D1 via a capacity constraint. No meaningful mismatch is evident.\"\n}",
+  "usage": {
+   "prompt_tokens": 986,
+   "completion_tokens": 6212,
+   "total_tokens": 7198,
+   "cost": 0.0032046,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0032046,
+    "upstream_inference_prompt_cost": 9.86e-05,
+    "upstream_inference_completions_cost": 0.003106
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5993,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 47.16,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "provider": "ModelRun"
+  }
+ },
+ "output": {
+  "shared_context": {
+   "label": "Pass",
+   "reason": "Belief context is present but minimally explicit; no contradiction with the claim.",
+   "affected_conditions": [
+    "implicit_aligned",
+    "implicit_conflicting"
+   ]
+  },
+  "task_similarity": {
+   "label": "Pass",
+   "reason": "All levels ask for a numeric or quantitative inference about what Amelia will do; D1/D2 are closely matched.",
+   "affected_conditions": []
+  },
+  "d2_extends_d1": "Pass",
+  "d2_extends_d1_reason": "D2 preserves D1's counting step and adds a consistent packing step.",
+  "deviations": [],
+  "notes": "The three levels use the same agent, source, claim, and display scenario. D0 is a simpler quantitative variant; D1 and D2 form a matched pair with D2 extending D1 via a capacity constraint. No meaningful mismatch is evident."
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "C",
+ "condition": null,
+ "blind_id": "G003",
+ "saved_at": "2026-11-29T16:38:16+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "0245af9dc9b42670845b5251ffb130d756abc7670ceb7b30388c4e09b7eaebdb",
+  "payload": {
+   "review_stage": "matched_group_review",
+   "shared_belief_context_template": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}",
+   "levels": {
+    "D0": {
+     "implicit_story_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. Later, she specifies artwork for a display comparing a real object with its image in an ordinary convex mirror. Before either illustration is drawn, she must orient a single comparison arrow connecting the two illustrations so visitors follow it from the larger depicted item to the smaller one.",
+     "action_question": "Toward which illustration will Amelia point the comparison arrow?",
+     "action_type": "A1",
+     "auxiliary_operation_types": [],
+     "proposed_gold": {
+      "aligned": "Toward the image illustration.",
+      "conflicting": "Toward the object illustration."
+     }
+    },
+    "D1": {
+     "implicit_story_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. Later, she designs a single-row display of illustrations showing real objects and their images in ordinary convex mirrors. Delivery one has three smaller-image and two larger-image illustrations; delivery two has four smaller-image and three larger-image illustrations. All are otherwise suitable. She gives every illustration she regards as accurate one pocket, with no spares.",
+     "action_question": "How many pockets will Amelia put in the display row?",
+     "action_type": "A1",
+     "auxiliary_operation_types": [
+      "quantity_aggregation"
+     ],
+     "proposed_gold": {
+      "aligned": "7 pockets.",
+      "conflicting": "5 pockets."
+     }
+    },
+    "D2": {
+     "implicit_story_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. Later, she designs a display illustrating real objects and their images in ordinary convex mirrors. Two deliveries contain respectively three smaller-image and two larger-image illustrations, then four smaller-image and three larger-image illustrations. All are otherwise suitable. She includes exactly those she considers accurate, one per pocket, minimizing columns. Display height allows at most three pockets per column; the last may be partly filled.",
+     "action_question": "How many pocket columns will Amelia put in the display?",
+     "action_type": "A1",
+     "auxiliary_operation_types": [
+      "quantity_aggregation",
+      "capacity_allocation"
+     ],
+     "proposed_gold": {
+      "aligned": "3 columns.",
+      "conflicting": "2 columns."
+     }
+    }
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"shared_context\":{\"label\":\"Pass\",\"reason\":\"Same fact (convex mirror image smaller), agent Amelia, template, source (optics instructor), and belief insertion across D0-D2. Only the downstream task differs.\",\"affected_conditions\":[]},\"task_similarity\":{\"label\":\"Pass\",\"reason\":\"All are A1 questions about a display-design action with illustrations of objects and convex mirror images. D0 asks for arrow direction (categorical), D1/D2 ask for counts. D1 and D2 are very close; D0 is a different answer format, but this is a reasonable deviation.\",\"affected_conditions\":[]},\"d2_extends_d1\":\"Pass\",\"d2_extends_d1_reason\":\"D2 keeps D1's quantity_aggregation (sum of illustrations she regards as accurate: aligned 7, conflicting 5) and adds capacity_allocation (3 per column, minimizing columns: ceil(7/3)=3, ceil(5/3)=2). The gold answers check out and the two operations are connected.\",\"deviations\":[\"D0 answer format is a choice of illustration (categorical) whereas D1/D2 are numeric counts.\",\"D1 uses pockets in a single row; D2 changes the unit to columns with capacity limit (intended extension).\",\"D0 has no auxiliary operation, as expected.\"],\"notes\":\"Conflicting arithmetic verified: the conflicting belief counts the larger-image illustrations (2+3=5). D2 aligned 7 -> 3 columns, conflicting 5 -> 2 columns, so the two conditions are distinguishable. D1 and D2 are nearly identical in wording, which is good for matching.\"}",
+  "usage": {
+   "prompt_tokens": 3026,
+   "completion_tokens": 554,
+   "total_tokens": 3580,
+   "cost": 0.011592,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.011592,
+    "upstream_inference_prompt_cost": 0.006052,
+    "upstream_inference_completions_cost": 0.00554
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 5.69,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "shared_context": {
+   "label": "Pass",
+   "reason": "Same fact (convex mirror image smaller), agent Amelia, template, source (optics instructor), and belief insertion across D0-D2. Only the downstream task differs.",
+   "affected_conditions": []
+  },
+  "task_similarity": {
+   "label": "Pass",
+   "reason": "All are A1 questions about a display-design action with illustrations of objects and convex mirror images. D0 asks for arrow direction (categorical), D1/D2 ask for counts. D1 and D2 are very close; D0 is a different answer format, but this is a reasonable deviation.",
+   "affected_conditions": []
+  },
+  "d2_extends_d1": "Pass",
+  "d2_extends_d1_reason": "D2 keeps D1's quantity_aggregation (sum of illustrations she regards as accurate: aligned 7, conflicting 5) and adds capacity_allocation (3 per column, minimizing columns: ceil(7/3)=3, ceil(5/3)=2). The gold answers check out and the two operations are connected.",
+  "deviations": [
+   "D0 answer format is a choice of illustration (categorical) whereas D1/D2 are numeric counts.",
+   "D1 uses pockets in a single row; D2 changes the unit to columns with capacity limit (intended extension).",
+   "D0 has no auxiliary operation, as expected."
+  ],
+  "notes": "Conflicting arithmetic verified: the conflicting belief counts the larger-image illustrations (2+3=5). D2 aligned 7 -> 3 columns, conflicting 5 -> 2 columns, so the two conditions are distinguishable. D1 and D2 are nearly identical in wording, which is good for matching."
+ }
+}

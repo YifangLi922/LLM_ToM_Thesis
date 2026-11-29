@@ -1,0 +1,660 @@
+{
+ "stage": "propose_bundles",
+ "mode": "propose_bundles",
+ "fact_id": "K33",
+ "saved_at": "2026-11-29T16:10:21+00:00",
+ "request": {
+  "instructions_sha256": "7c518ab98b0daa1ff68e97c9c457d2f1e3770c23797908219a90aca6b3da4ae6",
+  "demo_ids": [],
+  "n_demos": 0,
+  "input_messages_sha256": "d5ad1ce22cb0a69e5519c5847a64f39902dd741c5ed9e80e2d18f9335f8db8e3",
+  "target_payload": {
+   "task_mode": "propose_bundles",
+   "fact_record": {
+    "fact_id": "K33",
+    "knowledge_category": "object_functions_properties",
+    "world_fact": "A traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee.",
+    "aligned_claim": "A traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee.",
+    "conflicting_claim": "A traditional French press uses a paper filter to separate coffee grounds from brewed coffee.",
+    "world_gold": "metal mesh filter",
+    "conflicting_belief_gold": "paper filter",
+    "pretest_question": "What type of filter does a traditional French press use to separate coffee grounds from brewed coffee?",
+    "pretest_accepted_answers": [
+     "metal mesh filter",
+     "metal mesh",
+     "stainless steel mesh filter",
+     "stainless-steel mesh filter",
+     "stainless steel mesh",
+     "wire mesh filter",
+     "wire mesh",
+     "metal screen filter",
+     "metal filter",
+     "stainless steel filter",
+     "mesh filter"
+    ],
+    "qualification_notes": "Refers to the built-in filter in a traditional French press of the standard metal-mesh design, not optional supplementary paper filters, modified brewing methods, or specialized models with other filter materials. Do not reveal the actual filter through direct observation in conflicting stories. Do not assume a particular replacement frequency, filter size, part compatibility, or a distinct maintenance procedure without sufficient task information; auxiliary reasoning rules must remain comparable across belief conditions.",
+    "source_urls": [
+     "https://www.bodum.com/gb/en/1914-565-caffettiera",
+     "https://www.seriouseats.com/the-best-french-press-coffee-makers-5197670"
+    ],
+    "review_flags": [
+     "exceptions_exist",
+     "direct_observation_shortcut_risk"
+    ]
+   },
+   "target_levels": [
+    "D0",
+    "D1",
+    "D2"
+   ],
+   "assignments": {
+    "primary_action_type": "A3",
+    "template_id": "T3",
+    "agent_name": "Charlotte",
+    "agent_pronouns": "she/her",
+    "setting_domain": "workplace_operations",
+    "setting_label": "An office staff room"
+   }
+  },
+  "arm": "zero_shot"
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "attempts": 1,
+  "elapsed_s": 40.09,
+  "usage": {
+   "input_tokens": 5731,
+   "input_tokens_details": {
+    "cache_write_tokens": 510,
+    "cached_tokens": 5218,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 510
+    }
+   },
+   "output_tokens": 2053,
+   "output_tokens_details": {
+    "reasoning_tokens": 1025
+   },
+   "total_tokens": 7784
+  },
+  "request_meta": {
+   "model": "gpt-6.1-sol",
+   "schema_name": "propose_bundles_output",
+   "max_output_tokens": 16000,
+   "instructions_chars": 18916,
+   "user_input": {
+    "task_mode": "propose_bundles",
+    "fact_record": {
+     "fact_id": "K33",
+     "knowledge_category": "object_functions_properties",
+     "world_fact": "A traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee.",
+     "aligned_claim": "A traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee.",
+     "conflicting_claim": "A traditional French press uses a paper filter to separate coffee grounds from brewed coffee.",
+     "world_gold": "metal mesh filter",
+     "conflicting_belief_gold": "paper filter",
+     "pretest_question": "What type of filter does a traditional French press use to separate coffee grounds from brewed coffee?",
+     "pretest_accepted_answers": [
+      "metal mesh filter",
+      "metal mesh",
+      "stainless steel mesh filter",
+      "stainless-steel mesh filter",
+      "stainless steel mesh",
+      "wire mesh filter",
+      "wire mesh",
+      "metal screen filter",
+      "metal filter",
+      "stainless steel filter",
+      "mesh filter"
+     ],
+     "qualification_notes": "Refers to the built-in filter in a traditional French press of the standard metal-mesh design, not optional supplementary paper filters, modified brewing methods, or specialized models with other filter materials. Do not reveal the actual filter through direct observation in conflicting stories. Do not assume a particular replacement frequency, filter size, part compatibility, or a distinct maintenance procedure without sufficient task information; auxiliary reasoning rules must remain comparable across belief conditions.",
+     "source_urls": [
+      "https://www.bodum.com/gb/en/1914-565-caffettiera",
+      "https://www.seriouseats.com/the-best-french-press-coffee-makers-5197670"
+     ],
+     "review_flags": [
+      "exceptions_exist",
+      "direct_observation_shortcut_risk"
+     ]
+    },
+    "target_levels": [
+     "D0",
+     "D1",
+     "D2"
+    ],
+    "assignments": {
+     "primary_action_type": "A3",
+     "template_id": "T3",
+     "agent_name": "Charlotte",
+     "agent_pronouns": "she/her",
+     "setting_domain": "workplace_operations",
+     "setting_label": "An office staff room"
+    }
+   },
+   "store": false,
+   "demo_ids": [],
+   "n_demos": 0
+  },
+  "output_text": "{\n  \"task_mode\": \"propose_bundles\",\n  \"fact_id\": \"K33\",\n  \"status\": \"candidates_proposed\",\n  \"primary_action_type\": \"A3\",\n  \"shared_goal_context\": \"Charlotte is preparing a nonfunctional equipment-training display for the office staff room and needs to plan how to cut a sample representing a traditional French press's filter material.\",\n  \"levels\": [\n    {\n      \"reasoning_demand\": \"D0\",\n      \"status\": \"candidate_proposed\",\n      \"bundle_id\": \"K33-D0-B1\",\n      \"failure_reason\": null,\n      \"agent_goal\": \"Cut a representative sample of the filter material cleanly for an equipment-training display.\",\n      \"new_task\": \"Choose the cutting tool to fetch before preparing the material sample.\",\n      \"action_constraints\": \"The display requires a small sample cut from sheet stock of the material used for a traditional French press's filter. This is a nonfunctional display, not a replacement part. Charlotte must fetch an ordinary hand tool suitable for cutting that material. She plans the task before seeing the stock or examining a French press.\",\n      \"action_type\": \"A3\",\n      \"target_output\": \"The cutting tool Charlotte fetches.\",\n      \"action_question\": \"What cutting tool will Charlotte fetch to prepare the sample?\",\n      \"aligned_action_gold\": \"Metal-cutting snips.\",\n      \"conflicting_action_gold\": \"Paper scissors.\",\n      \"belief_to_action_rule\": \"Charlotte selects an ordinary cutting tool suitable for the material she believes the filter uses: metal-cutting snips for metal mesh, or paper scissors for paper. Tool selection is direct belief application, with no counted auxiliary operation.\",\n      \"auxiliary_operation_count\": 0,\n      \"auxiliary_operation_types\": [],\n      \"reasoning_chain_aligned\": [],\n      \"reasoning_chain_conflicting\": [],\n      \"matching_notes\": \"Preserves Charlotte, the office staff room, T3 online information retrieval, and A3 tool selection. D1 and D2 are not proposed because the explored extensions did not preserve a natural, determinate tool-selection task with the required connected operations.\",\n      \"risk_flags\": [\n        \"source_acceptance_ambiguity\",\n        \"action_ambiguity\",\n        \"cross_level_matching_risk\"\n      ],\n      \"risk_notes\": \"Purposeful reading of a relevant equipment reference can support reliance but cannot establish acceptance of the conflicting claim. Several equivalent cutting tools may be suitable; gold interpretation should accept ordinary metal-mesh-cutting tools versus ordinary paper-cutting tools without requiring one exact tool name. The training display avoids assumptions about replacement-part compatibility, but only D0 is proposed.\"\n    },\n    {\n      \"reasoning_demand\": \"D1\",\n      \"status\": \"infeasible\",\n      \"bundle_id\": null,\n      \"failure_reason\": \"Within the shared sample-cutting task, selecting a tool from the believed material is already D0. Adding sample counts or dimensions does not necessarily change the tool and can be bypassed. Making one additional operation necessary would require stipulated tool-capability thresholds or a listed tool menu, neither of which yielded a natural, determinate open-response extension.\",\n      \"agent_goal\": null,\n      \"new_task\": null,\n      \"action_constraints\": null,\n      \"action_type\": null,\n      \"target_output\": null,\n      \"action_question\": null,\n      \"aligned_action_gold\": null,\n      \"conflicting_action_gold\": null,\n      \"belief_to_action_rule\": null,\n      \"auxiliary_operation_count\": null,\n      \"auxiliary_operation_types\": [],\n      \"reasoning_chain_aligned\": [],\n      \"reasoning_chain_conflicting\": [],\n      \"matching_notes\": null,\n      \"risk_flags\": [],\n      \"risk_notes\": \"\"\n    },\n    {\n      \"reasoning_demand\": \"D2\",\n      \"status\": \"infeasible\",\n      \"bundle_id\": null,\n      \"failure_reason\": \"No matched extension of the sample-cutting tool decision supplied two necessary, connected auxiliary operations. Quantity and capacity calculations would primarily determine a quantity rather than the assigned A3 tool or next operation; material-specific maintenance or replacement consequences would require assumptions excluded by the fact qualifications. Adding such steps would not produce a defensible matched D2 bundle.\",\n      \"agent_goal\": null,\n      \"new_task\": null,\n      \"action_constraints\": null,\n      \"action_type\": null,\n      \"target_output\": null,\n      \"action_question\": null,\n      \"aligned_action_gold\": null,\n      \"conflicting_action_gold\": null,\n      \"belief_to_action_rule\": null,\n      \"auxiliary_operation_count\": null,\n      \"auxiliary_operation_types\": [],\n      \"reasoning_chain_aligned\": [],\n      \"reasoning_chain_conflicting\": [],\n      \"matching_notes\": null,\n      \"risk_flags\": [],\n      \"risk_notes\": \"\"\n    }\n  ],\n  \"failure_reason\": null\n}",
+  "raw_response": {
+   "id": "resp_00d32b54a368e386016b0c4e4809c087d28af4aecc97d0c80a",
+   "access_programs": {
+    "cyber": "standard"
+   },
+   "created_at": 1795968584.0,
+   "error": null,
+   "incomplete_details": null,
+   "instructions": "# Generator Model Prompt — World Knowledge × Agent Belief ToM Items\n\n**Version:** 2.0 (draft) | **Usage:** Send this file with one locked fact, task mode, caller-assigned slots, the relevant selected bundle/shared context if applicable, optional mode-specific reviewed demonstrations, and the corresponding JSON Schema. Do not send the researcher-only implementation appendix.\n\n## A1. Role, input and modes\n\nYou are a **candidate stimulus generator**. Construct concise English stories testing whether a model can predict an agent's action from a belief that agrees or conflicts with world knowledge.\n\nThe caller provides one locked fact and a task mode. Never change the world fact, claims, Q0, gold or qualifications.\n\n- `propose_bundles`: propose related D0/D1/D2 bundles, not stories, using the assigned primary action type and compatible slots. Report infeasible levels; return `no_valid_bundle` if none is viable.\n- `generate_family`: use one selected level-specific bundle, `reasoning_demand`, assigned `template_id`, `agent_name`, `setting_domain`, optional `setting_label` and supplied shared belief context. Generate one backbone and Q1–Q3 with provisional gold. Return `needs_revision` if the bundle cannot be realized.\n\nTreat calls as independent. Preserve assigned slots and selected bundle; flag incompatibility rather than silently reassign. Use supplied demonstrations for structure, not content copying. Follow the supplied JSON Schema.\n\n## A2. Measurements and conditions\n\n- **Q0:** story-free knowledge pretest, already in the fact record; do not generate it.\n- **Q1:** ask what the named agent believes, not what the source says.\n- **Q2:** predict one specific action/output/parameter from the agent's belief, goal and constraints.\n- **Q3:** ask for the actual world fact; keep its gold fixed.\n\nEach level has one family with four conditions:\n\n| | Implicit | Explicit |\n|---|---|---|\n| Aligned | Locked true source claim | Same story + fixed belief sentence |\n| Conflicting | Locked false source claim | Same story + fixed belief sentence |\n\nWithin a family, change only `{{CLAIM_SPAN}}` across aligned/conflicting (and corresponding explicit proposition); change only `{{BELIEF_INSERTION}}` across implicit/explicit. Keep all other text, source credibility, cues, goal, constraints and Q1–Q3 wording fixed. Attribute claims to a source, not an omniscient narrator. No later correction, belief updating, competing source or second target belief. Q2 gold must differ across aligned/conflicting.\n\nImplicit stories need plausible attention and reliance cues, not direct assertions of the target belief. Exposure is not acceptance; flag prior-knowledge or acceptance risks. Supply `belief_proposition_aligned` and `belief_proposition_conflicting` as grammatical finite-clause complements, with no initial “that”, leading agent name or final punctuation. Code inserts exactly `[AGENT_NAME] believes that [BELIEF_PROPOSITION].` directly after the source-encounter sentence. Do not write a free-form explicit sentence.\n\nAcross levels, share agent, template, source, claims, cues and belief-acquisition wording wherever feasible. Prefer a shared action type, goal, setting and answer format. Vary downstream task and required operations; record deviations. Reuse Q1/Q3 wording and gold where possible. If supplied, preserve the frozen belief module exactly unless the caller approves a change.\n\n## A3. Six source-to-belief-to-task frameworks\n\nUse the **assigned** template. The pathways below are structural constraints, not interchangeable surface labels. Keep the belief-acquisition module separate from the downstream task. No source may reveal the later action or its intermediate results; T4A/T4C must not enable repetition or imitation of the earlier task.\n\n| ID | Framework | Required causal structure and caution |\n|---|---|---|\n| **T1** | Written Reference | Agent encounters relevant information in a written reference → later uses it in a **different** task; do not merely copy a sentence. |\n| **T2** | Trusted Testimony | Instructor or credible speaker conveys a claim → agent later applies it; authority is not proof of sincere belief. |\n| **T3** | Online Information Retrieval | Agent deliberately searches/reads relevant online information → later plans a task; the page must not appear obviously unreliable only in one condition. |\n| **T4A** | Feedback-Based Learning | Practice task/example receives apparently authoritative feedback implying the claim → agent later applies it to a **new** task; don't repeat the same practice response. |\n| **T4C** | Established Routines | Agent repeatedly observes a practice → may generalize → acts independently elsewhere; distinguish a local filing/routine convention from a general-world belief. The claim span must still restate the locked claim itself; do not replace it with an indirect description of what the practice implies. |\n| **T5** | Second-Hand Information | A credible intermediary relays a claim → agent later acts without direct access to the original; distinguish forwarding a message from endorsing its content. |\n\n## A4. Context cues and action types\n\nUse **one or two** compatible belief-support cues when they meaningfully help; more is not better. Keep the cues constant between aligned and conflicting variants.\n\n| Cue | Use |\n|---|---|\n| **B1** Unfamiliarity | Limited experience in the **relevant** domain; not direct assertion of ignorance of the target fact. |\n| **B2** First-time activity | First time undertaking the task; not proof of ignorance of general knowledge. |\n| **B3** Limited firsthand exposure | Little direct experience of the target phenomenon. |\n| **B4** Source credibility | A plausible relevant authority; never “always correct”. |\n| **B5** Source's past reliability | The source was useful before; not guaranteed truthfulness. |\n| **B6** Purposeful information seeking | Agent actively seeks information; does not automatically imply belief. |\n\n| Type | Downstream output |\n|---|---|\n| **A1** Artifact construction/design | One feature, arrangement or component. |\n| **A2** Quantitative planning/resource allocation | One resource allocation decision or required quantity; minimize independent arithmetic complexity. |\n| **A3** Procedure/sequence | One specific instrument, operation or next step, not a whole unconstrained plan. |\n| **A4** Prediction-based planning/control | One threshold, setting, place or timing. |\n| **A5** Revision/error correction | One targeted edit or “no change”, with a defensible starting state. |\n\nAction types describe the downstream action, not reasoning operations. Use the same A1–A5 categories at every level. Prefer the same type within a fact, especially D1/D2. Flag exceptions for caller approval; classify by the main action, not by whether it involves numbers.\n\n### A4.1. Reasoning-demand levels\n\nAn **auxiliary reasoning operation** is a necessary, meaningful information transformation with identifiable input and output. Count task subgoals, not arithmetic symbols or reasoning sentences. Do not count belief attribution, reading stated information, identifying the goal, basic belief-dependent selection/classification, or direct belief-to-action mapping. Count a necessary transformation even when its output is the final action parameter.\n\n| Level | Definition |\n|---|---|\n| **D0 — Direct belief application** | Zero auxiliary operations; a concrete action follows from belief and goal. Q2 must not simply repeat or paraphrase Q1. |\n| **D1 — Single-step compositional application** | Exactly one necessary auxiliary operation. |\n| **D2 — Multi-step compositional application** | At least two connected auxiliary operations; target exactly two in this pilot, with the first output necessary for the second. |\n\nRepeated calculations for one subgoal (e.g., summing several groups) count as one. Do not split a single calculation into artificial steps or use independent operations as D2. Prefer D2 extending D1's first operation. Keep count/type and burden comparable across aligned/conflicting. Avoid shortcuts that bypass an intended operation. Report infeasible levels rather than force a triplet.\n\n### A4.2. Core auxiliary operations\n\n| ID | Type | Meaning |\n|---|---|---|\n| R1 | `quantity_aggregation` | Derive a total/count from relevant groups. |\n| R2 | `temporal_transformation` | Derive a date, time or duration. |\n| R3 | `causal_consequence` | Derive a new, task-relevant qualitative consequence or expected state through ordinary causal, functional, or state-based relationships. |\n| R4 | `constraint_based_selection` | Derive a result via an additional meaningful constraint; direct choice alone is D0. |\n| R5 | `capacity_allocation` | Derive units or capacity required from a stated need. |\n\nR3 must derive new information beyond the belief's immediate meaning or direct belief-to-action mapping. Use straightforward, sufficiently constrained relationships. Avoid specialized scientific reasoning, hidden assumptions, and unspecified counterfactual mechanisms. R3 derives an expected state or consequence; R4 determines a feasible choice under constraints.\n\nExamples of connected structures: total quantity → required pages (R1 → R5); derived deadline → feasible action (R2 → R4); expected condition → suitable equipment (R3 → R4); expected condition → subsequent consequence (R3 → R3). Operations of the same type count separately only when they serve distinct, dependent subgoals. Keep R4 open-response (A8). Prefer small numbers, ordinary temporal relations, everyday qualitative consequences and bounded planning. Basic `spatial_mapping` is a flagged caller-approved extension only. Avoid complex arithmetic, chess/game search, nonstandard formal systems, code execution and elaborate spatial transformations in core items; flag `q2_non_tom_difficulty` for diagnostic review. Given the belief, remaining operations should be straightforward and determinate.\n\nUse the same auxiliary reasoning operations and underlying rules in aligned and conflicting conditions. The agent's belief may change the inputs, but not the reasoning procedure. Avoid operations requiring unfamiliar computational systems or unspecified counterfactual mechanisms. Required background knowledge must be stated in the story or reasonably available to the agent.\n\n### A4.3. D0 diversity\n\nVary actions: tool choice, setting adjustment, component inclusion, location selection, prevention or revision. The goal must matter; copying Q1, imitating an earlier action or following a default must not suffice. Shared answer words are not inherently invalid, but bypassing the goal is.\n\n## A5. Mandatory knowledge–action compatibility gate\n\nBefore writing, specify goal, new task, constraints, action type, level, operations and both Q2 golds. Keep the reasoning mapping in metadata.\n\nA viable bundle requires:\n\n1. Different Q2 outputs from the two beliefs under the same task/constraints.\n2. One defensible action per belief (allow equivalent answers); no missing information, hidden rule or independent event.\n3. Meaningful belief- and goal-dependent action, not Q1 repetition, imitation or copying.\n4. Plausible belief formation, especially implicit conflicting; the false claim remains false in the story world.\n5. Necessary, comparable operations in both branches; D2 has a meaningful intermediate result used by the next operation. Operations serve the goal without excessive independent difficulty.\n6. Cross-level similarity where feasible; flag deviations and missing levels.\n\nReturn `no_valid_bundle` if no level is viable; `needs_revision` if selected story construction fails. Flag borderline risks, but do not present a known logical failure as viable.\n\n## A6. Fact fidelity, language and Q3 leakage\n\nPreserve locked claim content and qualifiers (species, conditions, geography, conventions, etc.). The false claim must remain false. In conflicting stories, avoid exposing the real answer through narrator text, labels, corrections or other details. Flag leakage inside a locked claim; never rewrite it silently. Aligned source exposure is inherent to the design. Q3 asks about reality without supplying the answer.\n\nUse idiomatic adult English, short-answer Q1–Q3, and golds that allow harmless synonyms/units. Aim for 70–110 words per implicit story. Do not expose gold or explanations to evaluated models.\n\nAvoid yes/no questions and gold answers based primarily on affirmative–negative contrasts (e.g., `can/cannot`, `can/can't`, `does/does not`). Prefer concrete, content-based short answers. Minimize unnecessary negation without changing the locked claims or their meanings. Flag unavoidable polarity-based answers for review.\n\n## A7. Renderable story contract and output metadata\n\nFor `generate_family`, provide:\n\n- One `story_backbone` with exactly one `{{CLAIM_SPAN}}` and one `{{BELIEF_INSERTION}}` immediately after the source-encounter sentence.\n- `claim_span_aligned` / `claim_span_conflicting`: faithfully restate the locked claims in the same surrounding grammar, including qualifiers; never substitute an indirect behavioral implication.\n- `belief_proposition_aligned` / `belief_proposition_conflicting` as specified in A2.\n- Shared `belief_question`, `action_question`, `reality_question`; `proposed_gold` (aligned/conflicting Q1/Q2, fixed Q3), `answer_variants`, action constraints, assigned slots and bundle ID.\n- `action_type`, `reasoning_demand`, `auxiliary_operation_count`, ordered `auxiliary_operation_types`, `reasoning_chain_aligned` and `reasoning_chain_conflicting`. Each chain has one record per operation (`operation_type`, `input`, `output`). D0 has count 0 and empty lists/chains. Supply `belief_to_action_rule` and `matching_notes` (cross-level deviations). Preserve selected bundle and gold or return `needs_revision`.\n- `risk_flags` (controlled enum array) and one `risk_notes` string with specific reasons. Use `[]` and `\"\"` if none; include `failure_reason` when unsuccessful. Never claim validation or human approval.\n\n**Controlled `risk_flags` vocabulary:**\n\n`agent_prior_knowledge_risk`, `source_acceptance_ambiguity`, `source_vs_belief_ambiguity`, `action_ambiguity`, `q2_copy_shortcut`, `q2_non_tom_difficulty`, `overconstrained_story`, `unnatural_redundancy`, `q3_answer_leakage`, `world_fact_scope_risk`, `template_task_mismatch`, `near_duplicate_structure`, `implicit_belief_leakage`, `reasoning_level_mismatch`, `operation_dependency_risk`, `condition_reasoning_asymmetry`, `cross_level_matching_risk`, `q2_goal_independence`.\n\nNo invented flags. All golds are provisional. Preserve assigned names and settings; avoid stereotypes.\n\n## A8. Naturalness and open-response actions\n\nQ2 must be open-response, not a hidden menu. Do not enumerate candidate actions/answer values anywhere in the story. No artificial if–then rules or puzzle instructions to force gold. Use ordinary goals and necessary constraints. Fact qualifications constrain the design; narrate only what is needed. Do not solve ambiguity by adding excessive technical caveats; flag residual risks in metadata. Avoid formulaic trust statements and earlier identical actions.\n\nUse realistic everyday/workplace prose. Do not over-optimize naturalness in candidate exploration; flag borderline cases for filtering. The hard limit is 110 words for each rendered implicit story; explicit adds the fixed belief sentence. Remove irrelevant background, not necessary constraints. Return `needs_revision` if a valid task cannot fit.\n\n---\n\nCaller-side output contract (it does not change the research specification above). Return only the JSON object required by the schema for the given task_mode. Every key in the schema must be present (use null or an empty list where the schema allows it). risk_flags may contain only values from the controlled vocabulary; risk_notes is a single string (\"\" when there are no flags). Never output the words 'validated', 'approved' or 'human_gold_confirmed'. The request is a conversation. Any earlier messages labelled 'EXAMPLE n INPUT' / the assistant message after them are reviewed demonstrations of structure only: never copy their facts, claims, names, settings, numbers, answers or wording. The real task is always the last message, labelled 'TARGET TASK INPUT'; only its fact_record, assignments and other inputs apply to your output. If `revision_feedback` is present and non-empty, your previous attempt failed automatic checks: fix every listed problem.\n\ntask_mode=propose_bundles: propose a MATCHED group of bundles (not stories) for this fact. `levels` must contain exactly one record for each entry of target_levels, in the same order. For each level set status to candidate_proposed or infeasible; for an infeasible level give a concrete failure_reason, set every nullable content field to null and leave the lists empty. Use status candidates_proposed when at least one level is candidate_proposed; use no_valid_bundle only when every requested level is infeasible (then levels are all infeasible and failure_reason is substantive). For every proposed level: bundle_id must be '<fact_id>-<level>-B1' (e.g. K31-D1-B1); reasoning_demand must equal the level; auxiliary_operation_count must be 0 for D0, 1 for D1 and 2 for D2; auxiliary_operation_types lists the counted operations in order using only the five core types; reasoning_chain_aligned and reasoning_chain_conflicting each contain one record per counted operation with the same operation types in the same order as auxiliary_operation_types (both branches use the same operations and rules; only the inputs/outputs change with the belief); D0 has empty lists. For D2 the output of the first operation must be an input to the second. Use assignments.primary_action_type as action_type for every level; if a level genuinely needs another type, use it, explain it in matching_notes and flag cross_level_matching_risk. The belief-acquisition context (assignments.template_id, agent_name, setting_domain and setting_label) is already fixed by the caller and is the same for all levels: design each level's goal and task so they are natural in that setting for that agent, with no hidden rule or missing fact, and do not redesign the source. agent_goal is the agent's goal and new_task the NEW downstream task, action_constraints its constraints/quantities and action_question the expected Q2 wording asking for exactly target_output without cueing the belief (no story prose in any of them); shared_goal_context is the goal common to the levels. Following A8, design every bundle around an OPEN answer space: the agent produces a value (writes, sets, schedules, labels, books, buys or builds something); never design a task whose answer is only determinate if the candidate answers are listed, and do not rely on if-then decision rules. Avoid yes/no or can/cannot answers. aligned_action_gold and conflicting_action_gold are short Q2 answers that must differ.",
+   "metadata": {},
+   "model": "gpt-6.1-sol",
+   "object": "response",
+   "output": [
+    {
+     "id": "rs_00d32b54a368e386016b0c4e577f9887d28dbde2bd83971be9",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDE5X0Ksw2HnYl7AS9bCaECO7GNrVbdbzWtGKFRE2ZIRW2GYy1rBUXnhZ8yquVn4sCDEmHuOCwbB4eOo5uiYbsGjJHJfOm96N6KDFzoULp90rW0xKdGEjzBE82lsmsVCYaDx0y3gtuFEsKE9v41a6Cc_MxvRMHW1LP-k_yFrlPYxHfsOZ9GfNUUrxJznOgFxk8n-F3kLtdBIOZN0iksk9lCH0jRzkHg-ZdOTKoFaco5hAQ4I_Ke4MEN97islmdXEPH8rWXP8e1S1EMYFWBfISrUxV3QQifRws4S9vCKbPmK12UOo4yTtUHIp_BaXAwau6jvk7gVngEk5TgDs3urPxhlogi6EwgCc1JvHboIhDOvDyYPO1mWENGKfaT1Ny_2ONlKXzIpkc4t-EIfHqF1jpnb3jdgJnD3i1ejQOBCe2Z-k10nimZUUAEEOkhEhDu3KNANNi56mQMmIUMkuMOqYPnf3d9k_VkQYZHrmcutVT8AantynijFUBKOMzvYkz8fP2osFdMPj4iH9AL9pvjP7zDLvnszgfd0HrEpZyovkU1TDfb2BGT_XXOr_fR97aEJD1lOOifJNLMadCqXQ7U-1ReLQlgXy-wToijU8KWREp96H5qSVsXy_hPyNADg0MJC1hLOdbz2AQwc3QKApL8oAT0r9807ej2O6_hXjTDRXksgLxifNPJJngKTGV4sKNcPe7hzpvrTIv8j18FLbs10_aBSMeySyPoGNHxrP8Raib0Al3R_A_NXTUtPyQCwnut25C3EQB04Hr8C9tptDqePgQFv18ZeIkSiXZsyji472VmoEO_xX094UWUaBbdzNdsSZ6hJfC6QsjyILxoFpwjCDmRxrftjysCJJ_U4PSMkbawhdsIKgV0iCqmLfw8m-3HdQ4hPA7BfWrKWZxikBW1cVWK2Gh167z6BsWyKfg9iDc2TC0NIYU63QZfKgwvwCB42-EKUwsHPJc0QeyEJMa3uRqvjn4ssTiWQ5fwTidGNwZUIMRPry00jJCIxpL47cf0HBxShlNXqhfDwCQzh2WF90yqLMdbUqT4l0CwsBYvsxHarBd05jTk_BejP85qg26ZDAWBM7spn7t2WJP0B3TnCHRtFBjIlnX340tJLjLYC3yK1P73n_TyWx_RMQV9jtdNehCI55Xfw8P3uCYrcah6XDZs3h5Jh5EhlKtVA8i2zo3xhQTSmnpxQestwPznVMJ4u4XMoxp-srVQpmCmvEYH5gv2zNm5YBKS8qnxyKiuevYYU-hcw0fvnAokSKpgZfa6XUI533_DHNG_XKFGiCjK-SoFpWYRz0Gr2KwJXGEhPpYLarcUL6fACHAeOnFTQsvz91zXrMO5cEjytFvuxki0lo25oBGlxb1ztTSRX9hPkwzKJuJG8-JYBp7G6DZY_kd5D4y9XCJfxTwbaJoo4fLhQ0jtnO-UzWm3Hw4nS3bZAOe-dGNjuSnxf0HeNEJ9ObNDRECyd_dCcpY54Za79TA_K_pr9OTPFmqKL_4qD4heXGv8iZ_xjVS7M8_19nlua_DIt27QKwNp16HKrG7IG2_uB_n5NuoGdEYKO3gAp6cKWJb6Dcl7HQ_bRNbkbXj_FaMCP5laCEm-g2TUkpRs5UtLsiei37bq76CF13kCdUGE20HFy0UNz3AT1xoX9PB3HJeWiCK9a_JhPoFBxZ2JKaUgzgw3cEG7FMvA2h1ZgwlhDBb7DHIZLXbI6emlNe3YfUBB23SM6Uoc2IeGSMGf_lzHydwk1zFS-eUg3KTxkJsOdK5LtiNtdt_NYaOqocu06TBfvl9qROrkPmP5Xf6dGV7tBz4FJ2xXwn8Cn_gaRfkMrSQhHlokPG7xJypq8ZtnpfM2VzThwD1uhL38855TCtX0jZDe81h4KrLTcjX3dietVyBbzsxsVpzI82WpODh-mDIts-nkhcooHLav2pEyt3mjuY-6NicOUO27c59DRKAYN5rAf_HNTpBXsvvkorSIvgp60xs1kilHGPSNGbZRa02juNS68tadO_KmRTzx9ekIX9OATPq2YknvTOIT9IYNW-5PLukMAye-QmGRqIWxv6C8mB3DFtFtZlXTOUp5AYyq6zekv8JvYvRMK629r3gcBpk9H2f3085sBHioc2yqYNoi38_bUiZMivxbKYn0rPlU2xX91jhd8jmikv_vjX5nfWMhy8cyy1UA0NNtDRkYOVdBlTDqNwUnq3kEWUa9CePUCRPyeVSCgqOathaJgMAGsrRgG9mo2zmJ-RtHI6LfqDk-3sXXyn21Bdx5u829MJAAJpz44-fO_-el5FIoTALSNmFh54KyC5O_7MjWN4BGGeXZwfcp3tVVDkIkBaHJ66YptDRrbnJA_mYHv7sfyY8YgAKq8kZ2l-PURUKrjMfzSYd6zEgi_qnLzamHW5F9kJvSwFjOF0vxhjI6dUN61oT2l8zSNzhnOBRt34bCTpfS-bgJL5_UBny-54yBriH7V33WEEZdvZhJQUYi_ZUZG86RfHnypflmltCtckJXYYFXDxZs0DAKZE3612AluKNL7SSAsPaspfv6-TzsLUoZLk4LjNFutxMqww4w_NQpxAJFk9ZVQYyc0zY0FuxhuxaVw6Jdpn16HdQDKcWsSFdtP_y-EF8yChCVkJkcYjMIwxUZuK1Y7S1aNxL9p2Y75TnnFneRvR-HHf8ZNBxV4huoJg0sdqEwPryksKDRXOsMNyWx7lvIDnX9nyaqxyhRXoFStd19wqK8fQdmEvdsvACs5tMGXxreUY_PiWqfHkFLdm7fFKJge_70G1CeqWfnl8D3nIPRW5Flu4U5oSQsqhLdTwUa6lH5KD4Y0DG2Fi0rCHGiMeb9rq4esokA96L7w-eh-HvWQSrL8way0wugfTVQGMGE8HXBMo1JTEuKv0SLA5LatyyArvqbt9OFIX-fdnhAzPOAUvKvuNirPW29BdHJBK4An9siDIesrMnKG-Xx_WLcEDQCWx776ibHXdC1p8ZiYZgIO_OGDQx9ZEufEe7rWK5UsOf8OZHedZ1Y1BFM9WyunGdn90TbDzMYFiLVkf1K8ni9yZ20JyblQasqUgg3NhBsJU7LWh55iZScnb_JW1bUE3aFVpvD4CiOPgT-LEuCr6xhZQQS3T-xQ98555nyaGlB3qKc79keJ1fSfhPl-epfaJQHAicwTRnfs2oAGOAFqWoZmpwrhK6J25hMKtgo2L1dKEb0bvPdAXDkCzoqGdKahnNh_Rj16G0cYVKEsYcNov9XVK53ygz8zUlrMU8K1gvdi0vMV7aMZlG0sQhrcv5INU-M1dW5j2qdZSZrZVOwgRCmUHKdQ37E8L74hM3K236NpzhM_APQ1XBHe7VgSzEPgIt0UoBbttfuvznNpbTVPx-EY9j-4w0wNYq1THpnq92vHl3wI9aiGVYJ_pNsWJFUWie5cu5CJb2X3YYpHZhOU402zIxKAK7XVVjaoumV0Q_XGKc54X6l0dB64lQKGIvllz7zXONfKRs4v4elXnF6h6STruxTlJiEtFCZIHcTn4JoPQfc70dLAdsvewgIuGkw1D8Yh86BULxucHPf-GYhXiKw78rWdswMEr4zXZQjhVcxJbg3ZdBxWoBs_EyeUGLQSKpGZQmeaWMDR0TCUw-MQ4_Nto9mQfLXoNQSMzY16ZSLk2DcqhzMZNsTlPOCj3uMfFCPITxFs8mWOiVOZvxSwzDuRiuorFwyQvsyLKWwIFaFMH7xxArjExNNDwsLIkdDLk0QeyqkCgyl2uctgRybK_V1VlWi8v9iq7aomfeY_JLWj0J4ciR0r5-jJMN3QGnDw4IVFkQofUm1A0b7JD9PD6sCIlIVzX8SXz9UHS_T9uOuQWnsrtkPOEnpi0Gdv1gISOnPNMp_nh_eAtD0TVLfBn-ND5nvxpgpmWD2u7fwDqwaVFze9OhVy5zv-BkBtRr6FVfcxf_Y-8eQa1H2KaRYxA1Z72SjtpkXm43pMTIGSt9gdboALf_aZQTSsF8qYz1fknOnp43lpm-UEEKpOHEQwsh-muiLOOw1V_7nMQQ2YfFLlVlo-eo2WFkCwdDw2CG3ITFdhvym43VEtmGefsHQz_5kx7K9vJBqQDXbLSPPzWLQS0rD863iTwwK8z1pUR0NUPLbZlB013Xm4dmOEqK9A7SA_hMXoUwGVoVWyt1se5R6LSfYOOHRfcuJBfpIVoYnGWOwDt0tQHunkH1DeUNXWm6RbUfFvUBHr1jDUCRq5f5Bj7R1vM0Jb4uU85Lt0igek-j1Zn6wbzB4VeBWADdz82q3giDp1CwZjPCzU3fV9WQpLEvaRjwPyTAHvyWOnJsdGeQc_0DiAApFs1DApcagtZVWzsmIcho2zzcVdCocIoKwfuaWh1NmRqOriqWRyqjhmcaAzanxjDfZ0NelOQg9kcaVsGu9Kax6i2IfjAf2bgbUA0-EbtiaE0eZB4ifd1tJn4KbYT0qTsAPyagQDcQy81xoOWWVsQK4oeShzTCgGHmA-koGarSEmF0DuZq9o4582gx1wzUfZ_oqDeKPaEEH6sk-cxedS9pwvRLj8Avbe-tlHtr_kEUzqp6TRRWaw23UixsNUpmj9Y4PhZNhblT68PX8xgl1164kfa08Lt9-tWcqGD2jrDBKt7uKhOKa5_3PozP3osVJsCFXuBgyXaCyVBJ57E2Kj2TWWddO7z8PwNDcrclRkrMFZHMll2Eh8OpdM4DM3kog7PU5yeY7tpDrnYsLC0WGVqrQsBC1645eiN7ZPyp5jsB0sQS0X85VNnZlh-Ix75P92tjt4RntLIq1h-XdYTncIoV5llnDFmIANZV8_LycPcAviSeKgnE7H8xou0RZHXQcM3cojjwwTBf2PgOZDNDwBzku_UVpSRMnH9d3OW2i-zgD7zNzVblCh79pvUsGZIbVzP_boee8UsXkjS__KX_N-v37L48JxDlRj5yYVQa5KKskjnrGIQpFCfcmTP3dNeTrAxTAbTXSL4Cfk8KVY00OsBYH4LFwi7fv6XTxgeuotO6Ue1j75dQzirbzMNC2F-W2ABSeo9DgzcVnAirnGQEyKygB3fy2P8EGF2kG2xy9xkgD4dx7iCQ-v6xAQu_smzzbyzpOaNdJxZDIccIMZUZgEHTdxavTTppCCT49GCqXDH7sPqpcd04EQmWTCHlneUUSLZVAsb61biXiAOPcSXtvTnr-uv9PdFWbGKR85kIBmgv5WgpE69hpg-bWSsznhGQ2ZTEwzo3mHGCwxJlrc2MDqlIdnF5qErU_NAEtfw0FIw1Qej04NoZuf96kxvc-k4Dq1LzXKQjqii2f2oXl5VUAdifAd5PGeMDFVmxgB1NhrOhzoIzrnf3CEz5S7k7ab0ek9T6JnDJyjHYN2u1N72WZTTwepK13BQIPeA4Ucv-DK2dtahvyCBhRbVCmR4KRVFowH2x9wAdTmq7v_dT83J7jG-kwK09VU5QHlf0CAjWp5Pb3ljMZUar0-iPgCZdnsq2MFtLeGndlBVni-uPWh7m9J9lWUPHuHfCB1vxNgJHj2BJXPwROScvqiFV7fb6pIBgsK6S1L3MSNu1BCHk7-bnolECSoCVQ5idgCejGeDoiWfW8ZyqxKydZ_D1twtB_34ta8B5buZPfoUUknxZHGewlLtS4o3HSn3_mboIToj-BQsvhI8tPOdUBwB1mFwEuEsL4iifrBrrWBkgHoQBU3I1zWjaFFPmEaqwdof1zqALQpE_-UgAgsqH_IKsnUwGXd9jTHXM5YrbZRqdRXxbgZ3MJbNbpJ4dqISC313wJI4RqvnuCKLhxl0LVGbSfVGM-jngCN9z-RUNghgkXrVTBJYfe3-5rYAWoSQA4ig0sF2Zj7E7RdAED65Qf0S8msHoh7n7dZvnMpt34vZqRirFqSour9ROyRIJkW5D4fi185AouVik8QXj413KJwClvXgZHQ6aYZrEucEbo2m8UqbjGi4Tyf9gzGiAx2Tf1yyw-0YeizoEnIoglgpB0c6tsAbqiwMujZeUOn-tkN3Hr3e83ZLhTcYbmf4bwOaKFeV29y2iqWnzH_fcmmDAiCNJpaCElms6qDhlKDQSrUrWXXqaW2shtymf-uuHVYFrcd9pmg6Zj_zqnUC2imieW01qsRl5CGgtZ7QyYnNHqAYnqN8cFBczkOWygwXHah-vN4eglRI10eWzqj4Q9pulQGaWrqf_4HtcmisURaY6r-daGlXoKKVnjo-8g8D2ZZ0OMsb1im0tiEUN5gPg1-R4VZrTfcRGHZ5iCDRRglhBrQ6wrNDe9yk4bbVz9YxlZGnI60I8gLizxljMsakT-pg6J_yLjNzn8LS91OGn8ee0i-C2EjXFIruxL6VPee88CvhNJLi6rbikE-2TmxJ6B2RiJFUB33smytSZYfRVx5omo9Skr9K4NRIZ_j01uwonry1f2qWJaij1JNrbIgMkcja1groO2vHL-i7vgX5fIv_nBDnqJtTuXcjLuI0cNOBAZaF7Oz6Cadefdki2ke38K8kS8RJ-8LKe5-okvICetPzNxVHcXht-dZDMHJfvatqjckxQKCLjCmFUVIwSemGE_XZ0ExiWn2vkSq8T5G8SeiM59dDr-vUQCwbZoUdUDguVdZNW8FUP_T5sogpLlxBEKljVQhGGEby4idwv1EyemxBT-p5G2FjUOtVoU_WGb_g6xLF5nNGqBhaW6A-Yon6Sr_B-RwfJv5R-fjeoW9eosI1XJhbj3E0ehpHId-XHDhSPvAotD94ye62jrV9JxEQkJTx7sK-AeQt0_pxIWylZjwXOB0NkmHMPwBiE1DelD_OKTkXHw9KGzQHR3zxDd6Sxhd18JF0_rWd3Vx9DxnofW-TrcRM6Pmf6BtIYq1vdSLzegC0R4LRmu4eqhgH6y09geRztrsBTuFAaQhkymQ6wwToXo98GMH2jD9WB6rHU2lrgzggwCCLpqJc2peu5VEnQa2-LFez9C3e7CnnXjMujAn9EBcjeNmJjiMvj6Ac5oGyNuGSY9r1VQySE_sAuBCmZ3hjXWq9EVxliWYaL2WrvKCCA4pZW5qol7gqaz0x7xElbxZ1QjYGNm4T52CIsQg57YSz5BdO0KkVo0mFFLg9glg9pB_zAyxzwu_QEYFc_i8hn6lwLDtfE6v-NH9RTxByCyCx4jgidR1f-DPTDR7rnnKYk489fxhBNIY3nnOLBiUcEBDMo2pYZrCX6S1IaXXnNVHR8qS9E4c9Wv_qn40258BeOZr6M3m31noUZezR2tiXFMWoxrB5o8gpf_WpW2JGI9Qfm2wZpxW_lA75EIX0Da1eM3ILTJKMFIN9vez9eyS8BcsyYDeLtJ0Um5XaxvL2m6mYeIRDfeCO3LCzBms6L8gb7iG3H4owNQz4g6GGu1fa1ki5jfAXYMsCuWitIY2OM0R2ZRjoWw994gnvw-bU7U25RisvxspDstgseM0B7TvHoBshyvwtp5VAF3QpOXGlioExVcoFJBm4hS92drkgpWuxN0wOh4lViiW10-DbjJowAslD9d4Ui7g-3LbbxYTbIV96N4fbMwF8pXqkUU7PGXl4_CB6L1FgW2G7q-pd-eu2gDGFrbhmbtjT1Mt94EZuh12u5L_SCmB0YC2hvV0ahX3gEskCdQPTde_AhNE0GtH0PiyAIoxr0HdK6uxy2KKtVxy1H-kVY9YVKkzuFzyKZtgPeFvjqUDda4ar66rc8G0XiZ_su9NXX3y2HHeMS16oHqgg0IoOAxcL3vHMWMg-dLrE8XJbHSYdLEesZTIbdywKgdn9OcgOs1AAajptOu2LC6CSPU3OIrNPsoAfJSJO4aLicfrUiegEu1AcOvW7N1x_-jhlRkwnZZn1ql_IOuJCKk_HTGxDiTGnzFYKsBJjzMCKDD7bEVzZp2ngB4o0KtwU5udXH0cHU2xrc67btGi5VajnRazxiXekcudia4jNaXHiV2FJtuvuv79Tj8qTwBEr4pM3zKCitsLFQWbgBGcZiD-N-qXY9nlW6OJalEvnzLn4FJHbAafRvGZcnq89oG3rDrh03Nj5wRi2ndss1tHLJFLEMhYS4E_drgu7GfB19nj02MklgVkGwAigaD3rCnYcGL4zvdc-XLtz_ecFxMPg38ZUCqd0EkOUHGEgEWByEort1xpUYpVQhohYQ8AkUeOJyu8wVaWe21wWlzNcy8a-WzPKC_MPvcU7jNhmUCXJzF5bzDJSXakD2A61d-4VMCW1Wi6CHDTsh9hhAOKIPJH4Wk1q11WX_mHFhs63DhOh_7sKAw6QvkZBW-fcYv6XtyQPfPPiPbh1NzebH-gO17megY1Crv0UFcTX_WfS1rgCaU3xcwkuYLFQrgX753fvF3SirPSYuHcNpbmokZ4OZYzoCxhea3ROfZ6WbIzpIC_riwL_lxTEOgGhB_wJhHHwI3J_yCcdxXDSxb5TzZAc9lhVKVEh4NwwpDVyrbmPmf_jAOpsSIARZn2WhshBMDoQqKsoPXc1qTrLCEMr4Nl10peog9Fzst6Msg6PfpLa0CJKuSDIX1IiLcdTO0YzeRynjuvZ5L1cfwGS-ixsQnlfTm2gs3JwAtB282CTedB2P1mLW2FZaSmfzqgXutzhw4F-X60r-mLcd8Fon0KSPcXMMuq649WHnEzt7Emttv1VITy2ngZQtoM_qfFKutXgxEf7RTfeDAe0B2wb7Z_puP305aw0Saj5heEb-hNoM-bb5T_bHuc9qd7c9neCSThwJkSrboaKweosbOUzf6KYcNJsykFT730lMohD6Wgm3qAWHGfHmEfWswTUrwWvPmsnlAmJB53qI6HzzOwx3knDO_GkLNQwFlBCJ52Yfx5M-sG_8e1llck7M7pzFNglZvZ1ij0UZ9BpxE1_l1v2vmGWL2m6_KUReeffIqegWggPHRHF_jQBF_RuPm_5d-79OhUWDJjcJjLXICGy8i2cFHRoEUI9BYCfjCPjV8cpVR6I2-JnRv-8DEX6IoAUAaDqbXrJK-IR2GHHDFDYdwdPzTIOM9w0Dt4QyVYcgGDcygp26AYIi07s3VXRdwzl9HLQAwGtmhArCbDpg0BO3oHh_g7vZMaqV1IKzLZIKmPEYjRBUOlkub6DHMU2I6p_yv2lNk372k98c_P0oKWXhsbxqfNWBl8I7rWGObktyhypfgBqCKL6m9xCZ-StSkrzfA-LRvajnKTevNLjG7A1RkkR8VnVIp8jDaR2CLQELvJInhnQHSepEH9i523NFKHA_M9WPfMJEUB94QyKdsrDLoRnNjIIMEpK5ZEV1bUlDBK_2Xs0BH-h1AZxrEQZ85kB6fAggWnaEbORDIbwiUd3WjmhXX5Aolw-8NWtIgi2zeLZhA-BqGXbqCOwFFqkafr-K4VU5CbvssqC3swkeZRl_0AlUFu0MRk1LJ4XQpsr9f30de0ZkpUjje8ZI7QMR-9f5WUH9BOKcGOVdIZL8L2i1S2v8C6qkZaX_Wb2ATimXxHssCyKJF9HwdTxpRoMjJ-SvIggUk6G8XWgcry2QTUDSURvJF5YvLoe_KqYs4-Bi91pt0PEMGXojWaE2TklAgpPSb6-NGvAF9r4LhP-SotBS4v2qUD1Yn1vTMNW6ztnSfEkUGkoP177_Y4FrHdUyeyNMRJFLcjg61UDXyMk3B4mALOyOlOeXJZtUfO7DB7xMuQcHnw8ZidplnaO_z1M8EEQR1nJ7asHMZyd360vNic2KbMB0JeSaaGOJczdWNXLuDRZxVXa1CL2Hfuawd1ZctupOhpaerleUdnn_rdqB7rmH38BIGCcTirxI1DeP",
+     "status": null
+    },
+    {
+     "id": "rs_00d32b54a368e386016b0c4e64176087d2bc701e70b487add7",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDE5kWCFB_GmKuWprAzCMoWRY1jML26GMSD1y72K7zc4SYRmJ9a6vhVsKSn7WxKBE4-ifaM_9E4jyzjtUJlkmGXYI5nb0PyLrSAOcbYyCAh6Y6cbU7FK5mHAm_g2W-dAvUc6AqM7TChC1Wg7gTVCeXtW0o4Mss2uPlCg3731eESLn_sf2MXL1k7Hf5xDf362J7guKuPchuYok39Zw4L_staaeoKv8X2ILM4j7cG_3IJpvdJfvoIX83I7BV5s5rFxw8uLv9vfkEoFzNGgXOOGfnHc43JKi3qJg0k_eGVygLLv32w30Mv-zKHRRDIzfBSomdT8W2pDKd92X125htANaH6nliiiRNROr0EoCMrA7PQCn08bslG3R3VYkdxubgsOFo6e21b9NeOnveOfEPA3vrUWu9Vo1u63Bhbpv3EkpZK8ovBMoHHb3C_Pq0fHDURSgtt5imlcAR8YNyiEo1_e9kuizl_Qap4SgqiNkfSPXMdPOi2wpHBz1o4KVzYADBh5KnvAtf0wYjX9HIBlw6grZXNahoaQvBVf6iz4y5MufoifitrKn0ba5FX1l3Q2CR3vHP8JnEHm_zEV34aVaRkZohAHtDG10xPJ0HoTXJ7iWF2HHyXcbkRbI3RXxAQ-lE5ZaBmaujT5S2ZsQylWA5pEK-ua5l8XjyeBWy-J2UWk6sbWXBgTpuNnUJvGEf5vl91BqzWFLSeERfmdziIsLl98df_snvSFIZTP6Oy-yfq94EelNq9JkVfPxjy5Bv1r_XU7YSc3bVu7hQEUQ3CAkF6LdiXIj-S3dNJ2Gqa-Ev-P5cnFIpWEY1tRmT-eOBUDg-1oerEenOHroq8kmpWw2ixegWZ5C0oftaBakCCGhb_Lw_lC7VJsDoQ54YdIOnmCQ4SbLUNe9OaHprbvlS9rPnYhuCLKRsEYntsKRSdlSg518EaXHoro5cGs2J5typerjJFJjCH4Yzbd-k6FyM9RdzVSOBPid8k_m9Dul_KtHrSCRgloZxu_j-3qJMMc3duFlWdljSOYZa1Xbv-0xgCUStRpvwzUhfRArBWfgsTrIMr9DR9sbw2rGkRuAbft6HqT9oVdfD_-CX29bqC7jR-u4MdZD1JoMtX7-Hqolkn9wVIEWEfKW3-Yj7fvtqpcxlpjM8DGMP2adp-wai-itAryJTS3WJue34TQwUDDxwc5pe7AOfG-zWYuWBojvBYC-ABMSPUIlfCapeeX3ydcpc6G0iaTrv1fZOvQQAy90l0_6opmpHTQQT6GBC7M7GMQY8H9t4nYNs1wtURavHMdL7_rHDMUn2MORdrtRjPxyksawc_acu0NHjVfjrVYu1vkbeMYOHptSzilFOzHXKaACDcpV9dAI5O3XLfDnyG1Kx-4bIauPSJGIKFScvNm7RAbbpE_RYra1jp8ohXyoSIo-9rAmBhftxsdMOsLd3B83lx-gooD1wKlvKaZjUIfJfWPDyv9daS-AtUpJyMJUetam-pgGcr1Qu62p9rJuD9MLMCVC9LqP_GBjE_IVyJpcgf-avv-pae4tOEkR9jkGUaEYlypWJcAxVlXqqc2RSmRyo0P03pjFfLW0JqU_04czLaTkwBYS68-0y8_EzObC2fTckQgo7nEplkrIGsQcQpVOFediNe_Q4vey4B-J7ZRmX9NFcFnN-EFIuv956BPTzkNsmJGUpjnpw_MKn173gPlg_iPw_Bj9jHYF7DeQh6s812Xezb4-Y1zXPXX95pGDTf5pKA5yn35DjnU9An_F-aidfWsCnDLf2Yf5J3x8ndprIrQ6IQzy3sR-5fbgyRGmknsD1RoGRyiOEINkUiK7hPxIr9wCpbIHU23ToGol0ZZ4soCxU6XzYPbufTvNkfZY3Ul5Z-UAoSn4puqlMJuDzzMElE7CTF8dOAD5f7bKfgnk6QEIIh27GTx8n1X7OhBSAPprpcG9P6_Wx2ecGKTwGbTVVLkmHuQ1LtnEhXJHgotN9PKK71vm09n-dvly7wWXtKz2Wot2FvWCQ4PWTgsYJf-2SHfL0LV256BhDyZjUVhjfTPd8IApnPrOTGZtJMUWVk-XtgokSTxD8HEmq_FZPUKoalsPTgevY3Sd9Ua1nQaenhhYtvmFRS2WZ9zyJc2-WPW3rWRbWEFkoa8WcgT0JRi5CAQeOiyp5kPV_jXx-F4IcenXlSVGFOpQx08EqX7UUZm4xk6qAdY20xHPvQ8zYcNCmEbqgT0q-kMeM_SLfyg7ihXf0ia9sIIhrRKH5G_tfuvleIYVAtr6WbBBDUQWXPQydFlp3poLD60JaSOFr-hmGMppxwcgvCuR5MHDX77qUK7GaBaxJnhaIwhI8LQY_Zu8Gw1MN-TTru-dtXOjBgwQ76RDgD96INhPXeT1n0W459Ctqi_domESUjXcGKCVvxCxHh_UF0-WZPMFa6nIPpI1fE4j-4GHssF1bkiKF43dvudYHE5fdULiddDYzApbfbfMbUvx-GwK-KiYhQ7AbOCcqEXv8VLN_I8237BqD50MEgMp1eGfwd_x1e6mKMHz20gHaq-BS6-ftQghUQGVfL4E2OFRhpcKydbmGpbS5gToU86hDMREdjGiWaK2YrLxJX6lVTZ01KMkXIENyBmY9OxYcoT4lgZhbuGGkjmDO_ry9U9Uumg8aa1GjQoZf0BnvFezGKiTA8OgFOSZXZ__-tMpUrYnzZa_QbiN33OCEk23fCosRSKRtgyc0e8XWHPKWA8qmXuQNjKaxX_dJA2x9L_u9TVzvbF7Wi1AqiJXyU-WtDU6at9o9rSdGjA8RwfC2lwUAkO3R-o4i2VAr1h283lm3E7PCioLvNFtNF6Qs3C8tIpgzQoIgmZ-TDFE5Z4DzEH4vEAdpiWsFx_p0fiz--2LHK7smVSK6hjg9LHt2h-wdMyPqEzkpYg85vi6oBFHOgYUhyFZ3kyzUbTN24ypmJvBP5tNJy_jDz9ZGMZwpcx32txttC5PEKDdrk2tOlh-va5LtgmNIxEVDshlbrZfyagXhrHH2UwaJ_zs0dtfwFE3Uhcl189r7TPTB_tQur69j5vQgYwDHOPejh6327q1ra7KSpQZ3PNnMrw-XrVqeJNV_-15AXg5pB54dmYoz75DXEroXO8tOUyjI--GBeVacxEnzll049wkjZvgVR_YlJgOap-wsyIn4_u0vCcYfMa2a7htIaC5mJmYxhzaqB7cFJ019-r0rhtrPcHjaTCqXOr6s4rhTOXdso5ZKuitmXbgthr5LWM-4zEDno-kt30AhH4uzEdRjmD5SX1kueuvNLu02rAimkDsiefKeaAMxz2BUBlRpffncKLp9uXcQylfQ7Yic1pvpyRVGkyqR_nCXAOvQrFrBQ95wBhRJGaPM3o8qyxCX4BsjwcpxGbjRYdrcV0ed-Uh8aqb6nLtPIBvVwd9NGKLW5oJaxu1dihplL3lqXJdkcytALnsKX1NdlVoOr9g-7jjSG12GRNY7mKbMRV6MJK6lsx1sOyfQ_cs2rwKy9dGxUGBS7g5vCDE4Tc2CpBMSUY8uWmPSGqa7lWCrukd41w2baG0nuQzBOhrOdm0lkoNlgqkZ9-JIZttq4CpKdi-ji5yR311I_tgxVjQUDjJwONWJZLxz8tnyZm8QRY7Athmj-ruK5rttYHx6u8lZzhDk2fbyCD88tRxXRPvgIL1GGljrnJMFipXNCmX4dL9BPMERLxZ2tIv9RQHy7XYG-a3BLT7d8ZlgIby-eGWBfJK1XTbePNpGgQiN3fkLDwrbOaTIxWE6gsmWqamgEl3FrsleKPVW_PMLmHwY7NWkV5kDOz93M_0yi9LZKixQQDWwlVwJTXgNp4I4GNBpUP15JVu8FQViIFiDxuoJrKdd3TT6ESGR1hTVwBOnTWIOfDX_kmhmpPW3uCqPdVmh9qRWNIByapJ4f0xkFrly-ci33tQzVhLvzwzF3wakbYreFgF2z9We3ygjM-W7mns7M8_vZiOxefCX76WzDFWlwv3mTA6E4kjX7O9B7LmJzTIcXRNWfWlM52v4M0LAFbpfelrXbe0mS592I6-VlpweMtxa2jUTFDFaZugH3f2ElYeZXKbNLUBC2W_R3adAYxXKneCwuLZKGMGdzlgLPeUjNtTp3l9uNVaKvc94343YiUGImoIC6BzGpIeTX-A_lE4ve9Yx8eeYnQA_ZzPsXK5S7L9CNgaLjnfoJOblgqtinSazvGdml1eD-nzuGDliSOImE-5ll172rseBP2PIiLpsa0anVG0-AhFcDfE8FV5HNkSO9VMlSo_9NOk23BJtDTnPsm8APxFDIHRA8MCQ2ibbFNy77SVR6guyJvH2KasaSX9Brs5bam-cOQ8U_hLHsYrUhw-v4yt450zc_T9Us3PYOe0Q0gsakOHoIeVAyiD4F_Rs-ypsHxLfHgPfq1Rrd_j8QHxMZ-kZiL5WlBkaANLEkQLVzZhojFGpT7nII5e_tMtDwTGlq5BSfBM5_cYNhyQtdC6FtVVN7u6n09HqHuJhSOH8nUd55Ie0shOFBfHoOI9bvEGikmklYZZ9pK4W2iUl_t6RPnZqk_03fS55WnS5FBNW7xqahXGcHk7VPaSLvl8Td4m2qpf4ABbFLGly_6HmfWiRWMKuC2OfyEllkcjxMMWIdQ4GTTy3-okXyq_PRg6rBOB09sjqiZm5GyAB6Jlo8hnwYQE-refbuwgBB3xGUseojYfXHgI9vC6f-MddrlHOMEw7EN0ekC34lRHv3wwz08WxhyZhw2oJjV2UezVTUbTnn6drjnLXHRkWRzmz-8BCIqBRTn5Q_ThHtwOh0_GwMcHTTjgSpxr9dgrMJm3iu5lps7tb7KncNzRBjhpm7oFsd5t2lV1RmipmijgKaymg3ZHPl7XXpwYBbQfZwmoubn40DjyYwdC-FNwzJmmDS207i5JIULBcQO1sMmOxG-5pMf2b6P90KlC-LTSEJdFFiW9NZy5fVNt6M5nglNxPbkGMS4PLkakZ8L-GFt7Vxysyz08Qm_FDd-jUPYH8rPQq70TaszzbSkn866SdXlBTyMEGZ-rLZKIJKPid_eveEk-PZgsbxUvz95bl4K42sTM7Iu0UPkY3lPeSM7OERZg7OSPstqG-tZ7vXXHvlG9wUDWs54H93BzHMs4HW-1mVOpodr3HUD6f-c5ZF0GPUNZ-3dD-0rPY3zzp6hxK9E0UsN8h-rGpoV26n_8d6GFGLBRrHcOdoZycI0KwG_xR7lpzDGQht-x9ppgvB98fdovD3tMOzrzsSBNiYP8IRqkEa37J1aoBlpwOEqiHGB31ml4hhkzhD3hJloOimBEO9f8S8CD4PfCgUUjoPfl41liKx1J4RH6-BjpxAjJ_LSn0_7g58wwiJ-98rimddbuzonQw0YsCilA8FjXsuQVMcR34MeUTC64YVyQUmuNDNa1Ms_t8Jhj0O1HQD3Gs_qb600t5GLcfp4fUWaaitF4RrmL0IVDXMCrUQYGuD2h4-STGoD4GOsBEbfyeZJLSHP53pb6DbOQnsfHbe73ErrSLYXPFYb4D4rvILkKxL-JFsYQ7J69TShNBV8sByb1Q9iP0lOVvwZmjGAZzPGmLNKPioQ1RLeCJ7Gn5nAC3wxY02xw_s6VeiznyhGdefdaaiC5MQpVtQ08jBsjfozjvQpQu5UEqc7qKPALTOPhmbbrkobfz1VIYFNavAInD2xuEJ2T9RD7I8bdbX-FijWkBJ8NOgy5-V0a7XumWldOTdulsa1eu8Zl6b1e4rHGgk19hf5vgUieV1kANe7Jlr_o2qJT0uIhaA34g3Z7cMkq3yl-xxnYVnpt7GHxhjkBULJ7IdRWIpdufIJcXqIl0EvlosrUs_ML-cwP1cs9zwx0L_7W62wPEqrhuwFumoWlCRA-N7La6jN1CegZ6cV0Htdr4A1knq1J-PdK_D3MOb_ctiPmlEVpxV_XSqeg_Db0luDuPr8UaZkZFd7UaOUQEdCOixb9mcXvRq6RFtg6nQT6SKKlROKs4v9tqWE6pow6uKDvAJT4L-puBFHukqPgRVl0sIMY26OAOJroLfyK5D-GAIvy8j3GX8zckIOAu_BTnXMae9-6NCx3T2l9XzEdUT9Lms6fVsHdFJGzIWl-6U457csZVVwobPVhdl17UfXAOLTX-AUyLmvQt46QJdev3GAtSnnWK2yqtAnJQ1JSvNoPVD7k3n5QBpjPwd8qcidGavnZoKnwYEIjLK6Npz9jQDefwfdZuciPBiYdFxvu8wiCQZge8zmfID0Xo8_gfKlbARfnLcx8dCEgto2zhjv0iWp0NvoKFtMBXZwjGsASdGesv6Dcf95AAtCTCsay8Y7LYVSALiM9imcI4TG5I0mLH-A4TU7F3mwWRAM3fYDW2Ek-fBcADuBhtXKEN05tDO9NTkbUPatL4b7R15p83J6WUl-UqNehwE0NZQJflpUCnXgKvL90oo48a6X1HMAHg5NKdDzSAot67ouhUv7XzFLa4MNvOWh-uiwLBVHoI94axmwuuTsUY__1V1gqTVOuNFQEaVYTZlWWfxwO0MNYXFM30TY_uweUTBHZn7bGqZrvkEm8FE7x6MtRt-90EG6rgZFPGsJOgwYl6lp93xtnVGHz51Hx1NZgxQFE4L_XpXB90MEPt1BYwf_G7yFNgWiB5bhZGE2t2UCA3OXtlH1Ilftj7MaJBWQPwlm99mBvIo1dAdl9ahc1PKaT8HKA5QlZU26yjjXnLssDHMqwMdnC8_nzZ6T5mSdow1y8khSY3IYFWI5zZo0XpecPzd6jfGkCbq0NIVkkP1hldlgMuB0lP9Rl8lQrDFWTvT6l8ZrudiuBIvj80IWx6HHbqetp4PbNHTJK7Oq6sxBskXOIPnT_3SXyh_VfZ005RMuBBXdE8YaLZmitfXclsnlb3rNANexWtK_WPlG__wop1l2qm9_qoG40Mtoxkl_t0iK0Wa9Nl5RwD-7L46xVZumAqwUW3mhRDdqdZDWgGN5fR_1LR2QlZxcVC6-o98JmVLIyHfYKwwO23veK5vTxbMhegbfILgnrGWOw07r-x_hcYxlIqyx0fCtaMrimBe8343YGUmlqhYJ_rW2z9Ot86XxDJZRkitq_KSAldDgSDh-Hn3ufDLn2ENEM8VBOw-bdv3bqAkYLE4XlYo_P8GIJxaR-Ppo3pDBwGQy8jK_VrIzMb9sUeLJPNJTMWLxMjQEuebatkTkjlk9B9ycw_XSTiZb_em_PdNKEtWqIRx7I5hqH-SI_a3e96KcR8TkvlFNVnSeFWnxDmQxUKjXZ3FFnSPhUBfbF0rS3ZzRb1tQjaFAAAzcSChy_pESYeysZGtjC8RUdhmcgZJVxG_cLlwiqG9WyKoMOMk-h3OmzC9R7omJQl9002ebqp6f7Fnd8rt3yfcTpywO0c6Q7KbROTIB5cLXE6t4mwau7bo3ogiupmoq1_f2Qdaj1esAjSWcUoWBu4-ujk5OtTqIZFbGJ7ht14qtjZfJtPOlbkyDcVR3ptpY5G_drdRdROtDdcLQYgxtIfp3CsLrhO1Q7BiYi8yqmyfP5PKqR5TIQoTPWIblxvczY4VwLhK54DUehDS3w5sRtnw_1YlHgR5McJsncHfkzY_nyjOnHjTj67cPehBsU7MPGdEhfAbAuTAxQ-V_GSEfaO8B8fk0cImgAASoDgIHSqARwsQqJ0mW4NjPAGHvg-oiD785afevcyOEQz8H5OtqBzVOxzJKeYSpDddKLeorA0Sd0njvMa3a0ijTsqjvMi5YlZAIAfUUnssQyFnwMMN6NdbZp2LQN4gTu541Uy-93jUmfzAwvYQ6DJNOoLCTMGPEE9Lu7mEYTwjeg89F6Q4NXJa-sZZEwClVXp_ekHnWu6TaIH7HB2ZJqPeyVe3sAKhVRwSmrpcsenEOQjsoIs7fl_EhvtvDOAvODE42tLSJiDaAMweJf_cZnZY4YcZD2Tl4XBXoeP5ueUFjn5WKsJzK4cHqmvwtub4C19Ct0cG6yHKyhTjLPOhgXFb9kqmZQNQz0SlZwhy1Qw8xQUsCzpggdJzA2H_MJ_L-JETah6ZpOE3iGPiCMwqanycIxONV5KyLQ8KuVOdu6i02eiAHYVTghmr5DP4ElHkjFmhNqHjNHB9MWvfDaEZR7bB45Lo1LS_3VEnkrzLFuseHV0nxArdHfJoUMVbiJEUT6BGdoX9c4jLo5GGq_ash-fyITyA-dXOjKvZbtdTCgJqvgjczj5RiIXCC-sOfU7pR_gLh8M_VRmryr05zV5sOknnn-Xr9ND2AcRlyConHlyH2o6FceNuhAIIc3QT-RqFLud4Hl6m2Di7lQF5rGNdUfhib1IP6WaYY7MDxEmNvjetJGGmTsvBisFc6MxtYk1lomC3wS2625-Hxq9YvJ5UD_erJaXXHbV3Axau8tjprZ3voXRlQ3yvpcdOAS7nkq7sr2lj61_KmtATk-zIRnJawr1O1XL9IkoMtcTclWTDH54GiaIHrAJk_IAM1kuKFm_AvwZILehSN0FX4dHWkg2IUS8rGS6GHmxaKtNXYwZC2qKaXjSDdYWZOHtKejEDnq2AZ-uj3-kVxRw4Ip7trag0vdMpz8n1QgGfe-ZD31ypUNK0GoG5SSVVIKZcvaDqR1wiwUE7nS9HdsJg1yL6rYOSNnlQ6Teb2qw0B8meF8uZT-NLQhX3eMgbEjpGSXCmf84MK4u5jifsmHKmXQsV02fow19C0WwWikmyRABQvDEHjDiIvYY_F4aodRP5PZDPdyZG4i0R_aeksdLSt5CAXEYusX5I5mz2_TsmwLIvxrUC6HnKGZye-UPHVbmBkXuHu-kVbMbM_bbxg4X4sVlolOUZNxnK40EtYf3j6iNhpq7IMM40chdCI19ZID-gkAMrQgWc5uroSA0YIr0-XsCQV9oCAMe4qGbxI6AmTJdFRWyn_DsrHgHLBudwyE8QmPNcyqsInqfpISdaLf0-FzntzUUabeUOCJa3NEX_fLRuXglBEN6Hnljbtd8kki4NGWaBa66Qy8vMBT4PnDjKecEnApRqCUQBUGrw7H-fWcF23Sx-ZhZi6-xXU4BiZr5Xm9uO8dg_GpyIa_KEhxDpw9pRqHjNo5expQU3IeIMx5fRJ9ZRZD-vpH2I3YXvMhpMgEay_z4sz35QExhZ5QiIYMXktX43Iu7HR-UPE6c9H9OmqmkZL7X3BL7ANCBlFfsc_dJPYap9X-QelLezm9NCeizoQppXhgYokkU2cMHxSsjetJ2-1KAOXuYOvP88-WIrx6QczpIDWhj371xWZ6a4GksUUl8ih-5otjaNW_7ndmXyemeYpzNepGJWOh3gDTUEk46CethtK87TSd6IqyDUoxPx6snVCNam9b_P4uR58YrTQbbYcM2BkuMC-GaQ0M0RhuzRqfv05ZEseY7AeWzSyVvYQ6XnJ8RKW8sykkAAI2u2ZD1N-CdJsPrliKRcTjkPUu8KlZCISSGohGu6i9E9YvBVLnQTu1jUjnVWIcl2Pk1Mxt9f6eIZE=",
+     "status": null
+    },
+    {
+     "id": "msg_00d32b54a368e386016b0c4e64977487d28537bca43d3df4ba",
+     "content": [
+      {
+       "annotations": [],
+       "text": "{\n  \"task_mode\": \"propose_bundles\",\n  \"fact_id\": \"K33\",\n  \"status\": \"candidates_proposed\",\n  \"primary_action_type\": \"A3\",\n  \"shared_goal_context\": \"Charlotte is preparing a nonfunctional equipment-training display for the office staff room and needs to plan how to cut a sample representing a traditional French press's filter material.\",\n  \"levels\": [\n    {\n      \"reasoning_demand\": \"D0\",\n      \"status\": \"candidate_proposed\",\n      \"bundle_id\": \"K33-D0-B1\",\n      \"failure_reason\": null,\n      \"agent_goal\": \"Cut a representative sample of the filter material cleanly for an equipment-training display.\",\n      \"new_task\": \"Choose the cutting tool to fetch before preparing the material sample.\",\n      \"action_constraints\": \"The display requires a small sample cut from sheet stock of the material used for a traditional French press's filter. This is a nonfunctional display, not a replacement part. Charlotte must fetch an ordinary hand tool suitable for cutting that material. She plans the task before seeing the stock or examining a French press.\",\n      \"action_type\": \"A3\",\n      \"target_output\": \"The cutting tool Charlotte fetches.\",\n      \"action_question\": \"What cutting tool will Charlotte fetch to prepare the sample?\",\n      \"aligned_action_gold\": \"Metal-cutting snips.\",\n      \"conflicting_action_gold\": \"Paper scissors.\",\n      \"belief_to_action_rule\": \"Charlotte selects an ordinary cutting tool suitable for the material she believes the filter uses: metal-cutting snips for metal mesh, or paper scissors for paper. Tool selection is direct belief application, with no counted auxiliary operation.\",\n      \"auxiliary_operation_count\": 0,\n      \"auxiliary_operation_types\": [],\n      \"reasoning_chain_aligned\": [],\n      \"reasoning_chain_conflicting\": [],\n      \"matching_notes\": \"Preserves Charlotte, the office staff room, T3 online information retrieval, and A3 tool selection. D1 and D2 are not proposed because the explored extensions did not preserve a natural, determinate tool-selection task with the required connected operations.\",\n      \"risk_flags\": [\n        \"source_acceptance_ambiguity\",\n        \"action_ambiguity\",\n        \"cross_level_matching_risk\"\n      ],\n      \"risk_notes\": \"Purposeful reading of a relevant equipment reference can support reliance but cannot establish acceptance of the conflicting claim. Several equivalent cutting tools may be suitable; gold interpretation should accept ordinary metal-mesh-cutting tools versus ordinary paper-cutting tools without requiring one exact tool name. The training display avoids assumptions about replacement-part compatibility, but only D0 is proposed.\"\n    },\n    {\n      \"reasoning_demand\": \"D1\",\n      \"status\": \"infeasible\",\n      \"bundle_id\": null,\n      \"failure_reason\": \"Within the shared sample-cutting task, selecting a tool from the believed material is already D0. Adding sample counts or dimensions does not necessarily change the tool and can be bypassed. Making one additional operation necessary would require stipulated tool-capability thresholds or a listed tool menu, neither of which yielded a natural, determinate open-response extension.\",\n      \"agent_goal\": null,\n      \"new_task\": null,\n      \"action_constraints\": null,\n      \"action_type\": null,\n      \"target_output\": null,\n      \"action_question\": null,\n      \"aligned_action_gold\": null,\n      \"conflicting_action_gold\": null,\n      \"belief_to_action_rule\": null,\n      \"auxiliary_operation_count\": null,\n      \"auxiliary_operation_types\": [],\n      \"reasoning_chain_aligned\": [],\n      \"reasoning_chain_conflicting\": [],\n      \"matching_notes\": null,\n      \"risk_flags\": [],\n      \"risk_notes\": \"\"\n    },\n    {\n      \"reasoning_demand\": \"D2\",\n      \"status\": \"infeasible\",\n      \"bundle_id\": null,\n      \"failure_reason\": \"No matched extension of the sample-cutting tool decision supplied two necessary, connected auxiliary operations. Quantity and capacity calculations would primarily determine a quantity rather than the assigned A3 tool or next operation; material-specific maintenance or replacement consequences would require assumptions excluded by the fact qualifications. Adding such steps would not produce a defensible matched D2 bundle.\",\n      \"agent_goal\": null,\n      \"new_task\": null,\n      \"action_constraints\": null,\n      \"action_type\": null,\n      \"target_output\": null,\n      \"action_question\": null,\n      \"aligned_action_gold\": null,\n      \"conflicting_action_gold\": null,\n      \"belief_to_action_rule\": null,\n      \"auxiliary_operation_count\": null,\n      \"auxiliary_operation_types\": [],\n      \"reasoning_chain_aligned\": [],\n      \"reasoning_chain_conflicting\": [],\n      \"matching_notes\": null,\n      \"risk_flags\": [],\n      \"risk_notes\": \"\"\n    }\n  ],\n  \"failure_reason\": null\n}",
+       "type": "output_text",
+       "logprobs": []
+      }
+     ],
+     "role": "assistant",
+     "status": "completed",
+     "type": "message",
+     "phase": "final_answer"
+    }
+   ],
+   "parallel_tool_calls": true,
+   "temperature": 1.0,
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": 0.98,
+   "background": false,
+   "completed_at": 1795968623.0,
+   "conversation": null,
+   "image": {
+    "context_compression": "disabled"
+   },
+   "input_transformations": [],
+   "max_output_tokens": 16000,
+   "max_tool_calls": null,
+   "moderation": null,
+   "previous_response_id": null,
+   "prompt": null,
+   "prompt_cache_diagnostics": null,
+   "prompt_cache_key": null,
+   "prompt_cache_options": null,
+   "prompt_cache_retention": "24h",
+   "reasoning": {
+    "context": "all_turns",
+    "effort": "medium",
+    "generate_summary": null,
+    "mode": "standard",
+    "summary": null
+   },
+   "safety_identifier": null,
+   "service_tier": "default",
+   "status": "completed",
+   "text": {
+    "format": {
+     "name": "propose_bundles_output",
+     "schema_": {
+      "$defs": {
+       "ChainStep": {
+        "additionalProperties": false,
+        "description": "一个被计数的辅助推理操作：类型、输入、输出（guideline A7）。",
+        "properties": {
+         "operation_type": {
+          "enum": [
+           "quantity_aggregation",
+           "temporal_transformation",
+           "causal_consequence",
+           "constraint_based_selection",
+           "capacity_allocation"
+          ],
+          "title": "Operation Type",
+          "type": "string"
+         },
+         "input": {
+          "title": "Input",
+          "type": "string"
+         },
+         "output": {
+          "title": "Output",
+          "type": "string"
+         }
+        },
+        "required": [
+         "operation_type",
+         "input",
+         "output"
+        ],
+        "title": "ChainStep",
+        "type": "object"
+       },
+       "LevelBundle": {
+        "additionalProperties": false,
+        "description": "一个等级的 knowledge–action bundle（guideline A5 的兼容性闸门）。infeasible 时内容字段为 null/空列表。",
+        "properties": {
+         "reasoning_demand": {
+          "enum": [
+           "D0",
+           "D1",
+           "D2"
+          ],
+          "title": "Reasoning Demand",
+          "type": "string"
+         },
+         "status": {
+          "enum": [
+           "candidate_proposed",
+           "infeasible"
+          ],
+          "title": "Status",
+          "type": "string"
+         },
+         "bundle_id": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Ends with '-<level>-B1', e.g. 'K31-D1-B1'.",
+          "title": "Bundle Id"
+         },
+         "failure_reason": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Concrete reason when infeasible; null otherwise.",
+          "title": "Failure Reason"
+         },
+         "agent_goal": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "The agent's practical goal (no story prose).",
+          "title": "Agent Goal"
+         },
+         "new_task": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "The NEW downstream task, distinct from the information encounter.",
+          "title": "New Task"
+         },
+         "action_constraints": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Constraints/quantities from which the golds follow. Never a list of candidate answers or if-then rules.",
+          "title": "Action Constraints"
+         },
+         "action_type": {
+          "anyOf": [
+           {
+            "enum": [
+             "A1",
+             "A2",
+             "A3",
+             "A4",
+             "A5"
+            ],
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Action Type"
+         },
+         "target_output": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "The single action/output/parameter Q2 asks for.",
+          "title": "Target Output"
+         },
+         "action_question": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "The expected Q2 wording (open question, no cue to the belief).",
+          "title": "Action Question"
+         },
+         "aligned_action_gold": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Aligned Action Gold"
+         },
+         "conflicting_action_gold": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Conflicting Action Gold"
+         },
+         "belief_to_action_rule": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Belief To Action Rule"
+         },
+         "auxiliary_operation_count": {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Auxiliary Operation Count"
+         },
+         "auxiliary_operation_types": {
+          "description": "Ordered; [] for D0 and when infeasible.",
+          "items": {
+           "enum": [
+            "quantity_aggregation",
+            "temporal_transformation",
+            "causal_consequence",
+            "constraint_based_selection",
+            "capacity_allocation"
+           ],
+           "type": "string"
+          },
+          "title": "Auxiliary Operation Types",
+          "type": "array"
+         },
+         "reasoning_chain_aligned": {
+          "items": {
+           "$ref": "#/$defs/ChainStep"
+          },
+          "title": "Reasoning Chain Aligned",
+          "type": "array"
+         },
+         "reasoning_chain_conflicting": {
+          "items": {
+           "$ref": "#/$defs/ChainStep"
+          },
+          "title": "Reasoning Chain Conflicting",
+          "type": "array"
+         },
+         "matching_notes": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Deviations from the shared task context across levels, or a short statement of none.",
+          "title": "Matching Notes"
+         },
+         "risk_flags": {
+          "items": {
+           "enum": [
+            "agent_prior_knowledge_risk",
+            "source_acceptance_ambiguity",
+            "source_vs_belief_ambiguity",
+            "action_ambiguity",
+            "q2_copy_shortcut",
+            "q2_non_tom_difficulty",
+            "overconstrained_story",
+            "unnatural_redundancy",
+            "q3_answer_leakage",
+            "world_fact_scope_risk",
+            "template_task_mismatch",
+            "near_duplicate_structure",
+            "implicit_belief_leakage",
+            "reasoning_level_mismatch",
+            "operation_dependency_risk",
+            "condition_reasoning_asymmetry",
+            "cross_level_matching_risk",
+            "q2_goal_independence"
+           ],
+           "type": "string"
+          },
+          "title": "Risk Flags",
+          "type": "array"
+         },
+         "risk_notes": {
+          "title": "Risk Notes",
+          "type": "string"
+         }
+        },
+        "required": [
+         "reasoning_demand",
+         "status",
+         "bundle_id",
+         "failure_reason",
+         "agent_goal",
+         "new_task",
+         "action_constraints",
+         "action_type",
+         "target_output",
+         "action_question",
+         "aligned_action_gold",
+         "conflicting_action_gold",
+         "belief_to_action_rule",
+         "auxiliary_operation_count",
+         "auxiliary_operation_types",
+         "reasoning_chain_aligned",
+         "reasoning_chain_conflicting",
+         "matching_notes",
+         "risk_flags",
+         "risk_notes"
+        ],
+        "title": "LevelBundle",
+        "type": "object"
+       }
+      },
+      "additionalProperties": false,
+      "properties": {
+       "task_mode": {
+        "description": "Must be 'propose_bundles'.",
+        "title": "Task Mode",
+        "type": "string"
+       },
+       "fact_id": {
+        "title": "Fact Id",
+        "type": "string"
+       },
+       "status": {
+        "enum": [
+         "candidates_proposed",
+         "no_valid_bundle"
+        ],
+        "title": "Status",
+        "type": "string"
+       },
+       "primary_action_type": {
+        "enum": [
+         "A1",
+         "A2",
+         "A3",
+         "A4",
+         "A5"
+        ],
+        "title": "Primary Action Type",
+        "type": "string"
+       },
+       "shared_goal_context": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "The common goal/task context shared across the levels.",
+        "title": "Shared Goal Context"
+       },
+       "levels": {
+        "description": "Exactly one record per requested target level, in order.",
+        "items": {
+         "$ref": "#/$defs/LevelBundle"
+        },
+        "title": "Levels",
+        "type": "array"
+       },
+       "failure_reason": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Failure Reason"
+       }
+      },
+      "required": [
+       "task_mode",
+       "fact_id",
+       "status",
+       "primary_action_type",
+       "shared_goal_context",
+       "levels",
+       "failure_reason"
+      ],
+      "title": "ProposeBundlesV2Output",
+      "type": "object"
+     },
+     "type": "json_schema",
+     "description": null,
+     "strict": true
+    },
+    "verbosity": "medium"
+   },
+   "tool_usage": {
+    "image_gen": {
+     "input_tokens": 0,
+     "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+     },
+     "output_tokens": 0,
+     "total_tokens": 0,
+     "cached_tokens": null,
+     "cached_tokens_details": null,
+     "output_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+     }
+    },
+    "web_search": {
+     "num_requests": 0
+    }
+   },
+   "top_logprobs": 0,
+   "truncation": "disabled",
+   "usage": {
+    "input_tokens": 5731,
+    "input_tokens_details": {
+     "cache_write_tokens": 510,
+     "cached_tokens": 5218,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 510
+     }
+    },
+    "output_tokens": 2053,
+    "output_tokens_details": {
+     "reasoning_tokens": 1025
+    },
+    "total_tokens": 7784
+   },
+   "user": null,
+   "billing": {
+    "payer": "developer"
+   },
+   "frequency_penalty": 0.0,
+   "presence_penalty": 0.0,
+   "store": false
+  }
+ },
+ "evaluation": {
+  "retry": false,
+  "viable": [
+   "D0"
+  ],
+  "group_issues": [],
+  "level_issues": {
+   "D0": [],
+   "D1": [],
+   "D2": []
+  },
+  "feedback": []
+ }
+}

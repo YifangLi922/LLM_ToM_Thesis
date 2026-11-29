@@ -1,0 +1,109 @@
+{
+ "judge_id": "deepseek_v4_1_flash_1017",
+ "model_id": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "C",
+ "condition": null,
+ "blind_id": "G004",
+ "saved_at": "2026-11-29T16:38:55+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "0245af9dc9b42670845b5251ffb130d756abc7670ceb7b30388c4e09b7eaebdb",
+  "payload": {
+   "review_stage": "matched_group_review",
+   "shared_belief_context_template": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}",
+   "levels": {
+    "D1": {
+     "implicit_story_aligned": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: European hedgehogs are primarily nocturnal. For a hedgehog outing, he uses this information to equip the groups whose timing offers better opportunities for active-animal photographs. The club's two daytime groups request two and four cameras; its two after-dark groups request three and five. He must reserve exactly the requested cameras for the groups he equips.",
+     "action_question": "How many cameras will Daniel reserve for the outing?",
+     "action_type": "A2",
+     "auxiliary_operation_types": [
+      "quantity_aggregation"
+     ],
+     "proposed_gold": {
+      "aligned": "8 cameras",
+      "conflicting": "6 cameras"
+     }
+    },
+    "D2": {
+     "implicit_story_aligned": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: European hedgehogs are primarily nocturnal. He schedules his outing for better chances of active-hedgehog photos and equips that period's groups. Daytime groups request two and four cameras; after-dark groups request three and five. He supplies every requested camera without extras. Each carrying case holds at most three cameras; groups can share cases. He reserves the fewest cases needed.",
+     "action_question": "How many carrying cases will Daniel reserve for the outing?",
+     "action_type": "A2",
+     "auxiliary_operation_types": [
+      "quantity_aggregation",
+      "capacity_allocation"
+     ],
+     "proposed_gold": {
+      "aligned": "3 carrying cases",
+      "conflicting": "2 carrying cases"
+     }
+    }
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\n  \"shared_context\": {\n    \"label\": \"Unclear\",\n    \"reason\": \"Cannot determine shared context without schema or example.\"\n , \"affected_conditions\": [\"explicit_aligned\", \"explicit_conflicting\"]},\n  \"task_similarity\": {\n    \"label\": \"Unclear\",\n    \"reason\": \"Cannot determine task similarity without schema or example.\"\n  , \"affected_conditions\": [\"explicit_aligned\", \"explicit_conflicting\"]},\n  \"d2_extends_d1\": \"NotApplicable\"\n  , \"d2_extends_d1_reason\": \"Not enough information to determine extension relationship.\"\n  , \"deviations\": []\n  , \"notes\": \"No schema or example provided; cannot perform matched group review.\"\n}",
+  "usage": {
+   "prompt_tokens": 797,
+   "completion_tokens": 6904,
+   "total_tokens": 7701,
+   "cost": 0.00211105,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00211105,
+    "upstream_inference_prompt_cost": 3.985e-05,
+    "upstream_inference_completions_cost": 0.0020712
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6716,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 30.19,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "provider": "Pearl Research"
+  }
+ },
+ "output": {
+  "shared_context": {
+   "label": "Unclear",
+   "reason": "Cannot determine shared context without schema or example.",
+   "affected_conditions": [
+    "explicit_aligned",
+    "explicit_conflicting"
+   ]
+  },
+  "task_similarity": {
+   "label": "Unclear",
+   "reason": "Cannot determine task similarity without schema or example.",
+   "affected_conditions": [
+    "explicit_aligned",
+    "explicit_conflicting"
+   ]
+  },
+  "d2_extends_d1": "NotApplicable",
+  "d2_extends_d1_reason": "Not enough information to determine extension relationship.",
+  "deviations": [],
+  "notes": "No schema or example provided; cannot perform matched group review."
+ }
+}

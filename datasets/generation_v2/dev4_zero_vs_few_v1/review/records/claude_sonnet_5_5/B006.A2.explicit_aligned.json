@@ -1,0 +1,90 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_aligned",
+ "blind_id": "B006",
+ "saved_at": "2026-11-29T16:20:52+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level immediately above the ground floor. Ethan believes that the first floor in standard British floor numbering is the building level immediately above the ground floor. He must book the earliest reachable packet handover in a first-floor room. Leaving the street-level entrance at 09:56, he needs three minutes along that storey's corridor, plus two minutes per flight; stairs alone connect storeys. All appointments are available, starting every ten minutes from each hour; arrival must precede or match the start.",
+   "questions": {
+    "action_question": "For what time will Ethan book the handover?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"operations\":[{\"operation_type\":\"causal_consequence\",\"input\":\"Belief: first floor is the level immediately above ground floor; Ethan starts at street-level entrance (ground floor)\",\"output\":\"He must climb exactly one flight of stairs\",\"necessary\":true},{\"operation_type\":\"temporal_transformation\",\"input\":\"Departure 09:56 + 2 min for one flight + 3 min corridor\",\"output\":\"Arrival at 10:01\",\"necessary\":true},{\"operation_type\":\"constraint_based_selection\",\"input\":\"Arrival 10:01; slots start every ten minutes from each hour; arrival must be at or before the start\",\"output\":\"Earliest valid slot is 10:10\",\"necessary\":true}],\"classification\":\"Other\",\"d2_dependency\":\"connected\",\"bypass_possible\":false,\"bypass_explanation\":\"\",\"reason\":\"Answering requires three necessary chained operations: floor mapping gives one flight, arrival time computation (09:56+2+3=10:01), and slot selection (10:10). Each output feeds the next. That is more than two operations, so it falls outside D2 and is classified Other.\"}",
+  "usage": {
+   "prompt_tokens": 2478,
+   "completion_tokens": 362,
+   "total_tokens": 2840,
+   "cost": 0.008576,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.008576,
+    "upstream_inference_prompt_cost": 0.004956,
+    "upstream_inference_completions_cost": 0.00362
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 3.28,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Azure"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "causal_consequence",
+    "input": "Belief: first floor is the level immediately above ground floor; Ethan starts at street-level entrance (ground floor)",
+    "output": "He must climb exactly one flight of stairs",
+    "necessary": true
+   },
+   {
+    "operation_type": "temporal_transformation",
+    "input": "Departure 09:56 + 2 min for one flight + 3 min corridor",
+    "output": "Arrival at 10:01",
+    "necessary": true
+   },
+   {
+    "operation_type": "constraint_based_selection",
+    "input": "Arrival 10:01; slots start every ten minutes from each hour; arrival must be at or before the start",
+    "output": "Earliest valid slot is 10:10",
+    "necessary": true
+   }
+  ],
+  "classification": "Other",
+  "d2_dependency": "connected",
+  "bypass_possible": false,
+  "bypass_explanation": "",
+  "reason": "Answering requires three necessary chained operations: floor mapping gives one flight, arrival time computation (09:56+2+3=10:01), and slot selection (10:10). Each output feeds the next. That is more than two operations, so it falls outside D2 and is classified Other."
+ }
+}

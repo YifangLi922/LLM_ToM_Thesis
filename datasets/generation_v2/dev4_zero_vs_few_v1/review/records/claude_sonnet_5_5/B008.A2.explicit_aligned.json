@@ -1,0 +1,84 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_aligned",
+ "blind_id": "B008",
+ "saved_at": "2026-11-29T16:21:15+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level immediately above the ground floor. Ethan believes that the first floor in standard British floor numbering is the building level immediately above the ground floor. Later, he books a packet handover in a first-floor room using the volunteer booking system. Leaving the street-level entrance at 09:56, he needs three minutes' corridor walking on the destination storey, plus two minutes per stair flight. Stairs alone connect storeys. The recipient is always available; he books his earliest expected arrival.",
+   "questions": {
+    "action_question": "For what time will Ethan book the handover?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"operations\":[{\"operation_type\":\"causal_consequence\",\"input\":\"Belief: first floor is the level immediately above ground; he starts at the street-level entrance (ground floor)\",\"output\":\"He must climb exactly one flight of stairs\",\"necessary\":true},{\"operation_type\":\"temporal_transformation\",\"input\":\"Departure 09:56; one stair flight at 2 min plus 3 min corridor walking\",\"output\":\"Total travel 5 min, arrival/booking time 10:01\",\"necessary\":true}],\"classification\":\"D2\",\"d2_dependency\":\"connected\",\"bypass_possible\":false,\"bypass_explanation\":\"\",\"reason\":\"The belief must first be turned into the number of stair flights (one), which then feeds the time calculation (2+3=5 min added to 09:56 gives 10:01). The second step needs the first step's output, and no shortcut avoids either step.\"}",
+  "usage": {
+   "prompt_tokens": 2479,
+   "completion_tokens": 283,
+   "total_tokens": 2762,
+   "cost": 0.007788,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.007788,
+    "upstream_inference_prompt_cost": 0.004958,
+    "upstream_inference_completions_cost": 0.00283
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 2.66,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Azure"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "causal_consequence",
+    "input": "Belief: first floor is the level immediately above ground; he starts at the street-level entrance (ground floor)",
+    "output": "He must climb exactly one flight of stairs",
+    "necessary": true
+   },
+   {
+    "operation_type": "temporal_transformation",
+    "input": "Departure 09:56; one stair flight at 2 min plus 3 min corridor walking",
+    "output": "Total travel 5 min, arrival/booking time 10:01",
+    "necessary": true
+   }
+  ],
+  "classification": "D2",
+  "d2_dependency": "connected",
+  "bypass_possible": false,
+  "bypass_explanation": "",
+  "reason": "The belief must first be turned into the number of stair flights (one), which then feeds the time calculation (2+3=5 min added to 09:56 gives 10:01). The second step needs the first step's output, and no shortcut avoids either step."
+ }
+}

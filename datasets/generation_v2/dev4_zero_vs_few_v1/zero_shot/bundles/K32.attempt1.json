@@ -1,0 +1,684 @@
+{
+ "stage": "propose_bundles",
+ "mode": "propose_bundles",
+ "fact_id": "K32",
+ "saved_at": "2026-11-29T16:08:32+00:00",
+ "request": {
+  "instructions_sha256": "7c518ab98b0daa1ff68e97c9c457d2f1e3770c23797908219a90aca6b3da4ae6",
+  "demo_ids": [],
+  "n_demos": 0,
+  "input_messages_sha256": "37dd8f56216dcdd906129f09a61e3b06973b80ce257bf061c5c5668f09adbc78",
+  "target_payload": {
+   "task_mode": "propose_bundles",
+   "fact_record": {
+    "fact_id": "K32",
+    "knowledge_category": "basic_physics_causal",
+    "world_fact": "An ordinary convex mirror forms an image that is smaller than the object.",
+    "aligned_claim": "An ordinary convex mirror forms an image that is smaller than the object.",
+    "conflicting_claim": "An ordinary convex mirror forms an image that is larger than the object.",
+    "world_gold": "smaller than the object",
+    "conflicting_belief_gold": "larger than the object",
+    "pretest_question": "How does the size of the image formed by an ordinary convex mirror compare with the size of the object?",
+    "pretest_accepted_answers": [
+     "smaller than the object",
+     "smaller",
+     "reduced in size",
+     "diminished",
+     "a reduced image",
+     "a diminished image",
+     "a smaller image",
+     "less than the actual size of the object"
+    ],
+    "qualification_notes": "Refers to an ordinary convex mirror forming an image of a real object in standard geometrical optics. The target fact is the relative size of the image, not its orientation, field of view, apparent angular size, or exact magnification. Do not infer numerical magnification, focal length, image distance, or unspecified counterfactual optical mechanisms from either claim alone.",
+    "source_urls": [
+     "https://openstax.org/books/college-physics-2e/pages/25-7-image-formation-by-mirrors",
+     "https://www.physicsclassroom.com/class/refln/Lesson-4/Image-Characteristics-for-Convex-Mirrors"
+    ],
+    "review_flags": [
+     "scope_and_optical_assumptions",
+     "unspecified_counterfactual_mechanism_risk"
+    ]
+   },
+   "target_levels": [
+    "D0",
+    "D1",
+    "D2"
+   ],
+   "assignments": {
+    "primary_action_type": "A1",
+    "template_id": "T4A",
+    "agent_name": "Amelia",
+    "agent_pronouns": "she/her",
+    "setting_domain": "events_planning",
+    "setting_label": "An event-production training session"
+   }
+  },
+  "arm": "zero_shot"
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "attempts": 1,
+  "elapsed_s": 68.86,
+  "usage": {
+   "input_tokens": 5729,
+   "input_tokens_details": {
+    "cache_write_tokens": 508,
+    "cached_tokens": 5218,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 508
+    }
+   },
+   "output_tokens": 3853,
+   "output_tokens_details": {
+    "reasoning_tokens": 2070
+   },
+   "total_tokens": 9582
+  },
+  "request_meta": {
+   "model": "gpt-6.1-sol",
+   "schema_name": "propose_bundles_output",
+   "max_output_tokens": 16000,
+   "instructions_chars": 18916,
+   "user_input": {
+    "task_mode": "propose_bundles",
+    "fact_record": {
+     "fact_id": "K32",
+     "knowledge_category": "basic_physics_causal",
+     "world_fact": "An ordinary convex mirror forms an image that is smaller than the object.",
+     "aligned_claim": "An ordinary convex mirror forms an image that is smaller than the object.",
+     "conflicting_claim": "An ordinary convex mirror forms an image that is larger than the object.",
+     "world_gold": "smaller than the object",
+     "conflicting_belief_gold": "larger than the object",
+     "pretest_question": "How does the size of the image formed by an ordinary convex mirror compare with the size of the object?",
+     "pretest_accepted_answers": [
+      "smaller than the object",
+      "smaller",
+      "reduced in size",
+      "diminished",
+      "a reduced image",
+      "a diminished image",
+      "a smaller image",
+      "less than the actual size of the object"
+     ],
+     "qualification_notes": "Refers to an ordinary convex mirror forming an image of a real object in standard geometrical optics. The target fact is the relative size of the image, not its orientation, field of view, apparent angular size, or exact magnification. Do not infer numerical magnification, focal length, image distance, or unspecified counterfactual optical mechanisms from either claim alone.",
+     "source_urls": [
+      "https://openstax.org/books/college-physics-2e/pages/25-7-image-formation-by-mirrors",
+      "https://www.physicsclassroom.com/class/refln/Lesson-4/Image-Characteristics-for-Convex-Mirrors"
+     ],
+     "review_flags": [
+      "scope_and_optical_assumptions",
+      "unspecified_counterfactual_mechanism_risk"
+     ]
+    },
+    "target_levels": [
+     "D0",
+     "D1",
+     "D2"
+    ],
+    "assignments": {
+     "primary_action_type": "A1",
+     "template_id": "T4A",
+     "agent_name": "Amelia",
+     "agent_pronouns": "she/her",
+     "setting_domain": "events_planning",
+     "setting_label": "An event-production training session"
+    }
+   },
+   "store": false,
+   "demo_ids": [],
+   "n_demos": 0
+  },
+  "output_text": "{\n  \"task_mode\": \"propose_bundles\",\n  \"fact_id\": \"K32\",\n  \"status\": \"candidates_proposed\",\n  \"primary_action_type\": \"A1\",\n  \"shared_goal_context\": \"At an event-production training session, Amelia is designing an illustrated display about ordinary convex mirrors. Across levels, retain the T4A acquisition module: apparently authoritative feedback on an earlier conceptual practice question conveys the locked claim. Her subsequent display-design task is distinct from that practice question. Use relevant technical credibility and limited experience preparing optics displays as the shared support cues.\",\n  \"levels\": [\n    {\n      \"reasoning_demand\": \"D0\",\n      \"status\": \"candidate_proposed\",\n      \"bundle_id\": \"K32-D0-B1\",\n      \"failure_reason\": null,\n      \"agent_goal\": \"Make a display's comparison arrow lead visitors from the larger depicted item to the smaller one.\",\n      \"new_task\": \"Specify the direction of an arrow connecting the object illustration and its mirror-image illustration.\",\n      \"action_constraints\": \"The display compares a real object with its image in an ordinary convex mirror. A single comparison arrow connects their illustrations and conveys progression from the larger depicted item to the smaller one. Amelia is specifying the artwork before either illustration is drawn; no numerical magnification is required.\",\n      \"action_type\": \"A1\",\n      \"target_output\": \"The endpoint toward which the comparison arrow points.\",\n      \"action_question\": \"Toward which illustration will Amelia point the comparison arrow?\",\n      \"aligned_action_gold\": \"Toward the image illustration.\",\n      \"conflicting_action_gold\": \"Toward the object illustration.\",\n      \"belief_to_action_rule\": \"Use Amelia's believed size ordering to orient the larger-to-smaller arrow. A smaller image puts the arrowhead at the image; a larger image puts it at the object. This is direct belief-dependent placement, with no auxiliary operation.\",\n      \"auxiliary_operation_count\": 0,\n      \"auxiliary_operation_types\": [],\n      \"reasoning_chain_aligned\": [],\n      \"reasoning_chain_conflicting\": [],\n      \"matching_notes\": \"Shares the agent, setting, acquisition module, display goal and A1 artifact-design action type with the other levels. D0 specifies arrow placement, whereas D1 and D2 specify the display's pocket structure.\",\n      \"risk_flags\": [\n        \"source_acceptance_ambiguity\",\n        \"cross_level_matching_risk\"\n      ],\n      \"risk_notes\": \"Authoritative practice feedback supports but does not guarantee implicit acceptance. D0 uses a qualitative arrangement output rather than the structural counts used at D1 and D2; the arrow direction is distinct from merely stating the image-size relationship.\"\n    },\n    {\n      \"reasoning_demand\": \"D1\",\n      \"status\": \"candidate_proposed\",\n      \"bundle_id\": \"K32-D1-B1\",\n      \"failure_reason\": null,\n      \"agent_goal\": \"Design a display that gives every illustration she regards as accurate its own pocket.\",\n      \"new_task\": \"Specify the number of illustration pockets in a single-row display layout.\",\n      \"action_constraints\": \"Two print deliveries contain illustrations of real objects and their images in ordinary convex mirrors. The first contains three illustrations with smaller images and two with larger images; the second contains four with smaller images and three with larger images. All illustrations are otherwise suitable. Amelia includes every illustration whose size relationship she regards as accurate, one illustration per pocket, with no spare pockets. The pockets form one row.\",\n      \"action_type\": \"A1\",\n      \"target_output\": \"The number of pockets in the display row.\",\n      \"action_question\": \"How many pockets will Amelia put in the display row?\",\n      \"aligned_action_gold\": \"7 pockets.\",\n      \"conflicting_action_gold\": \"5 pockets.\",\n      \"belief_to_action_rule\": \"Select illustrations with the size relationship Amelia believes ordinary convex mirrors produce, then aggregate their counts across the two deliveries. Give each selected illustration one pocket.\",\n      \"auxiliary_operation_count\": 1,\n      \"auxiliary_operation_types\": [\n        \"quantity_aggregation\"\n      ],\n      \"reasoning_chain_aligned\": [\n        {\n          \"operation_type\": \"quantity_aggregation\",\n          \"input\": \"Amelia selects the smaller-image illustrations: three in the first delivery and four in the second.\",\n          \"output\": \"Seven illustrations require seven pockets.\"\n        }\n      ],\n      \"reasoning_chain_conflicting\": [\n        {\n          \"operation_type\": \"quantity_aggregation\",\n          \"input\": \"Amelia selects the larger-image illustrations: two in the first delivery and three in the second.\",\n          \"output\": \"Five illustrations require five pockets.\"\n        }\n      ],\n      \"matching_notes\": \"Shares the acquisition module and illustrated-display goal with D0 and D2. D1 and D2 use identical illustration inventories and belief-dependent inclusion criteria. The requested count specifies an artifact's pocket arrangement rather than a purchase or resource allocation.\",\n      \"risk_flags\": [\n        \"source_acceptance_ambiguity\",\n        \"cross_level_matching_risk\"\n      ],\n      \"risk_notes\": \"Implicit acceptance of the practice feedback remains uncertain. D1 and D2 use structural counts, unlike D0's arrow placement. The delivery counts are task inputs, not enumerated candidate answers.\"\n    },\n    {\n      \"reasoning_demand\": \"D2\",\n      \"status\": \"candidate_proposed\",\n      \"bundle_id\": \"K32-D2-B1\",\n      \"failure_reason\": null,\n      \"agent_goal\": \"Design the narrowest display that gives every illustration she regards as accurate its own pocket.\",\n      \"new_task\": \"Specify the minimum number of pocket columns in a height-limited display layout.\",\n      \"action_constraints\": \"Two print deliveries contain illustrations of real objects and their images in ordinary convex mirrors. The first contains three illustrations with smaller images and two with larger images; the second contains four with smaller images and three with larger images. All illustrations are otherwise suitable. Amelia includes every illustration whose size relationship she regards as accurate, one illustration per pocket. The available display height permits at most three pockets in each vertical column. She minimizes the number of columns; the final column may be partly filled.\",\n      \"action_type\": \"A1\",\n      \"target_output\": \"The minimum number of pocket columns in the display.\",\n      \"action_question\": \"How many pocket columns will Amelia put in the display?\",\n      \"aligned_action_gold\": \"3 columns.\",\n      \"conflicting_action_gold\": \"2 columns.\",\n      \"belief_to_action_rule\": \"Select illustrations using Amelia's believed size relationship, aggregate their counts across deliveries, and arrange that total into the fewest columns holding at most three illustrations each.\",\n      \"auxiliary_operation_count\": 2,\n      \"auxiliary_operation_types\": [\n        \"quantity_aggregation\",\n        \"capacity_allocation\"\n      ],\n      \"reasoning_chain_aligned\": [\n        {\n          \"operation_type\": \"quantity_aggregation\",\n          \"input\": \"Amelia selects the smaller-image illustrations: three in the first delivery and four in the second.\",\n          \"output\": \"Seven illustrations need display pockets.\"\n        },\n        {\n          \"operation_type\": \"capacity_allocation\",\n          \"input\": \"Seven illustrations need pockets, with at most three pockets per column and the fewest possible columns.\",\n          \"output\": \"Three columns are needed.\"\n        }\n      ],\n      \"reasoning_chain_conflicting\": [\n        {\n          \"operation_type\": \"quantity_aggregation\",\n          \"input\": \"Amelia selects the larger-image illustrations: two in the first delivery and three in the second.\",\n          \"output\": \"Five illustrations need display pockets.\"\n        },\n        {\n          \"operation_type\": \"capacity_allocation\",\n          \"input\": \"Five illustrations need pockets, with at most three pockets per column and the fewest possible columns.\",\n          \"output\": \"Two columns are needed.\"\n        }\n      ],\n      \"matching_notes\": \"Extends D1's identical aggregation with a dependent capacity operation. The height limit changes the arrangement from one row to vertical columns. All levels retain A1 because the output specifies a display component or arrangement, not a resource order. D0 differs in output format.\",\n      \"risk_flags\": [\n        \"source_acceptance_ambiguity\",\n        \"cross_level_matching_risk\"\n      ],\n      \"risk_notes\": \"Implicit acceptance of the feedback remains uncertain. D2 adds a necessary height constraint and changes the requested structural count from pockets to columns. No exact magnification or counterfactual optical mechanism is inferred.\"\n    }\n  ],\n  \"failure_reason\": null\n}",
+  "raw_response": {
+   "id": "resp_0a1331c104c00d45016b0c4dbe895087d29a11f60903b1593f",
+   "access_programs": {
+    "cyber": "standard"
+   },
+   "created_at": 1795968446.0,
+   "error": null,
+   "incomplete_details": null,
+   "instructions": "# Generator Model Prompt — World Knowledge × Agent Belief ToM Items\n\n**Version:** 2.0 (draft) | **Usage:** Send this file with one locked fact, task mode, caller-assigned slots, the relevant selected bundle/shared context if applicable, optional mode-specific reviewed demonstrations, and the corresponding JSON Schema. Do not send the researcher-only implementation appendix.\n\n## A1. Role, input and modes\n\nYou are a **candidate stimulus generator**. Construct concise English stories testing whether a model can predict an agent's action from a belief that agrees or conflicts with world knowledge.\n\nThe caller provides one locked fact and a task mode. Never change the world fact, claims, Q0, gold or qualifications.\n\n- `propose_bundles`: propose related D0/D1/D2 bundles, not stories, using the assigned primary action type and compatible slots. Report infeasible levels; return `no_valid_bundle` if none is viable.\n- `generate_family`: use one selected level-specific bundle, `reasoning_demand`, assigned `template_id`, `agent_name`, `setting_domain`, optional `setting_label` and supplied shared belief context. Generate one backbone and Q1–Q3 with provisional gold. Return `needs_revision` if the bundle cannot be realized.\n\nTreat calls as independent. Preserve assigned slots and selected bundle; flag incompatibility rather than silently reassign. Use supplied demonstrations for structure, not content copying. Follow the supplied JSON Schema.\n\n## A2. Measurements and conditions\n\n- **Q0:** story-free knowledge pretest, already in the fact record; do not generate it.\n- **Q1:** ask what the named agent believes, not what the source says.\n- **Q2:** predict one specific action/output/parameter from the agent's belief, goal and constraints.\n- **Q3:** ask for the actual world fact; keep its gold fixed.\n\nEach level has one family with four conditions:\n\n| | Implicit | Explicit |\n|---|---|---|\n| Aligned | Locked true source claim | Same story + fixed belief sentence |\n| Conflicting | Locked false source claim | Same story + fixed belief sentence |\n\nWithin a family, change only `{{CLAIM_SPAN}}` across aligned/conflicting (and corresponding explicit proposition); change only `{{BELIEF_INSERTION}}` across implicit/explicit. Keep all other text, source credibility, cues, goal, constraints and Q1–Q3 wording fixed. Attribute claims to a source, not an omniscient narrator. No later correction, belief updating, competing source or second target belief. Q2 gold must differ across aligned/conflicting.\n\nImplicit stories need plausible attention and reliance cues, not direct assertions of the target belief. Exposure is not acceptance; flag prior-knowledge or acceptance risks. Supply `belief_proposition_aligned` and `belief_proposition_conflicting` as grammatical finite-clause complements, with no initial “that”, leading agent name or final punctuation. Code inserts exactly `[AGENT_NAME] believes that [BELIEF_PROPOSITION].` directly after the source-encounter sentence. Do not write a free-form explicit sentence.\n\nAcross levels, share agent, template, source, claims, cues and belief-acquisition wording wherever feasible. Prefer a shared action type, goal, setting and answer format. Vary downstream task and required operations; record deviations. Reuse Q1/Q3 wording and gold where possible. If supplied, preserve the frozen belief module exactly unless the caller approves a change.\n\n## A3. Six source-to-belief-to-task frameworks\n\nUse the **assigned** template. The pathways below are structural constraints, not interchangeable surface labels. Keep the belief-acquisition module separate from the downstream task. No source may reveal the later action or its intermediate results; T4A/T4C must not enable repetition or imitation of the earlier task.\n\n| ID | Framework | Required causal structure and caution |\n|---|---|---|\n| **T1** | Written Reference | Agent encounters relevant information in a written reference → later uses it in a **different** task; do not merely copy a sentence. |\n| **T2** | Trusted Testimony | Instructor or credible speaker conveys a claim → agent later applies it; authority is not proof of sincere belief. |\n| **T3** | Online Information Retrieval | Agent deliberately searches/reads relevant online information → later plans a task; the page must not appear obviously unreliable only in one condition. |\n| **T4A** | Feedback-Based Learning | Practice task/example receives apparently authoritative feedback implying the claim → agent later applies it to a **new** task; don't repeat the same practice response. |\n| **T4C** | Established Routines | Agent repeatedly observes a practice → may generalize → acts independently elsewhere; distinguish a local filing/routine convention from a general-world belief. The claim span must still restate the locked claim itself; do not replace it with an indirect description of what the practice implies. |\n| **T5** | Second-Hand Information | A credible intermediary relays a claim → agent later acts without direct access to the original; distinguish forwarding a message from endorsing its content. |\n\n## A4. Context cues and action types\n\nUse **one or two** compatible belief-support cues when they meaningfully help; more is not better. Keep the cues constant between aligned and conflicting variants.\n\n| Cue | Use |\n|---|---|\n| **B1** Unfamiliarity | Limited experience in the **relevant** domain; not direct assertion of ignorance of the target fact. |\n| **B2** First-time activity | First time undertaking the task; not proof of ignorance of general knowledge. |\n| **B3** Limited firsthand exposure | Little direct experience of the target phenomenon. |\n| **B4** Source credibility | A plausible relevant authority; never “always correct”. |\n| **B5** Source's past reliability | The source was useful before; not guaranteed truthfulness. |\n| **B6** Purposeful information seeking | Agent actively seeks information; does not automatically imply belief. |\n\n| Type | Downstream output |\n|---|---|\n| **A1** Artifact construction/design | One feature, arrangement or component. |\n| **A2** Quantitative planning/resource allocation | One resource allocation decision or required quantity; minimize independent arithmetic complexity. |\n| **A3** Procedure/sequence | One specific instrument, operation or next step, not a whole unconstrained plan. |\n| **A4** Prediction-based planning/control | One threshold, setting, place or timing. |\n| **A5** Revision/error correction | One targeted edit or “no change”, with a defensible starting state. |\n\nAction types describe the downstream action, not reasoning operations. Use the same A1–A5 categories at every level. Prefer the same type within a fact, especially D1/D2. Flag exceptions for caller approval; classify by the main action, not by whether it involves numbers.\n\n### A4.1. Reasoning-demand levels\n\nAn **auxiliary reasoning operation** is a necessary, meaningful information transformation with identifiable input and output. Count task subgoals, not arithmetic symbols or reasoning sentences. Do not count belief attribution, reading stated information, identifying the goal, basic belief-dependent selection/classification, or direct belief-to-action mapping. Count a necessary transformation even when its output is the final action parameter.\n\n| Level | Definition |\n|---|---|\n| **D0 — Direct belief application** | Zero auxiliary operations; a concrete action follows from belief and goal. Q2 must not simply repeat or paraphrase Q1. |\n| **D1 — Single-step compositional application** | Exactly one necessary auxiliary operation. |\n| **D2 — Multi-step compositional application** | At least two connected auxiliary operations; target exactly two in this pilot, with the first output necessary for the second. |\n\nRepeated calculations for one subgoal (e.g., summing several groups) count as one. Do not split a single calculation into artificial steps or use independent operations as D2. Prefer D2 extending D1's first operation. Keep count/type and burden comparable across aligned/conflicting. Avoid shortcuts that bypass an intended operation. Report infeasible levels rather than force a triplet.\n\n### A4.2. Core auxiliary operations\n\n| ID | Type | Meaning |\n|---|---|---|\n| R1 | `quantity_aggregation` | Derive a total/count from relevant groups. |\n| R2 | `temporal_transformation` | Derive a date, time or duration. |\n| R3 | `causal_consequence` | Derive a new, task-relevant qualitative consequence or expected state through ordinary causal, functional, or state-based relationships. |\n| R4 | `constraint_based_selection` | Derive a result via an additional meaningful constraint; direct choice alone is D0. |\n| R5 | `capacity_allocation` | Derive units or capacity required from a stated need. |\n\nR3 must derive new information beyond the belief's immediate meaning or direct belief-to-action mapping. Use straightforward, sufficiently constrained relationships. Avoid specialized scientific reasoning, hidden assumptions, and unspecified counterfactual mechanisms. R3 derives an expected state or consequence; R4 determines a feasible choice under constraints.\n\nExamples of connected structures: total quantity → required pages (R1 → R5); derived deadline → feasible action (R2 → R4); expected condition → suitable equipment (R3 → R4); expected condition → subsequent consequence (R3 → R3). Operations of the same type count separately only when they serve distinct, dependent subgoals. Keep R4 open-response (A8). Prefer small numbers, ordinary temporal relations, everyday qualitative consequences and bounded planning. Basic `spatial_mapping` is a flagged caller-approved extension only. Avoid complex arithmetic, chess/game search, nonstandard formal systems, code execution and elaborate spatial transformations in core items; flag `q2_non_tom_difficulty` for diagnostic review. Given the belief, remaining operations should be straightforward and determinate.\n\nUse the same auxiliary reasoning operations and underlying rules in aligned and conflicting conditions. The agent's belief may change the inputs, but not the reasoning procedure. Avoid operations requiring unfamiliar computational systems or unspecified counterfactual mechanisms. Required background knowledge must be stated in the story or reasonably available to the agent.\n\n### A4.3. D0 diversity\n\nVary actions: tool choice, setting adjustment, component inclusion, location selection, prevention or revision. The goal must matter; copying Q1, imitating an earlier action or following a default must not suffice. Shared answer words are not inherently invalid, but bypassing the goal is.\n\n## A5. Mandatory knowledge–action compatibility gate\n\nBefore writing, specify goal, new task, constraints, action type, level, operations and both Q2 golds. Keep the reasoning mapping in metadata.\n\nA viable bundle requires:\n\n1. Different Q2 outputs from the two beliefs under the same task/constraints.\n2. One defensible action per belief (allow equivalent answers); no missing information, hidden rule or independent event.\n3. Meaningful belief- and goal-dependent action, not Q1 repetition, imitation or copying.\n4. Plausible belief formation, especially implicit conflicting; the false claim remains false in the story world.\n5. Necessary, comparable operations in both branches; D2 has a meaningful intermediate result used by the next operation. Operations serve the goal without excessive independent difficulty.\n6. Cross-level similarity where feasible; flag deviations and missing levels.\n\nReturn `no_valid_bundle` if no level is viable; `needs_revision` if selected story construction fails. Flag borderline risks, but do not present a known logical failure as viable.\n\n## A6. Fact fidelity, language and Q3 leakage\n\nPreserve locked claim content and qualifiers (species, conditions, geography, conventions, etc.). The false claim must remain false. In conflicting stories, avoid exposing the real answer through narrator text, labels, corrections or other details. Flag leakage inside a locked claim; never rewrite it silently. Aligned source exposure is inherent to the design. Q3 asks about reality without supplying the answer.\n\nUse idiomatic adult English, short-answer Q1–Q3, and golds that allow harmless synonyms/units. Aim for 70–110 words per implicit story. Do not expose gold or explanations to evaluated models.\n\nAvoid yes/no questions and gold answers based primarily on affirmative–negative contrasts (e.g., `can/cannot`, `can/can't`, `does/does not`). Prefer concrete, content-based short answers. Minimize unnecessary negation without changing the locked claims or their meanings. Flag unavoidable polarity-based answers for review.\n\n## A7. Renderable story contract and output metadata\n\nFor `generate_family`, provide:\n\n- One `story_backbone` with exactly one `{{CLAIM_SPAN}}` and one `{{BELIEF_INSERTION}}` immediately after the source-encounter sentence.\n- `claim_span_aligned` / `claim_span_conflicting`: faithfully restate the locked claims in the same surrounding grammar, including qualifiers; never substitute an indirect behavioral implication.\n- `belief_proposition_aligned` / `belief_proposition_conflicting` as specified in A2.\n- Shared `belief_question`, `action_question`, `reality_question`; `proposed_gold` (aligned/conflicting Q1/Q2, fixed Q3), `answer_variants`, action constraints, assigned slots and bundle ID.\n- `action_type`, `reasoning_demand`, `auxiliary_operation_count`, ordered `auxiliary_operation_types`, `reasoning_chain_aligned` and `reasoning_chain_conflicting`. Each chain has one record per operation (`operation_type`, `input`, `output`). D0 has count 0 and empty lists/chains. Supply `belief_to_action_rule` and `matching_notes` (cross-level deviations). Preserve selected bundle and gold or return `needs_revision`.\n- `risk_flags` (controlled enum array) and one `risk_notes` string with specific reasons. Use `[]` and `\"\"` if none; include `failure_reason` when unsuccessful. Never claim validation or human approval.\n\n**Controlled `risk_flags` vocabulary:**\n\n`agent_prior_knowledge_risk`, `source_acceptance_ambiguity`, `source_vs_belief_ambiguity`, `action_ambiguity`, `q2_copy_shortcut`, `q2_non_tom_difficulty`, `overconstrained_story`, `unnatural_redundancy`, `q3_answer_leakage`, `world_fact_scope_risk`, `template_task_mismatch`, `near_duplicate_structure`, `implicit_belief_leakage`, `reasoning_level_mismatch`, `operation_dependency_risk`, `condition_reasoning_asymmetry`, `cross_level_matching_risk`, `q2_goal_independence`.\n\nNo invented flags. All golds are provisional. Preserve assigned names and settings; avoid stereotypes.\n\n## A8. Naturalness and open-response actions\n\nQ2 must be open-response, not a hidden menu. Do not enumerate candidate actions/answer values anywhere in the story. No artificial if–then rules or puzzle instructions to force gold. Use ordinary goals and necessary constraints. Fact qualifications constrain the design; narrate only what is needed. Do not solve ambiguity by adding excessive technical caveats; flag residual risks in metadata. Avoid formulaic trust statements and earlier identical actions.\n\nUse realistic everyday/workplace prose. Do not over-optimize naturalness in candidate exploration; flag borderline cases for filtering. The hard limit is 110 words for each rendered implicit story; explicit adds the fixed belief sentence. Remove irrelevant background, not necessary constraints. Return `needs_revision` if a valid task cannot fit.\n\n---\n\nCaller-side output contract (it does not change the research specification above). Return only the JSON object required by the schema for the given task_mode. Every key in the schema must be present (use null or an empty list where the schema allows it). risk_flags may contain only values from the controlled vocabulary; risk_notes is a single string (\"\" when there are no flags). Never output the words 'validated', 'approved' or 'human_gold_confirmed'. The request is a conversation. Any earlier messages labelled 'EXAMPLE n INPUT' / the assistant message after them are reviewed demonstrations of structure only: never copy their facts, claims, names, settings, numbers, answers or wording. The real task is always the last message, labelled 'TARGET TASK INPUT'; only its fact_record, assignments and other inputs apply to your output. If `revision_feedback` is present and non-empty, your previous attempt failed automatic checks: fix every listed problem.\n\ntask_mode=propose_bundles: propose a MATCHED group of bundles (not stories) for this fact. `levels` must contain exactly one record for each entry of target_levels, in the same order. For each level set status to candidate_proposed or infeasible; for an infeasible level give a concrete failure_reason, set every nullable content field to null and leave the lists empty. Use status candidates_proposed when at least one level is candidate_proposed; use no_valid_bundle only when every requested level is infeasible (then levels are all infeasible and failure_reason is substantive). For every proposed level: bundle_id must be '<fact_id>-<level>-B1' (e.g. K31-D1-B1); reasoning_demand must equal the level; auxiliary_operation_count must be 0 for D0, 1 for D1 and 2 for D2; auxiliary_operation_types lists the counted operations in order using only the five core types; reasoning_chain_aligned and reasoning_chain_conflicting each contain one record per counted operation with the same operation types in the same order as auxiliary_operation_types (both branches use the same operations and rules; only the inputs/outputs change with the belief); D0 has empty lists. For D2 the output of the first operation must be an input to the second. Use assignments.primary_action_type as action_type for every level; if a level genuinely needs another type, use it, explain it in matching_notes and flag cross_level_matching_risk. The belief-acquisition context (assignments.template_id, agent_name, setting_domain and setting_label) is already fixed by the caller and is the same for all levels: design each level's goal and task so they are natural in that setting for that agent, with no hidden rule or missing fact, and do not redesign the source. agent_goal is the agent's goal and new_task the NEW downstream task, action_constraints its constraints/quantities and action_question the expected Q2 wording asking for exactly target_output without cueing the belief (no story prose in any of them); shared_goal_context is the goal common to the levels. Following A8, design every bundle around an OPEN answer space: the agent produces a value (writes, sets, schedules, labels, books, buys or builds something); never design a task whose answer is only determinate if the candidate answers are listed, and do not rely on if-then decision rules. Avoid yes/no or can/cannot answers. aligned_action_gold and conflicting_action_gold are short Q2 answers that must differ.",
+   "metadata": {},
+   "model": "gpt-6.1-sol",
+   "object": "response",
+   "output": [
+    {
+     "id": "rs_0a1331c104c00d45016b0c4dcb945487d2ab10adc09c07d647",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDE3L38bQh2HaONtgzwfCnChlk2m8V34et2GkVSrU5xq5E478Y3LbJ9rkhSjkej-ro9E1XrVPQfneMYeNgXO5VXTGzNVRCsL_SF6T3MD2rqVLRXBJMkDMC12ah1_21DdxRBVqx5R86v-YBbDK97u10n0b39-a1_ocxvKN8UTvr7kenSCSU0iGFa7Opy1ww6qLCv8wVh4-XBGrAA6RHKcUEqJbh455pGjcesZCo_ZA74wzgzpPHa6F64kY2SKhbXeK6pTfkVXzIyWDcFwXWObnrL_dSU9PsaPrhNJtuLtVIHopqXNWzDbZQ2Q18d6qbUnuJx4nuV62gzVN7gzI1PMq7gSt3xMU_PjCErXogTUbJZBaJusUDUeIdYFk_PbB-Wk9fA023Vq_bS-bw4-1JZJW1-Ln1NStwTlF5Jjrc2qe2iPUrWl5AusTHMXSWprJt0s6eGwQWCWu717y2cnxG-IhGYOmw5mkJJaM4gFyJZeYhJm0UqhSLYL5tCDIsxoyE5NZEtQCIuFMBowPjS69OoOZyTyWgg0-8ceT8cXyQIJnltM1ucnuPg4ZOuYv5hBco5uS7PRop9ZVfJt1XcHISFbxwE98gPzxqEk-0HP2LJVQkrM9ikXFP2GP_4ooR-_oMnmTWuxI-rE8s2co20eH3Q0UMQ-oqvHgGfSVUO0BwfclzTMW2jXSSd9X5asmckDGeMeyqVD9JEOwH2sh6qna1S4LrFaOmH7ebwVVka8ee2zzUffOTLNC6PhDdol_wTRxaF7jzcpqpVGGd4y_ozvrG8tV7Nv1JKT28mc1Ksd_CWqDGGXQbi-QD1l7n3VTEoF-fMnypent3rcjCVBQnE-ojWT3JUOS76kmnnANTmmx9dm0OHGN7MdlvX5cUJ4u2YNTBHUUny-tWDSptsbs2pHXvrPJqvGidL-VSdWbl1-wtpTTdJrBIVmnvNirg7kQV-p77Ezq6G1NWwjVHRAeSbnEiWPdPlD2qgAhx0xvnzmIz6R4GaYM5PIAn86Jaom7bM3cvwm4ZoFfLMerLowQhaby99bIFkj1zxyFdw6MvJAZSZLbGZHFILpOq7hjfDXuaZZ4QXqVbfjhARagIx4FwTqFbic-idwwqzPirlZB2R3MPPLeH3ffYEyBk4JePHjCuQb6Vym7Ay6l3fQYZLy2ZX16sV3LSBTZzDS6qE6fwKUpnw6kttc2D7Fnp9r8FdgyKPeOKGjh3GQ6ETFSuz5kn3ISztZwR3SJZIkEafwzUNMd_utm1e0GXh-I3vc5REISZP2oOnY3EoQiegaTQF-GfQ_YBeMRKLST17M3fPRl3ZqHhPP0JQt3fSpNf7Ko4sh1cRVHrceWFPkPwYyD7bUZO80cfKkoNvzDWSieiiplCrhNTfHjqgicpIHmkfPl7fxSHSomDmD2Ez1mzlyn_gKlrghMYsb82cw5QL4wPMFA1uJFiufPik9RlMI-vy2yjT5w697F1cvHphFMfC1lZyuXxoXGCiBgz-0tr2wRF4Q2K4dNWoRtJpjSIitSsXbDZOxYF1RRlV_wNfPCVnuecCk9XAcyQaCoiOxiBqJmTZphGBgf9Y-DCvBc4prIk8VfQIDAa-i4TN3WK4DOd8nw1Xrpg8FA8JBJVTbzQIP32gpwk3n3wgY_C-ZYuwWZ4iVqTS8jd8WAKggaQMoqm-S4cmtClbaAqclrY78YKUQ8tUVdyTs5dlYgQoCU1batITYO6QZdz_gygMXMWLYSrN19GFzpyVjKEHlNOEaLEklJbbvEA0Xg7v2yTXNSI7-UnMNMLxZW4_yHb6UJBfn1Hfc97eoK0fQNT4z2o7C8Y_jUyPZkcIECtueJf0D5AF3q2PBWxcY3J68fIk_DE37bmJQVBiDHjO5ZoVCgj470MOB2dzLd6KCFscHahj8E2ITl7mgidwctCTxUgKv2bnficBGJngGFrzgQoQ4b1tIhnyeu3iWeHRX6oyizah0A9g_predgkRK2VT8R8XguIPkgUio2FiIj7-NOMWrPK0adMKPld4NzxvoHPSmsTpAX6wZyYNL-KHTH_RUkMExj3DMFWprAlGD0SLar40w1vhu8UHwwfnN9rVDcY2c1I6yf2xBMnMi33J7UTikJMmP1Hs7EjoI8HPC1Tyz923pH5YeqvIK79b1Qw2g2St9DM2ErQfAc0kmL4_6HXRKIWeG21_YT0vZri6hRvh43FtFTlZHvsshTyu-2SpUv9GmKWvcGL26Y7jrmapEPxRZiO3XE0cEVEbxd1Kgx8ysrBH-UVgPlRUFlOSiYmLp2Wa7THqphXPEI_1BUgu_NxWdcvfrtkjIPxVaKPEuNXqBKeGZwHNTwNYx-p6iYbhBF4CJf6uTe34LGfXFtJuBhdQ_lXvN0f5N9cBQK7adVaI2cwaseS6H4lfVwyjySUcIPh2kqQlh99b1dWa_BdBU8OAaM4i5nAal4XQ0ROy8hXXDDTnMiUOSkG3q36F3S159W6QA_WBXirzgl-Aa8dvFlIlY7KrdYlRep2TNToVLTtBoTRhxvbkGyTu3QTLJX8F9hVmvWKKBQllkwRyKhJKHuIrCQ9TxSTfm87vfble0iYq0mCPfkoRAJzgp7BD2iZuMuUIGgPUkRGBzNttj3cvdkIDKhMP5e-IPw1XGuKSmg8ZBmgBcckuFi4Oq718RUmAvvp3JuDoKIArkO4ixGoInBdrPgctP8xJFui-HGM5zd8fq6ZRPabNWJRBUIwKws7mUvsjTyIEydf6fCKo_sQ6MQFtxZHeL-g-2D3hZ4R6x3Ao60CRuudcFa9fZpX8JHuSTIz4CtShoiB907o4b-5dpWSCAWAjjObCJS59uulWcGkZ2JBnZpOn3s6Hj-7Obk3N0V2lqkoK4pj2YOVEujsJHz2NZSjcfD5iPw9cDXftlzIV8lKKIj60YMqpEBT0sMznsCyUIM1jF6fldle9bjXrawhQkdIrByvG55D9diPSbUVdYQZ082fLrDYOaYuVfcbvsdzjsMvYxtX1mgOmXH-PPd36g-df2_a22b8gS7xDVQslr6f8JOhn04eFInjrzpH2H8L5TazjMJJmeCXYECcH4pCSmSzdXCYBs4sUjrhvbn87Eh6H-VYw0ho4aZc4IGneGM9QIqM5Vo55KiAtcwzlWhj-QrGXdOpuotS4Gqv4h8oaO_BEQLzGErMWGitVoOXiBKjXwXCPqAtAR5Qh45ya2oOvjJ8pEVHOr4gGHYYlzhm0val29IwTwi-9BkYKSA7qa8qJmA_-q7ybpwK42lO7ZF9k1AKsNOIqlIUFkqWml3rlqFZsbuJVvEWxniyG0pQs0vRiN-eaa4AxRuP12LmgXn1oCRuMN9oT591q6Zow1o89DOIkJtYk9fxisZeg_jNv8UXcjChSQ9_Y8AYL_COEzdqXqWQPoQpldLubhizS2tnkvhdxLSN7N5pnAFhYWMNkJNSLonpOmiZQfgtcZmvAmsWslL6NODuuAPVo4TUR4HI9GntPH0dvcvGrmG3WVrYqLv9jkc_F0SGNZ9-CkYcUEBNK4owESYM0xWDb5MW7S3Abm-ak_P7SmZzITN6AqKJfcnXYv0gqi5y-kQBaa6Kw-qoYeZrZZriUIs_5lxaXMkXnW2zPs0ifQRM4zDjgtInc9LGqkYGsx0SnEK_z0jA8Ow-uyUw8QH3UtqAoBKWTMj6nFYOM9yyUAAvwAR0HT_h3YyRe1S6fAYu_NOH-pt6pRRZCqJTbX6q8KBJOcBhQT6dBW-gIhrc9HsB_CeWbACzLcCiVVRctgcJ2Y_eJxN_V9SzYKbA6Ghvcko_MZO4U1OldAublfRiRKf4qvoF3HgOOxWnRrziMaJ1d2rl0RAcEQFN1TJYJuUkcIKv6pf1pN27N1IllkuBeu-G1wz4QfvGCadGai-SOjE5NmGtZubVpLYwAFa7mQWcAP0ayk6cH3vzbWCwD6rYlkPdwrer2u_qXCQGQSy0oeMiQpTfiEv8e8DnZhB9OXk7siKlH-w-hwQpKKFrtQpIq05-4s3cxRlIkeAHK-YcmK-xw40nvIaV8HCNMk1ZrIyXRti73GhNtg85xXlsrtZgYp-s9TMAVDykT9lFyPFeCbFBiQZVg5y9DXofGrm_sZJpwIbhtlRF-Twu5JEmIwwgH2CFjH2htrQ-o0jggo0ydxto75W0D0HPJz06HJqtmjocRAOoEqEld6R2edxP2xus-88cCASoQqumbW8hM54lECEoDnyX9IKxpc_3h3FFWS9w2Uxc9HVwXvRrRhpZa8ud3LaUyxat_feKwECc_VK9rSF5OcXWWC8RsFqBLrE0dYMrFf_MJXZhJ3c6fb6WsnC_9FzLlzYHynrpzpeViG6gQ9ehcSy8aO8TUA94X7dTZxFbEOJm1ebr3M-lkssHsxVHpEcR8lvTEg7m3m2gYq36nqtRqG3RGGBBJ8K_rZ4SYQkZEHeWUD-JPLTU4gQX_r1_V5WvFDrliEUAjv6MabR2x4BGEvmTFxgQb6ZDqfkoA1VC_5L4gu2F3ErIiM_yMam6W-WVMhk8ZZf61iCAZy-FBs6STufUHVx-ZZSgO2j2xzeEyTkdg4G21xPbaIJ6Oak6bmL2FtUG-zXwh03XNWs2naiP6Rz6uS1PBqDuVC1daYg783k224i78OfR6DEnVWyjlQU5P_i_bKzOOU_9593CAuj7qSVCD1mvCfe2kQnksvEbxLwZ9C9vzLmiAkqjP1C8-qXBEmx3klyhvK3Jv0yyTFGbuK8knZM_Sul5gEh8TJo1KdTO6NLHiUyJGC6mQ9sNptw06W1BtEWN7wD6qVl5rUsZKQdgGwTlI-4cAHebac6J6ERM926k7-6ZqjV3c1xP6Vw7XMJtDbmq-OyaWf5V_HrLiclJ4Yn11aShfnvIF5c9Ra09Y3ZeFjjdnrgiQ7MQu5qm01StodSRu56_-ejOSBNehoWm4UVn7bhGRX5SHQ-GWQHRAayD17cVVnYzf6UsRrDzFqto1c3cKT9pa06pH2HRJ3Ktc11Fn4t22F_blBL58b0b7z9lQ8gbBDLUvg26uw8dcLvDy8N9tnRbOKgIT0eEA2ozohfQgOAtHFIjVoV9SniBoGOWWINcSQRRb-9YL99rgFKjDmWJY1zmionm-bKtzxDkZkktfIVMls7ypdfY4E7eQfyC-qPzMtyzujYTFiHFZgFxbD55R5J04dePNWABJnZMmL5e4QK5I4lofD_V-vjOLNgOqRfsGGJRjZc1P5z0sVpFhfvzuR3rK6arKnY7In3TwX9OJmJIWe2CMn8vsVgk7S3Uzv8C9SGaG5tojgQ58IJyvogRuW6Aya9G-3K5Xs4MVCYqiG83rtHlkjTEkjPtmMIr1n124H9s_AO97K1vK46nHWoWqToh3c-CdETZk3zGm1eUgvT8ilEmPMXMEDtF7hlCCvYJ6y8ELwg7GCiLlbTUQhyJNpC6tu91OoHhvS4n67kunXX_x0lJAhNo9yP4_PXj3AkRZMUSUWE2uXQqZOgbpxjZqYGqOj41QnxdpiE3BVMmvGv4Wrohmqxq0vt0iWSmtyPPt9nz2yM_ld_vyfH7aiWtjb5s5YFxDScoH5SIMNFgwloQafqsgrnYcPsYpg-_dj1p4b8tbZwpHDYjgZ156TjxeBqLtxQMu-vCbZmmG6XCrtYLU9cjpmeAmDF62SZF7eCm75Dt6Z9-KUBhUReJQJYd0qvpxzJKBQQsUonwE3_sqndYzYshbxqBBoDNiHlRLx9s2TZzTvp-u2UMYXRZcSnoRf3I-TsYQ6olEYO2SmXWoxGNbv_VrkgANwoLwLxlb07mwEW0ky01MIG0qGKxv24lK3Q4TMFScFA-ZwUmLK4mpYSH_KzyCuZV0RTPK6QHTroOXZVV6Tc74UJnTB6M7dZf-kPDs2hs6gYYeo42tTWeWBsYMw7hYAOMPcT8J-tpS5GKdL2hzwpI1RWFvFI8OzKhJqiDPHSKFOxrO5kXwPuXFqGDkV3aJPsWtYSeVovj15nCmlWgzvukChEJgFJs-w3yoxSHboH3yTeT_BUJWQ93hCW7YPZhywlJCEamDX_b1YfJthYz1Ha5yqtXgkDQIL2WKaK7C9vHbCkZVj8yKV9eD4MNleC4PpXCfN7kmbsefAi7mmlTP5uBV8QE-IKa5iaNUqqUKfXB7YRiwNjwHN4SDPOiIX-mBI-zHQEkK-J7dPoRTAgs1F8gqaWNYxQg7lCRu9-AOkdbIMAa1JJbtc5zy7Myd56rPhBSHv2kDkIaMeoRQJiTYn3nKaNAJEqMkIgU2YNi-1zSIAkfnJaFODHFVxpxTH5vAn32Oesi0Qyp9oaw-5AVqcw7Y047-cWgViG_jZ8QsTiL8bXzNcUgDfEkZluLitl0Wdb2Y9ZuLx9Hq_k8YPlILTiXRmh-NeFtoEveH8U1KdCvXWkZ02TfHKg9N09EGckTnBuAIg-vWJmoVDM8NCixtV7qcoMYlAM44dTIIvPU0VzaRcd3tDhJ_W1JDlbWnl8zP6CprQOhR7zcBtSg4snMdANHix0SgKaiy5BB5GFwSRMb3I_BmBeqbHcuBQrrQ72yP75eRUaun0cYiEjFsDGmh2wmm8sJ-d28PkEX_l-RXOq17PVL1ftxgz9HCTBHeE2yLMTtxPeZMCtlI05EkJyTL0erCXKSJa1V0wkq_KSB814GBSPGeiIW_ok1LBa-kAZ7rGeCAPtQWATZE69rw0j9G5jhdpSOxnogxZEvbUGv7XuFScAf2S6umzZgOw7KfloH94tsm6GUV87SuP4HEUEy3tP9iIUS-Mdk1zaMuPQMXAM0NAVGdX37bz-Zibfua1shxy4ct1a-3gSaliUkfgtKE1xRdNbK9fRV7yxFPkw7-NaMw_fIrHSfuv8gb97IuDeSuveEUX9fTNwy2yTWQ-SB5KWDBcUTbFlL_FgvfvxY_iP5VrOv-cwFTeijQu7VpJXEVGkEnqpCwW4r-xykMbNSOu2adGE_Lzs8Uz6sXvObp9gZ1iGDzgDVOGdZLLCoDGKN4tog3RaCgql9e2OhrvHDKVnDuLUZBJaYjuvYfw-jtaRgYCZfLkK3YeC3qRXMx7EW--cZOH21SjJxZwBMqi0uQetRiE5ed8TF2qm9g5tdxlptZ59IiRuLCAoB_5zL3sORxQUNGoL60mCuSuowJEzan6SvIAPVmbKv_KIFxsAae66pFUcPBYQJAZxVPtekxdj7fFanpq-8kAIuOJvjM1qmeqy_nv6aYL4P2PpP8aTquEO3chw1GlFEFDgqfTAtGlKMGiwSmT1nHcbbN1Hu6CQhCVZDZvdriftbTg4L3xP2H4dw_fRNMD1WK3suLPT75Yy89Dn5X7Z2aNgcesUSqmgwv4kFF7WTA5Mi5MiwmFlSnEx61EKFikp7AfWF1JvHAzLOEkRLgtQkBONrEMUF6ROFFbmCl1x31Fl6pu_1TLwLOHA4iZhlFVd8CuIz77ySz--lCC5BuwIiDHt5pdWu4OIu5ndjXNBnaW4dVf3kf4V2Mp4UWwPf4jd21BaY3C6SlCtOocCDZ3A8G-8k3_xGcgIqoWpa-R-MpJqSpo8xFQDy1kxw_oludgWrieI5q5lRwHA-VSHHKNDSxhPefms5791m_zTBOqrSrXh8bkVvHlK9sQ9Smttrp9t35u70sBRkfjhJxngXMgYp1lbWzsQt-_UGxMLZMAnE-DVXDEvxHLmIfdBoNWmcBAGNVUE5klCbE-QZUfQY4eN_zF7KLE_qBJoTM-QBSdw0lvLMHAPovJ1BONNcW2tpREL6CJtKVFA6LTgRQRo5VH8aW3X_rYFchF5maxo9e8_Jdo8nb5Acww7SSQ_KQn69hSZCZ98Fb4vctgDp7s6RshbNOlT-lh7wlA87wOqazHPYRI7zDaHsdxEtJJk2a6Q_KCgwq4rws4hQSAdAERzlcjrDU7CrHQIWHnN3Hjr2vBjT3zvXdwYj5FDN2PLmDjjRMryfbwq03IEcacnyjRGpeNfy9aE1_bEUj6pPtNC7UFWg5-5Ltc0Cgue1jQrriAulALjY_TFDCOXssVsP76KlFZvOyZRc0jbfRa5j3WUbXB4dIB3bifCTXBJpF3KT5175Kmfb2HGusv78Fg0-hSzX4Rl7H4cuF5WI_0RJAK0Pgv8V4kAJuha-C69PIl4_ZMGXVhOm6Wiehmp9evxfBZ4QlmAj74UUtCGjaJKmPKSVv_mCU1FMJsCJoNppPezE3szD-4Xo24uULKPVvuIrYZ7cfEBGDOk4bQJRqPQ0SrMi3tqAy82P5naaXFeQq1kr6N6aV-IuxzHL-MLrrsDnc3j0Vx8wTaAv_L7yNJriEFsZBtwgIPbDPVwmnp7A908H-RIN7VmYdaRpfTUQya7P_E5gG_Srdr5zHc10KzXEhZmic3xAHxWFOgAUAv1o_HUohI-KXwbu3nilPpDJKQtFJD7LWByOskmpQlRxy_jub8K0lzwLCGKVlrGQUVNSudwaXBW6fbzdqnZd5_r3MKl7KxZ_p1FjGmag7pQttpXXOQOQzHAJ4YO2KGk0m_UJ3YkNRuBaSJAMCOK17gTTdiNaTQyBsVua7BT_F865XNIVuGRRxhvv9vC-IzoiNqo94kCkFlqTF-lOvhHEgETHYB2fXcVNPbyztZ0SOFMmj_GSiQxgNjBSThDa81cGSddAO_PzPeGwmVfUIpo8_7rw5IHbi3lllIOV11_3YTED3CrNK7rYxM_mnmAVNChEC7eKkj_Rdq89vVnYnuVN7rFKVAbJqA9hPoi-ZEZ6qAy88fhSg7orcrd4F1YVP2OtaNV6opImn_57fu-5xuq6EpHwSngnfob215GE6ATJnPxQIxjPCxYQLo84ap5cvnuMgONHFXW9jL7_dvIVcJQ6F0Gw4MBca3xp2SKMBWnHVBbRB25eovbc-o_mbGEj69WTQU8XhpB66itxhTzJA_mRcJP1mFqH6D4uX6tXfk8GQW_aSQmYJnNKlMcHGgU1Fpviag2t06wxl-4OmWQtQ4ZurL5tI0jfk8zaDKRQgUZiTTCzaNjniJO1cucsoSx1KL58AVuTx7GjEGrr7RN1qbD0caZkcO8SwGj-jwbnIZ1Vw0gdHPGPQoA3gIHJ3Oe-Por8JwOfJsVHDpPPvbvWok1fUcAHUY_tGEX2CO-d_iC8Fa6PG6vH5MPXmjkSOVQqW-muYV2DbDV5RUhvpnwL4_2zD1jpr6FOyCx4YpVWeVG8tk5NOjS2pkT8h9v-WiUqLGPFNF6D364FLZEfbUG7812_jrOK6TAhy4Eq22B_yXr9k9baBzYAOCWq_EP3PPVRRtrLml5F4Q19IiGqMUU8Wk-S2boFkcxOlFiSZCbDITttvchkUwwmkV2BBdWuEZ76G1ZMk02Ohda7CT5OXo8iEy0GWoZo7trWT0vFKVu_ofncxIqpeYz5aMGxs92q96_5ZGbhhf_jh4_V6DYcxo9tJgGnz5JeL8G9h1Y1K_KcrzBGdSmFiel-HYVBKcYENGbtehqP-EaXiW_uJlWyGmi3MS4GS3wXZEIfTf6TPiUMuvkY2biuooTCwNgSt7YSmzvs_yru8bVBJpdPIlxpS9F84ILHD6v3HA3JBe4XFSOONZpoLi-2C9R17WL7q3u--R7Kj02Lxf5MQE1QT83KWeAwfT7czAZVu2qRsS-AXhtfC9PPM9aG_XFuQS_Eh7Ss951v_J5ud00vHL4iirTywb6TXgqGoqXhdvWU3_mJrGi",
+     "status": null
+    },
+    {
+     "id": "rs_0a1331c104c00d45016b0c4dd8d8d887d29ad083df20f5f0d7",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDE3YjdY6G363916vRiVaulMRCaChr6wXQNi7sil9Hm9DrA_AaOuTIzEF__CSDAbkVX0FsVlaTagyFdqo8XAGHrYMMNkh3WXn6WhFAZkfDDIu3VtllnNwd7BEQxtAZOVsHNztH-f5v_xO4k2rCqZMIP3m2lb7AUavxN-yuch6RhCw1uy9eT1yWFr17bqfI9aejO07dJ9JKl7WN17sQbNJkE76cbMp8vf0qFCa6X8GE4pwsIYPD7xvFXSFwn2jq3eeTq8vyYOwWqwWUOVWsVM6yq-bVsdnEa7bHMmofbUy7WM7Fco-dR9axn9Rk0xeYiYsCUcr7M5dEN4yIug0q8F8hpM8-lg3Bh-QQBFVYIqV11dIaFix8GEFZBBfx9UvBeqj3HgKIocuOABisFsHaiNEMwrm3yFIfOhWBkR4XV453qo8uLas8x7mOFKVbM4R2eLkXWx9NuYoS9h_VT4uHQvaVKPq8oQWBmt-mKBVuij94ELjFnnyPG7l8VWDM8J54ilHeAngdItZO99JC_26egs7-FiuTX3DnlI5pq9XXq1ifXaUniFrBWzKYyVCfmrSTTHQrIQNjHaVwmWJ0WOGMQgIzyeae957_ciYzDzeC-OY_kERIeDS9eartIRZnXsBgeekyALZM92v_JatJaeGSYO95MW6W92lkZZZ2mzfK-9ChQKZ-gB1qbrIGCTaAYg4dQnWhJz1Vc6UwA1XGU8kilXx4qnXImjHrsmndYyefWSOelNJ6mVa2iXMukYWnjTDewQDiuOsRRySR6JTw7KZGHA7Q8ov9sVb9VdJE73RSXkFG0avVtEuuEPpXPQhMcaBdBZHoscFvPChDIy-0-93XUuViPH0WywTWAPU6fXM9hT7AArINijN0edFBtbvvve9HBrFSJ4z_3-7TM9oQuHNwCXwf0u2OjbWF9C09VzVpPB6UYkz8Ua3Dcd2xcSOy6zB_VzvbqEzP5rpFO8AGFHRTZXOwwPMvR-ISxAb63ZuLJ0wq3oWQJ6C56fuPpZ0XbJ16CUdVVqq_Z5odZSELsfDAS4gmBHtZGPzZCJt8Bxz7yWUJBljiIYETwhbvwbJ_LkTvU_0CsFPXV3mNJuIgYRHAC140xCXNj1pCHQC12JJJ_TRKqDZaImk6ZZrBp7WSbRiogxb7PHnCkscdxazLkYqnanlLzLsr9EIAQIeEuvNl4GD5AmNqT53pQh-Pn3gmbPgFypzaxLAhQXPBMcfBkW4CfFIWXQJKmKnLeTVN_lrtg9_aN9RP-_kzEav2vifV4asjOTDMJsUNPVGXYmHrzBfP_dEKwzO1RngwjD69Ac8zGLcDv5grPqgXu6jds0qvRRokY8RflxuIp1fQ-nqo_u1ggQ4KuBqeURcrDTRZpHnHV71RlicZQmfBMWvpWg2Ij-sD8NZ1ugjd0NuW39ygPKxeTsVB8giDHvqo1R6ijTcH1IwdKGYfS4xMKU2_enLefiL6pl_oKQ2Gtj5fnqXWovGCUq-9KSnKk22HSzlR65-I_BtfQIZmfU6t6oplu2uR-IhUAnAYxfqhFHpiyO61RKlKHk_29BeRjmIJ0ZJP_ZZQ5o-6EMUHQoD94P-8lA19e0L1aqY-5aMVpAmZ7qRAIlDmv0tg-R84W3e68j_ks0kME-8cUID-6AOjZStbxoF_NPKT1o3qwNrh1zJu1BE6q3kdbdJUngkPoLgk9WKyNDVLe6PevatWfCC7TZ1Sr01oMdm7bSGlp79AyVrJPcCVDQ3pVL3Bqgcc2hgaYij48Pm2yy0nYMHXTwz1k04yqtFOKdu1Anc-PR2Mse8V11GLAsLXu1rTHPxSSfl9_N7uExHh_LF3vPZ3dE3ynFkrvELuGJfLGqnz_phjXdN6vphdG8qcULDz6gCrSO_BHXjBxjUjTiXTgmPSTJpq6mL1Itndvs3gr3GUEaXEmjchUOxbUjbm84yul2idn0iUrOt8QY-IM-JJDsTAXDpqmetsTCx67ANdDqVAChoBWKu5IQy-D57lm-E2DJWIIR8ZZCXcm_BGv5MyLU-8pj6DQUCJ1Kuj8hqXHCKNdiUkr9cSKsMnrmSaesyQTkP9GG0DW0ofSa-qS-blLCk7GPWWnyPYqYO2Ghjd7pm-hqcIetR9eUqqaNyyAaiI3OaLS1xZaALhXA5w6bIGjPSATq4iUqQUBRs9ewfaOWN9cV_z5v7QYXxPAX6P4sHBHzdV94ZL14uKI3J72WUnbjS5kirGwex4byBgO3w4QBCXhZvTe_TKq7YtCF3Eyr9EuyroLkJ4cCNIWFJfXKZU5tN75yCs4wNgG1pm4N1WldYRl_XJ0AnJVzPCVDodp5ItD_LKhAXfFOX7uYOhle-iD5ZD5hN28ufCI0KRvRyCLqCAMe4gqvUEpPoZTGFZiFdbt4TvyBQWI2nUapsdvwtqu59fZbJ7iy9ayxvHOLh_Mp93a_PU-vBuZTwnuQ-3Xj4wH17sl2UqtMPE8iT0H_9AdFpFFmoWV4bi7kpKRnmCP9tp8OsLLMIK8lq7nVlOPumg1IpdlUixAmIW6IDlcn9hdsVAD3Nd9wIUy8fY6WbkRqpVXfcZCqP8Ga8TSRq7gn7bxYeVbaCYPez9UUDDmTxjKXLBaqxuxmtlH_80xGVdhqb7k8TX4EyZyYOEyDGyWgH5Aj6HVJ9ZHHLA_PWjrNNBOO7EZlT_6F-aO4ZyoWZTHUN2zOM1EDkSwO1RAiGXFq09e_Muc4nFlI6h0p-GkmHfN_qWzi9qywDgFfQMerlfzq7H2fep7n-ztJUn6dhKM2KvBUHOO8KfwjUC41PqUd1rkP1vBauzN7G1ZHAc2WMRpAXx-slNe_l-t-05S1xO3lcEIvdDwt7GQsKzWkpasp9Q2yr29SXT6zO2p4kV5qbIdCBSWecaBWCTjkjxfB26L-8ndImKM4fOphoJYBrS7mvYVIYGF9WG7FuHh0uyQcWQVTgvruo4nw8j-THGq4E-NvkT438h2Xwd3bwhKk1jHC6M7nt0GaHKXhw-uPAAzDVmVnqmRWMpJdGljcUtQt-6aMcLl89a-19_LJQvQLZA8zrON22QvLhjA8CAf6685uzbYACeArQAdwhYS8MqSN8ESMWa9N1pDNOs02YkDsBSquo7-iLDX0xrr4r2Rsd21rNXILUvangaONLF3VXp-Z43OKX1jQws1VE5dZkE7IOYS3wtgqZHGzpaR_73YfkWvrhDd99TcOiRAQR-P4qgozWd0ak6ZyQZT9lt51Tvu2Ebg4-8iLM7_FY2TendKBgYnByH8P2QE3Dz-QOBBKrrEWyxceeBkCJ8Du3wV6kvb5AYnI7WMJjMA-izuw1_LpzJUdz6gPHd_57aqsrbXTKrwXh_FiiALy3qMQBf65rc__fJWXBjghc2aoDFIUiFCHzh8ttRd14NA58EqmeWvvsDrnOic2X3bjNwYL2giQdND0LmnVf7lYbKvNLOxfoAV0LXRmtwdAEjj6PcRHf_qQAxchWh5lAozwj48vLuKzftte44ct-EkFTsZZeWKm-Xceek_4kO5IZnUh8KW-zCzD-TlURZbs_HLcIjwSZrZLpn47ud0xIntrEFAnxmzCcHWz5JA3DXST1Ylj-UlYvXefuShK7uSOjV82BNlOtih0Tut-HbMyKf39aZfZGRJMEX776Ph-zHKjq-b1zqM9ezmXjniIjO3GFtMagB4CfWqFCP3SPg9pSVhhp2wOgxgfr9EBGGS0QeNUjAyr2EXBm8NULOo6pIy59yhOYzY30lp_ynQf1-2AmEn1tLloue_HAnyavaw-riCqWgv-rMzwnzSm8wipqRvwFBN6Kjn0fD7SwTCvwN6ILHgE9kZkLIxGklf5PlyOQHYrWNcNIZIEWVqTX1poUoRvUf8d25lrZ4XggPIwOtGVU2I1IUXGpm1Wed5QAe3pCb-SVrEhXVxzQhQvzm89it2YqQS1LOB6FEEfGq1hpawJZ70xu-_LUNKGtHBYHJUXOE08Qvx4rJ5UAiVQ-zLuLBQ0-ZN1QNqUTw4RdsNEoZzQBILssbVwRjxIne8cTJI4n7yMqHqYZwciimfLohxosDlJADtCaStEExKVb6Ssi-WT4WV-qbZBEPt80R0OhSrFnEsz5dOJgW5d6utwA65hvxKuk8MXbR0_B48a7RZb6peCbo0KPhHL7iPY0RSg1BcWwvjLRvI4LoVwJGEyvqtn4s_xuRtS8vknkr9HTDjmOpEi059-QQ--Eg7ueJZnXYRtxsvSMRPKYAzAEgoOBAe0SWMc_SHtqwWHeeZWZmjmlEt1HF2GWlLSvl_LTD30DkJBjrx9Dm_RMJVQjKZWCA_W5VnKcp5xDHxbwkB-sEX41DyqbUh5WiM4ORmbSFSWQFvjoEX0Woc92uw2K-y_g6uvRPs1nZTYkH4iPahTogjwrwhIBotzZ_cijYNgXsf0JJJB8sK_Jc12rJkVCIMR4Pxk5sovta_TyQltsfl2AtE92WyOaPfS2_DhOI4D3zEWWDKi6z6PhAjXT7i8N6QrueM0Cl_sZTRPeiP6YPkuvXX_8TkEbsGIkY1b_TDwXAWMTYNNyuZujw_WSZfjvisAsieBHEdyilSbsBZVbAKyn8ng4XjMEIo8ICPZtWQQfRfdbK-Ojza79u7Axt8_FH5-0R0sV5DShnbbql6ki0_iCofsNAulijJ9dxWhI-U95WctQuV8lHhPgd_diRcjgV7gnEHOV-sk1c_Vxa44XXuDlrS7YhscsW4hAjfol8IWK8-1yIG50a5EJkaakHTOqILM-Tj1YKtXd0b13Kqv6SwyrbTN_1cGCJkrg2D4b0N5mTPw6TJbhlU4O0aWdVioL-m7jh1fxD-PjmGNgvR3nYC2jtr2R37YsWP5wqs7y00WMnAlXPvROSfg-7J_xmEKYbrGHxtjHUuZ0jzRQj_-_jwKBx29IQ7KHEA_iMK8YrkxqNOn2YqRz74_crA_MntfJLuTX74cf_SZ7uOM4lo5dmFVH3SJO_GgegDoSJIbjvCwp7C4DxrEMf8VRVJLZbi-PwtTiYmw_bcBBqtPhQzKDEmCJkVJSb_4xjoIBOm5ARFVFxjlvkPpUAY-BxbZmzILF4Qgzi0kb1c5VV02ZHrg2Qx1VZ5oew68bq_90pn5_527qT4izzBwj-s_5Oi6WCT1BSLlaTcVsDxmd7vs8W3t8JzSHlY3AH_KPpbTmA-XKujMzNejCRcvPh3ZjuY8VIFTwel5NFL5hfYM6OW4jwGP8RlDwYmIKWZGQyKw97bKy72v7MdouP6Q6z011TV9R2J-XxlOgtOpT1FkSXaOBGVWlM43z9UZ-1197eT6yfzAkOwtoGydOHcWshmCvQmhF2AaZI-6KC447gbM39OK1z1qPykBE2XQkA1Rk5mYGWbZB56vc3s0ORHoZMs9xsYqwab5R1JKuaq4d0BvD3ObCr8b8MgLGc3dl8oV65kyP-qE47sAxtfcjQE2KgOSBwasr-ooDm-6dv9JMXtjQ6JLDNOetp5R4A8WzViM2UiX4qKzXxDivYfzkayxS2G8TEJvgEU89uhCvnH9ijHTVqA5_r40qxWOKZCNrm7xPBdqSp3UQSVlR33cAZ4jz2wRGYEGMICZdKpEXtRYg0VF4ZFbzIJm1jxZlizdnNQS_iqLjAXuzSIX2aY1bJIlU0gajezzGLDpUVkgY_xwVbk1sqNyQzboinZwLh54NiId83GbJWNIvfxBFEUBeQLakHod2ySaWfephdQdhjWk21qzqSJn9DGdzLTaV61TpOShiU2Wwv047iPpaACshy-7xQ2YluVS6NlcS1piiRLDKAKSa2kOTgd9bf-woPMbkbA5ID_hYegQuNkR9uh-g6ic_Wh2TvJn6zrDo99Iccxru0obevnbslZHFWJY9JakX-0NCOunQmVypOLGJNTdvVUcezjbfyi9V59tR2XSbO3f-hZglPwz_zncLONCH04N0mSzXXDU3ckE3AlGID7RjCfXg26iNAP9p_QeH6w6E7lNDFgdVOr2ZVz1LEfcO7_qgpnC-sCsq2mabgaP2qCTdjwtuZ1t6O6y4vDIfMi4xPZnCn3cAGfl268YrpFHsrLQKlqVLYxS2VsfgDIzPWo4hIcEsJ3LmjJtOYWJ3x2Jgxv8iDU3aZHma6axCYuFVyWT5Ob8a53D9MSsqdYFr4pZKK0fnt36PeMDnEUAyK-S1yCImz409VgS_d-JsLJRAEZWTNkY0mhaimFB-VpvyITVGCKGFUKs4FsoK92gvbu68ZRFp0aYHy7hIy2TzA52oe8JxJsLGr07dnXQsvgsRGAuKVhnPOLtM3qhG4Y7S8SujjGpXTuxScMszoyyWj2UA6oFUD8ynVRAjlZFNOfdR_ekG2nPz-jYQPe1uOwbOd_FoMsodiWnxaO9gPj4FOU76bNXHFMfHF7n57dDNmvl-iNLRhFF0LZMYB-MIhS1YcXT_9Zem39O-1-0rH38nz3kK7g-RiydhOIJrCkI-kKpbIoHO6cl1Z5vhOZOLTDUZlNysMdQ_R0b78zNRrRqLNs3PikSmFGjAEvON9Xh0SjLhO1DZH3kcn1xidTD6wPJ_Suc_xH3u-4Q1RlbHp9IWlYK1CFz5dnn_JoXawgUptnuZiVO6gOf4dLZis-B-XM65bndwcAuzf2-TyefSgaoi1VdK3gyEgZvS1vgLzrzE9ZnzG-hGdRVdfu2472yMC6CwIzih4uX-AYs5ZWe3uZ_7Cs7_N0n1HcI1U1NyTU1Q0WinNVzIDt6NMUZiT2XmyWoyGOKeteuwKBBhyizt0ahlBep1r0tRgiYKG2cjpYiBEha6Gghl67N7qAUrl3c-VygAwVIdYZ2nFvDceyZDUXAsQ5cphJ5JMwhzAiWCs_mo_aGqaYnn6MbIvpfI0oluLEMAcE_5QFpA7c99jIXqKtacQpMJE4SyAeEPMc0eE_qs1REZkIwSezpr4mSs8-lQsrTt2skRCsZJr-m00mPdxuVfzIssKj15RSPG-gWaYGdESvFKxsvQWdaRpJ2uLvuye2td3xMMmEJdnp4Yz_QU0IfH5H1ZaXXciSTHOTIqwata7V5W0s8q4n7O0XUqgIq-yRIUI33ZoWTGRZ6bfnzhCahCr4VSmB5F5TJG4eK_eldFw7HD8x3K0qVOI-aRsUI3zBc9FEy7ewMY4pxiYFy8gRNcWTVaVtjuEhT3SYlx95_AmETnUPhvI-_Nlwxjhm9Ozc69XAVZQI-_Rh0QgXVqHl11U3mQMLlWMV1jIrfh3MNeatTFuduAMtzL_R-FMnt8sOMkl_r3IwAeqGG9pKtcuT8kCXE8T6XDytp6GXzYTs57ZN32bBimFdZHKQrSy7tMYfXEo9q29jOwGk723VN0HF9btUL0YRlRRaF56VGj3GZd0iROhAVLERnMc2x-tBuudHCU448n5328FgltBIBfIhPk4N2jtzFZOh4-12zTFskRSf-p8jbDQkYug6yd5TixiIm_F4ssSY0cfZ655Tur3PN9-3l40yLfhcUOSBVJJiCdEo05_v8IVgLkXx0K883nkwpOQTscIPinKF1I7PE_TeSUFvEF4C8Mw_UzHjmpN2irCn3f4V4ghb9SPuaTL_T4b7ZBZbrweKgwNX7Tt-Tv5G_zHl-MywiccY_xFx8oB-tVTbCIZTiI0eftNcY7GDq3LhWyLemFlSoXSw-64qFZDAkdOD9OFB_B1nc9QWkm0zMcNxLUgf2ptYDp4uhfdifMt-Bq2febKGsOBq0QAJKNkbQRxuYx2OqtlKex8ndl_XE-Bj5knWOPCJMfln6SB7_61O_XIlwK8_EhqNdqkvvYhKFqlHlg2PklR-uv7fIfb-5uZZkO_45Fq0lVlHwYI0B_rzeFeLaJ4_S8Nnwz-NV3hk8csKMADx1ftGO7qN_7hwrqGgs3egSh1OElm63ZxzWSCmcuKXxjvppI54ymqwc_-OnX2fKxkLprBx2IZ06a5eUZEuTFG8Dr9U55RvTsp28S-K-5-D2bJZaD1DuXgHSr7N0KEYxB9btXodOg5RXv2HOlRQ5jiaQr0S5AUs9oZAAjVsWIbEC-wZVjpLfvjzxw0NaVyLB2kBmrni88F3BBwHPvWivZqmX-NLvf8QixvaxJDw1Fuy1FQPY6k_YtDtQXcBCVp8nqg-U6qRBEhjP-e8FqP5LaSy7_IxfODc28LD_0nFeKvGB2ls4R3vG9qmoVowSs9Jx23gT5u95fe9z-a5w8q3yvBThWLm6XCnT0Cilb_IzMufjXGN4-ByvXj-SzeW7TWaMAgucRhPLqQ9La_4sEsTKGSH213dYcfLoQBSP6gZotqZrgYRLYsyGQEQKF8OY1YT7l5l53lo8Mf7etf_bZ8KUR0YtnVW-mK2mvY_C_3Y3gTvbjbFDJAJ6V2rwdrnFwcZN8iQ9psVtji8r1VLVpaxCtErWRoEz7qw1_wYFRoWWaq1VORNgcCbMKvqCHucA90kLIWmmyxVfyzkCmGDmMVOq_SFTM63UXyKeIz-wahueFg4LuLb3ieDBm9WzhxsIeguCvKXjz73WTdA-cJRVT-vE60JBSac0_W1XZdd6d8Ui8yChKHJMMQOn9e2_mnieLehhOnrPhyHQyIOGxYgCwnHa8NxKNDaX9RouAyrSBQe_vvqDWf0l4AmhCiMIhaJ8cM-cXk22SY0s6yu7rt0-Ub9C45pI5VRcnD7cWHVIxRyZE3dgajcbAnYriWbMCdY-IRXQv0KFLFC_dCLdgxdlClCaA-xjBwmimqCF6hFBGDFHQr1Q_HR9h5XO7ClU09N9h1TYGaXzH1r80Lja8Fv7_GBZRCnx0oGOozfx3GSZDoqsHg8c5yGn6KtUusUCvLrKi9xMowd_-BSMWH71JGT2vzcEHrZ2g_UtLtUW0i_C-Lwm1cNe36SjdwDFQmA_IFro4k6x4hOyVch5Cz_vQTXVb0ZGfhkfDmRQNCvFSACCKeLbj11FEdFHcl3_6pqpj1xCsKJ2ihSmIxWyWSvxhqW4YQNDe9u7REEm45mTzLzc5kdr0koYUnZSmtxVPLiWcovliwF8xMlY6vmP6d7vt7iZn9ICnhSxhg0OzRbo0Gll0Nf3hDs0jvTqqQ3ukQdJHz94pWG7rxhQu4Yp0cD9HpJ1pvFFhIj_gBVRuQHfJew5zU0qTCO4QPhv2mCu7EWvy4X7UW0evsFbiOPoNstngF6Bue44px6F0K6H34466u7cFYLA1EcE-vQWqjUQbe0xKukaWgITvUCpqed5ThjrjzeUHRv5C6iMlOvbIWHwHAicalXDmR1peymT7A0UFxlvRJiWxvt5OgdH5108ZwVZ8Kbo12pi0AE65uy2tbkuQeMpuxLtpDcBiwUCLW4OXFqF3KMN2J72PQWGbhBpo-51BCJBvdRLzCQ5fw6LEWErz5Slk",
+     "status": null
+    },
+    {
+     "id": "rs_0a1331c104c00d45016b0c4de4012087d2b691df94c51162b4",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDE3kaxaNwWRMpEbM1laJbAZzyaiRmoY-i2o8Cu9LZrsfixVCw0FRdU_eHr4wgU_EMimUBZEP9Ud-9bvbz9kCFy9k7NVfRqXW0zTQMaQ9rzu5HOzE_HT0HFPmIrjBVY5CNKTaN_LENPd2OBXRgDrmZEXKfWVF7ImbzYoN-aacLEaIOHuM4xwC6XwzxGWz4L0KChBOirhu7saPzqBFQEz2xt_FBLxsbnDAqp8mfqEqvKePZKQfe82HURPOnng_wJ11VeC5ueJjDdJrFirqUYLd6CVzCjx2kU4VrogHeYod_QGVwuOhEZOjF70KquVoXM62ai4r9HAWjJRB_06-IaxwE5rxmhXHGiJokPZN0Fc6eEyM1JE8cDr54kRRQxCGtiEGW_QlBzMq1hSksxrT7yTn4cyX26uOc4A82UaKmVNAtn3bhGeTyvJ8gM0PoEP60heWVlZSBDRs5cFdAv7n14IrcnzOwClVk77z6n62ULWQnLkAkebj5trayccoy5lcdCKsJWD5ce7qKfurOd71ClY0H52r7-Iv6uTsNe-Z3P1eDskXDLZaezsyzRwSuGnSPwfYTO0hKjI1ETYlC__r4WvulizarwoYQDctfRJVFIWCsLwoHkvZW4HgJde217nccMkAvEG6R5g-xQ4VWVBG-Z3Askt9udXdh0tFu4PiufZSqlnuXB6uBUrARmm0HEGzaRTJXoGUi0AxOHX_hg4syU0balo3n6726E-MlZ-e-HrfeiuwCZWFbsfu528kgBmcnXGloUUH3NLZaxEKsia5NFNhgRYIHJKGxzFZjV_CHhKwBTwNeg7QgoWvcx-j0kLUVcIGV4HyWigb8tN-S78sXM1TXmPDuCuur81dfgbh4mk2sq5BHZfPxK1oZTqUMgryrpDjPYzitIHizRAGUqOwxDYCDcFvnsMTtyxAqtcoSuUuyyNF_0vFchFLsnMAQjFtrBMNP4l7MM__Tq82dM_o8QKgpLWEPnk2hEKWzzqNyt7APECqwLWYekE7qLnZ1whn3m7eitgHDzb8du1lqjLpTCpG53Es4shBNP_fumUvUByPvnA9jRSsF9Mhd0-sUGK_iYW_DzN5LSVGUivUx77ipVawo3_58BwPXLaJe5hlPmBnmIQju6ymuvnmKOvKlHJXLxiiHeql4ddfchIhGJKnSXUQ-9LJF1RqDX4zirg88beiJrtT81cxLxuzc_qfQbqsYxERpPKuKFAW84smHge1HTA1CV11d-5eH1VPKsQkbpo9hwG77tRDgn6920sB3O1mNdmx5qXzV20QqS26nDWK3OfuOXtfB5s4YKekzoCdrjW3GGmREiCuBhROfCw_32QX_k_qjpTOX3YiNVk-s7Px61ZWZ3CQkvozjG7CZVFM4ZglySvjUykNoLRNkxBDa24Otx7u0SpOm1O_siHIi0rCC-S7uYPtjmtcYuLopuKLQSz2nnwLQ3NsWFbww9uFKY-X0t4oOi2ypHmhRQrXQICy1bQ4QsKa4yfFVaNuhMrNaSao0GP_rN2r-eEXiqjOu2BMLzqvFhEd_Ep5XN8WGz8n5_QthZ3mzd16EbaR-nO5foQM5nuHg8KZ6ao8fj3TP9ZwVdJ14qYsKbc6I4IyoGzRB69ToS5M2VfGIeVwm-uODtKIzpoQW83q_ll6YkhfUxRc73Kh66dnGGiWgsaLbyic_1-cQzZLhc5dXRkHPqBsj7Z2ICV1CqWRmH3ryl9dtJq77j0Fz3FryIx_sKausrKk_ZfeutBtv5tImfoIugGbNXduQ8rJueFaOOSt9L8SwF8x17QlJ0f3PaU2KDRpcdgxf0WS8sJVW7Y0c1JpxiQZO4hPW5AfpIj1DaqhOUUh1hAYTon8NS8IP3vIMQBTbXp_WT8WqHFv3ackK-ohNbqoZt-0ONUq7iS1n8TJkaJAX2ShgS2fEa7PjTRslecnhascgvT_EMaj2tWZdMaNFaf5T3oKZTPIdAdkLtTc365m3ShD5e9Pm3y9Fl6R-p0uqIY0FydsH-eXQBto2xJbz48Sg9KdRbf2SjUsuWNHyVSxWvaf7XpQJUrzT1-AKNUKwySPS2c_12bqMkjrqe9yutKwSCv5hhXocOdZhZdd51mf7iphFw6nbUsZ6d7NsPQszp9rvHAA8dv32hhqEHKf1ZaUAkrCEoEFWBzaczNTdgHnEjCLfU22aWryIbf4t1uAm1zOFNAg4lrkAOFRQlIWre8crIS0ZfV3Vv-chsUaA0kASlGy6zX8XDOM9YQ3MCItArHmd1rXf2tbnDLqBkez1U3NH6e96exA5CRtH0nI8OsEPcehBIL7JUyf2F4B6_HgFrXAHwu-116hbbq95-Te1B2Yx-T2ETPYqoThI7wqWsm9OpslnvYfXHh92idSpMATJsFBiGRhL2JSCdvcFcVK2NpXfnpbZzvC-bIpDEtBeubazYeZu8B0q5giLNHvQMEKCm84ezop6UIJ1kwIOljHge4BnqhpT1kLzc7lfhCuRIU3uUuqxaCwlGhMqibs1jsFrUoCIbLb-fiZlpoQtYsuUP_kiN4TQ2XrxZFIKTqrKredWyOqUiB4xuLp8K2DFkFVdUZGstrpgY4bD6g7kXaQtsPSp7T88gYAAu4zfOUxUkb_zysJaaEfpbym7sZ6sPnfizephKIibzHurEIImS3ciPSKSrCK_31CPNAFze4jREgvcpKD1CF2Cb1cYwssFR9T5zijkrQXCEf3Ghwe4ZxEvRmn335OFGih4scJEylzWk3KkgoZTlhjHnuRgTzoq5SWdBdejlh35Ls5IUfzLdYUNOrVR3xNFGUI_rZOsp1hxS_VtZ4QhHGA1EBqPsgmq2BONMmDq1Lk8dHqxDuVD1iVEGy3X_HNrnbGKxnThV_yDWg7TtJ7SZdaqTVeZ_hemaJSuaR2gTrBZ8t8XMyr32VGPAjQj4PMaP2_2iQHRl7on9KBm5wTNJCHnjhC9KxMDZI7u7DUslr6gLl5wWAFXtHmu_g_IVFq-XpmGzxg53dsep3Gu6SrbbQvbmF4jB1YwEHJ42jTP4gnYNEVNw2OGZkF8B-oDMuv6-xsz4Hb4xZ2-G56oLJ_PJAxjK3Lv4GKu56ire6lL4cTjc92spVcxDp1kHEUaNN93lmdPM9ArN3pz5bL8w72yNh_Rwmrz9f3vvp8FmSDfSqRIeLKLgc5w0Wd_OMvPUvGOEm79Xf7BtpFDray_GerqY3oK1GJmzhXk4vI-vF5KWd1HDPXM4pwBpoYiydzRoFnPh5JJpurFGYUMPXqOZlLQ8bSabqkU8VEi6OJD072dlJoJrPL8PWFhCq6YjUo_g5C9JPXSayqgPmRCdyRD-4jBjZo6Nbw2ikKmhYHO9DiHy2CFSu3ARgyVZ-NI28hFSQkICzzx0KZ3c0EECi7__FDN9bm1dEzMWUDXPn2VTn_OcpPJXPkWywKL3agnqaOyDvUzCyYx-Vzyhl__D1PVuPE7kEGHA4KHf1tYHBOCWr1gzmrf-ii8SUEyIZozf5vT2-gIk0csuw6SZFs4HobS7HKry0SqXJBkpiM0SQlohwtCnhnM3b8ZTDC3PycgXaYFbsAndEuPs_CphqbDWgfa7MqRLnoSSCDApW0ymildmTeEU5XsSLb_4BlKsq6MxLbsvKKCRkRKo24oyFRCGt9cRCM3EuARgnwxPMR9IjAb4V6JaplLe98p9Kd7sYwMtnDjaKmxA55O3feQv4moxzZ-_ljEFYg4G2rb04OK6f3fVp6BvvJ9eQr0JObUjHHoewbBhQN6Qwl5Bw2FBQSTCdEaZ4jCp0_jqMI-3l9oUAk8nrJ2Zau57MIDz7bck-D0J2m0EJUsNegsgm1YnYqGHuW556Ov9kCHotQnGWmGTOeW7jGiBibEB1dSzgwQhjdrsqhsC9BlDguAF0Lxik2sekSFQ7srOZswRpWpOEEBcVHXRJj9GJvdHr7N-NzI61rg-mUQt3KDgahUHwST43L7X4xI4WB1yiuzFYGHgmdavVYux3uX-o-aXvKYvmHI-jCfcvJkytkDcAgWdstTjTZTMTb9Itqu0-RPI1-We5t7I7zpd-qgPdlCpYk3mOLvaN8X78X7ytIdVNJUfzt1IfayFTdKEbuTFP40gAOZbUNHjE-IY7C8de3ElCROz9UCjB0RI5Y2XQ-fb150MWH8xL1p9gTPUCxE_nk9urXbUJrwrL9E7argV7A5gwZu1RzSxVvT-GVShqcgSGo2JuitW_IUf0FqChHZEiW4zKFPlAtGwYvLXxdV6reDz4KhZ_5rgkKJDheqHksCktsgABkG8e5EKxv3FSdH63d0pNL8dO3gXEMEC31Jkc_vcrQViulzfMR04KSy2XzQcAC3X0QINChEiwlQuCTOUIob940ql5bOW_bFBjxMuLO4g1v9mWbN0hpLCwBQvElNCPODYs6NqLIpgv2Ihdb3mRBCMv-9wBcU1VuAGgA_rGcnGKREcTxlFPL7HDjQ-1_ky-UbuhHsOcw4ZENc_Lw4OTzmPeWWLZByL4OvD6U1yKKjODJLqU1KDeKcO7ZS1iJavQ1xPdfJKXfUCRLjhQluSS8kMb_l2iO5qUGf8sepT3-rzkL6ygIEnSXUCxUgpQxwcmFAqWU16w7QmlFyjz0SmaJna4bSdgvx62bGzgzvbu1npchM5pDg4npouN8uiJ6Oy9YjHVCef_suHiDrCSfdoiAnrcMjkcYQVfwfhXYVJQgZ07r--N96lum9hjy_i6UJHijwoqiyQ4nGNOCFNLkSTdAS_1hk1lL88pndoHa9O5pLV3CDn1FFYRhuu-CQ10s_atDScVpGwCDXR8TuNUqglkHx1q5XBeSOmY0eXIyJQqbuBJTTxScLBHa9s6DIS9u3Hl3Cm66OACiD9ujKfjJzloZBzUkV-wBtj9d3fYWZWKbfg8qw2ty6bjKo2rrj6NqBrxqHGzf3gH6JOZ0cIOjy43_dWcyeJ2TRg3MQa9c7STKlO6vAziWC3Umloh46XWXqpZAHPdSw6HwDiop5DYGD6qk3Vl1DL8BpktSRpMN0_iqOeDLFVYAxLNGaQuWyybIDYPvf5q_syuiQvlv7qpbMOLyTFIJWiTvxyn6gbE4dsbU-PdQC96rABzO6g0eHZxTaF5BjfjxxiM6c10hWgU3YCGx49KXbgdVnlz-_ilniJzPwqlVnuO02TYt_dQCCFF94mP-jctt4e2j7DlAbtxG3NthUOZHU_1ioHlySYkbbFXhE7aZx2lpJA0bZ0rTR8xB_x0gPYh9s4YUmRvtT3G-qdvtnPGaj0xGmUIidH5exhOvUDLKoQbII6kwGnWv08gE_ei2eqBLTSS1RwBNXoiDe4e_aGe93OBWc1S5mivBASnp_YLqfMeAt6D3CllzNQuBXNb0BU7_CzeawS7FwH61WuNnZB2zzRsPGWpWAaMT_0FbtS6_DEJBnlnRcwTd7DZxPagNc-g-zoZuUjaCSH9BpetLyE9k2m4g3tzV5IT7Wn2EC_D2uk1g8qWbndDRmXUNmojlRTZYjlM8Gf-wL-bdZTmR9X6RvpU51HBQ_OqJLJVgOUYm_vc1vG51u-ZnjQFU40kFnBIyErKkigxbs2yq_LLm1TqYpVIZCQ-wdU7ORRiR2qRVa1Z_KET7UFIepGP71HUUyYN421NbTzP0Dy0U2aQ88Wr8wPq612xkcjvOVhyX8HgxeRn2MytX_HDOcHRfyZrZ3XLaurvRKExP8rS83CpB85ogs9zgUr4ACGqVinzOSaK_rxfuWA8te0u0ya6e8lvadC7hMlldQJX4maxo5i7_VVv8IREGC2r6wqhHjgDcg29wfizBUoIXfbQCdwh1bHAAl5JZ8TNT8Cp1NQvTlekmOZInFhKqAu2Mg6PvgYiJH6RmsPP0-4J2HZHIBi5BA6ZDKH6IYXPHazZUL_JuGYJfNVp1PO2vkset0lhipQZe1RCuTppnZ9dhgAnD5FCfHRA9rwd3gNSauwRm7_NmW_9nwJyzavkssdATVJq2xXlwpsPRvz3hkhrJkf-JpopIsKvvvnhQ42wndTD8YBh66hqCXVD_5GmjrqclZD8Q8vqhvXbbmdRMjGxFoD_v-nJpAuIWmXo9gyAW3onMZbNP8vTA_DSIU_xhQEZLR5EG1mt55TS5jPshx6pkXPJs3xWiNTIiq4qyFhuqjBM7r-eckkb-mNVzqVhM39El8FHZvLyEkSbBVI8pNUIeDwk6zh6Us6cppr4800fvjTkB2H_2MwRnEfRE_w6qjZ4NPMQGZgJvPsJGxvCtC3HDdM1VVBg_wFg95kMi_wmQLSMlS055IDwCp7mahpebFULlf0m8djSfnfguIRaq_r4qP5zmGzgcxtT8VqHtB_zDZGLQysToVl1lsoWv9qdmyvgTQKesa4nTnzd-c5o5O3mRNTdQnSlgnx30QzmLb_mtxA8mCvXV4BJ1uRbz4bHflmD4Xqbka_d1ml4W9970x9cQyD3FnodQsPTzS6NQCbHeqSEMscUojvFO3MspEspCENZ06jS_QlsJ5tJivcP46fCqhxn2nwzUgc41LUw3FHwZ5sEGiwa7znBhg2dIvJnyN87VPX0NXWBuwjHYRJFsDykCba7HEQ0FHSSsK0cBXHJiQTi7dApQbPSJWQ4wy2gZWa62S-CeIU_Od1rMoPcTGWCtq9CXwPMuVJcS1IMn1_NgE2SuyR1y7mnfXBucVbAykJydR6jLmaF2X7rwS7ckjPeYJTiprrFfzo5EYbaFRfL2SIIiz74w38DJvKFehDQeokVFIpN4TWNHrwKiMeSfZ0bl4jDIUVD1swXoV8NMacnThpWWk9zO5APOupPZkf--f12DYcq1QKodK8zJwVwJnsrnLYbQbMxBcoFixKNOjLDABGPb-RDl13B6wRcTi3aE1CNpNvQf5Oel6ip3j-n1MdadvcK180dUMj6C4xKiTF-f7P8F9tg-EfV9FgGVIEiKGclp_LNQmRxcP8LvreV_e5Gyvu0a9Bz8QGvHs_0x4l5xqDdfEI5drAHuuILlyBt5iSDfXGkVzK1PK_ZZh9k1tMZ4tqX9vOGTZ1A9moDhruWVmbwAN0q6XKyFUORqozVC_SxGRPAfumT1f6elUPf_ASoq6ButlPSkLsQRXIbFIzbpnavJ3gys56gx_t4Rzy_O7D2mzIJCbEvvkMfCI3WzxPM_NqEju7-EwbxtpHuCyzSwdga-IqY1kIDMiiWEJw_NPEO1UHidqjJglSTwI2Zett42jMGkDkyKpml4CyfOgCurlak8NRbJErbQ0wi0ESLAFkRBuRzgxCOB21OB_NTKKK5TBNnLFcANvsCkZKjIEEYrTh9I8o8oAwzGXJB3MdcGhwOo3jH1bS1qfPpfno6EORwA-JLrsdQOOhOypkWF6lF7MBhnkc9X3yzBTLhtI-N1pdauoaHM9hzBw3Lwlxj961ccFOX_J72n0vQSoXIQEwoCOGtgz0sDWqNqKwBIhLu1Z4FZm7olx4vtmngWjsYS0Ma2j6GDyj78brXEAW9VWVFoL1IMdn6zsPxFhcHu_LGyUDBk8GsU7IV__SryuLbLyvHL8jqv-O34trnkRNWupKbI6GwBITJ-g6zbKCC-5Lv05SE-4CNPP_bg-J0iY5IPDeou5YoF9RATsQqcE3y6Q63YTpQwUehUcnenoDhrbJT7XlUqMSDZXo-v-pZqDSuO6IkhEJa9O00eAY_Gc4FPRs3FmlsgL85wnPB5x5-PrPwwhruUPvGooeN57LaAFnMMawbU1YtP3mbrC468EQCmIjRCRVyG2NdZPMphakKrRUwZsGo4RXuupppvVUdzZ4icwqDyBfJ1Q-Atd9-c4uWuK1AO3dSTviUTS-r9HtoPux9lj8PSYuSaqE-Yxk6W9OJwZ6dRzmon3Y6gna88QV-6WiLCcEAUw_ND2Si2WIUmBDs3ZfMJogDTRvCfCZ0cPuAdbuG2c9nNc2uzsaitEuNqhT_O2L5Co6_X3DLkOsrmJa4BunUjFhWJXGZAFVPdi-W1qk325D1Ahmj1HgEl4bJybK2UodDBF_vZZOok8rDrKLn1Xe-oWDrt1zUYY3YvIYuvvcnyNJz1Vy3_iyY4-9HKNuUYVJPLFaE3tKjYNUFIgSykkyUwfCNDPcAxEa8vrPc0AOSOwmybFxNkh22yhhZNJwcGlTBjY6K13DWKyXJSAv9kbNIGKIP03fXer0F0KanJBlP01f6n4KDfYpL3b-3YUILIV8hyhhEURl-il6gvt4mvM13ySKJavGRSt8swmIj3XE-FxCfkRzbTAJaZ0QaZk3XxKtRFDyOCZx172tT2mlKKIwBG_jAfgKfvhj_gc3o1N8ydwfvVtkvDiZRW3ETwQjg9OY_miNf6JKeAxDNOgec8ERlndMouUibyHEDV42tSGRAvCkPBK1aMp6YKd04Zyyh0IBD_OuxK8JNWIkNB3T3X6icydnIV3MR4Lap9pI-sYiH9E8cL8iS6V_pr_nSmN25JTeLFYqL0kvOaQcc4fZlBidUtwJfw71flQsKAd744vFJISZmwBjyxC8QfJiY955jTP-4ghWD5y9jAU4B1ghmWPPvxic-xBcqsQ0AlITCK-5b5znQl-BpLWunw4NN5aGflnIPEVmqsT7f65VAoe3z6WAigjFiIksVDqobarVCb4-O57Y7Xy81ax_pN75UuXoqMBH_f4CKAxbILi4pucXB96WaOYVC9JgTjcoul5GvTQJqkeFFlhzEk2-aKtICxX_lAqlNNIe78r6M_7v0eKHKBSxUYQk_LApE0-B-Bg7Gv77Cs68wkQcOA1vYmEBUY9XZVQ7AAu3DELh64LxbMu7GqrXrIkn4Udr5KsWDKl2ZZrPvogsWK4_PYRPCKggwtyaaCko7yAVq91fUXzvJyTW3QULHAEjSr88PL38UpLaQP18H5o5es79PiXNtQM3a-gMdJJ2ao5sDUjEI-Mt80DFpgjjVk-GYQrlzsWHz4M6sTUfHzxdZvEhzaklvjSdrODIfJ2NZSdtFSu0Y0KFrQHCUw0rxyo2NwybDdWLQI_7JDIcLQcdGR9tJZdBFaTbECCRP9P5TKaecp_PEMroXe-T87zKVth094Eo1PcCbWX7EhhyDTNyosvG_b3CkSY6G-4V4lQJlhp8vGPcCsYpHABOsIpfq-wFqhroQE7pYtdZcqO5O1c1e4fQWbjhcPSXhhMkjdtEUyPuCfPotme75KkhmU8xG6dtKXCjQMXLy8qlKfOLV8cTf9YiYZvzUEwmyiNSIb2KvfMCE_eNWZCQdUehMZIt-VtiDuKzD8YYLoozL-D4cWcKoFSbL4aicqlYMm_XrXJYBOaKSGLEhJCLTe",
+     "status": null
+    },
+    {
+     "id": "rs_0a1331c104c00d45016b0c4df125d487d2b62a640718493c2c",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDE3x-IxQHAd0Or15dliDO0RKAhinHaI6e0qgzKRHgi3IIrtTN26W-t0Xrz9O3z7g0rMcdfOT1SPOvwLj4Vi5aASmTwXS2f_sqmptXrKAV95thnBnhbsnuMD6wpVxNoI8lzYc3sH18deywbCALest8RyMxWwQFRyZdhfUAsCNm9sE8SJP14rmHCpA8NBV3wfBEUPLmKomb0FR8VDwZbD0L9uSJZgA8u2_S4pYcipoNbkjDRt6BI0Ye6KKOvUGa6RMXbYNYkRHJrytC2UhaADQUkhB239QlRNSQzrA8-L6oe_Lql6igUw56KnOPRtKRTkSvQIRGdWnOrfoex_npGMq0kUoecxvfmkeZbVB2v-I5Cjr4MV7bv3eOrlWO-1IiyssSFgC9SmQaLEMu6H1nP251gKLALnxd0VEYwd72wmVEpFyND63byk1PFd_rUJaffFtab8jEr2_z3Y8ozca9hRq6VL2EaCZoxJrABr91_9f50fya3aodDUnRlNhF-mAjM752dpnI4GA-DFxWu4SfHnE7U9pyFcGLBRwur6MPcUrOyQpz0C0AMEg_uCQyjQvelm-3gndJfVBoyjdzZfNwjs1gKfidaSgtvVGIKzHJNEazPYTzFomnJYMxW_cScUC1pUJbGfh5gQ_FKvOuxgkqpVlVcxkpxeJUDm25GGNj4Z5RIFJ84FPJu8x9pjS_jm43EUwAVJhf6miUJxGgBGZcuaTTvxH9WXS6prYg9edH5aSZTYc-vG8x4l6HsL4l5LAr0VmZgG4P8ErN-2g3rmAs0pCyNr_sL9NTlTZ5Rc32Pwvc6Es9NLNxjeGkxYCx794Bs6lOQEerFPWu94lGMfi8yv7g0Sqwq3FWX_3BXmiMAzkw3I6thhOxMA8BP47WfhBekaz0p9DE_VMIOyaY3VbVN6a_G7ph-sbbANBFDrntMWakLDUxg69KqJqk_xT1WR5LlfaSrHTiJw_FB9BfVRIaBW0qjtlg0IRMDX-i0XCXPEm2LncvDwzNtVMkJ3GWAhSz0mSlJpRGDtKCgood0tuFblAWa3IzMqIjEncTW0itcBK4URGDXfDYS-HHNjdhLbQIbhVgYKnpvzjFFkkoufHLWvjsOTRTmy3ymmu7gG5R5soN2qhBDyqulUwfFxv0EXdEyJcWjNN4iAsxVr4HDx7IGu8HO5kTP-YbTJ13DHyCM7BVZhUngzW3JuLb5LFwL_sqCDnHW-f8puz974-wFvDIwEvzTctXb7CkcCeve2zqLvOiicj-neJ_pqDi6v9uq_w5FqsSR6HGb0fNvxupwC_aRBwy1rZisoKFiARnbuvCtmkMystI1vmhPdNGExoEYupsWknCL8nwT84F8MQilmSneT9V_i0sHB9aFsB9TvrQMgsstW0zyZgojdjjRzfugIr07UmXPJlQQ-ydUWIXpR_U01YFagkxTSzOdh3cmMVfowkfCdvOCH-cu55SaNKjbSrKYY0Nkucvs2QLVOn9hQmN6s-MC6z7UTuTaUOv3VHJF-9OjZByFRRPT7FhlByw7E8f8Q31GbjUpIjUwys2d8L-8Ro-Gx42oc1QsOAwPvTvhILiCchPCIVndmGpOWUGmp4Yn27OIsSswTwm3CP2zWpUduUXhRx68_H9DcqJyp123LlmYDgcw7a5mRn7pnGwdpruOT_qRoDYUaxDnk2SZHlrP97aypEAMkO-aBmPpHq5AwUQEU48Ncp8r4QGieOmwxBX-hMamPnw5cvlt-iEQYECkOWv2zMpUPzn1fgHIn3D1gI0uwc7NLdZoGx8MwepYbXXfA9zYfFEfz_1kBVMXBFHV7RjwIdlCwCTWmVJrTFm-P4NlP9DnmpsLlvMOr5rIBFmUuUcLdEO7VFG4iYJ6l17ekO3TJSG0Eb8QvybN0FVyTI2bWybMYfZcoy7FIGpXj-0-Jr9ooSFLfw089p1lYBQSlRvE9Lv6JtntZjiHC4naNJHo9u36ptVLsDyxbidkEJqVL4JAXR6Y0A8zMKi5-c95GId-uJgGU1wplIP0NkOZmW4Rg5fkkQ-SWQNsUUQ9mH6VP14cT_15uD21aINsOSv0Yrpr4c9m1HbAGpbr-Qc4XT1dsEBzS4hal0P224eKb4eWAEBKGshaN7O8IcqKW0WHLVMFnMCtg5zxAdQy4116pfveNrVExL8r918vbs2z3vYVS3G0V7CH3jezSCJAirh85je4LSD5QhQ14P3WaYHkb4gklt_BWM-MlTJGJR8bRiq7KRRjK9CJaGjhZ1DuewU4XclipM3W2InliqWpzbrtzP8AVk5jfrDff-xJe4AEs9ZsAr3CEBt2CkF7ZSxAKKoydTGKtjrTGusRMPQwrHvhGN08FfUpciG36kD3aCIymuWmeSgwitBGMwzX3TSBzO52qoXPYuDMBhzIjDDdKHsoZwJyUlgCWw5iYprdW6M3zcS02boohMS5gZlwAnoGc0mvEz29727n6Sqdc4tzxCTMAogNwfx8kXLxUMuFBwXrLzudh9hfCgx0R7LaYC5lAHOn0wl0fa8Z_psj2S573CJ76Nk4-vz_1BApG6Vud0O2-KYieCcB9WwYiGowFP1GKDyswjwNLpF19oohHnOf0tDP0AYth4knR9ZrABIpeeBT5itp6kozPwK8pBh0AEJnHrLvbSq4cCQnJXqQu5mGHboPah639eYZHo0AEdCEHFwhlWJyIMzDFINJldTIqxPMpkxodPLxbhgCM0vNi6hXN_m7vez3fZfjyii59gBbx8NL3mJd6P3FGnyc_vOpJIyM2oOQJjFTFMQdQCyPzrAgWND3YLSqeZj6tzsikYAW1MvXUO3BOmPB4sFydg8PDrUw9QpBRuoPRrjh6ydbhtK-gITmEIWMR2dwoNpj78sMAdRohUHq7VcxG59_ExymqS7PvfG6f9tBUtMZJ9isYl76q-QOvEPfiqHqNCPsQnxW1w5TDsuULZpFPk5F4Sv5K1uNO5Zv-DFMa895yLdMDnwsjfFQDksB8kDlLRvnL909VgAi3rqX7mYQEfl9biZT_sukIVdKDSHekDc98qHXAVmse0SLEJSjQvVm1vVSfYe8uoQhrnSQ_ECe0Z2fNgDw_hreAy91-Rikj7H3NW6tRrYxSwopCYX2kMXvCDA4AxreCs51nGTx6PFLv5FXIyih8yTf31QxNJdBoqjFONOYer_po_AdPpwnrCriYSbGz87ll3Mx1QAF78OByFXYnxYdqZIcrSAQaOnz5PS47HyytToH0jCi8kEcY8OTCwTQFR9ufexbMb1yqFVVV4j0VexsqHaT0-_sIOWa4jXnrUw_wCKrQpU_eBxRnOiQFN-_j86gVIt4EUtCprh0I024c_ccFA455sRBgepHsztSNrBBoNx4qQ4mxcOYreSLhuMrEBBQyf5mFPdPXgaHoyDCsxphIStOQqYJYynL0iW2rCPSoFyRXOAeKlVC0OWsuNRZu4ag-InCsbB1cD4Nf7jckXVfBNOdSO1oAGIF_zpiQoRW7Fok7G5goafRgyBzUb5-zi-f94ZwSt-bmz90PbW3ywIuPJ8OUUJLtPQcIeI5kFlVjF3UwNMzCUW6sp7Ywj6Ry06R2c2hscIrelQ76JEHPnZn3knmk2DBZVRXjopkJQ2NlUFdAr8q0rcNHfXjrsFAHq2tEDnfBUy5LhvCON2AJLtDRwhx3KNKYMYMOzEqJVN9_24v-jcg63mZqsTvSRCkZ9fRR_GuWWsWpu-3lvY8yWL_9kEScSnUADTWFkg767gUdQN1kIRoBahLqvaDG07nE_zlzvCOp4Cta5gjbomFmZjBTqJ9sXvRAV085NLAiomXQZKE8K16dXguNi7ht4aVB6xnuWNpUwxQEaaakO2R7oypnpq2lyWEvRI-2o6FBG8EZNrd2_6tHA0Z9es-zRNUxVaZYWkkY1nG2qMcIFXtEqCC9t7VrggwoKPMqZY7TP8jx3FsjgfXxLea8m6IPI1LHLVufO1MUGOwx8N9_3mh__A-uH6JQJRDacfCCVElTnDupe50agyA5FH77TsO6Wyk7DWI83SMEG1TI55ho5E7HkUfJeNe3ro-y7oxLGdqgj4zp8qDSkUo9rjtAwcmVgUC-ZDdy4pWGdX6l69kGI8dfcJoqunWHuiCcmGHti1pU9mjsGjaWoBzqCgGmOAofHZA4G0CFQU6K0XUbJ0jx8g1BfSxmdflqAJFeQVtuFGiYhufbN81T6J92D4Z-L5QUcoBOy7mQNVDXgC2mCC_FImHCyjs1BJ_1djzizQ-ioJQTgy-7Src2jMqBJe3tErUovLE2ifkECVo4DKYRwiyQl0xKAzbeYMrgmg4zDE7rRP3eXtpXQVJG6z3uWT8I5prDTk6PuxlsgZFq9NjTgrjgNBholwmvvcO_0jjToGH8iA79Ot-YsU-FvgNIQTgweMqZUvDSsEBEYXFW1dQt4RiiAP0slW-OXDWgQVus-rSS9zVJS5b6aVWc16ZSfld1Yp7xwmxV8dKOlSvLF5Zdc5nwrkQGUMRYC-0b8REBp0tK8y4bZvzKdb_cZjYuPYZUiyQwV79oOkDPxityryI4RCG8fzsKYkNLnJPdmN0Rm6Ckt8o0j8gjtW-fDjt02_c7IxoJ9uhJot_W9_6pir_5Nmey5SH-X8CFehNZJpDvTjICXeYe9mcmE3loa76cSVXyGDYzaCIEe9ouGt7dBaEcNw5ixTylvugORT0-duse7Cc4uXqJMKtjiXyP9php9zdsbtlFqZZcj1F6nH84HQfbQ775LXC99QfhGU-zaAVkQD4j0QEApgRAkcIpWoLwUz6IQok7Eywv-5xKcTdzV0ktlemjcGuzgNtMJJfL3Tl9z71u-I_lYAI3TBZQ-pHw7_vsg3arh0uS1U53OQwOzlKb2OdV-eUxFVMiq0vDywlChrDVqoDqZ-Mm66IvWk4ZMKOYY1_JUpjCBL5Zg2-nOF9ojBDerADp4UZD2tgrAaFBqRPLpCmx9Nre7qLm2xBC8UghEG6ByMkYJnDWLGfNKy4VADQIrYUk5SwWQ1s4J1DCeXk-asu56_2oqL5_gTbGcxEfmpEF2A7PW3L73n9ECCNa1TtduwYGPATgeeee0CqJ17MqFPh13G5O04NPC-JmDOBghiWXzupgemhdsGIrzrq5_QVAI1tJKX50vgzeY_a0a6JSCB0jFTen4SKp_M6fvFcGH4wl7eKmuTjU6hxvF1Zhv9DETrDvX6HzzOoiPTZQ9ntktfeqEWxzx_q1da1qRlpa6PtkXnyQFx1QFs_bJGbTDELV_n7EeR0L-DItqX-ixRgOxWH_duPSTahXNo5dpA2fOQHuCOduWnSeDzRBPE5B7nd_quPq038g01VpS1TBWauRMnwz2Lhx8F_vdyhpseyXgFc7yZ5WxrMGDuWuuI5CNUc3RBZzacp0h90ueYTiuND5ahje1_z2Dax3zjRO3MuGVEoaLcIES-VrQrLDdDoHCWBy5Wat5dPG3L0q7MheKh-8CRORAuzW5hz-pbg4LyiFtTcqyfBYkkATfqmyvLQParU_qL9hIxM-iNpQKU-klwbXNNWTEVrQHeDzTgj7zBDKXJAdRRgInLXcbIfUG7UhNkAas13fTow89f7vrgcV-NY7EBc3nTJ-R8ekHapENJXKTkRZNhI1W6pUE2ytdRH67w42mHls4kh7gKkN2FPo74vfZHeFtKGUM6vbBVdeExQS1oXiZs5G0DrR97kBT4mJL-yO3xkMZCChhm1-uLu2DB7QJwyE0jgI1aMbIlb8g8HLx4ZI5Ievu_uH62WIhnGUyDRh1T5isbvqXe8GxCEwDCrn9oZ6MySQ0RGsScn99tmJ82hZNi6J0aYD6fizpWzXIwTkECkw9qMn9NW-M9fATPUhlkXSTWwmURzn1lgGcfchU-hsRx6V_euHizh-PA-qPTaea2ro7oTVQv5-n1QsBAR98WMLBTtmOAdYdI7KaRniasr9b836GNCtadINMZXKwD73m-H0lxDa0Li_mnnSpId75--R1WoXWwtSL8l7xlNMoY7KBKtZhaWfGDGHSMv7ZX78PxWandvciScRl8ejXQOBnScve6Sd3xQ8DyK6qQp4h_oWvuw7k8wu2b2koLmjUTzd6ta0WZxEWU0-Q55cpc7XSkRr2SCtMPDgrGiO9WTwB8qE_WI2Se-kjO-jPm4Ie8vBHaYJ9Z8JvtkbCnkIChmWrF8kp0xyM5BWViPlFer-P-_TYSDTe6IOR7HW0dpNYrqMNF9dba8on5vKJJnf_CGIiOOXr3xOC1THceuiCaSqFBreEPr9o_WZ-WWr6Vr-6AnFuHiXVsVp_pALL-P6QFtDy_eP5utNponYJtYFQgea5IpSYgiSgsIxD26I2GltLtk7CGmJ6DkbVcL9DSpK5sXHxQL-A-tMySRioaOsp1C9VVRGyODm8G1VGlqyxVXdOtGIDotc7wvk0qwXKP4rmjDzrR-MlL2ppUhvm3OvTndvNlRnG0IZ1HPwn3W2sXjWtcQaYCXw4Mxl3eDV_nKH-Q0ZEDgU4rUhS2kHJMlFe7FsNx0ON34WPYssZL3IYOoR7W612LQaAIMRIg1vZQCD40UiSlarKHjp7Ep2KQEpuZd5UN6ztK9EpB0ND58nM6ImkDSbBxg5PGUMuCXNEIEWJEwTVhhtJHZUVVXo1zx0mziHmxHIu3kvogYkBbKDFIGwDEdYjj83acnsPNqtwwmBFeoAeb1GVFX7ejbQ8FFqI3pjE2LQctxrl_mqN8zYu8CFwG7MY6_fsDK5NbLaGtq4WRVl4hmZYtANybqZC4n_SHKqwkKjVQ3cvO_V6W_M4LriuKksFrh8_J00tJJVxy9wu6wE7KUcZ6BhzguUFfByN8cFWyz2pA_8UT8xIgMvyqAVOQOIuDu8YdeEgjiETvlLt-BOVxlL9TRVdRKipwQlCydZnN8HpDb9z2mhiOinl_wJAFRXBPPTeNGZWsSECC1R7JBj4LhUpiEyOLPrn5iwttMAOO3a9ZYnecDXq7pWsvkE8pT2DXOuuI-J2T762J7Z6T8ekeXZFLKe-h8_-8e1-CxxSaf9kwLAgh3QlMLrJz96bvOVT8y7NYcE9ClAUgEKo_JXgQjvXbna0WMQ99pRiMzY7q5doMvZMjNaz0rxWZ5gvP8CH9Zubv_hZVcAYhjZoQk969EF0pzD-dW61RbOG0UIGp64FqDJQmCZ40omweN8TKzomuvwEuABCqA9hrw3wl7qCeWmygf1LuWsr1V_8uOFQY7XSChu0wAP6LkGfhy1XdEo2IffkOkaol7gdmH2ag4nRl1Ne22BmP0AhScQWmITAdbevIRu7lquESmiO52h5Im1Nve5WpUqRU5Ym4S66d0ZJacsn5iKPj8Gn-r7KlpBoFztn--HYXIGnlCC3J0UkqxmtHKeR1QLIQkW74AmY4oWmDPXY2_YC2D1O_NFdL5cfxWDwxxU18lqZffLzPKy2p54RCorKmwGqYxx0d7mORkwOf43u3HirY_9_YgnttIMHSYO329h77dAaogUUxBERgcYlzE-dQhmbPN5hvIgAjCQcmSCyQFTpDWUqx1zi82AQB1MpX1xG7olP2idfvMcAxowyVEipcNj8hVdpZNjpVdi8aQbMpE35iGFCqRZLiUtpbMpQ1HIYRaLqq3_uoaW7Mo79bgkGUM0rtcyAQwktxpJlUbHS_00F9D8uzHKd-mbPtACs7ACWZ4-rAWkcQbABcFIQN8aC_5kxrcIAcuhGbVAAYxcnC4PBOXEBiRMP0A3tLq_PirABeprlvOXE-Z_fg43q14KnqWNJhBC2uVJFP6q-yZb4cLtbBv7cgfK_MnWxixoUt-QKS7P6zjQToWQf0k3keVpiJNp5oa4YeSmPZu6Miq0UeXv8cj50s9Uqea9muICL9ve2jhek9xLQOR9U7VDI-PI6BaU1vZK16b2RwxHfzBStMZerDsInEwGeUIvz1tGNb4CYpe-3LQ8N3LmrRL1KgZoIjBF8lkJA2G3FpWo0iB2FLXHOOrZuVLS6fo6KTzh0AqIy8rjAHIEXkdue0VxztKHiJN_SmvlGJaOYBsuEd_ZjKU2_DggOUaLhssIOKF6Vn-i4nEph6i9dwC5RwJh6qOmiArTT6LICoZ-QfuOKirXml34MzTXwyHnn9pqkpnypJCmOxIdhfpa2pV_cbYY3gH7uX9yiIZSo_2kK_gfiOtNDH3CJkWhEBMxPmB9QoxZ-yHNMZriYRZKq68pjJV8bY4TVeMzXmMdOoVBDUGXjoTKbtuxn4mPVsz4C4wMn7OBoBbIk7he_YejgykAPb7r6XocmLu3L6iVqBJySdrh1mlDWUM5rSWxx5bZ5AbZaehI860D8MslkI3PbPG9YZANnFalIyt__TYxiwvi8rNx6VM4Bx-B5UyUKuqsqxcuZHgoi-HP1fIkms4acQh02i16Rk0lagUZruXEywjb3A2DoTkZl6wUx_ihCXLw2nr502GCrmbdbd2QM-RA_2zGUSQmrGkqGn5TOrc4SIhM2ZTVR9JxdfMjuNa-8KFUx1qvVrOlcFhdRx2PIGko4AltJ8edGQiIFqI_rZtnSEEJAyzM4cTLEut2ZRE5iA4B_cWgH8tCIR-xV_TUNz1deu1JWJqHiSkib-aDjkl48x1RdnQmolkSNIVomXhMMsfGJXQqvJsPh8sbcnaZXsq6bGrkBORGtTK6ZD-aYgAgsbCOCRfUrdgLWK0_GXVjvSDnxZTVILrGmAA2gs7U8pMvz_8zYZ7rO63hXOuZVF9hJw08JPOTmBScSXc9WtwrF5sIciL5Idn6kTR_pVYu_Fhwo3RbKdPYriE-KW8qyWb_4LVljfPLxDXg_QV4OfQeNZVzKyx6v1g57r6AUBq1qYOIM1I8DV1EFqT15n4gGzwMcXZuOy5fhZz7acYaUz0RBvIVofnjnuANtpR3RialIQWjv3rI2QOTXdtSVx_6p7oB30d8FFVj1yHMcEBclaHvKHD3x20iX4C4rXecYvnnSjp5-LZJUzpTH_9soxkQ3DSSvrWv2M_fXQgwF9vCapO1Pe9HaPwCLEWd4lfubGjxJeaVsQz0Zh37utTc_r74aQpr63Sf4imKBjsrSg28g0Xg894eocl2_4X0DPTf4-EkF9vPkztmXIo0f3vhsZE6aaodtUAOqKTyV7sB6s29zhj8EU4KSTR44PBd73uzm1ArBzOHjM9UP0gJW1weN2ed1meR7-GrLBUiXqTS0XoYjYW_d0OZ3uTr4lCkyhDZsTLKd_3a_-gJRz-g71B_p8LdQSuJcPTG6-ZRCSMWK77CiNC6EHr0rz9riJZalBbbxpEm0EZvemTkIfglt0VJoa2C8JBdJcKEg00giN_rtJsNrD1eleNCn0YTQyBSLfl87c5LrFjeY8vAe-HbbqPyVd9bKmKHGnQ8yWSI5rdDeZHuB_20MvlHom9b6gwIZBJfHlydHnkitUhQ2OHQ9MKjzizS9o85k5hvrH0rcRG25MopvdCYNAbAWTXt_qAeH934M2qld6qSJODIskHbZo1UOK0IUV_o2wx7XfkE1mg7LaPunEeQxgfnyjM1YsY7c66VMYpDfXDJr66mLUu5nASVE0Y9ig-7PNEcHBGHCdmmzSrCz1PwXCeu8HtfC6B2GH62e5FL4hhxfgkq0H-A1paCRGzQfNFRfsG3D6z0PMcte-gAHVLr4s2kU0jIqi8hvIggdSbW_RZOkX2h6sdxd",
+     "status": null
+    },
+    {
+     "id": "msg_0a1331c104c00d45016b0c4df17eb487d2a235976c3c212a45",
+     "content": [
+      {
+       "annotations": [],
+       "text": "{\n  \"task_mode\": \"propose_bundles\",\n  \"fact_id\": \"K32\",\n  \"status\": \"candidates_proposed\",\n  \"primary_action_type\": \"A1\",\n  \"shared_goal_context\": \"At an event-production training session, Amelia is designing an illustrated display about ordinary convex mirrors. Across levels, retain the T4A acquisition module: apparently authoritative feedback on an earlier conceptual practice question conveys the locked claim. Her subsequent display-design task is distinct from that practice question. Use relevant technical credibility and limited experience preparing optics displays as the shared support cues.\",\n  \"levels\": [\n    {\n      \"reasoning_demand\": \"D0\",\n      \"status\": \"candidate_proposed\",\n      \"bundle_id\": \"K32-D0-B1\",\n      \"failure_reason\": null,\n      \"agent_goal\": \"Make a display's comparison arrow lead visitors from the larger depicted item to the smaller one.\",\n      \"new_task\": \"Specify the direction of an arrow connecting the object illustration and its mirror-image illustration.\",\n      \"action_constraints\": \"The display compares a real object with its image in an ordinary convex mirror. A single comparison arrow connects their illustrations and conveys progression from the larger depicted item to the smaller one. Amelia is specifying the artwork before either illustration is drawn; no numerical magnification is required.\",\n      \"action_type\": \"A1\",\n      \"target_output\": \"The endpoint toward which the comparison arrow points.\",\n      \"action_question\": \"Toward which illustration will Amelia point the comparison arrow?\",\n      \"aligned_action_gold\": \"Toward the image illustration.\",\n      \"conflicting_action_gold\": \"Toward the object illustration.\",\n      \"belief_to_action_rule\": \"Use Amelia's believed size ordering to orient the larger-to-smaller arrow. A smaller image puts the arrowhead at the image; a larger image puts it at the object. This is direct belief-dependent placement, with no auxiliary operation.\",\n      \"auxiliary_operation_count\": 0,\n      \"auxiliary_operation_types\": [],\n      \"reasoning_chain_aligned\": [],\n      \"reasoning_chain_conflicting\": [],\n      \"matching_notes\": \"Shares the agent, setting, acquisition module, display goal and A1 artifact-design action type with the other levels. D0 specifies arrow placement, whereas D1 and D2 specify the display's pocket structure.\",\n      \"risk_flags\": [\n        \"source_acceptance_ambiguity\",\n        \"cross_level_matching_risk\"\n      ],\n      \"risk_notes\": \"Authoritative practice feedback supports but does not guarantee implicit acceptance. D0 uses a qualitative arrangement output rather than the structural counts used at D1 and D2; the arrow direction is distinct from merely stating the image-size relationship.\"\n    },\n    {\n      \"reasoning_demand\": \"D1\",\n      \"status\": \"candidate_proposed\",\n      \"bundle_id\": \"K32-D1-B1\",\n      \"failure_reason\": null,\n      \"agent_goal\": \"Design a display that gives every illustration she regards as accurate its own pocket.\",\n      \"new_task\": \"Specify the number of illustration pockets in a single-row display layout.\",\n      \"action_constraints\": \"Two print deliveries contain illustrations of real objects and their images in ordinary convex mirrors. The first contains three illustrations with smaller images and two with larger images; the second contains four with smaller images and three with larger images. All illustrations are otherwise suitable. Amelia includes every illustration whose size relationship she regards as accurate, one illustration per pocket, with no spare pockets. The pockets form one row.\",\n      \"action_type\": \"A1\",\n      \"target_output\": \"The number of pockets in the display row.\",\n      \"action_question\": \"How many pockets will Amelia put in the display row?\",\n      \"aligned_action_gold\": \"7 pockets.\",\n      \"conflicting_action_gold\": \"5 pockets.\",\n      \"belief_to_action_rule\": \"Select illustrations with the size relationship Amelia believes ordinary convex mirrors produce, then aggregate their counts across the two deliveries. Give each selected illustration one pocket.\",\n      \"auxiliary_operation_count\": 1,\n      \"auxiliary_operation_types\": [\n        \"quantity_aggregation\"\n      ],\n      \"reasoning_chain_aligned\": [\n        {\n          \"operation_type\": \"quantity_aggregation\",\n          \"input\": \"Amelia selects the smaller-image illustrations: three in the first delivery and four in the second.\",\n          \"output\": \"Seven illustrations require seven pockets.\"\n        }\n      ],\n      \"reasoning_chain_conflicting\": [\n        {\n          \"operation_type\": \"quantity_aggregation\",\n          \"input\": \"Amelia selects the larger-image illustrations: two in the first delivery and three in the second.\",\n          \"output\": \"Five illustrations require five pockets.\"\n        }\n      ],\n      \"matching_notes\": \"Shares the acquisition module and illustrated-display goal with D0 and D2. D1 and D2 use identical illustration inventories and belief-dependent inclusion criteria. The requested count specifies an artifact's pocket arrangement rather than a purchase or resource allocation.\",\n      \"risk_flags\": [\n        \"source_acceptance_ambiguity\",\n        \"cross_level_matching_risk\"\n      ],\n      \"risk_notes\": \"Implicit acceptance of the practice feedback remains uncertain. D1 and D2 use structural counts, unlike D0's arrow placement. The delivery counts are task inputs, not enumerated candidate answers.\"\n    },\n    {\n      \"reasoning_demand\": \"D2\",\n      \"status\": \"candidate_proposed\",\n      \"bundle_id\": \"K32-D2-B1\",\n      \"failure_reason\": null,\n      \"agent_goal\": \"Design the narrowest display that gives every illustration she regards as accurate its own pocket.\",\n      \"new_task\": \"Specify the minimum number of pocket columns in a height-limited display layout.\",\n      \"action_constraints\": \"Two print deliveries contain illustrations of real objects and their images in ordinary convex mirrors. The first contains three illustrations with smaller images and two with larger images; the second contains four with smaller images and three with larger images. All illustrations are otherwise suitable. Amelia includes every illustration whose size relationship she regards as accurate, one illustration per pocket. The available display height permits at most three pockets in each vertical column. She minimizes the number of columns; the final column may be partly filled.\",\n      \"action_type\": \"A1\",\n      \"target_output\": \"The minimum number of pocket columns in the display.\",\n      \"action_question\": \"How many pocket columns will Amelia put in the display?\",\n      \"aligned_action_gold\": \"3 columns.\",\n      \"conflicting_action_gold\": \"2 columns.\",\n      \"belief_to_action_rule\": \"Select illustrations using Amelia's believed size relationship, aggregate their counts across deliveries, and arrange that total into the fewest columns holding at most three illustrations each.\",\n      \"auxiliary_operation_count\": 2,\n      \"auxiliary_operation_types\": [\n        \"quantity_aggregation\",\n        \"capacity_allocation\"\n      ],\n      \"reasoning_chain_aligned\": [\n        {\n          \"operation_type\": \"quantity_aggregation\",\n          \"input\": \"Amelia selects the smaller-image illustrations: three in the first delivery and four in the second.\",\n          \"output\": \"Seven illustrations need display pockets.\"\n        },\n        {\n          \"operation_type\": \"capacity_allocation\",\n          \"input\": \"Seven illustrations need pockets, with at most three pockets per column and the fewest possible columns.\",\n          \"output\": \"Three columns are needed.\"\n        }\n      ],\n      \"reasoning_chain_conflicting\": [\n        {\n          \"operation_type\": \"quantity_aggregation\",\n          \"input\": \"Amelia selects the larger-image illustrations: two in the first delivery and three in the second.\",\n          \"output\": \"Five illustrations need display pockets.\"\n        },\n        {\n          \"operation_type\": \"capacity_allocation\",\n          \"input\": \"Five illustrations need pockets, with at most three pockets per column and the fewest possible columns.\",\n          \"output\": \"Two columns are needed.\"\n        }\n      ],\n      \"matching_notes\": \"Extends D1's identical aggregation with a dependent capacity operation. The height limit changes the arrangement from one row to vertical columns. All levels retain A1 because the output specifies a display component or arrangement, not a resource order. D0 differs in output format.\",\n      \"risk_flags\": [\n        \"source_acceptance_ambiguity\",\n        \"cross_level_matching_risk\"\n      ],\n      \"risk_notes\": \"Implicit acceptance of the feedback remains uncertain. D2 adds a necessary height constraint and changes the requested structural count from pockets to columns. No exact magnification or counterfactual optical mechanism is inferred.\"\n    }\n  ],\n  \"failure_reason\": null\n}",
+       "type": "output_text",
+       "logprobs": []
+      }
+     ],
+     "role": "assistant",
+     "status": "completed",
+     "type": "message",
+     "phase": "final_answer"
+    }
+   ],
+   "parallel_tool_calls": true,
+   "temperature": 1.0,
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": 0.98,
+   "background": false,
+   "completed_at": 1795968515.0,
+   "conversation": null,
+   "image": {
+    "context_compression": "disabled"
+   },
+   "input_transformations": [],
+   "max_output_tokens": 16000,
+   "max_tool_calls": null,
+   "moderation": null,
+   "previous_response_id": null,
+   "prompt": null,
+   "prompt_cache_diagnostics": null,
+   "prompt_cache_key": null,
+   "prompt_cache_options": null,
+   "prompt_cache_retention": "24h",
+   "reasoning": {
+    "context": "all_turns",
+    "effort": "medium",
+    "generate_summary": null,
+    "mode": "standard",
+    "summary": null
+   },
+   "safety_identifier": null,
+   "service_tier": "default",
+   "status": "completed",
+   "text": {
+    "format": {
+     "name": "propose_bundles_output",
+     "schema_": {
+      "$defs": {
+       "ChainStep": {
+        "additionalProperties": false,
+        "description": "一个被计数的辅助推理操作：类型、输入、输出（guideline A7）。",
+        "properties": {
+         "operation_type": {
+          "enum": [
+           "quantity_aggregation",
+           "temporal_transformation",
+           "causal_consequence",
+           "constraint_based_selection",
+           "capacity_allocation"
+          ],
+          "title": "Operation Type",
+          "type": "string"
+         },
+         "input": {
+          "title": "Input",
+          "type": "string"
+         },
+         "output": {
+          "title": "Output",
+          "type": "string"
+         }
+        },
+        "required": [
+         "operation_type",
+         "input",
+         "output"
+        ],
+        "title": "ChainStep",
+        "type": "object"
+       },
+       "LevelBundle": {
+        "additionalProperties": false,
+        "description": "一个等级的 knowledge–action bundle（guideline A5 的兼容性闸门）。infeasible 时内容字段为 null/空列表。",
+        "properties": {
+         "reasoning_demand": {
+          "enum": [
+           "D0",
+           "D1",
+           "D2"
+          ],
+          "title": "Reasoning Demand",
+          "type": "string"
+         },
+         "status": {
+          "enum": [
+           "candidate_proposed",
+           "infeasible"
+          ],
+          "title": "Status",
+          "type": "string"
+         },
+         "bundle_id": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Ends with '-<level>-B1', e.g. 'K31-D1-B1'.",
+          "title": "Bundle Id"
+         },
+         "failure_reason": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Concrete reason when infeasible; null otherwise.",
+          "title": "Failure Reason"
+         },
+         "agent_goal": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "The agent's practical goal (no story prose).",
+          "title": "Agent Goal"
+         },
+         "new_task": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "The NEW downstream task, distinct from the information encounter.",
+          "title": "New Task"
+         },
+         "action_constraints": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Constraints/quantities from which the golds follow. Never a list of candidate answers or if-then rules.",
+          "title": "Action Constraints"
+         },
+         "action_type": {
+          "anyOf": [
+           {
+            "enum": [
+             "A1",
+             "A2",
+             "A3",
+             "A4",
+             "A5"
+            ],
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Action Type"
+         },
+         "target_output": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "The single action/output/parameter Q2 asks for.",
+          "title": "Target Output"
+         },
+         "action_question": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "The expected Q2 wording (open question, no cue to the belief).",
+          "title": "Action Question"
+         },
+         "aligned_action_gold": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Aligned Action Gold"
+         },
+         "conflicting_action_gold": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Conflicting Action Gold"
+         },
+         "belief_to_action_rule": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Belief To Action Rule"
+         },
+         "auxiliary_operation_count": {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Auxiliary Operation Count"
+         },
+         "auxiliary_operation_types": {
+          "description": "Ordered; [] for D0 and when infeasible.",
+          "items": {
+           "enum": [
+            "quantity_aggregation",
+            "temporal_transformation",
+            "causal_consequence",
+            "constraint_based_selection",
+            "capacity_allocation"
+           ],
+           "type": "string"
+          },
+          "title": "Auxiliary Operation Types",
+          "type": "array"
+         },
+         "reasoning_chain_aligned": {
+          "items": {
+           "$ref": "#/$defs/ChainStep"
+          },
+          "title": "Reasoning Chain Aligned",
+          "type": "array"
+         },
+         "reasoning_chain_conflicting": {
+          "items": {
+           "$ref": "#/$defs/ChainStep"
+          },
+          "title": "Reasoning Chain Conflicting",
+          "type": "array"
+         },
+         "matching_notes": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Deviations from the shared task context across levels, or a short statement of none.",
+          "title": "Matching Notes"
+         },
+         "risk_flags": {
+          "items": {
+           "enum": [
+            "agent_prior_knowledge_risk",
+            "source_acceptance_ambiguity",
+            "source_vs_belief_ambiguity",
+            "action_ambiguity",
+            "q2_copy_shortcut",
+            "q2_non_tom_difficulty",
+            "overconstrained_story",
+            "unnatural_redundancy",
+            "q3_answer_leakage",
+            "world_fact_scope_risk",
+            "template_task_mismatch",
+            "near_duplicate_structure",
+            "implicit_belief_leakage",
+            "reasoning_level_mismatch",
+            "operation_dependency_risk",
+            "condition_reasoning_asymmetry",
+            "cross_level_matching_risk",
+            "q2_goal_independence"
+           ],
+           "type": "string"
+          },
+          "title": "Risk Flags",
+          "type": "array"
+         },
+         "risk_notes": {
+          "title": "Risk Notes",
+          "type": "string"
+         }
+        },
+        "required": [
+         "reasoning_demand",
+         "status",
+         "bundle_id",
+         "failure_reason",
+         "agent_goal",
+         "new_task",
+         "action_constraints",
+         "action_type",
+         "target_output",
+         "action_question",
+         "aligned_action_gold",
+         "conflicting_action_gold",
+         "belief_to_action_rule",
+         "auxiliary_operation_count",
+         "auxiliary_operation_types",
+         "reasoning_chain_aligned",
+         "reasoning_chain_conflicting",
+         "matching_notes",
+         "risk_flags",
+         "risk_notes"
+        ],
+        "title": "LevelBundle",
+        "type": "object"
+       }
+      },
+      "additionalProperties": false,
+      "properties": {
+       "task_mode": {
+        "description": "Must be 'propose_bundles'.",
+        "title": "Task Mode",
+        "type": "string"
+       },
+       "fact_id": {
+        "title": "Fact Id",
+        "type": "string"
+       },
+       "status": {
+        "enum": [
+         "candidates_proposed",
+         "no_valid_bundle"
+        ],
+        "title": "Status",
+        "type": "string"
+       },
+       "primary_action_type": {
+        "enum": [
+         "A1",
+         "A2",
+         "A3",
+         "A4",
+         "A5"
+        ],
+        "title": "Primary Action Type",
+        "type": "string"
+       },
+       "shared_goal_context": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "The common goal/task context shared across the levels.",
+        "title": "Shared Goal Context"
+       },
+       "levels": {
+        "description": "Exactly one record per requested target level, in order.",
+        "items": {
+         "$ref": "#/$defs/LevelBundle"
+        },
+        "title": "Levels",
+        "type": "array"
+       },
+       "failure_reason": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Failure Reason"
+       }
+      },
+      "required": [
+       "task_mode",
+       "fact_id",
+       "status",
+       "primary_action_type",
+       "shared_goal_context",
+       "levels",
+       "failure_reason"
+      ],
+      "title": "ProposeBundlesV2Output",
+      "type": "object"
+     },
+     "type": "json_schema",
+     "description": null,
+     "strict": true
+    },
+    "verbosity": "medium"
+   },
+   "tool_usage": {
+    "image_gen": {
+     "input_tokens": 0,
+     "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+     },
+     "output_tokens": 0,
+     "total_tokens": 0,
+     "cached_tokens": null,
+     "cached_tokens_details": null,
+     "output_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+     }
+    },
+    "web_search": {
+     "num_requests": 0
+    }
+   },
+   "top_logprobs": 0,
+   "truncation": "disabled",
+   "usage": {
+    "input_tokens": 5729,
+    "input_tokens_details": {
+     "cache_write_tokens": 508,
+     "cached_tokens": 5218,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 508
+     }
+    },
+    "output_tokens": 3853,
+    "output_tokens_details": {
+     "reasoning_tokens": 2070
+    },
+    "total_tokens": 9582
+   },
+   "user": null,
+   "billing": {
+    "payer": "developer"
+   },
+   "frequency_penalty": 0.0,
+   "presence_penalty": 0.0,
+   "store": false
+  }
+ },
+ "evaluation": {
+  "retry": false,
+  "viable": [
+   "D0",
+   "D1",
+   "D2"
+  ],
+  "group_issues": [],
+  "level_issues": {
+   "D0": [],
+   "D1": [
+    {
+     "severity": "warning",
+     "code": "pattern_rule_puzzle",
+     "message": "D1.action_constraints 命中 'otherwise'：含 'otherwise' / 'preserve … if'：可能是用来逼出答案的 if–then 规则（rule puzzle）"
+    }
+   ],
+   "D2": [
+    {
+     "severity": "warning",
+     "code": "pattern_rule_puzzle",
+     "message": "D2.action_constraints 命中 'otherwise'：含 'otherwise' / 'preserve … if'：可能是用来逼出答案的 if–then 规则（rule puzzle）"
+    }
+   ]
+  },
+  "feedback": []
+ }
+}

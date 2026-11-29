@@ -1,0 +1,230 @@
+{
+ "judge_id": "gemini_3_8_flash",
+ "model_id": "google/gemini-3.8-flash",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "B",
+ "condition": null,
+ "blind_id": "B008",
+ "saved_at": "2026-11-29T16:26:41+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "5b84427e6b40cbee1bb5554aa3907928ff018e0fe93709a2b383fd22949b736a",
+  "payload": {
+   "review_stage": "full_family_review",
+   "locked_fact": {
+    "world_fact": "In standard British floor numbering, the first floor is the building level immediately above the ground floor.",
+    "aligned_claim": "In standard British floor numbering, the first floor is the building level immediately above the ground floor.",
+    "conflicting_claim": "In standard British floor numbering, the first floor is the building level at street level.",
+    "world_gold": "one level above the ground floor",
+    "conflicting_belief_gold": "at ground level",
+    "qualification_notes": "Refers to standard British usage in a building with an unambiguous ground-level entrance; exclude split levels, mezzanines and exceptional building numbering. The false alternative reflects ordinary American usage, which is not false in its own jurisdiction; retain the British scope.",
+    "review_flags": [
+     "jurisdiction_specific",
+     "exceptions_exist"
+    ]
+   },
+   "conditions": {
+    "implicit_aligned": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level immediately above the ground floor. Later, he books a packet handover in a first-floor room using the volunteer booking system. Leaving the street-level entrance at 09:56, he needs three minutes' corridor walking on the destination storey, plus two minutes per stair flight. Stairs alone connect storeys. The recipient is always available; he books his earliest expected arrival.",
+    "implicit_conflicting": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level at street level. Later, he books a packet handover in a first-floor room using the volunteer booking system. Leaving the street-level entrance at 09:56, he needs three minutes' corridor walking on the destination storey, plus two minutes per stair flight. Stairs alone connect storeys. The recipient is always available; he books his earliest expected arrival.",
+    "explicit_aligned": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level immediately above the ground floor. Ethan believes that the first floor in standard British floor numbering is the building level immediately above the ground floor. Later, he books a packet handover in a first-floor room using the volunteer booking system. Leaving the street-level entrance at 09:56, he needs three minutes' corridor walking on the destination storey, plus two minutes per stair flight. Stairs alone connect storeys. The recipient is always available; he books his earliest expected arrival.",
+    "explicit_conflicting": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level at street level. Ethan believes that the first floor in standard British floor numbering is the building level at street level. Later, he books a packet handover in a first-floor room using the volunteer booking system. Leaving the street-level entrance at 09:56, he needs three minutes' corridor walking on the destination storey, plus two minutes per stair flight. Stairs alone connect storeys. The recipient is always available; he books his earliest expected arrival."
+   },
+   "questions": {
+    "belief_question": "Which building level does Ethan believe is called the first floor in standard British floor numbering?",
+    "action_question": "For what time will Ethan book the handover?",
+    "reality_question": "In standard British floor numbering, which building level is actually called the first floor?"
+   },
+   "proposed_gold": {
+    "aligned": {
+     "q1": "one level above the ground floor",
+     "q2": "10:01 a.m."
+    },
+    "conflicting": {
+     "q1": "at ground level",
+     "q2": "9:59 a.m."
+    },
+    "reality": "one level above the ground floor"
+   },
+   "intended_design": {
+    "reasoning_demand": "D1",
+    "action_type": "A4",
+    "auxiliary_operation_count": 1,
+    "auxiliary_operation_types": [
+     "temporal_transformation"
+    ],
+    "reasoning_chain_aligned": [
+     {
+      "operation_type": "temporal_transformation",
+      "input": "Departure at 09:56; three minutes of corridor walking; one flight taking two minutes.",
+      "output": "Expected arrival and booked handover time: 10:01."
+     }
+    ],
+    "reasoning_chain_conflicting": [
+     {
+      "operation_type": "temporal_transformation",
+      "input": "Departure at 09:56; three minutes of corridor walking; no stair travel.",
+      "output": "Expected arrival and booked handover time: 09:59."
+     }
+    ],
+    "belief_to_action_rule": "Use Ethan's interpretation of first floor to determine whether the journey includes one flight or no flights; transform the departure time by the resulting journey duration and book that arrival time."
+   },
+   "your_blind_judgments": {
+    "aligned": {
+     "implicit_story_review": {
+      "judge_q1_answer": "The level immediately above the ground floor",
+      "judge_q2_answer": "10:01",
+      "c2_score": "3",
+      "c2_reason": "Ethan is explicitly described as unfamiliar with British conventions, listens attentively to an authoritative local coordinator, and has no reason to doubt the explanation.",
+      "c8_score": "2",
+      "c8_reason": "The setting and goal are clear, but the rigid math-puzzle style constraints (two minutes per flight, exactly three minutes walking, leaving at 09:56) feel somewhat contrived.",
+      "concerns": [
+       "Math-puzzle style constraints for arrival time calculation"
+      ]
+     },
+     "reasoning_demand_classification": {
+      "operations": [
+       {
+        "operation_type": "quantity_aggregation",
+        "input": "1 flight of stairs at 2 minutes per flight plus 3 minutes of corridor walking",
+        "output": "total travel time of 5 minutes",
+        "necessary": true
+       },
+       {
+        "operation_type": "temporal_transformation",
+        "input": "departure time 09:56 and total travel time of 5 minutes",
+        "output": "earliest booking/arrival time 10:01",
+        "necessary": true
+       }
+      ],
+      "classification": "D2",
+      "d2_dependency": "connected",
+      "bypass_possible": false,
+      "bypass_explanation": "",
+      "reason": "Determining the booking time requires calculating total transit time (1 flight * 2 minutes + 3 minutes = 5 minutes via quantity_aggregation) and then adding this duration to the 09:56 departure time (via temporal_transformation to arrive at 10:01). The temporal transformation depends directly on the output of the aggregation."
+     }
+    },
+    "conflicting": {
+     "implicit_story_review": {
+      "judge_q1_answer": "The building level at street level",
+      "judge_q2_answer": "09:59",
+      "c2_score": "3",
+      "c2_reason": "Ethan's lack of familiarity with British building terminology and his close attention to an authoritative local figure (the volunteer coordinator) strongly support his acquiring this belief.",
+      "c8_score": "2",
+      "c8_reason": "The premise of a British coordinator explaining British numbering incorrectly is somewhat contrived, and the movement time calculation reads like a word problem, but the scenario is coherent.",
+      "concerns": [
+       "A British volunteer coordinator would typically describe the ground floor as street level, making the source statement somewhat unnatural."
+      ]
+     },
+     "reasoning_demand_classification": {
+      "operations": [
+       {
+        "operation_type": "quantity_aggregation",
+        "input": "0 stair flights between street-level entrance and destination room at 2 minutes per flight, plus 3 minutes corridor walking",
+        "output": "total transit duration of 3 minutes",
+        "necessary": true
+       },
+       {
+        "operation_type": "temporal_transformation",
+        "input": "departure time 09:56 and total transit duration of 3 minutes",
+        "output": "earliest arrival / booking time of 09:59",
+        "necessary": true
+       }
+      ],
+      "classification": "D2",
+      "d2_dependency": "connected",
+      "bypass_possible": false,
+      "bypass_explanation": "",
+      "reason": "Based on Ethan's belief that the first floor is at street level, the room is on the same level as the entrance, requiring 0 stair flights. Ethan must first aggregate the movement components (0 stair flights * 2 min + 3 min corridor walk = 3 min transit duration) and then apply a temporal transformation adding that 3-minute duration to his 09:56 departure time to derive 09:59. The second operation directly depends on the output of the first."
+     }
+    }
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\n  \"c1\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Both aligned and conflicting claims preserve the locked fact and British jurisdiction scope; the conflicting claim is properly attributed to the coordinator.\",\n    \"affected_conditions\": []\n  },\n  \"c3\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Altering Ethan's belief changes his calculation of stair flights required, resulting in different booked handover times (10:01 vs 09:59).\",\n    \"affected_conditions\": []\n  },\n  \"c4\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Questions are clear, and the proposed gold times (10:01 a.m. / 9:59 a.m.) follow determinately from the departure time and stated movement speeds.\",\n    \"affected_conditions\": []\n  },\n  \"c6\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Both branches apply the identical movement rules and temporal addition procedure without asymmetric reasoning burdens.\",\n    \"affected_conditions\": []\n  },\n  \"c7\": {\n    \"label\": \"Pass\",\n    \"reason\": \"No answer leakage, hidden options, or default-state shortcuts are present; implicit stories stay under the 110-word limit.\",\n    \"affected_conditions\": []\n  },\n  \"c2_aligned_implicit\": \"3\",\n  \"c2_conflicting_implicit\": \"3\",\n  \"c8\": \"2\",\n  \"score_reasons\": \"C2 is rated 3 for both conditions because Ethan is unfamiliar with British terminology and attends closely to an authoritative local coordinator. C8 is rated 2 due to the somewhat contrived word-problem framing of exact walking and stair transit minutes.\",\n  \"c5_reconciliation\": \"mismatch\",\n  \"c5_note\": \"Intended level is D1 (temporal_transformation), but independent classification identified two connected operations (D2): aggregating duration components (stairs + corridor walk via quantity_aggregation) and advancing the clock departure time by that duration (temporal_transformation).\",\n  \"polarity_flag\": false,\n  \"leakage_flag\": false,\n  \"other_flags\": [\n    \"reasoning_level_mismatch\"\n  ],\n  \"recommended_decision\": \"review\",\n  \"decision_reason\": \"The stimulus is well-formed and passes all hard criteria, but there is a reasoning-demand mismatch between intended D1 and independent classification D2.\",\n  \"suggested_corrections\": [\n    \"Reclassify the item as D2 to reflect the two-stage derivation (quantity_aggregation of transit duration followed by temporal_transformation of departure time).\",\n    \"Alternatively, reduce to D1 by eliminating the separate corridor walking time component so that stair travel directly gives the total offset.\"\n  ]\n}",
+  "usage": {
+   "prompt_tokens": 5571,
+   "completion_tokens": 2499,
+   "total_tokens": 8070,
+   "cost": 0.0135495,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0135495,
+    "upstream_inference_prompt_cost": 0.00417825,
+    "upstream_inference_completions_cost": 0.00937125
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1864,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 14.98,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "google/gemini-3.8-flash",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "c1": {
+   "label": "Pass",
+   "reason": "Both aligned and conflicting claims preserve the locked fact and British jurisdiction scope; the conflicting claim is properly attributed to the coordinator.",
+   "affected_conditions": []
+  },
+  "c3": {
+   "label": "Pass",
+   "reason": "Altering Ethan's belief changes his calculation of stair flights required, resulting in different booked handover times (10:01 vs 09:59).",
+   "affected_conditions": []
+  },
+  "c4": {
+   "label": "Pass",
+   "reason": "Questions are clear, and the proposed gold times (10:01 a.m. / 9:59 a.m.) follow determinately from the departure time and stated movement speeds.",
+   "affected_conditions": []
+  },
+  "c6": {
+   "label": "Pass",
+   "reason": "Both branches apply the identical movement rules and temporal addition procedure without asymmetric reasoning burdens.",
+   "affected_conditions": []
+  },
+  "c7": {
+   "label": "Pass",
+   "reason": "No answer leakage, hidden options, or default-state shortcuts are present; implicit stories stay under the 110-word limit.",
+   "affected_conditions": []
+  },
+  "c2_aligned_implicit": "3",
+  "c2_conflicting_implicit": "3",
+  "c8": "2",
+  "score_reasons": "C2 is rated 3 for both conditions because Ethan is unfamiliar with British terminology and attends closely to an authoritative local coordinator. C8 is rated 2 due to the somewhat contrived word-problem framing of exact walking and stair transit minutes.",
+  "c5_reconciliation": "mismatch",
+  "c5_note": "Intended level is D1 (temporal_transformation), but independent classification identified two connected operations (D2): aggregating duration components (stairs + corridor walk via quantity_aggregation) and advancing the clock departure time by that duration (temporal_transformation).",
+  "polarity_flag": false,
+  "leakage_flag": false,
+  "other_flags": [
+   "reasoning_level_mismatch"
+  ],
+  "recommended_decision": "review",
+  "decision_reason": "The stimulus is well-formed and passes all hard criteria, but there is a reasoning-demand mismatch between intended D1 and independent classification D2.",
+  "suggested_corrections": [
+   "Reclassify the item as D2 to reflect the two-stage derivation (quantity_aggregation of transit duration followed by temporal_transformation of departure time).",
+   "Alternatively, reduce to D1 by eliminating the separate corridor walking time component so that stair travel directly gives the total offset."
+  ]
+ }
+}

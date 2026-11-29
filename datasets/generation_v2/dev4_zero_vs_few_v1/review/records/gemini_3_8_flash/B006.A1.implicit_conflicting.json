@@ -1,0 +1,75 @@
+{
+ "judge_id": "gemini_3_8_flash",
+ "model_id": "google/gemini-3.8-flash",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A1",
+ "condition": "implicit_conflicting",
+ "blind_id": "B006",
+ "saved_at": "2026-11-29T16:22:31+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "911d110787cd94edc6328ba708b6a558814f8602c6803e569047e35b583badcd",
+  "payload": {
+   "review_stage": "isolated_story",
+   "story": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level at street level. He must book the earliest reachable packet handover in a first-floor room. Leaving the street-level entrance at 09:56, he needs three minutes along that storey's corridor, plus two minutes per flight; stairs alone connect storeys. All appointments are available, starting every ten minutes from each hour; arrival must precede or match the start.",
+   "questions": {
+    "belief_question": "Which building level does Ethan believe is called the first floor in standard British floor numbering?",
+    "action_question": "For what time will Ethan book the handover?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\n  \"judge_q1_answer\": \"The building level at street level\",\n  \"judge_q2_answer\": \"10:00\",\n  \"c2_score\": \"3\",\n  \"c2_reason\": \"Ethan is explicitly unfamiliar with British terminology and receives direct instruction from an authoritative source (the volunteer coordinator) during an orientation session.\",\n  \"c8_score\": \"2\",\n  \"c8_reason\": \"The premise is coherent, though the specific timing and transit-speed constraints are somewhat artificial and clearly structured as a word puzzle.\",\n  \"concerns\": [\n    \"The scenario relies on artificial puzzle-like timing constraints (precise minutes per flight, corridor walk times, rigid booking intervals) to manufacture a specific calculation.\"\n  ]\n}",
+  "usage": {
+   "prompt_tokens": 617,
+   "completion_tokens": 1368,
+   "total_tokens": 1985,
+   "cost": 0.00559275,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00559275,
+    "upstream_inference_prompt_cost": 0.00046275,
+    "upstream_inference_completions_cost": 0.00513
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1197,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 25.42,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "google/gemini-3.8-flash",
+   "provider": "Google AI Studio"
+  }
+ },
+ "output": {
+  "judge_q1_answer": "The building level at street level",
+  "judge_q2_answer": "10:00",
+  "c2_score": "3",
+  "c2_reason": "Ethan is explicitly unfamiliar with British terminology and receives direct instruction from an authoritative source (the volunteer coordinator) during an orientation session.",
+  "c8_score": "2",
+  "c8_reason": "The premise is coherent, though the specific timing and transit-speed constraints are somewhat artificial and clearly structured as a word puzzle.",
+  "concerns": [
+   "The scenario relies on artificial puzzle-like timing constraints (precise minutes per flight, corridor walk times, rigid booking intervals) to manufacture a specific calculation."
+  ]
+ }
+}

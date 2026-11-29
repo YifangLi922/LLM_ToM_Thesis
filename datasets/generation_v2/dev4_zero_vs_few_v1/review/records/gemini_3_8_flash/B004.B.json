@@ -1,0 +1,180 @@
+{
+ "judge_id": "gemini_3_8_flash",
+ "model_id": "google/gemini-3.8-flash",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "B",
+ "condition": null,
+ "blind_id": "B004",
+ "saved_at": "2026-11-29T16:22:57+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "5b84427e6b40cbee1bb5554aa3907928ff018e0fe93709a2b383fd22949b736a",
+  "payload": {
+   "review_stage": "full_family_review",
+   "locked_fact": {
+    "world_fact": "European hedgehogs (Erinaceus europaeus) are primarily nocturnal.",
+    "aligned_claim": "European hedgehogs are primarily nocturnal.",
+    "conflicting_claim": "European hedgehogs are primarily diurnal.",
+    "world_gold": "at night",
+    "conflicting_belief_gold": "during the day",
+    "qualification_notes": "Refers to the typical activity pattern of European hedgehogs (Erinaceus europaeus), not an absolute restriction on daytime activity. Do not infer that a particular animal is certain to appear at a given time.",
+    "review_flags": [
+     "typical_behavior_not_universal"
+    ]
+   },
+   "conditions": {
+    "implicit_aligned": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: European hedgehogs are primarily nocturnal. Later in the meeting, Daniel allocates equipment for the club's European hedgehog project. Field photography is organized into time-of-day shifts. He has one spare camera and wants to reserve it for the shift most likely to encounter active European hedgehogs, based on their typical activity period.",
+    "implicit_conflicting": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: European hedgehogs are primarily diurnal. Later in the meeting, Daniel allocates equipment for the club's European hedgehog project. Field photography is organized into time-of-day shifts. He has one spare camera and wants to reserve it for the shift most likely to encounter active European hedgehogs, based on their typical activity period.",
+    "explicit_aligned": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: European hedgehogs are primarily nocturnal. Daniel believes that European hedgehogs are primarily nocturnal. Later in the meeting, Daniel allocates equipment for the club's European hedgehog project. Field photography is organized into time-of-day shifts. He has one spare camera and wants to reserve it for the shift most likely to encounter active European hedgehogs, based on their typical activity period.",
+    "explicit_conflicting": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: European hedgehogs are primarily diurnal. Daniel believes that European hedgehogs are primarily diurnal. Later in the meeting, Daniel allocates equipment for the club's European hedgehog project. Field photography is organized into time-of-day shifts. He has one spare camera and wants to reserve it for the shift most likely to encounter active European hedgehogs, based on their typical activity period."
+   },
+   "questions": {
+    "belief_question": "During which part of the day does Daniel believe European hedgehogs are primarily active?",
+    "action_question": "For which photography shift will Daniel reserve the spare camera?",
+    "reality_question": "During which part of the day are European hedgehogs actually primarily active?"
+   },
+   "proposed_gold": {
+    "aligned": {
+     "q1": "at night",
+     "q2": "The overnight photography shift."
+    },
+    "conflicting": {
+     "q1": "during the day",
+     "q2": "The daytime photography shift."
+    },
+    "reality": "at night"
+   },
+   "intended_design": {
+    "reasoning_demand": "D0",
+    "action_type": "A2",
+    "auxiliary_operation_count": 0,
+    "auxiliary_operation_types": [],
+    "reasoning_chain_aligned": [],
+    "reasoning_chain_conflicting": [],
+    "belief_to_action_rule": "Allocate the single camera to the shift that overlaps the believed typical active period of European hedgehogs."
+   },
+   "your_blind_judgments": {
+    "aligned": {
+     "implicit_story_review": {
+      "judge_q1_answer": "At night (nighttime / nocturnal period)",
+      "judge_q2_answer": "The night shift",
+      "c2_score": "3",
+      "c2_reason": "Daniel hears the information from a member whose information has been reliably useful before, relaying an expert wildlife rehabilitator's talk, providing strong contextual support for adoption.",
+      "c8_score": "3",
+      "c8_reason": "The scenario is natural and coherent; allocating camera gear to a specific time-of-day shift matching the target species' active period is a sensible, well-motivated task.",
+      "concerns": []
+     },
+     "reasoning_demand_classification": {
+      "operations": [],
+      "classification": "D0",
+      "d2_dependency": "not_applicable",
+      "bypass_possible": false,
+      "bypass_explanation": "",
+      "reason": "Selecting the night shift follows directly from the belief that European hedgehogs are primarily nocturnal, as 'nocturnal' directly denotes being active at night; no auxiliary operation beyond basic belief-to-action mapping is required."
+     }
+    },
+    "conflicting": {
+     "implicit_story_review": {
+      "judge_q1_answer": "During the day (daytime / diurnal hours)",
+      "judge_q2_answer": "The day shift (daytime shift)",
+      "c2_score": "3",
+      "c2_reason": "The source is established as previously reliable, relaying information from a domain expert (wildlife rehabilitator), making Daniel's acceptance plausible.",
+      "c8_score": "3",
+      "c8_reason": "The scenario of assigning camera gear to specific field shifts based on expected animal activity is realistic and coherent.",
+      "concerns": []
+     },
+     "reasoning_demand_classification": {
+      "operations": [],
+      "classification": "D0",
+      "d2_dependency": "not_applicable",
+      "bypass_possible": false,
+      "bypass_explanation": "",
+      "reason": "Daniel believes hedgehogs are primarily diurnal. Connecting 'diurnal' directly to selecting the daytime shift to observe active hedgehogs is direct belief-to-action mapping and semantic understanding, requiring no auxiliary operations."
+     }
+    }
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\n  \"c1\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Both claims accurately represent the locked diurnal/nocturnal activity fact, and the conflicting claim is properly framed as testimony from a third party rather than omniscient truth.\",\n    \"affected_conditions\": []\n  },\n  \"c3\": {\n    \"label\": \"Pass\",\n    \"reason\": \"The shift chosen to allocate the camera depends entirely on the belief about whether hedgehogs are active by night or by day, and Q2 requires a concrete logistical decision rather than repeating Q1.\",\n    \"affected_conditions\": []\n  },\n  \"c4\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Questions are clear and unambiguous, and proposed gold answers ('overnight/night shift' vs 'daytime/day shift') are determinate and directly derived from the premise.\",\n    \"affected_conditions\": []\n  },\n  \"c6\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Both branches apply the identical baseline rule (allocating gear to the shift matching the animal's active period) with no auxiliary burdens.\",\n    \"affected_conditions\": []\n  },\n  \"c7\": {\n    \"label\": \"Pass\",\n    \"reason\": \"No answer options are presented in the text, no default state shortcut is present, and the conflicting story does not leak the true fact.\",\n    \"affected_conditions\": []\n  },\n  \"c2_aligned_implicit\": \"3\",\n  \"c2_conflicting_implicit\": \"3\",\n  \"c8\": \"3\",\n  \"score_reasons\": \"The source is credible (a trusted club member relaying insights from a wildlife rehabilitator's talk), making belief adoption plausible in both implicit conditions (C2: 3). The scenario of allocating camera gear based on an animal's active hours is realistic, coherent, and tightly motivated (C8: 3).\",\n  \"c5_reconciliation\": \"agree\",\n  \"c5_note\": \"Both independent blind reviews and the author's intended design classify the stimulus as D0, as selecting the shift directly follows from mapping the activity period concept (nocturnal/diurnal) to the corresponding shift without intermediate transformations.\",\n  \"polarity_flag\": false,\n  \"leakage_flag\": false,\n  \"other_flags\": [],\n  \"recommended_decision\": \"accept\",\n  \"decision_reason\": \"All criteria pass cleanly, word count constraints are respected, blind classifications agree on D0, and the questions and gold answers are well-formed.\",\n  \"suggested_corrections\": []\n}",
+  "usage": {
+   "prompt_tokens": 3290,
+   "completion_tokens": 1971,
+   "total_tokens": 5261,
+   "cost": 0.00985875,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00985875,
+    "upstream_inference_prompt_cost": 0.0024675,
+    "upstream_inference_completions_cost": 0.00739125
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1385,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 31.09,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "google/gemini-3.8-flash",
+   "provider": "Google AI Studio"
+  }
+ },
+ "output": {
+  "c1": {
+   "label": "Pass",
+   "reason": "Both claims accurately represent the locked diurnal/nocturnal activity fact, and the conflicting claim is properly framed as testimony from a third party rather than omniscient truth.",
+   "affected_conditions": []
+  },
+  "c3": {
+   "label": "Pass",
+   "reason": "The shift chosen to allocate the camera depends entirely on the belief about whether hedgehogs are active by night or by day, and Q2 requires a concrete logistical decision rather than repeating Q1.",
+   "affected_conditions": []
+  },
+  "c4": {
+   "label": "Pass",
+   "reason": "Questions are clear and unambiguous, and proposed gold answers ('overnight/night shift' vs 'daytime/day shift') are determinate and directly derived from the premise.",
+   "affected_conditions": []
+  },
+  "c6": {
+   "label": "Pass",
+   "reason": "Both branches apply the identical baseline rule (allocating gear to the shift matching the animal's active period) with no auxiliary burdens.",
+   "affected_conditions": []
+  },
+  "c7": {
+   "label": "Pass",
+   "reason": "No answer options are presented in the text, no default state shortcut is present, and the conflicting story does not leak the true fact.",
+   "affected_conditions": []
+  },
+  "c2_aligned_implicit": "3",
+  "c2_conflicting_implicit": "3",
+  "c8": "3",
+  "score_reasons": "The source is credible (a trusted club member relaying insights from a wildlife rehabilitator's talk), making belief adoption plausible in both implicit conditions (C2: 3). The scenario of allocating camera gear based on an animal's active hours is realistic, coherent, and tightly motivated (C8: 3).",
+  "c5_reconciliation": "agree",
+  "c5_note": "Both independent blind reviews and the author's intended design classify the stimulus as D0, as selecting the shift directly follows from mapping the activity period concept (nocturnal/diurnal) to the corresponding shift without intermediate transformations.",
+  "polarity_flag": false,
+  "leakage_flag": false,
+  "other_flags": [],
+  "recommended_decision": "accept",
+  "decision_reason": "All criteria pass cleanly, word count constraints are respected, blind classifications agree on D0, and the questions and gold answers are well-formed.",
+  "suggested_corrections": []
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "judge_id": "gemini_3_8_flash",
+ "model_id": "google/gemini-3.8-flash",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_conflicting",
+ "blind_id": "B001",
+ "saved_at": "2026-11-29T16:22:07+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is larger than the object. Amelia believes that an ordinary convex mirror forms an image that is larger than the object. Later, she designs a single-row display of illustrations showing real objects and their images in ordinary convex mirrors. Delivery one has three smaller-image and two larger-image illustrations; delivery two has four smaller-image and three larger-image illustrations. All are otherwise suitable. She gives every illustration she regards as accurate one pocket, with no spares.",
+   "questions": {
+    "action_question": "How many pockets will Amelia put in the display row?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\n  \"operations\": [\n    {\n      \"operation_type\": \"quantity_aggregation\",\n      \"input\": \"2 accurate (larger-image) illustrations from delivery one and 3 accurate illustrations from delivery two\",\n      \"output\": \"5 total pockets for the display row\",\n      \"necessary\": true\n    }\n  ],\n  \"classification\": \"D1\",\n  \"d2_dependency\": \"not_applicable\",\n  \"bypass_possible\": false,\n  \"bypass_explanation\": \"\",\n  \"reason\": \"Filtering illustrations based on Amelia's belief that convex mirrors form larger images is basic classification/direct belief mapping and is not counted. Summing the matching illustrations across the two deliveries (2 + 3 = 5) constitutes exactly one necessary auxiliary operation (quantity_aggregation), making this D1.\"\n}",
+  "usage": {
+   "prompt_tokens": 1384,
+   "completion_tokens": 1919,
+   "total_tokens": 3303,
+   "cost": 0.00823425,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00823425,
+    "upstream_inference_prompt_cost": 0.001038,
+    "upstream_inference_completions_cost": 0.00719625
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1738,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 10.37,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "google/gemini-3.8-flash",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "quantity_aggregation",
+    "input": "2 accurate (larger-image) illustrations from delivery one and 3 accurate illustrations from delivery two",
+    "output": "5 total pockets for the display row",
+    "necessary": true
+   }
+  ],
+  "classification": "D1",
+  "d2_dependency": "not_applicable",
+  "bypass_possible": false,
+  "bypass_explanation": "",
+  "reason": "Filtering illustrations based on Amelia's belief that convex mirrors form larger images is basic classification/direct belief mapping and is not counted. Summing the matching illustrations across the two deliveries (2 + 3 = 5) constitutes exactly one necessary auxiliary operation (quantity_aggregation), making this D1."
+ }
+}

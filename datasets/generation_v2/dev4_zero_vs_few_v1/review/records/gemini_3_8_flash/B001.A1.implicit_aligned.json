@@ -1,0 +1,73 @@
+{
+ "judge_id": "gemini_3_8_flash",
+ "model_id": "google/gemini-3.8-flash",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A1",
+ "condition": "implicit_aligned",
+ "blind_id": "B001",
+ "saved_at": "2026-11-29T16:21:36+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "911d110787cd94edc6328ba708b6a558814f8602c6803e569047e35b583badcd",
+  "payload": {
+   "review_stage": "isolated_story",
+   "story": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. Later, she designs a single-row display of illustrations showing real objects and their images in ordinary convex mirrors. Delivery one has three smaller-image and two larger-image illustrations; delivery two has four smaller-image and three larger-image illustrations. All are otherwise suitable. She gives every illustration she regards as accurate one pocket, with no spares.",
+   "questions": {
+    "belief_question": "How large does Amelia believe the image formed by an ordinary convex mirror is relative to the object?",
+    "action_question": "How many pockets will Amelia put in the display row?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\n  \"judge_q1_answer\": \"Smaller than the object\",\n  \"judge_q2_answer\": \"7\",\n  \"c2_score\": \"3\",\n  \"c2_reason\": \"Amelia has little prior experience and receives direct written feedback from a credible optics instructor during a training session, giving strong support for her adopting the belief.\",\n  \"c8_score\": \"2\",\n  \"c8_reason\": \"The scenario is coherent, though the setup with multiple deliveries of specific illustration types feels somewhat contrived to create an arithmetic test.\",\n  \"concerns\": []\n}",
+  "usage": {
+   "prompt_tokens": 980,
+   "completion_tokens": 766,
+   "total_tokens": 1746,
+   "cost": 0.0036075,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0036075,
+    "upstream_inference_prompt_cost": 0.000735,
+    "upstream_inference_completions_cost": 0.0028725
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 633,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 7.17,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "google/gemini-3.8-flash",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "judge_q1_answer": "Smaller than the object",
+  "judge_q2_answer": "7",
+  "c2_score": "3",
+  "c2_reason": "Amelia has little prior experience and receives direct written feedback from a credible optics instructor during a training session, giving strong support for her adopting the belief.",
+  "c8_score": "2",
+  "c8_reason": "The scenario is coherent, though the setup with multiple deliveries of specific illustration types feels somewhat contrived to create an arithmetic test.",
+  "concerns": []
+ }
+}

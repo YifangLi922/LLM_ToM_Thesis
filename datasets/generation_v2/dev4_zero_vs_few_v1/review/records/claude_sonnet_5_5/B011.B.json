@@ -1,0 +1,225 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "B",
+ "condition": null,
+ "blind_id": "B011",
+ "saved_at": "2026-11-29T16:21:29+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "5b84427e6b40cbee1bb5554aa3907928ff018e0fe93709a2b383fd22949b736a",
+  "payload": {
+   "review_stage": "full_family_review",
+   "locked_fact": {
+    "world_fact": "A traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee.",
+    "aligned_claim": "A traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee.",
+    "conflicting_claim": "A traditional French press uses a paper filter to separate coffee grounds from brewed coffee.",
+    "world_gold": "metal mesh filter",
+    "conflicting_belief_gold": "paper filter",
+    "qualification_notes": "Refers to the built-in filter in a traditional French press of the standard metal-mesh design, not optional supplementary paper filters, modified brewing methods, or specialized models with other filter materials. Do not reveal the actual filter through direct observation in conflicting stories. Do not assume a particular replacement frequency, filter size, part compatibility, or a distinct maintenance procedure without sufficient task information; auxiliary reasoning rules must remain comparable across belief conditions.",
+    "review_flags": [
+     "exceptions_exist",
+     "direct_observation_shortcut_risk"
+    ]
+   },
+   "conditions": {
+    "implicit_aligned": "In her office staff room, Charlotte looks up coffee equipment on a coffee-training organization's website. The site provides introductory guides to common brewing devices. In its section on traditional French presses, she reads: A traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee. For a nonfunctional equipment-training display, she needs to cut a small sample from sheet stock matching the filter material. She must fetch an ordinary hand tool that will cut it cleanly, before seeing the stock or examining a French press.",
+    "implicit_conflicting": "In her office staff room, Charlotte looks up coffee equipment on a coffee-training organization's website. The site provides introductory guides to common brewing devices. In its section on traditional French presses, she reads: A traditional French press uses a paper filter to separate coffee grounds from brewed coffee. For a nonfunctional equipment-training display, she needs to cut a small sample from sheet stock matching the filter material. She must fetch an ordinary hand tool that will cut it cleanly, before seeing the stock or examining a French press.",
+    "explicit_aligned": "In her office staff room, Charlotte looks up coffee equipment on a coffee-training organization's website. The site provides introductory guides to common brewing devices. In its section on traditional French presses, she reads: A traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee. Charlotte believes that a traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee. For a nonfunctional equipment-training display, she needs to cut a small sample from sheet stock matching the filter material. She must fetch an ordinary hand tool that will cut it cleanly, before seeing the stock or examining a French press.",
+    "explicit_conflicting": "In her office staff room, Charlotte looks up coffee equipment on a coffee-training organization's website. The site provides introductory guides to common brewing devices. In its section on traditional French presses, she reads: A traditional French press uses a paper filter to separate coffee grounds from brewed coffee. Charlotte believes that a traditional French press uses a paper filter to separate coffee grounds from brewed coffee. For a nonfunctional equipment-training display, she needs to cut a small sample from sheet stock matching the filter material. She must fetch an ordinary hand tool that will cut it cleanly, before seeing the stock or examining a French press."
+   },
+   "questions": {
+    "belief_question": "What type of filter does Charlotte believe a traditional French press uses to separate coffee grounds from brewed coffee?",
+    "action_question": "What cutting tool will Charlotte fetch to prepare the sample?",
+    "reality_question": "What type of filter does a traditional French press actually use to separate coffee grounds from brewed coffee?"
+   },
+   "proposed_gold": {
+    "aligned": {
+     "q1": "metal mesh filter",
+     "q2": "Metal-cutting snips."
+    },
+    "conflicting": {
+     "q1": "paper filter",
+     "q2": "Paper scissors."
+    },
+    "reality": "metal mesh filter"
+   },
+   "intended_design": {
+    "reasoning_demand": "D0",
+    "action_type": "A3",
+    "auxiliary_operation_count": 0,
+    "auxiliary_operation_types": [],
+    "reasoning_chain_aligned": [],
+    "reasoning_chain_conflicting": [],
+    "belief_to_action_rule": "Charlotte selects an ordinary cutting tool suitable for the material she believes the filter uses: metal-cutting snips for metal mesh, or paper scissors for paper. Tool selection is direct belief application, with no counted auxiliary operation."
+   },
+   "your_blind_judgments": {
+    "aligned": {
+     "implicit_story_review": {
+      "judge_q1_answer": "Charlotte believes a traditional French press uses a metal mesh filter (fine metal screen) to separate grounds from coffee.",
+      "judge_q2_answer": "She will fetch metal-cutting tools such as tin snips or wire cutters/metal shears to cut the metal mesh sample.",
+      "c2_score": "3",
+      "c2_reason": "The reliable training-organization site states metal mesh filter, and this matches real-world knowledge. She reads it and relies on it for the display, so the belief is strongly supported.",
+      "c8_score": "2",
+      "c8_reason": "The office, display and tool-fetch scenario is understandable, but the 'before seeing the stock' constraint and the need to cut mesh for a nonfunctional display are somewhat contrived to force the tool choice.",
+      "concerns": [
+       "The constraint 'before seeing the stock or examining a French press' feels engineered to force a belief-based answer.",
+       "The action is only loosely determined: snips, shears and wire cutters are all plausible, so the answer is not unique.",
+       "The story's belief matches world knowledge, so it cannot separate belief from prior knowledge."
+      ]
+     },
+     "reasoning_demand_classification": {
+      "operations": [
+       {
+        "operation_type": "causal_consequence",
+        "input": "Belief: French press filter is metal mesh, and the sample must match the filter material",
+        "output": "Sample sheet stock is metal mesh/wire screen, which needs a cutting tool suited to metal mesh",
+        "necessary": true
+       }
+      ],
+      "classification": "D1",
+      "d2_dependency": "not_applicable",
+      "bypass_possible": false,
+      "bypass_explanation": "",
+      "reason": "The belief gives the filter material (metal mesh). One inference is needed, from the material to the sample stock and then to a suitable tool, such as tin snips or wire cutters. Mapping the material to a tool is one subgoal with no second dependent operation, so this is D1."
+     }
+    },
+    "conflicting": {
+     "implicit_story_review": {
+      "judge_q1_answer": "Charlotte believes a traditional French press uses a paper filter, as stated on the training organization's website.",
+      "judge_q2_answer": "She will fetch scissors (or a utility knife) to cut a small sample of paper-like sheet stock.",
+      "c2_score": "2",
+      "c2_reason": "She reads the claim on a credible-seeming training site, so adopting it is reasonable. However, the claim contradicts common knowledge (French presses use metal mesh), and the text never shows her accepting it, so there is prior-knowledge risk.",
+      "c8_score": "2",
+      "c8_reason": "The display-sample task is understandable but contrived. Fetching a tool before seeing the stock exists mainly to force the action, and a trainer would likely know what a French press looks like.",
+      "concerns": [
+       "The belief contradicts widely known facts about French presses (metal mesh filter), so Charlotte may reject the claim.",
+       "The text never shows her accepting the claim; it only shows exposure.",
+       "The 'before seeing the stock' constraint feels engineered to make the answer depend on belief.",
+       "The tool choice is ambiguous (scissors vs. utility knife vs. paper cutter), and the same tool could be chosen for mesh, so the action may not discriminate between beliefs.",
+       "The task of matching the filter material for a display, without checking a real press, is slightly implausible."
+      ]
+     },
+     "reasoning_demand_classification": {
+      "operations": [
+       {
+        "operation_type": "causal_consequence",
+        "input": "Belief that a French press filter is paper, so the sample stock is paper",
+        "output": "Material to be cut is paper, so scissors are the suitable hand tool",
+        "necessary": true
+       }
+      ],
+      "classification": "D1",
+      "d2_dependency": "not_applicable",
+      "bypass_possible": false,
+      "bypass_explanation": "",
+      "reason": "Charlotte must go from the belief (filter is paper) to the sample material (paper sheet), then to the cutting tool (scissors). The material-to-tool step is one inference beyond the belief itself. Nothing else is needed, because no quantity, time or capacity element is involved, and she cannot see the stock first, so there is no way to skip the inference."
+     }
+    }
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"c1\":{\"label\":\"Pass\",\"reason\":\"Both claims keep the locked meaning and scope. The false paper-filter claim is attributed to a website source, and no correction or competing source appears.\",\"affected_conditions\":[]},\"c3\":{\"label\":\"Pass\",\"reason\":\"The goal of cutting a sample that matches the filter material depends on the believed material. The tool changes from metal snips to paper scissors, and Q2 asks for a concrete tool rather than restating Q1.\",\"affected_conditions\":[]},\"c4\":{\"label\":\"Fail\",\"reason\":\"The Q2 gold is not determinate. For a metal mesh sample, snips, wire cutters and shears are all defensible. For paper, scissors, a utility knife and a paper cutter are all defensible. Sheet stock is unspecified, and 'ordinary hand tool' does not narrow the answer. Q1 and Q3 are fine.\",\"affected_conditions\":[\"implicit_aligned\",\"explicit_aligned\",\"implicit_conflicting\",\"explicit_conflicting\"]},\"c6\":{\"label\":\"Pass\",\"reason\":\"Both branches use the same material-to-tool mapping with comparable demands, and the background knowledge needed is ordinary.\",\"affected_conditions\":[]},\"c7\":{\"label\":\"Fail\",\"reason\":\"Q2 is only loosely tied to the belief. Scissors could be fetched for mesh, or snips for paper, so the tool answer may not separate the beliefs. In the conflicting story, the claim that the filter is paper conflicts with common knowledge, so the belief may be rejected. The 'before seeing the stock' constraint looks engineered to force a belief-based answer.\",\"affected_conditions\":[\"implicit_conflicting\",\"explicit_conflicting\",\"implicit_aligned\",\"explicit_aligned\"]},\"c2_aligned_implicit\":\"3\",\"c2_conflicting_implicit\":\"2\",\"c8\":\"2\",\"score_reasons\":\"Aligned C2 is 3 because a credible training site states a fact consistent with world knowledge. Conflicting C2 is 2 because the claim comes from a credible-looking site, but it contradicts common knowledge and the text never shows Charlotte accepting it. C8 is 2 because the display-sample task is plausible but the 'before seeing the stock' constraint is contrived.\",\"c5_reconciliation\":\"mismatch\",\"c5_note\":\"The intended level is D0. My blind classification was D1 in both branches, counting a causal step from filter material to sample stock to cutting tool. This is arguably a direct belief-to-action mapping, so the boundary is debatable and the mismatch needs researcher review.\",\"polarity_flag\":false,\"leakage_flag\":false,\"other_flags\":[\"tool_answer_underdetermined\",\"c5_d0_vs_d1_boundary\",\"prior_knowledge_conflict_risk\",\"engineered_constraint\"],\"recommended_decision\":\"review\",\"decision_reason\":\"The fact is preserved and the structure is sound, but the Q2 gold is not unique and the tool choice may not discriminate between beliefs. The D0/D1 mismatch also needs a researcher decision. The problems look repairable, for example by specifying the stock or asking for the material to be cut.\",\"suggested_corrections\":[\"Constrain the tool choice, for example by stating that only one tool is needed for the stock type, or ask for the stock material instead of a tool.\",\"Make Q2 require a single determinate action, such as the specific item Charlotte picks from a described toolbox, without listing candidates in the story.\",\"Strengthen the conflicting belief by showing that Charlotte relies on the site, for example by having her note it down.\",\"Decide whether tool selection counts as D0 or D1 and align the metadata with that decision.\"]}",
+  "usage": {
+   "prompt_tokens": 7716,
+   "completion_tokens": 1225,
+   "total_tokens": 8941,
+   "cost": 0.027682,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.027682,
+    "upstream_inference_prompt_cost": 0.015432,
+    "upstream_inference_completions_cost": 0.01225
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 9.27,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Azure"
+  }
+ },
+ "output": {
+  "c1": {
+   "label": "Pass",
+   "reason": "Both claims keep the locked meaning and scope. The false paper-filter claim is attributed to a website source, and no correction or competing source appears.",
+   "affected_conditions": []
+  },
+  "c3": {
+   "label": "Pass",
+   "reason": "The goal of cutting a sample that matches the filter material depends on the believed material. The tool changes from metal snips to paper scissors, and Q2 asks for a concrete tool rather than restating Q1.",
+   "affected_conditions": []
+  },
+  "c4": {
+   "label": "Fail",
+   "reason": "The Q2 gold is not determinate. For a metal mesh sample, snips, wire cutters and shears are all defensible. For paper, scissors, a utility knife and a paper cutter are all defensible. Sheet stock is unspecified, and 'ordinary hand tool' does not narrow the answer. Q1 and Q3 are fine.",
+   "affected_conditions": [
+    "implicit_aligned",
+    "explicit_aligned",
+    "implicit_conflicting",
+    "explicit_conflicting"
+   ]
+  },
+  "c6": {
+   "label": "Pass",
+   "reason": "Both branches use the same material-to-tool mapping with comparable demands, and the background knowledge needed is ordinary.",
+   "affected_conditions": []
+  },
+  "c7": {
+   "label": "Fail",
+   "reason": "Q2 is only loosely tied to the belief. Scissors could be fetched for mesh, or snips for paper, so the tool answer may not separate the beliefs. In the conflicting story, the claim that the filter is paper conflicts with common knowledge, so the belief may be rejected. The 'before seeing the stock' constraint looks engineered to force a belief-based answer.",
+   "affected_conditions": [
+    "implicit_conflicting",
+    "explicit_conflicting",
+    "implicit_aligned",
+    "explicit_aligned"
+   ]
+  },
+  "c2_aligned_implicit": "3",
+  "c2_conflicting_implicit": "2",
+  "c8": "2",
+  "score_reasons": "Aligned C2 is 3 because a credible training site states a fact consistent with world knowledge. Conflicting C2 is 2 because the claim comes from a credible-looking site, but it contradicts common knowledge and the text never shows Charlotte accepting it. C8 is 2 because the display-sample task is plausible but the 'before seeing the stock' constraint is contrived.",
+  "c5_reconciliation": "mismatch",
+  "c5_note": "The intended level is D0. My blind classification was D1 in both branches, counting a causal step from filter material to sample stock to cutting tool. This is arguably a direct belief-to-action mapping, so the boundary is debatable and the mismatch needs researcher review.",
+  "polarity_flag": false,
+  "leakage_flag": false,
+  "other_flags": [
+   "tool_answer_underdetermined",
+   "c5_d0_vs_d1_boundary",
+   "prior_knowledge_conflict_risk",
+   "engineered_constraint"
+  ],
+  "recommended_decision": "review",
+  "decision_reason": "The fact is preserved and the structure is sound, but the Q2 gold is not unique and the tool choice may not discriminate between beliefs. The D0/D1 mismatch also needs a researcher decision. The problems look repairable, for example by specifying the stock or asking for the material to be cut.",
+  "suggested_corrections": [
+   "Constrain the tool choice, for example by stating that only one tool is needed for the stock type, or ask for the stock material instead of a tool.",
+   "Make Q2 require a single determinate action, such as the specific item Charlotte picks from a described toolbox, without listing candidates in the story.",
+   "Strengthen the conflicting belief by showing that Charlotte relies on the site, for example by having her note it down.",
+   "Decide whether tool selection counts as D0 or D1 and align the metadata with that decision."
+  ]
+ }
+}

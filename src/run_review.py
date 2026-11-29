@@ -19,7 +19,7 @@ from pathlib import Path
 from generation.config_v2 import load_config_v2
 from fewshot.demos import DemoPool
 from review.review_pipeline import ReviewMismatch, Runner, aggregate, call_plan, prepare, write_blind_review_queue
-from review.review_report import build_report
+from review.review_report import build_report, build_story_sheet
 from core.validate_knowledge import load_knowledge
 
 
@@ -69,6 +69,7 @@ def main() -> int:
             demo_dir = cfg.paths.resolve("demos")
             pool = DemoPool.load(demo_dir) if (demo_dir / "fewshot_generate_family_v1.jsonl").exists() else None
             print("已写出：", build_report(exp_dir, cfg, pool))
+            print("已写出：", build_story_sheet(exp_dir, cfg))
     except FileNotFoundError as e:
         print("失败：找不到文件（", e, "）。请确认实验目录存在，并且已先运行 `python src/run_review.py prepare`。")
         return 1

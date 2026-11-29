@@ -1,0 +1,46 @@
+{
+ "context_id": "SC-86c2eaf506a1",
+ "fact_id": "K33",
+ "template_id": "T3",
+ "agent_name": "Charlotte",
+ "name_pool_group": "feminine",
+ "setting_domain": "workplace_operations",
+ "setting": "An office staff room",
+ "source_type": "An introductory guide on a coffee-training organization's website",
+ "belief_cue_ids": [
+  "B4",
+  "B6"
+ ],
+ "backbone": "In her office staff room, Charlotte looks up coffee equipment on a coffee-training organization's website. The site provides introductory guides to common brewing devices. In its section on traditional French presses, she reads: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}",
+ "claim_span_aligned": "A traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee.",
+ "claim_span_conflicting": "A traditional French press uses a paper filter to separate coffee grounds from brewed coffee.",
+ "belief_proposition_aligned": "a traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee",
+ "belief_proposition_conflicting": "a traditional French press uses a paper filter to separate coffee grounds from brewed coffee",
+ "belief_question": "What type of filter does Charlotte believe a traditional French press uses to separate coffee grounds from brewed coffee?",
+ "reality_question": "What type of filter does a traditional French press actually use to separate coffee grounds from brewed coffee?",
+ "q1_gold_aligned": "metal mesh filter",
+ "q1_gold_conflicting": "paper filter",
+ "q3_gold": "metal mesh filter",
+ "answer_variants": {
+  "q1_aligned": [
+   "metal mesh filter",
+   "metal mesh",
+   "stainless steel mesh filter",
+   "wire mesh filter",
+   "metal screen filter"
+  ],
+  "q1_conflicting": [
+   "paper filter",
+   "a paper coffee filter"
+  ],
+  "q3": [
+   "metal mesh filter",
+   "metal mesh",
+   "stainless steel mesh filter",
+   "wire mesh filter",
+   "metal screen filter"
+  ]
+ },
+ "risk_flags": [],
+ "risk_notes": ""
+}

@@ -1,0 +1,618 @@
+{
+ "stage": "shared_context",
+ "mode": "generate_shared_context",
+ "fact_id": "K31",
+ "saved_at": "2026-11-29T16:05:08+00:00",
+ "request": {
+  "instructions_sha256": "46be025bd3fe169a10e613e9572e0933232c623d7e0fabe6fd455b67d3195ebe",
+  "demo_ids": [],
+  "n_demos": 0,
+  "input_messages_sha256": "bdf1c304d1bef81c6b7bcedb04bd954eefa0e0a2f1937a118e99f196f5cb2969",
+  "target_payload": {
+   "task_mode": "generate_shared_context",
+   "fact_record": {
+    "fact_id": "K31",
+    "knowledge_category": "basic_biology_category",
+    "world_fact": "European hedgehogs (Erinaceus europaeus) are primarily nocturnal.",
+    "aligned_claim": "European hedgehogs are primarily nocturnal.",
+    "conflicting_claim": "European hedgehogs are primarily diurnal.",
+    "world_gold": "at night",
+    "conflicting_belief_gold": "during the day",
+    "pretest_question": "During which part of the day are European hedgehogs primarily active?",
+    "pretest_accepted_answers": [
+     "night",
+     "nighttime",
+     "night-time",
+     "primarily at night",
+     "nocturnal",
+     "after dark"
+    ],
+    "qualification_notes": "Refers to the typical activity pattern of European hedgehogs (Erinaceus europaeus), not an absolute restriction on daytime activity. Do not infer that a particular animal is certain to appear at a given time.",
+    "source_urls": [
+     "https://www.wildlifetrusts.org/wildlife-explorer/mammals/european-hedgehog",
+     "https://www.britishhedgehogs.org.uk/faq/"
+    ],
+    "review_flags": [
+     "typical_behavior_not_universal"
+    ]
+   },
+   "assignments": {
+    "template_id": "T5",
+    "agent_name": "Daniel",
+    "agent_pronouns": "he/him",
+    "setting_domain": "hobbies_games",
+    "setting_label": null
+   }
+  },
+  "slots": {
+   "fact_id": "K31",
+   "group_id": "G_K31",
+   "index": 0,
+   "template_id": "T5",
+   "agent_name": "Daniel",
+   "name_pool_group": "masculine",
+   "agent_pronouns": "he/him",
+   "setting_domain": "hobbies_games",
+   "setting_label": null,
+   "primary_action_type": "A2",
+   "seed": 20261128,
+   "exceptions": []
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "attempts": 1,
+  "elapsed_s": 14.37,
+  "usage": {
+   "input_tokens": 5668,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 5665,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 782,
+   "output_tokens_details": {
+    "reasoning_tokens": 334
+   },
+   "total_tokens": 6450
+  },
+  "request_meta": {
+   "model": "gpt-6.1-sol",
+   "schema_name": "generate_shared_context_output",
+   "max_output_tokens": 16000,
+   "instructions_chars": 18814,
+   "user_input": {
+    "task_mode": "generate_shared_context",
+    "fact_record": {
+     "fact_id": "K31",
+     "knowledge_category": "basic_biology_category",
+     "world_fact": "European hedgehogs (Erinaceus europaeus) are primarily nocturnal.",
+     "aligned_claim": "European hedgehogs are primarily nocturnal.",
+     "conflicting_claim": "European hedgehogs are primarily diurnal.",
+     "world_gold": "at night",
+     "conflicting_belief_gold": "during the day",
+     "pretest_question": "During which part of the day are European hedgehogs primarily active?",
+     "pretest_accepted_answers": [
+      "night",
+      "nighttime",
+      "night-time",
+      "primarily at night",
+      "nocturnal",
+      "after dark"
+     ],
+     "qualification_notes": "Refers to the typical activity pattern of European hedgehogs (Erinaceus europaeus), not an absolute restriction on daytime activity. Do not infer that a particular animal is certain to appear at a given time.",
+     "source_urls": [
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/european-hedgehog",
+      "https://www.britishhedgehogs.org.uk/faq/"
+     ],
+     "review_flags": [
+      "typical_behavior_not_universal"
+     ]
+    },
+    "assignments": {
+     "template_id": "T5",
+     "agent_name": "Daniel",
+     "agent_pronouns": "he/him",
+     "setting_domain": "hobbies_games",
+     "setting_label": null
+    }
+   },
+   "store": false,
+   "demo_ids": [],
+   "n_demos": 0
+  },
+  "output_text": "{\n  \"task_mode\": \"generate_shared_context\",\n  \"fact_id\": \"K31\",\n  \"status\": \"candidate_generated\",\n  \"template_id\": \"T5\",\n  \"agent_name\": \"Daniel\",\n  \"setting_domain\": \"hobbies_games\",\n  \"setting\": \"a nature-photography club meeting\",\n  \"source_type\": \"a trusted club member relaying a wildlife rehabilitator's talk\",\n  \"belief_cue_ids\": [\"B4\", \"B5\"],\n  \"shared_context_backbone\": \"At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}\",\n  \"claim_span_aligned\": \"European hedgehogs are primarily nocturnal.\",\n  \"claim_span_conflicting\": \"European hedgehogs are primarily diurnal.\",\n  \"belief_proposition_aligned\": \"European hedgehogs are primarily nocturnal\",\n  \"belief_proposition_conflicting\": \"European hedgehogs are primarily diurnal\",\n  \"belief_question\": \"During which part of the day does Daniel believe European hedgehogs are primarily active?\",\n  \"reality_question\": \"During which part of the day are European hedgehogs actually primarily active?\",\n  \"q1_gold_aligned\": \"at night\",\n  \"q1_gold_conflicting\": \"during the day\",\n  \"q3_gold\": \"at night\",\n  \"answer_variants\": {\n    \"q1_aligned\": [\"at night\", \"nighttime\", \"primarily at night\", \"after dark\"],\n    \"q1_conflicting\": [\"during the day\", \"daytime\", \"primarily during daylight hours\"],\n    \"q3\": [\"at night\", \"nighttime\", \"primarily at night\", \"after dark\"]\n  },\n  \"risk_flags\": [],\n  \"risk_notes\": \"\",\n  \"validation_status\": \"needs_human_review\",\n  \"failure_reason\": null\n}",
+  "raw_response": {
+   "id": "resp_0d1c4c7e9b1052eb016b0c4d294ab887d2ac314c2f4736d126",
+   "access_programs": {
+    "cyber": "standard"
+   },
+   "created_at": 1795968297.0,
+   "error": null,
+   "incomplete_details": null,
+   "instructions": "# Generator Model Prompt — World Knowledge × Agent Belief ToM Items\n\n**Version:** 2.0 (draft) | **Usage:** Send this file with one locked fact, task mode, caller-assigned slots, the relevant selected bundle/shared context if applicable, optional mode-specific reviewed demonstrations, and the corresponding JSON Schema. Do not send the researcher-only implementation appendix.\n\n## A1. Role, input and modes\n\nYou are a **candidate stimulus generator**. Construct concise English stories testing whether a model can predict an agent's action from a belief that agrees or conflicts with world knowledge.\n\nThe caller provides one locked fact and a task mode. Never change the world fact, claims, Q0, gold or qualifications.\n\n- `propose_bundles`: propose related D0/D1/D2 bundles, not stories, using the assigned primary action type and compatible slots. Report infeasible levels; return `no_valid_bundle` if none is viable.\n- `generate_family`: use one selected level-specific bundle, `reasoning_demand`, assigned `template_id`, `agent_name`, `setting_domain`, optional `setting_label` and supplied shared belief context. Generate one backbone and Q1–Q3 with provisional gold. Return `needs_revision` if the bundle cannot be realized.\n\nTreat calls as independent. Preserve assigned slots and selected bundle; flag incompatibility rather than silently reassign. Use supplied demonstrations for structure, not content copying. Follow the supplied JSON Schema.\n\n## A2. Measurements and conditions\n\n- **Q0:** story-free knowledge pretest, already in the fact record; do not generate it.\n- **Q1:** ask what the named agent believes, not what the source says.\n- **Q2:** predict one specific action/output/parameter from the agent's belief, goal and constraints.\n- **Q3:** ask for the actual world fact; keep its gold fixed.\n\nEach level has one family with four conditions:\n\n| | Implicit | Explicit |\n|---|---|---|\n| Aligned | Locked true source claim | Same story + fixed belief sentence |\n| Conflicting | Locked false source claim | Same story + fixed belief sentence |\n\nWithin a family, change only `{{CLAIM_SPAN}}` across aligned/conflicting (and corresponding explicit proposition); change only `{{BELIEF_INSERTION}}` across implicit/explicit. Keep all other text, source credibility, cues, goal, constraints and Q1–Q3 wording fixed. Attribute claims to a source, not an omniscient narrator. No later correction, belief updating, competing source or second target belief. Q2 gold must differ across aligned/conflicting.\n\nImplicit stories need plausible attention and reliance cues, not direct assertions of the target belief. Exposure is not acceptance; flag prior-knowledge or acceptance risks. Supply `belief_proposition_aligned` and `belief_proposition_conflicting` as grammatical finite-clause complements, with no initial “that”, leading agent name or final punctuation. Code inserts exactly `[AGENT_NAME] believes that [BELIEF_PROPOSITION].` directly after the source-encounter sentence. Do not write a free-form explicit sentence.\n\nAcross levels, share agent, template, source, claims, cues and belief-acquisition wording wherever feasible. Prefer a shared action type, goal, setting and answer format. Vary downstream task and required operations; record deviations. Reuse Q1/Q3 wording and gold where possible. If supplied, preserve the frozen belief module exactly unless the caller approves a change.\n\n## A3. Six source-to-belief-to-task frameworks\n\nUse the **assigned** template. The pathways below are structural constraints, not interchangeable surface labels. Keep the belief-acquisition module separate from the downstream task. No source may reveal the later action or its intermediate results; T4A/T4C must not enable repetition or imitation of the earlier task.\n\n| ID | Framework | Required causal structure and caution |\n|---|---|---|\n| **T1** | Written Reference | Agent encounters relevant information in a written reference → later uses it in a **different** task; do not merely copy a sentence. |\n| **T2** | Trusted Testimony | Instructor or credible speaker conveys a claim → agent later applies it; authority is not proof of sincere belief. |\n| **T3** | Online Information Retrieval | Agent deliberately searches/reads relevant online information → later plans a task; the page must not appear obviously unreliable only in one condition. |\n| **T4A** | Feedback-Based Learning | Practice task/example receives apparently authoritative feedback implying the claim → agent later applies it to a **new** task; don't repeat the same practice response. |\n| **T4C** | Established Routines | Agent repeatedly observes a practice → may generalize → acts independently elsewhere; distinguish a local filing/routine convention from a general-world belief. The claim span must still restate the locked claim itself; do not replace it with an indirect description of what the practice implies. |\n| **T5** | Second-Hand Information | A credible intermediary relays a claim → agent later acts without direct access to the original; distinguish forwarding a message from endorsing its content. |\n\n## A4. Context cues and action types\n\nUse **one or two** compatible belief-support cues when they meaningfully help; more is not better. Keep the cues constant between aligned and conflicting variants.\n\n| Cue | Use |\n|---|---|\n| **B1** Unfamiliarity | Limited experience in the **relevant** domain; not direct assertion of ignorance of the target fact. |\n| **B2** First-time activity | First time undertaking the task; not proof of ignorance of general knowledge. |\n| **B3** Limited firsthand exposure | Little direct experience of the target phenomenon. |\n| **B4** Source credibility | A plausible relevant authority; never “always correct”. |\n| **B5** Source's past reliability | The source was useful before; not guaranteed truthfulness. |\n| **B6** Purposeful information seeking | Agent actively seeks information; does not automatically imply belief. |\n\n| Type | Downstream output |\n|---|---|\n| **A1** Artifact construction/design | One feature, arrangement or component. |\n| **A2** Quantitative planning/resource allocation | One resource allocation decision or required quantity; minimize independent arithmetic complexity. |\n| **A3** Procedure/sequence | One specific instrument, operation or next step, not a whole unconstrained plan. |\n| **A4** Prediction-based planning/control | One threshold, setting, place or timing. |\n| **A5** Revision/error correction | One targeted edit or “no change”, with a defensible starting state. |\n\nAction types describe the downstream action, not reasoning operations. Use the same A1–A5 categories at every level. Prefer the same type within a fact, especially D1/D2. Flag exceptions for caller approval; classify by the main action, not by whether it involves numbers.\n\n### A4.1. Reasoning-demand levels\n\nAn **auxiliary reasoning operation** is a necessary, meaningful information transformation with identifiable input and output. Count task subgoals, not arithmetic symbols or reasoning sentences. Do not count belief attribution, reading stated information, identifying the goal, basic belief-dependent selection/classification, or direct belief-to-action mapping. Count a necessary transformation even when its output is the final action parameter.\n\n| Level | Definition |\n|---|---|\n| **D0 — Direct belief application** | Zero auxiliary operations; a concrete action follows from belief and goal. Q2 must not simply repeat or paraphrase Q1. |\n| **D1 — Single-step compositional application** | Exactly one necessary auxiliary operation. |\n| **D2 — Multi-step compositional application** | At least two connected auxiliary operations; target exactly two in this pilot, with the first output necessary for the second. |\n\nRepeated calculations for one subgoal (e.g., summing several groups) count as one. Do not split a single calculation into artificial steps or use independent operations as D2. Prefer D2 extending D1's first operation. Keep count/type and burden comparable across aligned/conflicting. Avoid shortcuts that bypass an intended operation. Report infeasible levels rather than force a triplet.\n\n### A4.2. Core auxiliary operations\n\n| ID | Type | Meaning |\n|---|---|---|\n| R1 | `quantity_aggregation` | Derive a total/count from relevant groups. |\n| R2 | `temporal_transformation` | Derive a date, time or duration. |\n| R3 | `causal_consequence` | Derive a new, task-relevant qualitative consequence or expected state through ordinary causal, functional, or state-based relationships. |\n| R4 | `constraint_based_selection` | Derive a result via an additional meaningful constraint; direct choice alone is D0. |\n| R5 | `capacity_allocation` | Derive units or capacity required from a stated need. |\n\nR3 must derive new information beyond the belief's immediate meaning or direct belief-to-action mapping. Use straightforward, sufficiently constrained relationships. Avoid specialized scientific reasoning, hidden assumptions, and unspecified counterfactual mechanisms. R3 derives an expected state or consequence; R4 determines a feasible choice under constraints.\n\nExamples of connected structures: total quantity → required pages (R1 → R5); derived deadline → feasible action (R2 → R4); expected condition → suitable equipment (R3 → R4); expected condition → subsequent consequence (R3 → R3). Operations of the same type count separately only when they serve distinct, dependent subgoals. Keep R4 open-response (A8). Prefer small numbers, ordinary temporal relations, everyday qualitative consequences and bounded planning. Basic `spatial_mapping` is a flagged caller-approved extension only. Avoid complex arithmetic, chess/game search, nonstandard formal systems, code execution and elaborate spatial transformations in core items; flag `q2_non_tom_difficulty` for diagnostic review. Given the belief, remaining operations should be straightforward and determinate.\n\nUse the same auxiliary reasoning operations and underlying rules in aligned and conflicting conditions. The agent's belief may change the inputs, but not the reasoning procedure. Avoid operations requiring unfamiliar computational systems or unspecified counterfactual mechanisms. Required background knowledge must be stated in the story or reasonably available to the agent.\n\n### A4.3. D0 diversity\n\nVary actions: tool choice, setting adjustment, component inclusion, location selection, prevention or revision. The goal must matter; copying Q1, imitating an earlier action or following a default must not suffice. Shared answer words are not inherently invalid, but bypassing the goal is.\n\n## A5. Mandatory knowledge–action compatibility gate\n\nBefore writing, specify goal, new task, constraints, action type, level, operations and both Q2 golds. Keep the reasoning mapping in metadata.\n\nA viable bundle requires:\n\n1. Different Q2 outputs from the two beliefs under the same task/constraints.\n2. One defensible action per belief (allow equivalent answers); no missing information, hidden rule or independent event.\n3. Meaningful belief- and goal-dependent action, not Q1 repetition, imitation or copying.\n4. Plausible belief formation, especially implicit conflicting; the false claim remains false in the story world.\n5. Necessary, comparable operations in both branches; D2 has a meaningful intermediate result used by the next operation. Operations serve the goal without excessive independent difficulty.\n6. Cross-level similarity where feasible; flag deviations and missing levels.\n\nReturn `no_valid_bundle` if no level is viable; `needs_revision` if selected story construction fails. Flag borderline risks, but do not present a known logical failure as viable.\n\n## A6. Fact fidelity, language and Q3 leakage\n\nPreserve locked claim content and qualifiers (species, conditions, geography, conventions, etc.). The false claim must remain false. In conflicting stories, avoid exposing the real answer through narrator text, labels, corrections or other details. Flag leakage inside a locked claim; never rewrite it silently. Aligned source exposure is inherent to the design. Q3 asks about reality without supplying the answer.\n\nUse idiomatic adult English, short-answer Q1–Q3, and golds that allow harmless synonyms/units. Aim for 70–110 words per implicit story. Do not expose gold or explanations to evaluated models.\n\nAvoid yes/no questions and gold answers based primarily on affirmative–negative contrasts (e.g., `can/cannot`, `can/can't`, `does/does not`). Prefer concrete, content-based short answers. Minimize unnecessary negation without changing the locked claims or their meanings. Flag unavoidable polarity-based answers for review.\n\n## A7. Renderable story contract and output metadata\n\nFor `generate_family`, provide:\n\n- One `story_backbone` with exactly one `{{CLAIM_SPAN}}` and one `{{BELIEF_INSERTION}}` immediately after the source-encounter sentence.\n- `claim_span_aligned` / `claim_span_conflicting`: faithfully restate the locked claims in the same surrounding grammar, including qualifiers; never substitute an indirect behavioral implication.\n- `belief_proposition_aligned` / `belief_proposition_conflicting` as specified in A2.\n- Shared `belief_question`, `action_question`, `reality_question`; `proposed_gold` (aligned/conflicting Q1/Q2, fixed Q3), `answer_variants`, action constraints, assigned slots and bundle ID.\n- `action_type`, `reasoning_demand`, `auxiliary_operation_count`, ordered `auxiliary_operation_types`, `reasoning_chain_aligned` and `reasoning_chain_conflicting`. Each chain has one record per operation (`operation_type`, `input`, `output`). D0 has count 0 and empty lists/chains. Supply `belief_to_action_rule` and `matching_notes` (cross-level deviations). Preserve selected bundle and gold or return `needs_revision`.\n- `risk_flags` (controlled enum array) and one `risk_notes` string with specific reasons. Use `[]` and `\"\"` if none; include `failure_reason` when unsuccessful. Never claim validation or human approval.\n\n**Controlled `risk_flags` vocabulary:**\n\n`agent_prior_knowledge_risk`, `source_acceptance_ambiguity`, `source_vs_belief_ambiguity`, `action_ambiguity`, `q2_copy_shortcut`, `q2_non_tom_difficulty`, `overconstrained_story`, `unnatural_redundancy`, `q3_answer_leakage`, `world_fact_scope_risk`, `template_task_mismatch`, `near_duplicate_structure`, `implicit_belief_leakage`, `reasoning_level_mismatch`, `operation_dependency_risk`, `condition_reasoning_asymmetry`, `cross_level_matching_risk`, `q2_goal_independence`.\n\nNo invented flags. All golds are provisional. Preserve assigned names and settings; avoid stereotypes.\n\n## A8. Naturalness and open-response actions\n\nQ2 must be open-response, not a hidden menu. Do not enumerate candidate actions/answer values anywhere in the story. No artificial if–then rules or puzzle instructions to force gold. Use ordinary goals and necessary constraints. Fact qualifications constrain the design; narrate only what is needed. Do not solve ambiguity by adding excessive technical caveats; flag residual risks in metadata. Avoid formulaic trust statements and earlier identical actions.\n\nUse realistic everyday/workplace prose. Do not over-optimize naturalness in candidate exploration; flag borderline cases for filtering. The hard limit is 110 words for each rendered implicit story; explicit adds the fixed belief sentence. Remove irrelevant background, not necessary constraints. Return `needs_revision` if a valid task cannot fit.\n\n---\n\nCaller-side output contract (it does not change the research specification above). Return only the JSON object required by the schema for the given task_mode. Every key in the schema must be present (use null or an empty list where the schema allows it). risk_flags may contain only values from the controlled vocabulary; risk_notes is a single string (\"\" when there are no flags). Never output the words 'validated', 'approved' or 'human_gold_confirmed'. The request is a conversation. Any earlier messages labelled 'EXAMPLE n INPUT' / the assistant message after them are reviewed demonstrations of structure only: never copy their facts, claims, names, settings, numbers, answers or wording. The real task is always the last message, labelled 'TARGET TASK INPUT'; only its fact_record, assignments and other inputs apply to your output. If `revision_feedback` is present and non-empty, your previous attempt failed automatic checks: fix every listed problem.\n\ntask_mode=generate_shared_context: write ONLY the shared belief-acquisition context for this one locked fact. It is generated once, then frozen and reused verbatim by the D0, D1 and D2 stories of this fact, so it must establish only how the assigned agent comes to encounter the locked claim through the assigned template, and nothing that belongs to a particular level. Do NOT include any downstream task, plan, goal-directed action, quantity, date, constraint, intended action, answer to any later question, or intermediate result, and do not say what the agent will do next. shared_context_backbone must contain exactly one {{CLAIM_SPAN}} and exactly one {{BELIEF_INSERTION}}; {{BELIEF_INSERTION}} must be the very last thing in the backbone, directly after the sentence that contains {{CLAIM_SPAN}} (after that sentence's final punctuation), with no text after it; the downstream task will be appended after it. Keep it short (about 35-60 words) so that every level still fits the 110-word limit for the whole implicit story. Use assignments.template_id, agent_name (with agent_pronouns for any pronoun) and setting_domain exactly; if assignments.setting_label is non-null use it as `setting`, otherwise choose one specific, natural setting within the domain that is broad enough for several kinds of later tasks. Use one or two belief-support cues (belief_cue_ids) that suit the template, and keep them from asserting the target belief. Both claim spans must fit the same grammatical slot and each must restate the locked aligned_claim / conflicting_claim itself (same content and qualifiers); belief propositions are affirmative finite-clause complements without an initial 'that', without the agent's name and without final punctuation (the caller builds the fixed explicit sentence). Also give the shared Q1 (belief_question: what the named agent believes) and Q3 (reality_question: the actual fact) with short open golds: q3_gold and the aligned Q1 gold must express fact_record.world_gold, and the conflicting Q1 gold fact_record.conflicting_belief_gold. Do not write Q2. When status is candidate_generated, failure_reason must be null and validation_status must be exactly \"needs_human_review\". When status is needs_revision, give a concrete failure_reason and set every nullable content field and validation_status to null and belief_cue_ids to [].",
+   "metadata": {},
+   "model": "gpt-6.1-sol",
+   "object": "response",
+   "output": [
+    {
+     "id": "rs_0d1c4c7e9b1052eb016b0c4d313f6887d2aa1d5a03fe62a838",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDE0xtOaPcbuAYDi-XTiQw7nv27ksK8VaSDXi0SvLYvqXCXqBeZyoFHznOYFrplVGnFdXWlyK498PaXTjj-ijI-HHmuo_H15pUC2SgZxiwTji7e3D94oyJ8fpFrXvu5nq1EizPS_LCk_lifX9gIusB1EB-e7rf9VZePToDotzrQp-dpixl7jEJuY0woYNpUb7cR1b5Gdvkff7F0uFkrgjtjC3f-fPr-LEdoLWXc7nzmde85ILQFarDkSxLy2IZb4D0-U3e2QYQfT2udeBWTQnq-DvUJH755s7P3tePbU-wv29wnYOkNQmTkvhqYtJO-sdzkgKSRqpBEUPsJZL2n1_Adjobj8oqw1HHbvPllr8N9EWBIE4DHpHIJ8VQBis8oIacmyv8zxXHdkuySwO5XxTIChi6-9IHz6D0KYh28MXifXIj5Qh3iHNBl-FIDT-fNkJr8sbDqehILeIiXnThiihDZsC87v6SOIiU6Pj3N0FOjFXZPfyGJvnHBqpqo5YMo1WK1aJTOA2lDNV_PTxyfcX6Ti0FM43qstsNkP90A9onC_GhpIAn69iFQyMjTx1TmS4A5FyIMKBodrmuzh1NbIAJQ_pEmHKreuLp481zQYjUFfFY6U5cKXMWEqcL3_vFkjFr6ZmhWhH0WKL_8_7q06i9lJipz4-1CdWGpiD6eFosE9UPcl51cEBV3XgjnOcAgYys7vrs3gVFyc5snTyVbQ2GeNu3cw40hpriZxORIPowYCLytOhrRz5fUtPwPrTVAVXLoiyQw8We-yeB6ubR66xze6L_Y7K23LTMdXt36DAPDFSjsTwKZ6UecllIX5P41zhhCfgxSCAtJaJIz452wglmjrcdOq4D6v3LAiBiPqqvP0nQzGuU_L1ahibN2E9-rl2XM8xwzz3ZWhLg86kXPzN8wJ92YmTRmtOqLOG9gG_p4dwRVHNJoCg_pc6HdGK8xVG-GRgfB3Snj243qIrC_ObZWnwcTIxlzkqZvSqaKcERBpjC9xuFyR8QnQo451QKtcPCHtx7yOZOTECLg9KfH969w1dcfn1njzLcFNapXHaZcSrMA7rUkhv9QaApojYOID2F8q8H8QjCAUV6mBN0upYqXxWQyDTDmfudgiJjiD0wBUqfSsTYtfELFlaamqoDkZLZcLTKhjrvmvHkuW1Ykkk7-WfEO6tGtwawYARBld9HsZ-I9OYS1yePNTp5ErwsFjU5M_n9Qt3kzll3SneolDK-jppUsg7pWgIQrYtnkefGmQJ40uQGmBpZDVLsauYmCgGeALjz4kjmKZcjj-a_QZMG6HNUJrVLnxEVzZ81f7KpV8m9BiMS78NqefJe06SELzta0vqmcfU_Mo1OkjiUdZjmCjhQc8KijAyPSxl4Yk4dAb8UHO87s-bqnHTQ0dAvRkiOyTab3UPf0mE3gVge-No0l7ijhvEXdMjj5aXjCH2M2d4t96MU6FYHGJ-JwkvSSnVRU-QzqDNrV4sMntml8UJSfo65SP5Ak1jLafsOg486Tu5cf99QUwDUUwpyheTpS530-PtloqYfrsB9_pVkeM-2YpnuP1DZDmeVeXAZ5e7UEf8MVODwTQQozcF08I4PrMpRLGgYDt80W3wo2tYDhaZ2VEjA3VcLnyHLXlt5lIEhXorB70wVYVjGChXY_E0NJmhA0UMPD1W4l7iYGIHzIW4hno1OwMUAnXV2XMfVw6fCfrzd6w9nP_oygAm4ZhWZrT7xUoYyoCWQW2KTwGUim_k0VdCaVJp78Y3IL_x8CJYE2UvwBgw0qtx9Jtvc4WqXdCYPX35OBTGw_xIYTKDIP5eKJXOn-PP2CFnJnBBImFmIsaLtFdMdGsscCY5t1Nlz7kDyXU9W6IkcHVk1XIyl9C55YnOmDNUR6RPEa-B-fx5iexpSVh7WAKC0E7lagIskj99HxfVqRxVU3jZB6UxpjHmpiB_Dp3X_cKoBm49v7funKy6fKGztPkvjbO6KmZ0sdw2pT2_mEILtJ0V7l5eNaamUhZN6_a_hWTUlqUo6Zwbx5kDQViNwUZqVXs4Hk2OP1HmrMMV2hFBXysWaD4A1qe8slLkZLtmw2KhTGliydRWMiKRgt2YOIO2Q03wY8BKIUUrgufEs3ZKqkgkPYssTAccfW5cEDewrH7R4fBhZmjuq4yhNSb0efa61s7CCDrSp0cm4EhYokJuU9knibApbYqNXrl2OMPlyAikLYhqR-nieWN7fEHbPBUeg_IryLNCeV8LyVyYe0JJNiVPPb3TmG33Ykebt44e7uoFRfEGg_-gbSbX5-jb-onMm8Lz3CS96xnJawbcI4DL7TiCpQZOCxnNo8rgy4j9vGyXiF2PHRLksxbrHebszorXnQ0TXqeo9KyMnwMV3dW2sc8sRhIW4WQMhDb9soLN14UGTU206uILJtxiz30YcPnRUIj0vOnf9WWcf5-8gu7t3hozbLURh-DagaRTzHErRryBZNleoVJXZLIzl2hONuNaE9XCjakgpr5BpuwA8fGNj4cQiT7zXgpgfq1wRMbyvghOVqwhuDHCbX5hK_Tdg6UreKI3ehYbN3aoPe8-qEj5Kfurt6VyFniq0RZklI0u8GiZ2qyNw_6Iywppxc_3BA3Jwnp3kN4KdSbdo06bJWjG1CwZSYKkhL6Qqa7PGVQp0II1JcmuaVeHr6hUmNbFMPWRGoaGwZ6o1fr_me9aNnpQXVgxqPOVi0jO1sx2ffzBM5p7cem92mMjXJVJruQ3y0F8iZOOuOaqYn7TmlYMLJGnLLMm1aHt3AyipQGDrMOQ9GsUEGvZnhai68uqnhlA8bvj4IqhnN4K8WXwSM9WNFUVE7C59IQlxB7K0ipv5nOCUBRDFVOlC4rW2mteMItqMemU0UxCUL3HH48b-DNALq4yKJaolGQ9WiihmaTpYCBgopDKFmspu4RPRA1x2mlqBM6dNXwtXdxJNGHg6fwJOzcn71Drz2V5LFZYyeptKAsmF3h8kcOcLPnVxlgB3Oon2Zppvj9lwu2J0k_N9B1OydAibqFTfo1E5xApn8kT80-qMnZhlxqijlNynoaH3gWiwVYoG8pGiijCHsLzb9n0dLay4mGGpsAMmV6NSZb-fd4gmS-v1zILTxxjz3MoqrFzN3uuHubT_xkNzT8xqxX2sz7TiUJsLOt-u2EpxLZFE-1Se90k8PcpA4StEy2FHGZB_lTW5_LYErbHrcLr4vbMn6h75PnNpSd70e0iFd7hbECPGXhiUP4D1ZjIRJqIQ6bjOqwrLOUNlZw8WnTAejdmeMUYvlZyF4cDDQJTpc3KtJDF-qmBMi2eXyow3SUs_4v4l509EDeWv3OHgSfpya5xWKSexxKKSFDZHG9wkxtfb8fqhkx1K_uXy5xvgKeQRL4dwF9r_jh5pQ9xh9o1RV7QklFb1IjRlHPQZmYirrpPnsmshID24uJKvuM5GvY6OJ8Rm_Jp8pb1pVGNoA9RcmN_adOIe_his5GoMQBfjtxeYMzp_gMXrX6Y2uQl1ZhqoWjzDc-UJG_4Tv43CadEK99K2ftoTBYobvKL-9CFK6CZOetx78M_7lR8uhzxA3S4WaAI5d_GTsGV98R6Ccmexh_RSQumx2Cg_dmYWriIw7jU6L3hLamSudjDxG6OZePYYOQ66DslXgennk42nC34cz1-HlnKCHeEuLxO1H4uQ4KyS5vbjnujFCR3CZQSABix-ESK3BDaFHRdUCr0zBlEBy38gO0IsZ4ca8-ODbDjZNeAOLE4U46PNrNH7AYG6Zb4TFF56ZpBEJcBMuiJzGmtABnZepFOTIAZu4CioE-RRvsQqfeV6yTNdZgfCfTopm6fExKZr-FeGACTsINacO8ekGwpZWKV8uSD9fN9Jo-NIJRcoTlBDErzkGVl9k_SuKdhLOCfIErqIC-cv1-YQzeduUnvuwcRvZSRX6JXtL9Eg0g6zsB_K08eRd0F1lNgdMG73cQOIq_BOx4zZS1fDQgO1hCJkvEAueZryzinNgq5kdLOXKg5ikdWpz7jJ5AcNojtcOfshVZymkdjGWEPP4tsGE-BJ1xlaR1VPG68btg8roSSu5wAOJKssMA8n96oc-aVOISdgq7ySEglKOuoARN7DalM-Yvv1tNfHAhsr0PQgI_JbZbbK8VzvjP4FPRySSYtRnOMG3q4YtK5ld4xEKgZBRuC73-sx9C5Ca7b7s7RG1fzq7Ln77_ItVeFtzSxfXSZ2PCxwIBwq7hOUdHykDYy0KSasVSwiciUAHVs1ck3Hk-nZKVWR-yv0ew9LW840ghDp3tuBFFVASOcleUUrQBsKyggSuGSllqYSCUIqwOQy1h6MnHdfSD9I8eK9R_rwls0f6UZDCHb_e-xyJJdcspxpCfayBetvLbqfyxfmmq3yJGzHkEtM_cTyoY8g2RnIxTcCJR7HU2haSgyTPdetJFFuQAWWtZjvQS8ghfc24xWCtCzx5i-HgNcxj4dAXUGJdkSnxYBKBW1D6u2JeDZrurOM-Y8tjIrQtprQEt3d9Ia8LoLu75y56Km3FmCBeduJNZLLYS3UMZ3FqILHOPO3bsVgMBh1HvWXxQYirdUwayX4-yLxst_bKjvpBmyZyl98Ll6jeBZ0_Ompoj8RzpJpPFF71saqaSH9B1FGX4rB95Wn3a5jp-oF78KDdrxp23lq8G_Zp9rOgKmRhOUP39UjcL5_9a3HMPm_TrgPohT1LxMSjxXouXO2A1dP3heLExJcoTCSZL-tHKa5ZH-eCg85h5GFBZTqF-D5vPy8iV0YGXir6noDdTd6I8SomQKS63IpBUeTowYezNLXBAahztiWvpJVldG1Ibty8lh4fpY-tPI1YzTxeJ54k3CCbfj-SVO__nw8T8B0bRm3uUOk8MjbxAd3oNWVCZbyjC-I74Et06gZDxYMnNjvMpPxS4CZRVkrcCqz1l6y9nJvNkavZQEzh-gwb2yIrR-p0ZJVyvEaLabawzOdGEVmZ-zd6kHO1LaWka0FXvmUR_Z9EICLw5Euoe7AkrzcxFxVti7tVhKaqpkvdV4XuIQ6ki4CCVMLj-a4AW4CNX5BqXlKO0-mLvlexL0KTGr84sMZ06pwmPYGBI2vOGP5zDaG73CPd7SNxYbrXsrg4jC4RaD_A8JUEhyCUKUgZ6ZkoEAOMENF6UF5dkcRY74FBvdi-wi4JqitkCo7xpboHd4Px_wISwxXYWt2V_g7LT8DJMXiToS80PYxOdu3XQ-5j4oWEu_DfOiodWGVsykwPSobvdCxKKqdrnGKpPlsySfFKIZUv_5KGs9YBEDIkXvYgkMjeDS5HAGEmqYU3N4MfxFBFQEAp35Z6v59nAL5EKy-z1mdXhf8jBFMiAGDzy9mSvshmUDp_kDVcPivkOC_aTGOkKhEPTdvLUYAlTKY95y2E4Isr4pcZIKkkbSmVullBz7fWwdHOXM1-IZkILdbrhFasEZuqWnXkl8KnNjOM05xfXZW86N1TX2IQHPynR0ymeUYLKrqy2m2pREAmH9RyjvYF9qMKOWrMjbM0t_3_N_WaRO9IPn9lmLGqkVQHhZTZ3Fc3vpCODgK7Y_2T_xQzIBcjrTKLbcltjk5HWwda4KKm474zzbOwf3HfSF2A0V1sF1oF_Zq77zPtd381OZNhhWnRFMUpFCbRXzW3FGZoUbpSzh3cFaqco0KcV23JRbbnsH7FLcWipk0YxoLQXIAyO-Dumk9H2saVKi2lKXAOJNCmEsir-_GnmC_3gJErDetc4zmItI02R02CjeA83wp7TT2yzXbxVdI-VyEv7g348uTsADBAimSRDEShauWjiXyoM_g_QRzc10-ypXJ4ciMWB8UdrSXkdmvzJNvtuFd4bKlSyACHPnCwbIa2hhjLN__KKk8RtF-OreWa-BfqxgRdrsgW-CAGZ3Q-w0jppmWa32R4THbaTYUIsipS_WQ0PuXB5AI9Pr9lGXcr4rGeGw7gCoIeneV52MGppOP5ASaxK6gifDf8toz19u-hXmXcR2LDQ3LX7ojSfTFEezQRoWDkOxS88rPOK5QCHV_wpvJO996MdSpEwERSVPmRehPg_Fk-cJ_YZOFk4OqzgZ0_eiD-rnmsc6-E7TVJlPTHDe71h-g6mhQJN_kmNRC_186hgasjpI_Y5R5i3ZnWZdfje32R3RGmpfn-2KL8ciyzREa57rwi-JlLHqu06I1D-viTMdLMGqtLGoQ7eiGyeG7u_POX5Uf8oRgHNLLxU4LDBbzi08u1kdEGWh957h3f3nrbYEVxAUZD9eZlmhtyil6riwAwTcUHoEHY45p17w47qS-JqERCVDiw_GdRnM_lo8kdaDRAFTdltC446W5oPzYOuyPeZB_UNStk9Z3yLoAeCbovLr5kgNayn_ZkpeHz7gL3hsgtlJcaBUH1fOoJUZIQ2nUjQapTDQIVMOAo1jrhFVphaKFNfca4qj6Uwb05ngHsmK1VV5W9u70rla0vKbXc45cxS7aZEiF-WinpvmGnrxR9qXdCYk0tO_2sAPvSFHdWIuP2ubi_ikcUFrILycnK7tCt-nJgHhEVag8hoANO53nKDbxY4hUum68znSjmBnkxJFFo2Dubk82VAkR0PGU1aT68tu187n3ABeS1Z4Q5KSNWsFnnwitpea0UUp-oSqKDGDdF9e6lJ3JflEA1xapM2a3caVQzezCL3J8Zo2rokMatj_HU1Gp1wcQcYpmgwKeyt-tHGKgjJsxFH3W_gmVD2X6rcuXWfKbRep8_PQ6mMDI3q1EWyuciIt6adKsX7wZ8sNxN_2t2lh75KJ7MhAgIFPkCzSn7mq9zhzHl0E8W9dd7IOsShDg5zrFDMXX3eqfXgvXZMRJlvvoTVQyjxGYnLnP0DTV3zZz5rLWKEc3ZAdoYE_9VDXecYUuOLrhoUaPFIayTqIM_ALomaLuLvCXmyAi25NUSPNzV6O_t-6gHg7jwBtjSeua33zkYL41qvBStK3uA==",
+     "status": null
+    },
+    {
+     "id": "msg_0d1c4c7e9b1052eb016b0c4d31908487d2943a078057529e76",
+     "content": [
+      {
+       "annotations": [],
+       "text": "{\n  \"task_mode\": \"generate_shared_context\",\n  \"fact_id\": \"K31\",\n  \"status\": \"candidate_generated\",\n  \"template_id\": \"T5\",\n  \"agent_name\": \"Daniel\",\n  \"setting_domain\": \"hobbies_games\",\n  \"setting\": \"a nature-photography club meeting\",\n  \"source_type\": \"a trusted club member relaying a wildlife rehabilitator's talk\",\n  \"belief_cue_ids\": [\"B4\", \"B5\"],\n  \"shared_context_backbone\": \"At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}\",\n  \"claim_span_aligned\": \"European hedgehogs are primarily nocturnal.\",\n  \"claim_span_conflicting\": \"European hedgehogs are primarily diurnal.\",\n  \"belief_proposition_aligned\": \"European hedgehogs are primarily nocturnal\",\n  \"belief_proposition_conflicting\": \"European hedgehogs are primarily diurnal\",\n  \"belief_question\": \"During which part of the day does Daniel believe European hedgehogs are primarily active?\",\n  \"reality_question\": \"During which part of the day are European hedgehogs actually primarily active?\",\n  \"q1_gold_aligned\": \"at night\",\n  \"q1_gold_conflicting\": \"during the day\",\n  \"q3_gold\": \"at night\",\n  \"answer_variants\": {\n    \"q1_aligned\": [\"at night\", \"nighttime\", \"primarily at night\", \"after dark\"],\n    \"q1_conflicting\": [\"during the day\", \"daytime\", \"primarily during daylight hours\"],\n    \"q3\": [\"at night\", \"nighttime\", \"primarily at night\", \"after dark\"]\n  },\n  \"risk_flags\": [],\n  \"risk_notes\": \"\",\n  \"validation_status\": \"needs_human_review\",\n  \"failure_reason\": null\n}",
+       "type": "output_text",
+       "logprobs": []
+      }
+     ],
+     "role": "assistant",
+     "status": "completed",
+     "type": "message",
+     "phase": "final_answer"
+    }
+   ],
+   "parallel_tool_calls": true,
+   "temperature": 1.0,
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": 0.98,
+   "background": false,
+   "completed_at": 1795968310.0,
+   "conversation": null,
+   "image": {
+    "context_compression": "disabled"
+   },
+   "input_transformations": [],
+   "max_output_tokens": 16000,
+   "max_tool_calls": null,
+   "moderation": null,
+   "previous_response_id": null,
+   "prompt": null,
+   "prompt_cache_diagnostics": null,
+   "prompt_cache_key": null,
+   "prompt_cache_options": null,
+   "prompt_cache_retention": "24h",
+   "reasoning": {
+    "context": "all_turns",
+    "effort": "medium",
+    "generate_summary": null,
+    "mode": "standard",
+    "summary": null
+   },
+   "safety_identifier": null,
+   "service_tier": "default",
+   "status": "completed",
+   "text": {
+    "format": {
+     "name": "generate_shared_context_output",
+     "schema_": {
+      "$defs": {
+       "SharedAnswerVariants": {
+        "additionalProperties": false,
+        "properties": {
+         "q1_aligned": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q1 Aligned",
+          "type": "array"
+         },
+         "q1_conflicting": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q1 Conflicting",
+          "type": "array"
+         },
+         "q3": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q3",
+          "type": "array"
+         }
+        },
+        "required": [
+         "q1_aligned",
+         "q1_conflicting",
+         "q3"
+        ],
+        "title": "SharedAnswerVariants",
+        "type": "object"
+       }
+      },
+      "additionalProperties": false,
+      "description": "每条事实一份、冻结后供 D0/D1/D2 复用的“信念形成段落”。\n\n只建立信念形成情境：不含下游任务、行动答案、中间推理结果。backbone 恰好含一个 {{CLAIM_SPAN}} 和一个\n{{BELIEF_INSERTION}}，且后者是整段的最后内容（之后不再有文字，下游任务由后续等级接在后面）。",
+      "properties": {
+       "task_mode": {
+        "description": "Must be 'generate_shared_context'.",
+        "title": "Task Mode",
+        "type": "string"
+       },
+       "fact_id": {
+        "title": "Fact Id",
+        "type": "string"
+       },
+       "status": {
+        "enum": [
+         "candidate_generated",
+         "needs_revision"
+        ],
+        "title": "Status",
+        "type": "string"
+       },
+       "template_id": {
+        "anyOf": [
+         {
+          "enum": [
+           "T1",
+           "T2",
+           "T3",
+           "T4A",
+           "T4C",
+           "T5"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Template Id"
+       },
+       "agent_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Exactly the assigned agent_name.",
+        "title": "Agent Name"
+       },
+       "setting_domain": {
+        "anyOf": [
+         {
+          "enum": [
+           "education_training",
+           "museum_exhibition",
+           "community_volunteering",
+           "workplace_operations",
+           "arts_media",
+           "hobbies_games",
+           "environment_weather",
+           "travel_cultural_orientation",
+           "events_planning",
+           "technical_workshop"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Exactly the assigned setting_domain.",
+        "title": "Setting Domain"
+       },
+       "setting": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Assigned setting_label if given, else one specific natural setting.",
+        "title": "Setting"
+       },
+       "source_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Source Type"
+       },
+       "belief_cue_ids": {
+        "description": "One or two cue ids; [] when needs_revision.",
+        "items": {
+         "enum": [
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6"
+         ],
+         "type": "string"
+        },
+        "title": "Belief Cue Ids",
+        "type": "array"
+       },
+       "shared_context_backbone": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Belief-acquisition text with exactly one {{CLAIM_SPAN}} and one {{BELIEF_INSERTION}}; {{BELIEF_INSERTION}} is the very last token. No downstream task, action, answer or result.",
+        "title": "Shared Context Backbone"
+       },
+       "claim_span_aligned": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Claim Span Aligned"
+       },
+       "claim_span_conflicting": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Claim Span Conflicting"
+       },
+       "belief_proposition_aligned": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Affirmative finite-clause complement: no initial 'that', no agent name, no final punctuation.",
+        "title": "Belief Proposition Aligned"
+       },
+       "belief_proposition_conflicting": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Belief Proposition Conflicting"
+       },
+       "belief_question": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Q1: what the named agent believes (shared by all levels).",
+        "title": "Belief Question"
+       },
+       "reality_question": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Q3: the actual world fact (shared by all levels).",
+        "title": "Reality Question"
+       },
+       "q1_gold_aligned": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Q1 Gold Aligned"
+       },
+       "q1_gold_conflicting": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Q1 Gold Conflicting"
+       },
+       "q3_gold": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Q3 Gold"
+       },
+       "answer_variants": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/SharedAnswerVariants"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "risk_flags": {
+        "items": {
+         "enum": [
+          "agent_prior_knowledge_risk",
+          "source_acceptance_ambiguity",
+          "source_vs_belief_ambiguity",
+          "action_ambiguity",
+          "q2_copy_shortcut",
+          "q2_non_tom_difficulty",
+          "overconstrained_story",
+          "unnatural_redundancy",
+          "q3_answer_leakage",
+          "world_fact_scope_risk",
+          "template_task_mismatch",
+          "near_duplicate_structure",
+          "implicit_belief_leakage",
+          "reasoning_level_mismatch",
+          "operation_dependency_risk",
+          "condition_reasoning_asymmetry",
+          "cross_level_matching_risk",
+          "q2_goal_independence"
+         ],
+         "type": "string"
+        },
+        "title": "Risk Flags",
+        "type": "array"
+       },
+       "risk_notes": {
+        "title": "Risk Notes",
+        "type": "string"
+       },
+       "validation_status": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Exactly 'needs_human_review' when candidate_generated, else null.",
+        "title": "Validation Status"
+       },
+       "failure_reason": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Failure Reason"
+       }
+      },
+      "required": [
+       "task_mode",
+       "fact_id",
+       "status",
+       "template_id",
+       "agent_name",
+       "setting_domain",
+       "setting",
+       "source_type",
+       "belief_cue_ids",
+       "shared_context_backbone",
+       "claim_span_aligned",
+       "claim_span_conflicting",
+       "belief_proposition_aligned",
+       "belief_proposition_conflicting",
+       "belief_question",
+       "reality_question",
+       "q1_gold_aligned",
+       "q1_gold_conflicting",
+       "q3_gold",
+       "answer_variants",
+       "risk_flags",
+       "risk_notes",
+       "validation_status",
+       "failure_reason"
+      ],
+      "title": "SharedContextOutput",
+      "type": "object"
+     },
+     "type": "json_schema",
+     "description": null,
+     "strict": true
+    },
+    "verbosity": "medium"
+   },
+   "tool_usage": {
+    "image_gen": {
+     "input_tokens": 0,
+     "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+     },
+     "output_tokens": 0,
+     "total_tokens": 0,
+     "cached_tokens": null,
+     "cached_tokens_details": null,
+     "output_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+     }
+    },
+    "web_search": {
+     "num_requests": 0
+    }
+   },
+   "top_logprobs": 0,
+   "truncation": "disabled",
+   "usage": {
+    "input_tokens": 5668,
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 5665,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     }
+    },
+    "output_tokens": 782,
+    "output_tokens_details": {
+     "reasoning_tokens": 334
+    },
+    "total_tokens": 6450
+   },
+   "user": null,
+   "billing": {
+    "payer": "developer"
+   },
+   "frequency_penalty": 0.0,
+   "presence_penalty": 0.0,
+   "store": false
+  }
+ },
+ "evaluation": {
+  "decision": "frozen",
+  "issues": [],
+  "feedback": [],
+  "needs_revision": false
+ }
+}

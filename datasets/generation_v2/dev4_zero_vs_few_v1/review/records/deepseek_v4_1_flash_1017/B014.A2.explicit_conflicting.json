@@ -1,0 +1,84 @@
+{
+ "judge_id": "deepseek_v4_1_flash_1017",
+ "model_id": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_conflicting",
+ "blind_id": "B014",
+ "saved_at": "2026-11-29T16:31:24+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is larger than the object. Amelia believes that an ordinary convex mirror forms an image that is larger than the object. She designs a convex-mirror station. Eight bays run entrance-to-exit in increasing image-to-object size order; bay 5 holds the equal-size reference. Others are available; only even-numbered bays supply required power. She chooses the earliest suitable bay. Before/after bay 5, bays are 80/120 cm wide. Her widest pedestal requires 20 cm total lateral clearance, 10 cm width increments, and passage through a 90 cm delivery opening.",
+   "questions": {
+    "action_question": "What width will Amelia specify for the pedestal?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\n  \"operations\": [\n    {\n      \"operation_type\": \"constraint_based_selection\",\n      \"input\": \"Stated belief that a convex mirror image is larger than the object; bay order with bay 5 as equal-size reference; only even-numbered bays supply power; choose earliest suitable bay.\",\n      \"output\": \"Selected bay 6, whose width is 120 cm.\",\n      \"necessary\": true\n    },\n    {\n      \"operation_type\": \"constraint_based_selection\",\n      \"input\": \"Selected bay width 120 cm; 20 cm total lateral clearance; 10 cm width increments; 90 cm delivery opening.\",\n      \"output\": \"Pedestal width 90 cm.\",\n      \"necessary\": true\n    }\n  ],\n  \"classification\": \"D2\",\n  \"d2_dependency\": \"connected\",\n  \"bypass_possible\": false,\n  \"bypass_explanation\": \"The delivery opening forces the final width to 90 cm and makes the explicit 120-20=100 cm clearance bound redundant for the final value, but the selected bay width is still needed to check that 90 cm plus 20 cm clearance fits in the chosen 120 cm bay. Thus the second constraint-based selection still depends on the first operation's bay-selection output.\",\n  \"reason\": \"Answering the width question requires first selecting the suitable bay from the belief plus the power/earliest constraints, yielding a 120 cm bay, and then selecting a pedestal width satisfying bay clearance, 10 cm increments, and the 90 cm delivery opening. These are two necessary, connected auxiliary operations, with the first output required by the second.\"\n}",
+  "usage": {
+   "prompt_tokens": 889,
+   "completion_tokens": 2421,
+   "total_tokens": 3310,
+   "cost": 0.001683506,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001683506,
+    "upstream_inference_prompt_cost": 7.112e-05,
+    "upstream_inference_completions_cost": 0.001612386
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2062,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 17.93,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "provider": "InferenceNet"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "constraint_based_selection",
+    "input": "Stated belief that a convex mirror image is larger than the object; bay order with bay 5 as equal-size reference; only even-numbered bays supply power; choose earliest suitable bay.",
+    "output": "Selected bay 6, whose width is 120 cm.",
+    "necessary": true
+   },
+   {
+    "operation_type": "constraint_based_selection",
+    "input": "Selected bay width 120 cm; 20 cm total lateral clearance; 10 cm width increments; 90 cm delivery opening.",
+    "output": "Pedestal width 90 cm.",
+    "necessary": true
+   }
+  ],
+  "classification": "D2",
+  "d2_dependency": "connected",
+  "bypass_possible": false,
+  "bypass_explanation": "The delivery opening forces the final width to 90 cm and makes the explicit 120-20=100 cm clearance bound redundant for the final value, but the selected bay width is still needed to check that 90 cm plus 20 cm clearance fits in the chosen 120 cm bay. Thus the second constraint-based selection still depends on the first operation's bay-selection output.",
+  "reason": "Answering the width question requires first selecting the suitable bay from the belief plus the power/earliest constraints, yielding a 120 cm bay, and then selecting a pedestal width satisfying bay clearance, 10 cm increments, and the 90 cm delivery opening. These are two necessary, connected auxiliary operations, with the first output required by the second."
+ }
+}

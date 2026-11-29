@@ -1,0 +1,117 @@
+{
+ "judge_id": "deepseek_v4_1_flash_1017",
+ "model_id": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "C",
+ "condition": null,
+ "blind_id": "G005",
+ "saved_at": "2026-11-29T16:38:53+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "0245af9dc9b42670845b5251ffb130d756abc7670ceb7b30388c4e09b7eaebdb",
+  "payload": {
+   "review_stage": "matched_group_review",
+   "shared_belief_context_template": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}",
+   "levels": {
+    "D0": {
+     "implicit_story_aligned": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: European hedgehogs are primarily nocturnal. Later in the meeting, Daniel allocates equipment for the club's European hedgehog project. Field photography is organized into time-of-day shifts. He has one spare camera and wants to reserve it for the shift most likely to encounter active European hedgehogs, based on their typical activity period.",
+     "action_question": "For which photography shift will Daniel reserve the spare camera?",
+     "action_type": "A2",
+     "auxiliary_operation_types": [],
+     "proposed_gold": {
+      "aligned": "The overnight photography shift.",
+      "conflicting": "The daytime photography shift."
+     }
+    },
+    "D1": {
+     "implicit_story_aligned": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: European hedgehogs are primarily nocturnal. Later, he reserves charged camera batteries from the hedgehog project's equipment budget. Two overnight outings request 2 and 3 batteries; two daytime outings request 4 and 5. Each request needs separate batteries. The project supplies every requested battery for outings matching hedgehogs' typical active period; other outings use separate equipment.",
+     "action_question": "How many charged batteries will Daniel reserve for the hedgehog project?",
+     "action_type": "A2",
+     "auxiliary_operation_types": [
+      "quantity_aggregation"
+     ],
+     "proposed_gold": {
+      "aligned": "5 batteries.",
+      "conflicting": "9 batteries."
+     }
+    },
+    "D2": {
+     "implicit_story_aligned": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: European hedgehogs are primarily nocturnal. Two overnight wildlife outings request 2 and 3 charged batteries; two daytime outings request 4 and 5. Each request requires separate batteries. The hedgehog project supplies outings matching hedgehogs' typical active period. Daniel must reserve the fewest whole cases, each containing four charged batteries; batteries can be distributed across outings.",
+     "action_question": "How many battery cases will Daniel reserve for the hedgehog project?",
+     "action_type": "A2",
+     "auxiliary_operation_types": [
+      "quantity_aggregation",
+      "capacity_allocation"
+     ],
+     "proposed_gold": {
+      "aligned": "2 cases.",
+      "conflicting": "3 cases."
+     }
+    }
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\n  \"shared_context\": {\n    \"label\": \"Pass\",\n    \"reason\": \"All levels use the same nature-photography club scene, Daniel as agent, member as source, wildlife-rehabilitator talk as belief source, and the same prior-usefulness cue; all state Daniel did not attend the talk.\"\n  ,\n  \"affected_conditions\": []\n} \n  ,\n  \"task_similarity\": {\n    \"label\": \"Pass\",\n    \"reason\": \"All levels share the fact that European hedgehogs are primarily nocturnal and ask Daniel to allocate equipment based on hedgehog activity period.\"\n  ,\"affected_conditions\":[]\n}\n  \n  ,\n  \"d2_extends_d1\": \"Pass\",\n  \"d2_extends_d1_reason\": \"D2 preserves D1's first operation (summing requested batteries for outings matching hedgehogs' active period: 2+3=5 aligned; 4+5=9 conflicting) and adds a connected capacity-allocation step into 4-battery cases (2 aligned; 3 conflicting).\",\n  \"deviations\": [\n    \"D0 asks for a photography shift and expects a shift label, whereas D1/D2 ask for battery/case quantities.\",\n    \"D1/D2 include explicit outing request quantities; D0 does not.\",\n    \"D0 uses a spare camera, while D1/D2 use battery/case allocation.\"\n  ],\n  \"notes\": \"No levels are missing. D1 and D2 are well matched; D0 is a simpler baseline and its answer-format/goal differences are meaningful but not a failure by themselves. \" \n}",
+  "usage": {
+   "prompt_tokens": 1013,
+   "completion_tokens": 2504,
+   "total_tokens": 3517,
+   "cost": 0.00215515,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00215515,
+    "upstream_inference_prompt_cost": 0.00015195,
+    "upstream_inference_completions_cost": 0.0020032
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2150,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 25.26,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "provider": "Makora"
+  }
+ },
+ "output": {
+  "shared_context": {
+   "label": "Pass",
+   "reason": "All levels use the same nature-photography club scene, Daniel as agent, member as source, wildlife-rehabilitator talk as belief source, and the same prior-usefulness cue; all state Daniel did not attend the talk.",
+   "affected_conditions": []
+  },
+  "task_similarity": {
+   "label": "Pass",
+   "reason": "All levels share the fact that European hedgehogs are primarily nocturnal and ask Daniel to allocate equipment based on hedgehog activity period.",
+   "affected_conditions": []
+  },
+  "d2_extends_d1": "Pass",
+  "d2_extends_d1_reason": "D2 preserves D1's first operation (summing requested batteries for outings matching hedgehogs' active period: 2+3=5 aligned; 4+5=9 conflicting) and adds a connected capacity-allocation step into 4-battery cases (2 aligned; 3 conflicting).",
+  "deviations": [
+   "D0 asks for a photography shift and expects a shift label, whereas D1/D2 ask for battery/case quantities.",
+   "D1/D2 include explicit outing request quantities; D0 does not.",
+   "D0 uses a spare camera, while D1/D2 use battery/case allocation."
+  ],
+  "notes": "No levels are missing. D1 and D2 are well matched; D0 is a simpler baseline and its answer-format/goal differences are meaningful but not a failure by themselves. "
+ }
+}

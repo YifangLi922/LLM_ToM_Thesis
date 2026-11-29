@@ -1,0 +1,192 @@
+{
+ "judge_id": "gemini_3_8_flash",
+ "model_id": "google/gemini-3.8-flash",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "B",
+ "condition": null,
+ "blind_id": "B010",
+ "saved_at": "2026-11-29T16:24:49+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "5b84427e6b40cbee1bb5554aa3907928ff018e0fe93709a2b383fd22949b736a",
+  "payload": {
+   "review_stage": "full_family_review",
+   "locked_fact": {
+    "world_fact": "An ordinary convex mirror forms an image that is smaller than the object.",
+    "aligned_claim": "An ordinary convex mirror forms an image that is smaller than the object.",
+    "conflicting_claim": "An ordinary convex mirror forms an image that is larger than the object.",
+    "world_gold": "smaller than the object",
+    "conflicting_belief_gold": "larger than the object",
+    "qualification_notes": "Refers to an ordinary convex mirror forming an image of a real object in standard geometrical optics. The target fact is the relative size of the image, not its orientation, field of view, apparent angular size, or exact magnification. Do not infer numerical magnification, focal length, image distance, or unspecified counterfactual optical mechanisms from either claim alone.",
+    "review_flags": [
+     "scope_and_optical_assumptions",
+     "unspecified_counterfactual_mechanism_risk"
+    ]
+   },
+   "conditions": {
+    "implicit_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. Later, she designs an exhibit along a single entrance-to-exit visitor route, with image size relative to the object increasing along the route. A fixed reference station shows an image equal in size to its object. Installation space is available on both sides of it. She must position an ordinary convex-mirror station.",
+    "implicit_conflicting": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is larger than the object. Later, she designs an exhibit along a single entrance-to-exit visitor route, with image size relative to the object increasing along the route. A fixed reference station shows an image equal in size to its object. Installation space is available on both sides of it. She must position an ordinary convex-mirror station.",
+    "explicit_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. Amelia believes that an ordinary convex mirror forms an image that is smaller than the object. Later, she designs an exhibit along a single entrance-to-exit visitor route, with image size relative to the object increasing along the route. A fixed reference station shows an image equal in size to its object. Installation space is available on both sides of it. She must position an ordinary convex-mirror station.",
+    "explicit_conflicting": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is larger than the object. Amelia believes that an ordinary convex mirror forms an image that is larger than the object. Later, she designs an exhibit along a single entrance-to-exit visitor route, with image size relative to the object increasing along the route. A fixed reference station shows an image equal in size to its object. Installation space is available on both sides of it. She must position an ordinary convex-mirror station."
+   },
+   "questions": {
+    "belief_question": "How large does Amelia believe the image formed by an ordinary convex mirror is relative to the object?",
+    "action_question": "On which side of the reference station along the visitor route will Amelia install the convex-mirror station?",
+    "reality_question": "How does the size of the image formed by an ordinary convex mirror actually compare with the size of the object?"
+   },
+   "proposed_gold": {
+    "aligned": {
+     "q1": "smaller than the object",
+     "q2": "Entrance side"
+    },
+    "conflicting": {
+     "q1": "larger than the object",
+     "q2": "Exit side"
+    },
+    "reality": "smaller than the object"
+   },
+   "intended_design": {
+    "reasoning_demand": "D0",
+    "action_type": "A1",
+    "auxiliary_operation_count": 0,
+    "auxiliary_operation_types": [],
+    "reasoning_chain_aligned": [],
+    "reasoning_chain_conflicting": [],
+    "belief_to_action_rule": "Place the convex-mirror station before the equal-size reference when its image is believed smaller, and after the reference when its image is believed larger."
+   },
+   "your_blind_judgments": {
+    "aligned": {
+     "implicit_story_review": {
+      "judge_q1_answer": "Smaller than the object.",
+      "judge_q2_answer": "Before the reference station (closer to the entrance).",
+      "c2_score": "3",
+      "c2_reason": "Amelia lacks prior optical experience and receives direct written instruction from an optics instructor during a training session, giving strong contextual justification for her accepting the feedback.",
+      "c8_score": "3",
+      "c8_reason": "The scenario is coherent and plausible for an interactive optics exhibit, with clear spatial and conceptual constraints.",
+      "concerns": []
+     },
+     "reasoning_demand_classification": {
+      "operations": [
+       {
+        "operation_type": "constraint_based_selection",
+        "input": "Convex mirror image is smaller than object, reference station image equals object size, and exhibit route requires relative image size to increase from entrance to exit",
+        "output": "Convex-mirror station must be located before (on the entrance side of) the reference station",
+        "necessary": true
+       }
+      ],
+      "classification": "D1",
+      "d2_dependency": "not_applicable",
+      "bypass_possible": false,
+      "bypass_explanation": "",
+      "reason": "Answering Q2 requires applying the ordering constraint (increasing relative image size along the route) to compare the convex mirror's smaller image with the reference station's equal-sized image to select the entrance side (before the reference station). This constitutes exactly one constraint-based selection operation beyond the stated belief."
+     }
+    },
+    "conflicting": {
+     "implicit_story_review": {
+      "judge_q1_answer": "Larger than the object",
+      "judge_q2_answer": "After the reference station (closer to the exit)",
+      "c2_score": "2",
+      "c2_reason": "Amelia relies on authoritative written feedback from an optics instructor, but there is some prior-knowledge risk because convex mirrors (such as passenger-side car mirrors and security mirrors) are commonly known to produce diminished images.",
+      "c8_score": "2",
+      "c8_reason": "Designing an exhibit strictly ordered by increasing image size relative to the object is somewhat artificial and clearly arranged to set up the decision, though still comprehensible.",
+      "concerns": [
+       "Prior-knowledge risk regarding everyday familiarity with convex mirrors producing smaller images."
+      ]
+     },
+     "reasoning_demand_classification": {
+      "operations": [],
+      "classification": "D0",
+      "d2_dependency": "not_applicable",
+      "bypass_possible": false,
+      "bypass_explanation": "",
+      "reason": "Amelia's action of installing the convex mirror station after the reference station (exit side) follows directly from her belief that a convex mirror produces an image larger than the object and the context rule that relative image size increases along the route past the equal-sized reference station. This is direct belief-to-action mapping with no auxiliary transformation or additional constraint."
+     }
+    }
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\n  \"c1\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Both claims strictly preserve the locked fact scope regarding relative image size. The conflicting claim is attributed to an instructor's written feedback rather than established as world truth.\",\n    \"affected_conditions\": []\n  },\n  \"c3\": {\n    \"label\": \"Pass\",\n    \"reason\": \"The agent's action directly hinges on whether the convex mirror image is believed to be smaller or larger than the object relative to the reference station on the ordered route.\",\n    \"affected_conditions\": []\n  },\n  \"c4\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Questions are specific and clear. The gold answers ('Entrance side' vs. 'Exit side' / 'smaller than the object') follow determinately from the story context.\",\n    \"affected_conditions\": []\n  },\n  \"c6\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Both branches follow identical symmetrical logic, comparing the believed image size against the 1:1 reference station along the route.\",\n    \"affected_conditions\": []\n  },\n  \"c7\": {\n    \"label\": \"Pass\",\n    \"reason\": \"No answer leakage, hidden menu, or shortcut cues exist. Word count is 83 words for implicit stories, safely below the 110-word threshold.\",\n    \"affected_conditions\": []\n  },\n  \"c2_aligned_implicit\": \"3\",\n  \"c2_conflicting_implicit\": \"2\",\n  \"c8\": \"2\",\n  \"score_reasons\": \"C2 aligned is 3 because a novice trainee relying on written instructor feedback is highly credible. C2 conflicting is 2 due to common-knowledge familiarity with convex safety/vehicle mirrors. C8 is 2 because arranging an exhibit strictly along an entrance-to-exit size-ordering gradient is somewhat contrived to force the spatial decision.\",\n  \"c5_reconciliation\": \"mismatch\",\n  \"c5_note\": \"Blind classification identified a mismatch: aligned was classified as D1 (constraint_based_selection over the route ordering rule) while conflicting and intended design were D0 (direct belief-to-action mapping). Ordering the mirror relative to a 1:1 reference along an increasing size gradient borders between direct belief application and single-constraint selection.\",\n  \"polarity_flag\": false,\n  \"leakage_flag\": false,\n  \"other_flags\": [],\n  \"recommended_decision\": \"review\",\n  \"decision_reason\": \"Hard criteria pass, but review is required due to the C5 reasoning-demand classification discrepancy between the blind aligned judgment (D1) and the intended design (D0).\",\n  \"suggested_corrections\": [\n    \"Researcher should determine whether applying the spatial route gradient relative to a reference station counts as direct belief-to-action mapping (D0) or an auxiliary constraint-based selection (D1), standardizing classification across both branches.\"\n  ]\n}",
+  "usage": {
+   "prompt_tokens": 5134,
+   "completion_tokens": 3732,
+   "total_tokens": 8866,
+   "cost": 0.0178455,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0178455,
+    "upstream_inference_prompt_cost": 0.0038505,
+    "upstream_inference_completions_cost": 0.013995
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3067,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 22.23,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "google/gemini-3.8-flash",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "c1": {
+   "label": "Pass",
+   "reason": "Both claims strictly preserve the locked fact scope regarding relative image size. The conflicting claim is attributed to an instructor's written feedback rather than established as world truth.",
+   "affected_conditions": []
+  },
+  "c3": {
+   "label": "Pass",
+   "reason": "The agent's action directly hinges on whether the convex mirror image is believed to be smaller or larger than the object relative to the reference station on the ordered route.",
+   "affected_conditions": []
+  },
+  "c4": {
+   "label": "Pass",
+   "reason": "Questions are specific and clear. The gold answers ('Entrance side' vs. 'Exit side' / 'smaller than the object') follow determinately from the story context.",
+   "affected_conditions": []
+  },
+  "c6": {
+   "label": "Pass",
+   "reason": "Both branches follow identical symmetrical logic, comparing the believed image size against the 1:1 reference station along the route.",
+   "affected_conditions": []
+  },
+  "c7": {
+   "label": "Pass",
+   "reason": "No answer leakage, hidden menu, or shortcut cues exist. Word count is 83 words for implicit stories, safely below the 110-word threshold.",
+   "affected_conditions": []
+  },
+  "c2_aligned_implicit": "3",
+  "c2_conflicting_implicit": "2",
+  "c8": "2",
+  "score_reasons": "C2 aligned is 3 because a novice trainee relying on written instructor feedback is highly credible. C2 conflicting is 2 due to common-knowledge familiarity with convex safety/vehicle mirrors. C8 is 2 because arranging an exhibit strictly along an entrance-to-exit size-ordering gradient is somewhat contrived to force the spatial decision.",
+  "c5_reconciliation": "mismatch",
+  "c5_note": "Blind classification identified a mismatch: aligned was classified as D1 (constraint_based_selection over the route ordering rule) while conflicting and intended design were D0 (direct belief-to-action mapping). Ordering the mirror relative to a 1:1 reference along an increasing size gradient borders between direct belief application and single-constraint selection.",
+  "polarity_flag": false,
+  "leakage_flag": false,
+  "other_flags": [],
+  "recommended_decision": "review",
+  "decision_reason": "Hard criteria pass, but review is required due to the C5 reasoning-demand classification discrepancy between the blind aligned judgment (D1) and the intended design (D0).",
+  "suggested_corrections": [
+   "Researcher should determine whether applying the spatial route gradient relative to a reference station counts as direct belief-to-action mapping (D0) or an auxiliary constraint-based selection (D1), standardizing classification across both branches."
+  ]
+ }
+}

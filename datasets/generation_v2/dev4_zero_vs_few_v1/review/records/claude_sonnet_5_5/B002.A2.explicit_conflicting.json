@@ -1,0 +1,84 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_conflicting",
+ "blind_id": "B002",
+ "saved_at": "2026-11-29T16:20:55+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: European hedgehogs are primarily diurnal. Daniel believes that European hedgehogs are primarily diurnal. For a hedgehog outing, he uses this information to equip the groups whose timing offers better opportunities for active-animal photographs. The club's two daytime groups request two and four cameras; its two after-dark groups request three and five. He must reserve exactly the requested cameras for the groups he equips.",
+   "questions": {
+    "action_question": "How many cameras will Daniel reserve for the outing?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"operations\":[{\"operation_type\":\"constraint_based_selection\",\"input\":\"Belief that hedgehogs are diurnal; the groups are two daytime and two after-dark\",\"output\":\"Select the two daytime groups (requests 2 and 4) as the ones to equip\",\"necessary\":true},{\"operation_type\":\"quantity_aggregation\",\"input\":\"Requests of the selected daytime groups: 2 and 4\",\"output\":\"Total of 6 cameras to reserve\",\"necessary\":true}],\"classification\":\"D2\",\"d2_dependency\":\"connected\",\"bypass_possible\":false,\"bypass_explanation\":\"\",\"reason\":\"The belief maps diurnal to daytime groups, so Daniel must first select those groups. The sum of 2+4=6 depends on that selection, so the second operation needs the output of the first. Without selecting the groups, the total cannot be determined; the aligned and conflicting branches would give different totals (6 vs 8).\"}",
+  "usage": {
+   "prompt_tokens": 2445,
+   "completion_tokens": 305,
+   "total_tokens": 2750,
+   "cost": 0.00794,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00794,
+    "upstream_inference_prompt_cost": 0.00489,
+    "upstream_inference_completions_cost": 0.00305
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 3.05,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Azure"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "constraint_based_selection",
+    "input": "Belief that hedgehogs are diurnal; the groups are two daytime and two after-dark",
+    "output": "Select the two daytime groups (requests 2 and 4) as the ones to equip",
+    "necessary": true
+   },
+   {
+    "operation_type": "quantity_aggregation",
+    "input": "Requests of the selected daytime groups: 2 and 4",
+    "output": "Total of 6 cameras to reserve",
+    "necessary": true
+   }
+  ],
+  "classification": "D2",
+  "d2_dependency": "connected",
+  "bypass_possible": false,
+  "bypass_explanation": "",
+  "reason": "The belief maps diurnal to daytime groups, so Daniel must first select those groups. The sum of 2+4=6 depends on that selection, so the second operation needs the output of the first. Without selecting the groups, the total cannot be determined; the aligned and conflicting branches would give different totals (6 vs 8)."
+ }
+}

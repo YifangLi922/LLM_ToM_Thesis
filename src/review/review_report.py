@@ -238,3 +238,86 @@ def build_report(exp_dir: Path, cfg: PilotV2Config, pool: DemoPool | None = None
     path = out_dir / "comparison_report.md"
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
     return path
+
+
+# =========================================================================== 可读的“题目 + 评审员判断”汇总（给研究者逐题阅读）
+def merged_story(c: dict[str, Any]) -> str:
+    """把四个条件合成一份：claim 处写 [aligned ｜ conflicting]，explicit 多出的固定句写 ⟨…⟩。"""
+    agent = c["agent_name"]
+    ins = f" ⟨{agent} believes that {c['belief_proposition_aligned']}. ｜ {c['belief_proposition_conflicting']}.⟩"
+    return (c["story_backbone"].replace("{{CLAIM_SPAN}}", f"**[{c['claim_span_aligned']} ｜ {c['claim_span_conflicting']}]**")
+            .replace("{{BELIEF_INSERTION}}", ins))
+
+
+def build_story_sheet(exp_dir: Path, cfg: PilotV2Config) -> Path:
+    """逐事实、逐等级列出 zero-shot 与 few-shot 的题目（合并故事、Q1–Q3、预定答案、操作链）、程序检查提示，以及各评审员的判断。
+    已揭盲（研究者阅读用）；不是发给 judge 的内容。"""
+    exp_dir = Path(exp_dir)
+    rdir = review_dir(exp_dir)
+    levels = list(cfg.experiment.target_levels)
+    units = {u["candidate_id"]: u for u in load_units(exp_dir)}
+    summ = {s["blind_id"]: s for s in read_jsonl(rdir / "unit_summary.jsonl")}
+    judg: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in read_jsonl(rdir / "judgments.jsonl"):
+        judg[r["blind_id"]].append(r)
+    cands = load_candidates(exp_dir)
+    ledger = {}
+    if (exp_dir / "run_summary.json").exists():
+        for r in json.loads((exp_dir / "run_summary.json").read_text(encoding="utf-8"))["slots"]:
+            ledger[(r["arm"], r["fact_id"], r["level"])] = r
+    decisions = load_researcher_decisions(exp_dir)
+    facts = sorted({c["fact_id"] for c in cands} | {k[1] for k in ledger})
+    L = ["# 题目与评审员判断（逐题阅读版）", "",
+         "说明：每个故事用一份“合并故事”表示四个条件：**[真 ｜ 假]** 是 aligned / conflicting 唯一不同的来源声明；⟨…⟩ 是 explicit 条件多出的那一句。",
+         "评审员判断是 LLM 的独立意见，一致不等于人工验证；“预定等级”是生成时的设计目标。", ""]
+    for fid in facts:
+        L += [f"## {fid}", ""]
+        for lv in levels:
+            L += [f"### {fid} · {lv}", ""]
+            for arm in ARMS:
+                att = sorted([c for c in cands if (c["method"], c["fact_id"], c["reasoning_demand"]) == (arm, fid, lv)], key=lambda c: c["attempt"])
+                led = ledger.get((arm, fid, lv), {})
+                L.append(f"#### {arm}  （槽位状态：{led.get('status', '—')}{'；' + str(led.get('reason')) if led.get('reason') else ''}；尝试 {len(att)} 次）")
+                if not att:
+                    L += ["", "（没有生成候选）", ""]
+                    continue
+                for c in att[:-1]:
+                    errs = [i["message"] for i in c["issues"] if i["severity"] == "error"]
+                    L.append(f"- 第 {c['attempt']} 次尝试未通过程序检查：{'；'.join(errs)[:300]}")
+                c = att[-1]
+                u = units.get(c["candidate_id"])
+                g = c["proposed_gold"]
+                L += ["", f"> {merged_story(c)}", "",
+                      f"- **Q1**：{c['questions']['q1']} → {g['aligned']['q1']} ｜ {g['conflicting']['q1']}",
+                      f"- **Q2**：{c['questions']['q2']} → **{g['aligned']['q2']}** ｜ **{g['conflicting']['q2']}**",
+                      f"- **Q3**：{c['questions']['q3']} → {g['q3']}",
+                      f"- 预定：{c['reasoning_demand']}，行动类型 {c['action_type']}，操作 {c['auxiliary_operation_types'] or '无'}；implicit 词数 {max(c['word_counts'].get('implicit_aligned', 0), c['word_counts'].get('implicit_conflicting', 0))}"]
+                for br, key in (("aligned", "reasoning_chain_aligned"), ("conflicting", "reasoning_chain_conflicting")):
+                    for k, st in enumerate(c[key], 1):
+                        L.append(f"  - 操作链 {br} #{k} {st['operation_type']}：{st['input']} → {st['output']}")
+                warns = [f"{i['code']}" for i in c["issues"] if i["severity"] == "warning"]
+                if c["validation_status"] == "auto_rejected":
+                    L.append(f"- ⚠ 程序检查未通过：{'；'.join(i['message'] for i in c['issues'] if i['severity'] == 'error')[:400]}")
+                elif warns:
+                    L.append(f"- 程序检查提示（warning）：{', '.join(warns)}")
+                if u is None:
+                    L += ["- （未送审）", ""]
+                    continue
+                s = summ[u["blind_id"]]
+                dec = decisions.get(u["blind_id"])
+                L += ["", f"**评审结果**（盲化编号 {u['blind_id']}）：{s['status']}；盲判等级匹配={s['level_compliance']}；fail_signal={s['fail_signal']}" + (f"；研究者决定：{dec['decision']}" if dec else "")]
+                for x in sorted(judg[u["blind_id"]], key=lambda r: r["judge_id"]):
+                    if x["decision"] is None:
+                        L.append(f"- {x['judge_id']}：未完成（{x['reasons']}）")
+                        continue
+                    hard = " ".join(f"{k.upper()}={v}" for k, v in x["hard"].items())
+                    L.append(f"- **{x['judge_id']}**：决定 {x['decision']}；盲判等级 aligned={x['c5_classes']['aligned']}、conflicting={x['c5_classes']['conflicting']}"
+                             f"（操作 {x['c5_operations']['aligned']} / {x['c5_operations']['conflicting']}）；{hard}；C2={x['c2']['aligned_implicit']}/{x['c2']['conflicting_implicit']}、C8={x['c8']}")
+                    for k, why in (x.get("hard_reasons") or {}).items():
+                        L.append(f"  - {k.upper()}：{why}")
+                    L.append(f"  - 总评：{x['decision_reason']}")
+                L.append("")
+    path = rdir / "report" / "stories_and_judgments_ZH.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(L) + "\n", encoding="utf-8")
+    return path

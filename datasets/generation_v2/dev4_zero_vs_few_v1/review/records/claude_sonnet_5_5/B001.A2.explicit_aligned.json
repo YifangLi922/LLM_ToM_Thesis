@@ -1,0 +1,84 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_aligned",
+ "blind_id": "B001",
+ "saved_at": "2026-11-29T16:20:52+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. Amelia believes that an ordinary convex mirror forms an image that is smaller than the object. Later, she designs a single-row display of illustrations showing real objects and their images in ordinary convex mirrors. Delivery one has three smaller-image and two larger-image illustrations; delivery two has four smaller-image and three larger-image illustrations. All are otherwise suitable. She gives every illustration she regards as accurate one pocket, with no spares.",
+   "questions": {
+    "action_question": "How many pockets will Amelia put in the display row?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"operations\":[{\"operation_type\":\"constraint_based_selection\",\"input\":\"Belief: convex mirror images are smaller; illustrations labeled smaller-image vs larger-image\",\"output\":\"Only smaller-image illustrations count as accurate (3 in delivery one, 4 in delivery two)\",\"necessary\":true},{\"operation_type\":\"quantity_aggregation\",\"input\":\"Accurate illustrations: 3 from delivery one and 4 from delivery two\",\"output\":\"7 pockets total\",\"necessary\":true}],\"classification\":\"D2\",\"d2_dependency\":\"connected\",\"bypass_possible\":false,\"bypass_explanation\":\"\",\"reason\":\"Amelia must first filter illustrations to those matching her belief (smaller-image), then sum across the two deliveries to get 7 pockets. The sum depends on the filtered counts, so the two operations are connected. No shortcut avoids either step; summing all would give 12 and is wrong.\"}",
+  "usage": {
+   "prompt_tokens": 2458,
+   "completion_tokens": 306,
+   "total_tokens": 2764,
+   "cost": 0.007976,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.007976,
+    "upstream_inference_prompt_cost": 0.004916,
+    "upstream_inference_completions_cost": 0.00306
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 3.47,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "constraint_based_selection",
+    "input": "Belief: convex mirror images are smaller; illustrations labeled smaller-image vs larger-image",
+    "output": "Only smaller-image illustrations count as accurate (3 in delivery one, 4 in delivery two)",
+    "necessary": true
+   },
+   {
+    "operation_type": "quantity_aggregation",
+    "input": "Accurate illustrations: 3 from delivery one and 4 from delivery two",
+    "output": "7 pockets total",
+    "necessary": true
+   }
+  ],
+  "classification": "D2",
+  "d2_dependency": "connected",
+  "bypass_possible": false,
+  "bypass_explanation": "",
+  "reason": "Amelia must first filter illustrations to those matching her belief (smaller-image), then sum across the two deliveries to get 7 pockets. The sum depends on the filtered counts, so the two operations are connected. No shortcut avoids either step; summing all would give 12 and is wrong."
+ }
+}

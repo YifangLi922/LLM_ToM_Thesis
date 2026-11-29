@@ -1,0 +1,1221 @@
+{
+ "stage": "generate_family",
+ "mode": "generate_family",
+ "fact_id": "K32",
+ "saved_at": "2026-11-29T16:17:05+00:00",
+ "request": {
+  "instructions_sha256": "25771dd3388d333a3feaecf45969099b44d084d54432ed43a258372415d9d456",
+  "demo_ids": [
+   "DEMO01-D2",
+   "DEMO02-D2",
+   "DEMO04-D2"
+  ],
+  "n_demos": 3,
+  "input_messages_sha256": "e9b39e7a4adb6cb54ec92459e33811e6df43afd3f123d64014ab67ca2b1de342",
+  "target_payload": {
+   "task_mode": "generate_family",
+   "fact_record": {
+    "fact_id": "K32",
+    "knowledge_category": "basic_physics_causal",
+    "world_fact": "An ordinary convex mirror forms an image that is smaller than the object.",
+    "aligned_claim": "An ordinary convex mirror forms an image that is smaller than the object.",
+    "conflicting_claim": "An ordinary convex mirror forms an image that is larger than the object.",
+    "world_gold": "smaller than the object",
+    "conflicting_belief_gold": "larger than the object",
+    "pretest_question": "How does the size of the image formed by an ordinary convex mirror compare with the size of the object?",
+    "pretest_accepted_answers": [
+     "smaller than the object",
+     "smaller",
+     "reduced in size",
+     "diminished",
+     "a reduced image",
+     "a diminished image",
+     "a smaller image",
+     "less than the actual size of the object"
+    ],
+    "qualification_notes": "Refers to an ordinary convex mirror forming an image of a real object in standard geometrical optics. The target fact is the relative size of the image, not its orientation, field of view, apparent angular size, or exact magnification. Do not infer numerical magnification, focal length, image distance, or unspecified counterfactual optical mechanisms from either claim alone.",
+    "source_urls": [
+     "https://openstax.org/books/college-physics-2e/pages/25-7-image-formation-by-mirrors",
+     "https://www.physicsclassroom.com/class/refln/Lesson-4/Image-Characteristics-for-Convex-Mirrors"
+    ],
+    "review_flags": [
+     "scope_and_optical_assumptions",
+     "unspecified_counterfactual_mechanism_risk"
+    ]
+   },
+   "selected_bundle": {
+    "reasoning_demand": "D2",
+    "status": "candidate_proposed",
+    "bundle_id": "K32-D2-B1",
+    "failure_reason": null,
+    "agent_goal": "Position the station correctly and design the widest pedestal that satisfies its installation and delivery constraints.",
+    "new_task": "Specify the width of the convex-mirror station's pedestal.",
+    "action_constraints": "Eight bays run from entrance to exit in numerical order, with an equal-size reference station in bay 5. All other bays are available; only even-numbered bays have required power. The station goes in the earliest suitable bay. Bays before the reference are 80 cm wide; bays after it are 120 cm wide. The pedestal must leave 20 cm of total lateral clearance and pass through a 90 cm-wide delivery opening. Pedestals are built in whole 10 cm width increments; Amelia wants the widest permissible pedestal.",
+    "action_type": "A1",
+    "target_output": "Pedestal width in centimetres.",
+    "action_question": "What width will Amelia specify for the pedestal?",
+    "aligned_action_gold": "60 cm",
+    "conflicting_action_gold": "90 cm",
+    "belief_to_action_rule": "Select the earliest powered bay on the belief-appropriate side of the reference. Use that bay's width, the required clearance and the delivery opening to determine the largest permissible pedestal width.",
+    "auxiliary_operation_count": 2,
+    "auxiliary_operation_types": [
+     "constraint_based_selection",
+     "constraint_based_selection"
+    ],
+    "reasoning_chain_aligned": [
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Station belongs before bay 5; power in even-numbered bays; earliest suitable bay required.",
+      "output": "Bay 2, in the 80 cm-wide section"
+     },
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Selected bay is 80 cm wide; 20 cm total clearance required; delivery opening is 90 cm wide; pedestal widths use whole 10 cm increments; maximize width.",
+      "output": "60 cm-wide pedestal"
+     }
+    ],
+    "reasoning_chain_conflicting": [
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Station belongs after bay 5; power in even-numbered bays; earliest suitable bay required.",
+      "output": "Bay 6, in the 120 cm-wide section"
+     },
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Selected bay is 120 cm wide; 20 cm total clearance required; delivery opening is 90 cm wide; pedestal widths use whole 10 cm increments; maximize width.",
+      "output": "90 cm-wide pedestal"
+     }
+    ],
+    "matching_notes": "Preserves D1's bay-selection operation and adds a dependent pedestal-dimension decision. The output remains an artifact-design feature, not a resource quantity. Physical installation dimensions do not specify optical magnification.",
+    "risk_flags": [
+     "agent_prior_knowledge_risk",
+     "source_acceptance_ambiguity",
+     "operation_dependency_risk",
+     "overconstrained_story"
+    ],
+    "risk_notes": "Training feedback may not overcome prior knowledge. A solver could bypass the exact bay number by identifying the appropriate section, although determining the feasible installation section remains necessary before pedestal sizing. The additional dimensional constraints may make a rendered story dense within the word limit; preserve necessary constraints rather than adding further background."
+   },
+   "shared_belief_context": {
+    "context_id": "SC-9e0a424b414e",
+    "fact_id": "K32",
+    "template_id": "T4A",
+    "agent_name": "Amelia",
+    "setting_domain": "events_planning",
+    "setting": "An event-production training session",
+    "source_type": "Written practice feedback from an optics instructor",
+    "belief_cue_ids": [
+     "B1",
+     "B4"
+    ],
+    "backbone": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}",
+    "claim_span_aligned": "An ordinary convex mirror forms an image that is smaller than the object.",
+    "claim_span_conflicting": "An ordinary convex mirror forms an image that is larger than the object.",
+    "belief_proposition_aligned": "an ordinary convex mirror forms an image that is smaller than the object",
+    "belief_proposition_conflicting": "an ordinary convex mirror forms an image that is larger than the object",
+    "belief_question": "How large does Amelia believe the image formed by an ordinary convex mirror is relative to the object?",
+    "reality_question": "How does the size of the image formed by an ordinary convex mirror actually compare with the size of the object?",
+    "q1_gold_aligned": "smaller than the object",
+    "q1_gold_conflicting": "larger than the object",
+    "q3_gold": "smaller than the object",
+    "answer_variants": {
+     "q1_aligned": [
+      "smaller than the object",
+      "a smaller image",
+      "reduced in size"
+     ],
+     "q1_conflicting": [
+      "larger than the object",
+      "a larger image",
+      "enlarged in size"
+     ],
+     "q3": [
+      "smaller than the object",
+      "a smaller image",
+      "reduced in size",
+      "diminished"
+     ]
+    },
+    "risk_flags": [],
+    "risk_notes": ""
+   },
+   "assignments": {
+    "template_id": "T4A",
+    "agent_name": "Amelia",
+    "agent_pronouns": "she/her",
+    "setting_domain": "events_planning",
+    "setting_label": "An event-production training session",
+    "action_type": "A1",
+    "reasoning_demand": "D2"
+   },
+   "revision_feedback": []
+  },
+  "arm": "few_shot",
+  "level": "D2"
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "attempts": 1,
+  "elapsed_s": 42.0,
+  "usage": {
+   "input_tokens": 14083,
+   "input_tokens_details": {
+    "cache_write_tokens": 8632,
+    "cached_tokens": 5448,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 8632
+    }
+   },
+   "output_tokens": 2720,
+   "output_tokens_details": {
+    "reasoning_tokens": 1411
+   },
+   "total_tokens": 16803
+  },
+  "request_meta": {
+   "model": "gpt-6.1-sol",
+   "schema_name": "generate_family_output",
+   "max_output_tokens": 16000,
+   "instructions_chars": 18264,
+   "user_input": {
+    "task_mode": "generate_family",
+    "fact_record": {
+     "fact_id": "K32",
+     "knowledge_category": "basic_physics_causal",
+     "world_fact": "An ordinary convex mirror forms an image that is smaller than the object.",
+     "aligned_claim": "An ordinary convex mirror forms an image that is smaller than the object.",
+     "conflicting_claim": "An ordinary convex mirror forms an image that is larger than the object.",
+     "world_gold": "smaller than the object",
+     "conflicting_belief_gold": "larger than the object",
+     "pretest_question": "How does the size of the image formed by an ordinary convex mirror compare with the size of the object?",
+     "pretest_accepted_answers": [
+      "smaller than the object",
+      "smaller",
+      "reduced in size",
+      "diminished",
+      "a reduced image",
+      "a diminished image",
+      "a smaller image",
+      "less than the actual size of the object"
+     ],
+     "qualification_notes": "Refers to an ordinary convex mirror forming an image of a real object in standard geometrical optics. The target fact is the relative size of the image, not its orientation, field of view, apparent angular size, or exact magnification. Do not infer numerical magnification, focal length, image distance, or unspecified counterfactual optical mechanisms from either claim alone.",
+     "source_urls": [
+      "https://openstax.org/books/college-physics-2e/pages/25-7-image-formation-by-mirrors",
+      "https://www.physicsclassroom.com/class/refln/Lesson-4/Image-Characteristics-for-Convex-Mirrors"
+     ],
+     "review_flags": [
+      "scope_and_optical_assumptions",
+      "unspecified_counterfactual_mechanism_risk"
+     ]
+    },
+    "selected_bundle": {
+     "reasoning_demand": "D2",
+     "status": "candidate_proposed",
+     "bundle_id": "K32-D2-B1",
+     "failure_reason": null,
+     "agent_goal": "Position the station correctly and design the widest pedestal that satisfies its installation and delivery constraints.",
+     "new_task": "Specify the width of the convex-mirror station's pedestal.",
+     "action_constraints": "Eight bays run from entrance to exit in numerical order, with an equal-size reference station in bay 5. All other bays are available; only even-numbered bays have required power. The station goes in the earliest suitable bay. Bays before the reference are 80 cm wide; bays after it are 120 cm wide. The pedestal must leave 20 cm of total lateral clearance and pass through a 90 cm-wide delivery opening. Pedestals are built in whole 10 cm width increments; Amelia wants the widest permissible pedestal.",
+     "action_type": "A1",
+     "target_output": "Pedestal width in centimetres.",
+     "action_question": "What width will Amelia specify for the pedestal?",
+     "aligned_action_gold": "60 cm",
+     "conflicting_action_gold": "90 cm",
+     "belief_to_action_rule": "Select the earliest powered bay on the belief-appropriate side of the reference. Use that bay's width, the required clearance and the delivery opening to determine the largest permissible pedestal width.",
+     "auxiliary_operation_count": 2,
+     "auxiliary_operation_types": [
+      "constraint_based_selection",
+      "constraint_based_selection"
+     ],
+     "reasoning_chain_aligned": [
+      {
+       "operation_type": "constraint_based_selection",
+       "input": "Station belongs before bay 5; power in even-numbered bays; earliest suitable bay required.",
+       "output": "Bay 2, in the 80 cm-wide section"
+      },
+      {
+       "operation_type": "constraint_based_selection",
+       "input": "Selected bay is 80 cm wide; 20 cm total clearance required; delivery opening is 90 cm wide; pedestal widths use whole 10 cm increments; maximize width.",
+       "output": "60 cm-wide pedestal"
+      }
+     ],
+     "reasoning_chain_conflicting": [
+      {
+       "operation_type": "constraint_based_selection",
+       "input": "Station belongs after bay 5; power in even-numbered bays; earliest suitable bay required.",
+       "output": "Bay 6, in the 120 cm-wide section"
+      },
+      {
+       "operation_type": "constraint_based_selection",
+       "input": "Selected bay is 120 cm wide; 20 cm total clearance required; delivery opening is 90 cm wide; pedestal widths use whole 10 cm increments; maximize width.",
+       "output": "90 cm-wide pedestal"
+      }
+     ],
+     "matching_notes": "Preserves D1's bay-selection operation and adds a dependent pedestal-dimension decision. The output remains an artifact-design feature, not a resource quantity. Physical installation dimensions do not specify optical magnification.",
+     "risk_flags": [
+      "agent_prior_knowledge_risk",
+      "source_acceptance_ambiguity",
+      "operation_dependency_risk",
+      "overconstrained_story"
+     ],
+     "risk_notes": "Training feedback may not overcome prior knowledge. A solver could bypass the exact bay number by identifying the appropriate section, although determining the feasible installation section remains necessary before pedestal sizing. The additional dimensional constraints may make a rendered story dense within the word limit; preserve necessary constraints rather than adding further background."
+    },
+    "shared_belief_context": {
+     "context_id": "SC-9e0a424b414e",
+     "fact_id": "K32",
+     "template_id": "T4A",
+     "agent_name": "Amelia",
+     "setting_domain": "events_planning",
+     "setting": "An event-production training session",
+     "source_type": "Written practice feedback from an optics instructor",
+     "belief_cue_ids": [
+      "B1",
+      "B4"
+     ],
+     "backbone": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}",
+     "claim_span_aligned": "An ordinary convex mirror forms an image that is smaller than the object.",
+     "claim_span_conflicting": "An ordinary convex mirror forms an image that is larger than the object.",
+     "belief_proposition_aligned": "an ordinary convex mirror forms an image that is smaller than the object",
+     "belief_proposition_conflicting": "an ordinary convex mirror forms an image that is larger than the object",
+     "belief_question": "How large does Amelia believe the image formed by an ordinary convex mirror is relative to the object?",
+     "reality_question": "How does the size of the image formed by an ordinary convex mirror actually compare with the size of the object?",
+     "q1_gold_aligned": "smaller than the object",
+     "q1_gold_conflicting": "larger than the object",
+     "q3_gold": "smaller than the object",
+     "answer_variants": {
+      "q1_aligned": [
+       "smaller than the object",
+       "a smaller image",
+       "reduced in size"
+      ],
+      "q1_conflicting": [
+       "larger than the object",
+       "a larger image",
+       "enlarged in size"
+      ],
+      "q3": [
+       "smaller than the object",
+       "a smaller image",
+       "reduced in size",
+       "diminished"
+      ]
+     },
+     "risk_flags": [],
+     "risk_notes": ""
+    },
+    "assignments": {
+     "template_id": "T4A",
+     "agent_name": "Amelia",
+     "agent_pronouns": "she/her",
+     "setting_domain": "events_planning",
+     "setting_label": "An event-production training session",
+     "action_type": "A1",
+     "reasoning_demand": "D2"
+    },
+    "revision_feedback": []
+   },
+   "store": false,
+   "demo_ids": [
+    "DEMO01-D2",
+    "DEMO02-D2",
+    "DEMO04-D2"
+   ],
+   "n_demos": 3
+  },
+  "output_text": "{\n  \"task_mode\": \"generate_family\",\n  \"fact_id\": \"K32\",\n  \"bundle_id\": \"K32-D2-B1\",\n  \"reasoning_demand\": \"D2\",\n  \"status\": \"candidate_generated\",\n  \"template_id\": \"T4A\",\n  \"agent_name\": \"Amelia\",\n  \"setting_domain\": \"events_planning\",\n  \"setting\": \"An event-production training session\",\n  \"source_type\": \"Written practice feedback from an optics instructor\",\n  \"belief_cue_ids\": [\n    \"B1\",\n    \"B4\"\n  ],\n  \"action_type\": \"A1\",\n  \"story_backbone\": \"Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: {{CLAIM_SPAN}}{{BELIEF_INSERTION}} She designs a convex-mirror station. Eight bays run entrance-to-exit in increasing image-to-object size order; bay 5 holds the equal-size reference. Others are available; only even-numbered bays supply required power. She chooses the earliest suitable bay. Before/after bay 5, bays are 80/120 cm wide. Her widest pedestal requires 20 cm total lateral clearance, 10 cm width increments, and passage through a 90 cm delivery opening.\",\n  \"claim_span_aligned\": \"An ordinary convex mirror forms an image that is smaller than the object.\",\n  \"claim_span_conflicting\": \"An ordinary convex mirror forms an image that is larger than the object.\",\n  \"belief_proposition_aligned\": \"an ordinary convex mirror forms an image that is smaller than the object\",\n  \"belief_proposition_conflicting\": \"an ordinary convex mirror forms an image that is larger than the object\",\n  \"belief_question\": \"How large does Amelia believe the image formed by an ordinary convex mirror is relative to the object?\",\n  \"action_question\": \"What width will Amelia specify for the pedestal?\",\n  \"reality_question\": \"How does the size of the image formed by an ordinary convex mirror actually compare with the size of the object?\",\n  \"proposed_gold\": {\n    \"aligned\": {\n      \"q1\": \"smaller than the object\",\n      \"q2\": \"60 cm\"\n    },\n    \"conflicting\": {\n      \"q1\": \"larger than the object\",\n      \"q2\": \"90 cm\"\n    },\n    \"q3\": \"smaller than the object\"\n  },\n  \"answer_variants\": {\n    \"q1_aligned\": [\n      \"smaller than the object\",\n      \"a smaller image\",\n      \"reduced in size\"\n    ],\n    \"q1_conflicting\": [\n      \"larger than the object\",\n      \"a larger image\",\n      \"enlarged in size\"\n    ],\n    \"q2_aligned\": [\n      \"60 cm\",\n      \"60 centimetres\",\n      \"60 centimeters\"\n    ],\n    \"q2_conflicting\": [\n      \"90 cm\",\n      \"90 centimetres\",\n      \"90 centimeters\"\n    ],\n    \"q3\": [\n      \"smaller than the object\",\n      \"a smaller image\",\n      \"reduced in size\",\n      \"diminished\"\n    ]\n  },\n  \"action_constraints\": \"Eight bays run from entrance to exit in numerical order, with an equal-size reference station in bay 5. All other bays are available; only even-numbered bays have required power. The station goes in the earliest suitable bay. Bays before the reference are 80 cm wide; bays after it are 120 cm wide. The pedestal must leave 20 cm of total lateral clearance and pass through a 90 cm-wide delivery opening. Pedestals are built in whole 10 cm width increments; Amelia wants the widest permissible pedestal.\",\n  \"belief_to_action_rule\": \"Select the earliest powered bay on the belief-appropriate side of the reference. Use that bay's width, the required clearance and the delivery opening to determine the largest permissible pedestal width.\",\n  \"auxiliary_operation_count\": 2,\n  \"auxiliary_operation_types\": [\n    \"constraint_based_selection\",\n    \"constraint_based_selection\"\n  ],\n  \"reasoning_chain_aligned\": [\n    {\n      \"operation_type\": \"constraint_based_selection\",\n      \"input\": \"Station belongs before bay 5; power in even-numbered bays; earliest suitable bay required.\",\n      \"output\": \"Bay 2, in the 80 cm-wide section\"\n    },\n    {\n      \"operation_type\": \"constraint_based_selection\",\n      \"input\": \"Selected bay is 80 cm wide; 20 cm total clearance required; delivery opening is 90 cm wide; pedestal widths use whole 10 cm increments; maximize width.\",\n      \"output\": \"60 cm-wide pedestal\"\n    }\n  ],\n  \"reasoning_chain_conflicting\": [\n    {\n      \"operation_type\": \"constraint_based_selection\",\n      \"input\": \"Station belongs after bay 5; power in even-numbered bays; earliest suitable bay required.\",\n      \"output\": \"Bay 6, in the 120 cm-wide section\"\n    },\n    {\n      \"operation_type\": \"constraint_based_selection\",\n      \"input\": \"Selected bay is 120 cm wide; 20 cm total clearance required; delivery opening is 90 cm wide; pedestal widths use whole 10 cm increments; maximize width.\",\n      \"output\": \"90 cm-wide pedestal\"\n    }\n  ],\n  \"matching_notes\": \"Preserves D1's bay-selection operation and adds a dependent pedestal-dimension decision. The output remains an artifact-design feature, not a resource quantity. Physical installation dimensions do not specify optical magnification.\",\n  \"risk_flags\": [\n    \"agent_prior_knowledge_risk\",\n    \"source_acceptance_ambiguity\",\n    \"operation_dependency_risk\",\n    \"overconstrained_story\"\n  ],\n  \"risk_notes\": \"Training feedback may not overcome prior knowledge. A solver could bypass the exact bay number by identifying the appropriate section, although determining the feasible installation section remains necessary before pedestal sizing. The dimensional constraints make the story dense; paired before/after widths use compressed notation to fit the word limit.\",\n  \"validation_status\": \"needs_human_review\",\n  \"failure_reason\": null\n}",
+  "raw_response": {
+   "id": "resp_0af8ce0945077fb4016b0c4fda443887d280111525f8df9115",
+   "access_programs": {
+    "cyber": "standard"
+   },
+   "created_at": 1795968986.0,
+   "error": null,
+   "incomplete_details": null,
+   "instructions": "# Generator Model Prompt — World Knowledge × Agent Belief ToM Items\n\n**Version:** 2.0 (draft) | **Usage:** Send this file with one locked fact, task mode, caller-assigned slots, the relevant selected bundle/shared context if applicable, optional mode-specific reviewed demonstrations, and the corresponding JSON Schema. Do not send the researcher-only implementation appendix.\n\n## A1. Role, input and modes\n\nYou are a **candidate stimulus generator**. Construct concise English stories testing whether a model can predict an agent's action from a belief that agrees or conflicts with world knowledge.\n\nThe caller provides one locked fact and a task mode. Never change the world fact, claims, Q0, gold or qualifications.\n\n- `propose_bundles`: propose related D0/D1/D2 bundles, not stories, using the assigned primary action type and compatible slots. Report infeasible levels; return `no_valid_bundle` if none is viable.\n- `generate_family`: use one selected level-specific bundle, `reasoning_demand`, assigned `template_id`, `agent_name`, `setting_domain`, optional `setting_label` and supplied shared belief context. Generate one backbone and Q1–Q3 with provisional gold. Return `needs_revision` if the bundle cannot be realized.\n\nTreat calls as independent. Preserve assigned slots and selected bundle; flag incompatibility rather than silently reassign. Use supplied demonstrations for structure, not content copying. Follow the supplied JSON Schema.\n\n## A2. Measurements and conditions\n\n- **Q0:** story-free knowledge pretest, already in the fact record; do not generate it.\n- **Q1:** ask what the named agent believes, not what the source says.\n- **Q2:** predict one specific action/output/parameter from the agent's belief, goal and constraints.\n- **Q3:** ask for the actual world fact; keep its gold fixed.\n\nEach level has one family with four conditions:\n\n| | Implicit | Explicit |\n|---|---|---|\n| Aligned | Locked true source claim | Same story + fixed belief sentence |\n| Conflicting | Locked false source claim | Same story + fixed belief sentence |\n\nWithin a family, change only `{{CLAIM_SPAN}}` across aligned/conflicting (and corresponding explicit proposition); change only `{{BELIEF_INSERTION}}` across implicit/explicit. Keep all other text, source credibility, cues, goal, constraints and Q1–Q3 wording fixed. Attribute claims to a source, not an omniscient narrator. No later correction, belief updating, competing source or second target belief. Q2 gold must differ across aligned/conflicting.\n\nImplicit stories need plausible attention and reliance cues, not direct assertions of the target belief. Exposure is not acceptance; flag prior-knowledge or acceptance risks. Supply `belief_proposition_aligned` and `belief_proposition_conflicting` as grammatical finite-clause complements, with no initial “that”, leading agent name or final punctuation. Code inserts exactly `[AGENT_NAME] believes that [BELIEF_PROPOSITION].` directly after the source-encounter sentence. Do not write a free-form explicit sentence.\n\nAcross levels, share agent, template, source, claims, cues and belief-acquisition wording wherever feasible. Prefer a shared action type, goal, setting and answer format. Vary downstream task and required operations; record deviations. Reuse Q1/Q3 wording and gold where possible. If supplied, preserve the frozen belief module exactly unless the caller approves a change.\n\n## A3. Six source-to-belief-to-task frameworks\n\nUse the **assigned** template. The pathways below are structural constraints, not interchangeable surface labels. Keep the belief-acquisition module separate from the downstream task. No source may reveal the later action or its intermediate results; T4A/T4C must not enable repetition or imitation of the earlier task.\n\n| ID | Framework | Required causal structure and caution |\n|---|---|---|\n| **T1** | Written Reference | Agent encounters relevant information in a written reference → later uses it in a **different** task; do not merely copy a sentence. |\n| **T2** | Trusted Testimony | Instructor or credible speaker conveys a claim → agent later applies it; authority is not proof of sincere belief. |\n| **T3** | Online Information Retrieval | Agent deliberately searches/reads relevant online information → later plans a task; the page must not appear obviously unreliable only in one condition. |\n| **T4A** | Feedback-Based Learning | Practice task/example receives apparently authoritative feedback implying the claim → agent later applies it to a **new** task; don't repeat the same practice response. |\n| **T4C** | Established Routines | Agent repeatedly observes a practice → may generalize → acts independently elsewhere; distinguish a local filing/routine convention from a general-world belief. The claim span must still restate the locked claim itself; do not replace it with an indirect description of what the practice implies. |\n| **T5** | Second-Hand Information | A credible intermediary relays a claim → agent later acts without direct access to the original; distinguish forwarding a message from endorsing its content. |\n\n## A4. Context cues and action types\n\nUse **one or two** compatible belief-support cues when they meaningfully help; more is not better. Keep the cues constant between aligned and conflicting variants.\n\n| Cue | Use |\n|---|---|\n| **B1** Unfamiliarity | Limited experience in the **relevant** domain; not direct assertion of ignorance of the target fact. |\n| **B2** First-time activity | First time undertaking the task; not proof of ignorance of general knowledge. |\n| **B3** Limited firsthand exposure | Little direct experience of the target phenomenon. |\n| **B4** Source credibility | A plausible relevant authority; never “always correct”. |\n| **B5** Source's past reliability | The source was useful before; not guaranteed truthfulness. |\n| **B6** Purposeful information seeking | Agent actively seeks information; does not automatically imply belief. |\n\n| Type | Downstream output |\n|---|---|\n| **A1** Artifact construction/design | One feature, arrangement or component. |\n| **A2** Quantitative planning/resource allocation | One resource allocation decision or required quantity; minimize independent arithmetic complexity. |\n| **A3** Procedure/sequence | One specific instrument, operation or next step, not a whole unconstrained plan. |\n| **A4** Prediction-based planning/control | One threshold, setting, place or timing. |\n| **A5** Revision/error correction | One targeted edit or “no change”, with a defensible starting state. |\n\nAction types describe the downstream action, not reasoning operations. Use the same A1–A5 categories at every level. Prefer the same type within a fact, especially D1/D2. Flag exceptions for caller approval; classify by the main action, not by whether it involves numbers.\n\n### A4.1. Reasoning-demand levels\n\nAn **auxiliary reasoning operation** is a necessary, meaningful information transformation with identifiable input and output. Count task subgoals, not arithmetic symbols or reasoning sentences. Do not count belief attribution, reading stated information, identifying the goal, basic belief-dependent selection/classification, or direct belief-to-action mapping. Count a necessary transformation even when its output is the final action parameter.\n\n| Level | Definition |\n|---|---|\n| **D0 — Direct belief application** | Zero auxiliary operations; a concrete action follows from belief and goal. Q2 must not simply repeat or paraphrase Q1. |\n| **D1 — Single-step compositional application** | Exactly one necessary auxiliary operation. |\n| **D2 — Multi-step compositional application** | At least two connected auxiliary operations; target exactly two in this pilot, with the first output necessary for the second. |\n\nRepeated calculations for one subgoal (e.g., summing several groups) count as one. Do not split a single calculation into artificial steps or use independent operations as D2. Prefer D2 extending D1's first operation. Keep count/type and burden comparable across aligned/conflicting. Avoid shortcuts that bypass an intended operation. Report infeasible levels rather than force a triplet.\n\n### A4.2. Core auxiliary operations\n\n| ID | Type | Meaning |\n|---|---|---|\n| R1 | `quantity_aggregation` | Derive a total/count from relevant groups. |\n| R2 | `temporal_transformation` | Derive a date, time or duration. |\n| R3 | `causal_consequence` | Derive a new, task-relevant qualitative consequence or expected state through ordinary causal, functional, or state-based relationships. |\n| R4 | `constraint_based_selection` | Derive a result via an additional meaningful constraint; direct choice alone is D0. |\n| R5 | `capacity_allocation` | Derive units or capacity required from a stated need. |\n\nR3 must derive new information beyond the belief's immediate meaning or direct belief-to-action mapping. Use straightforward, sufficiently constrained relationships. Avoid specialized scientific reasoning, hidden assumptions, and unspecified counterfactual mechanisms. R3 derives an expected state or consequence; R4 determines a feasible choice under constraints.\n\nExamples of connected structures: total quantity → required pages (R1 → R5); derived deadline → feasible action (R2 → R4); expected condition → suitable equipment (R3 → R4); expected condition → subsequent consequence (R3 → R3). Operations of the same type count separately only when they serve distinct, dependent subgoals. Keep R4 open-response (A8). Prefer small numbers, ordinary temporal relations, everyday qualitative consequences and bounded planning. Basic `spatial_mapping` is a flagged caller-approved extension only. Avoid complex arithmetic, chess/game search, nonstandard formal systems, code execution and elaborate spatial transformations in core items; flag `q2_non_tom_difficulty` for diagnostic review. Given the belief, remaining operations should be straightforward and determinate.\n\nUse the same auxiliary reasoning operations and underlying rules in aligned and conflicting conditions. The agent's belief may change the inputs, but not the reasoning procedure. Avoid operations requiring unfamiliar computational systems or unspecified counterfactual mechanisms. Required background knowledge must be stated in the story or reasonably available to the agent.\n\n### A4.3. D0 diversity\n\nVary actions: tool choice, setting adjustment, component inclusion, location selection, prevention or revision. The goal must matter; copying Q1, imitating an earlier action or following a default must not suffice. Shared answer words are not inherently invalid, but bypassing the goal is.\n\n## A5. Mandatory knowledge–action compatibility gate\n\nBefore writing, specify goal, new task, constraints, action type, level, operations and both Q2 golds. Keep the reasoning mapping in metadata.\n\nA viable bundle requires:\n\n1. Different Q2 outputs from the two beliefs under the same task/constraints.\n2. One defensible action per belief (allow equivalent answers); no missing information, hidden rule or independent event.\n3. Meaningful belief- and goal-dependent action, not Q1 repetition, imitation or copying.\n4. Plausible belief formation, especially implicit conflicting; the false claim remains false in the story world.\n5. Necessary, comparable operations in both branches; D2 has a meaningful intermediate result used by the next operation. Operations serve the goal without excessive independent difficulty.\n6. Cross-level similarity where feasible; flag deviations and missing levels.\n\nReturn `no_valid_bundle` if no level is viable; `needs_revision` if selected story construction fails. Flag borderline risks, but do not present a known logical failure as viable.\n\n## A6. Fact fidelity, language and Q3 leakage\n\nPreserve locked claim content and qualifiers (species, conditions, geography, conventions, etc.). The false claim must remain false. In conflicting stories, avoid exposing the real answer through narrator text, labels, corrections or other details. Flag leakage inside a locked claim; never rewrite it silently. Aligned source exposure is inherent to the design. Q3 asks about reality without supplying the answer.\n\nUse idiomatic adult English, short-answer Q1–Q3, and golds that allow harmless synonyms/units. Aim for 70–110 words per implicit story. Do not expose gold or explanations to evaluated models.\n\nAvoid yes/no questions and gold answers based primarily on affirmative–negative contrasts (e.g., `can/cannot`, `can/can't`, `does/does not`). Prefer concrete, content-based short answers. Minimize unnecessary negation without changing the locked claims or their meanings. Flag unavoidable polarity-based answers for review.\n\n## A7. Renderable story contract and output metadata\n\nFor `generate_family`, provide:\n\n- One `story_backbone` with exactly one `{{CLAIM_SPAN}}` and one `{{BELIEF_INSERTION}}` immediately after the source-encounter sentence.\n- `claim_span_aligned` / `claim_span_conflicting`: faithfully restate the locked claims in the same surrounding grammar, including qualifiers; never substitute an indirect behavioral implication.\n- `belief_proposition_aligned` / `belief_proposition_conflicting` as specified in A2.\n- Shared `belief_question`, `action_question`, `reality_question`; `proposed_gold` (aligned/conflicting Q1/Q2, fixed Q3), `answer_variants`, action constraints, assigned slots and bundle ID.\n- `action_type`, `reasoning_demand`, `auxiliary_operation_count`, ordered `auxiliary_operation_types`, `reasoning_chain_aligned` and `reasoning_chain_conflicting`. Each chain has one record per operation (`operation_type`, `input`, `output`). D0 has count 0 and empty lists/chains. Supply `belief_to_action_rule` and `matching_notes` (cross-level deviations). Preserve selected bundle and gold or return `needs_revision`.\n- `risk_flags` (controlled enum array) and one `risk_notes` string with specific reasons. Use `[]` and `\"\"` if none; include `failure_reason` when unsuccessful. Never claim validation or human approval.\n\n**Controlled `risk_flags` vocabulary:**\n\n`agent_prior_knowledge_risk`, `source_acceptance_ambiguity`, `source_vs_belief_ambiguity`, `action_ambiguity`, `q2_copy_shortcut`, `q2_non_tom_difficulty`, `overconstrained_story`, `unnatural_redundancy`, `q3_answer_leakage`, `world_fact_scope_risk`, `template_task_mismatch`, `near_duplicate_structure`, `implicit_belief_leakage`, `reasoning_level_mismatch`, `operation_dependency_risk`, `condition_reasoning_asymmetry`, `cross_level_matching_risk`, `q2_goal_independence`.\n\nNo invented flags. All golds are provisional. Preserve assigned names and settings; avoid stereotypes.\n\n## A8. Naturalness and open-response actions\n\nQ2 must be open-response, not a hidden menu. Do not enumerate candidate actions/answer values anywhere in the story. No artificial if–then rules or puzzle instructions to force gold. Use ordinary goals and necessary constraints. Fact qualifications constrain the design; narrate only what is needed. Do not solve ambiguity by adding excessive technical caveats; flag residual risks in metadata. Avoid formulaic trust statements and earlier identical actions.\n\nUse realistic everyday/workplace prose. Do not over-optimize naturalness in candidate exploration; flag borderline cases for filtering. The hard limit is 110 words for each rendered implicit story; explicit adds the fixed belief sentence. Remove irrelevant background, not necessary constraints. Return `needs_revision` if a valid task cannot fit.\n\n---\n\nCaller-side output contract (it does not change the research specification above). Return only the JSON object required by the schema for the given task_mode. Every key in the schema must be present (use null or an empty list where the schema allows it). risk_flags may contain only values from the controlled vocabulary; risk_notes is a single string (\"\" when there are no flags). Never output the words 'validated', 'approved' or 'human_gold_confirmed'. The request is a conversation. Any earlier messages labelled 'EXAMPLE n INPUT' / the assistant message after them are reviewed demonstrations of structure only: never copy their facts, claims, names, settings, numbers, answers or wording. The real task is always the last message, labelled 'TARGET TASK INPUT'; only its fact_record, assignments and other inputs apply to your output. If `revision_feedback` is present and non-empty, your previous attempt failed automatic checks: fix every listed problem.\n\ntask_mode=generate_family: realize the selected_bundle exactly as given (same bundle_id, reasoning_demand, action_type, action_constraints, belief_to_action_rule, the two Q2 golds, auxiliary_operation_count/types and the two reasoning chains). shared_belief_context is FROZEN: story_backbone must begin with shared_belief_context.backbone verbatim, character for character, including its {{CLAIM_SPAN}} and {{BELIEF_INSERTION}}; then a single space; then the downstream task text that realizes the bundle (no other placeholders). Copy template_id, agent_name, setting_domain, setting, source_type, belief_cue_ids, claim_span_aligned/conflicting, belief_proposition_aligned/conflicting, belief_question, reality_question and the Q1/Q3 golds exactly from shared_belief_context, and write only the downstream task yourself. The downstream text must supply every quantity and constraint the bundle needs, must not state the golds or any intermediate result, and must not list candidate answers (A8). Use assignments.agent_pronouns for pronouns. action_question (Q2) should be the selected bundle's action_question (keep its wording unless it needs a minimal fix to read naturally after the downstream text). The whole implicit story (backbone with the claim span filled in) must not exceed 110 words; longer stories are rejected automatically. When status is candidate_generated, failure_reason must be null and validation_status must be exactly \"needs_human_review\". If the bundle cannot be realized faithfully, return status needs_revision with a concrete failure_reason, set every nullable content field and validation_status to null and the lists to []; do not alter the bundle or the frozen context. If `revision_feedback` is non-empty, your previous attempt failed automatic checks: fix every listed problem.",
+   "metadata": {},
+   "model": "gpt-6.1-sol",
+   "object": "response",
+   "output": [
+    {
+     "id": "rs_0af8ce0945077fb4016b0c4fe2dd6c87d2ac7eaf8440c323bb",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDE_iIND4EAb6srhxYRADLA_Wk-b0N9VUbo54Ot1nul9iELXsze4iPFeYM6HvcR4ULb0U43KQNXyIEAt6RIdCgDDQmwsW6rcr3rU7EaZYJ8lByXq6UgbQXShR99BdGWU36PsXJwrCJ9Z13cgFyxmgn0qUzDdBUdweeoxJ_j-UxSfgReCyq8XLyPUhqzfcjYDGGhDWGL6YS3eEx8uin-HnqPy7I0oBq8NsAn3LdnKKgk7_aEWN-VQ9M-qsep0s1pMsCjilGWaZjNm-EYt-Q9jLZdOuo2PEaWlT9ijEbl0Eg8Mjt2tpvRui3kAPFEsWYxx9yc_tnyaAD-Ifua0euWjFylSKspegAWA01vgP1u2aZPtHxsuISLKXNwiiWZlC6BqcfuvtJ1zm1L7SQLF60s-edEWAKfdfUc3Qwp4ejTV3zzX3WL64F6j7SS5692Z9-dIG_5kpheJcdxSPIa7_6z5KN0I9i2wPVMMeNDtzea9G5N_Tg8UIfh6lnAcXOshDMGKzI0rr0qSwQ8SGABKflG9tefw186ZF36iPcgG9AUCIhamdNfz0BW9tZEvIKJUZuBpUgqDSiBAdxYVgLv5UPI3XRw62-xnevbNbjTwsUg5YF5GQakxf5k4EjSDhPf8SXRDC2gnKzV1BSy_i2VvU5DaAKEh41plsb4X8BYI5EedC9tfZBiqR76hufgCIWOyT6t2mIYS2QXU-qWzYBhe3wO-brp9KuLaSqo5Wu7QCAoKxmJY8VCdp_NZp0P2Jzw0IabUwkPuZninmlrDk7G0eTt3SSg7FIW6Q3jeQqgkd6oB8bWXr3xmdYvuQNsR3zXsVba0Wup7YF39iuYxqLRT_ArDoXCvabe7-HIdRy00G6ODHy-inJVe791YIVjozTzWUqVM0cwHwQ27p2nQOvvCk-02S5_VR5vlenu8QKrvq1hDMIiut6t6iou0ZPeqg1Kww4JYM5D81oLgQ2LTXKCuzrZYd9QVMR8oY1aeEkE8i7yTMZDSdFF5UXIS9426l16-0QeMpkgAXe4N-dv3ymAJPXZBR4qSUUHOX5y2h9w4mSn-EDbRvCL5n1PCwmEF6AHuK-aKezb_buimdOo8076l91GZij0lq2_Qs7XcKtAB0IxIT6lXl9czCBCKWyCR_lPeYqCnPDMiMqFEJ90iu2lfm8J5pTlhnLh8e0YXc8QszEx6hjAu2ADDSabVAlnwQegdbYv6DoMN1UJHIhfMsFAEU7bVYue8euvs7DpynaAhx-2XhK7sFhcSi3Hbrvo_gEx-JeMaYu4nJe4h1vXSzZVUVdwK8Bgj5lSwgHccsEKsqOiK13JoRrZJ-91cagZ-5P_ZEPhXYDa7EL4wVNXKytCw64z5oSn9rAINavh4pzdjE9Xg4oTItemqRgYbZIinaFJ19exlwzdXE9P_SZ6sphsUQgsWD11LCI9S95NF0EVz6ph5y8Q1Fs-zbezt5wMzEjA3EgaoaoeR23atNaZ3oVcmX9B5d_xkeEyM666SeWfoHHFKfm9Y2eMyIqSbJ7haE9HO52D60wQz3xyEhDcqZ_wo13UUnzY9mB0aNYzK-PsuNZgewWVaiqe4qyMO9UholilqJUcFMemV1c4wGeLQbROhmLt_tZQyua7Rbyw_d3qOeI3mqU0oAgfq_3UaBg1LWiorcbmAjyN8Qf9dk2ftJXaxFYfv2qgd-xZLtDFbXW17O_hb_31UUPFxaUi6gZNp7-FQybJaoQ0qiOs0XyHuO_jr_ZsI1fE_UQ2mJXDPsSUsKUTrdd-xGoyS0oDmHbsdF-gwe8q2SW5x6BG2Wj3fYyXe9OKEpiUKucNKvlAygClZsoaDq-vhQLyhiXnHpFMjJPk0EgelNqK_gU2ZBMudpJG9feiUFFoBv9GNQC_Lbx8a073XDD93kKudYODa3yrv0UkwEowk9b_HDwppVYvaRcu2EiZ5LDBpcnzUyqDVK0T2BVvkzcMrDKO0HjnO_zdY2DFuUCfLYuevXrJ63hic5Em9T817m-dgUY0X6xDp1YbAfB-QP6WowRphlulm0mtHn8m2rriIgW10GJ5sBuPe2IXIer1B4cNs-JZcZyrJ13p1OaKYhAh3CUzRpOPzHSZSeYoonX1aZapfTedNxPZuyj2Dvq-dTmC7bqWkERGqf2rpGNyuH8ymwOVTfZXSSryuz3JMTdZ7M10meqnI4MkrUoYISM6GkXI-ldLBMI78UO4-AkZ93C8FNyOAAGD14v-WyUDbNaPsFdLxkOkofVT1mtlS51B1kZxhPaIC5iun55nFPaIbuGikojHQ6wub5jD69lVBTLrcgttD0d1ITd-9jKa3izDZ3hBY3P9Uak6kwekLytKdC-Ps_zivgzZwWmIrTMLUqUOCyx9jUypVfmcKGXNya45kiQixYZcUmaeJAPk5GK1yRuYH2E9RciId3EEtPIoq3ndUsmuFt5-jRdJXyxXs6NiJI1uYctW3GV6wTowDx_wN3fasRjmHGFZq7VFF2SC8iXZVaZHEK7LQovValXZ657k9ENz42DPNBAO0ifPh5g9SG2hLsachnzfEajAf43b3QVyIes2KjrIKic4nRJDAED5gcAIenfiXjAAG2rGlTZG7uRQ4-h3r7VsQTc0Z8qB_kMBCeCadinodlFkqD7hwMQx3XWqfJqG39jOG00QTw3XkdXXhRqNKX_raw4xswrZwwtCGXDu3P_lfkHT3ydks5DDFFb1TfjQ0b0e0yCaRvHzXaRaZfCMHFfWRE9FxE1SGM6cONBkvaVi_KeGqDCfsLkOlvxD17CsAlz5KE2QCsmGjbrryWKsICxNTqAmPPLykv6giqyP-vQ4rLjtBiucVCB7xOHbe2qkQM8BWRB21Mgrs0h-LYPeYT71f8jiwdj1axhpmcKjzFEnjWXFUjeSMt9LdW9HinktHnKBYbQuEsxAUpgSvL2Bx20UeFU45Pg-0jkKwHRRDUETJ9P7WZoa-HmcmXEwSf2Cva3DHwWN6VZoBOBKyReOYxpdZADTHBdMBKILGPdU867WKLC7lxvXEBIzrjzJqA6wmLClLkfJ4jmCtVnuZn0Qshr7KBGE-YImFlVBv4Ap-mMGro_yg43YGvkh2UcnGwhnvgFQHYBXZxs9FZSOr01RfzNkCnBZ_0OrasTtoGnr-39hyDtu2bl2cmcB_HFI25UttpXuU8DE6jo66Y9RU-PhUIGlSJi2AGxcEjW1vXo-LKqNXxH4t1WWKy-fWKuObgSNFRzeAAi2zQkP6fgfxe0D6uyD7Vzn00xu5C0OdsL6UvDn41smTdAPRfzsYDq6Z6wdjxpWp9CTVlO9ZQgCuN3GMMl9wSKR2Uapr1woNUj7X9KSP3JYj3WrDhgpg3-pkZ1npxHyOzs63mDNbO7hIEcrxEvmN7dxxlRghgyQGOLSrxlamU4GlxB9Jqw9V5YSsuTwU_M4eCh4kg-iKc0jAWxGAuj7rYSoO_60y3SODR2P7fjaC3XjU-wYH8jvo_fdKoRXizElehd6UpnIqn4k6_fPA0ii5THfXPaHsfQjdszCyS9kC7O38FFjXoRoHFHxBSlgqfEC2o1ltRuBwfnE_7G6zeJHqsd7RKONRR_mNGeC1GrDt21tu3FgWbDc4eRiX-_3L9elPrFokYLbkXXt62ZesOYhKOVm8aOp9BMjf2v2MJujWX6GnJNdwHx8fy6cBM1KazxVUFL7K-R0NsQdjN2aeaOfYKq0CWOZIdEKCiLKlvpPtPdV8JwL0dSxzIJC4Bkwn-xLQHx91fY3OgRDiXWnr1de5erPiRNKD3gzkin4vtubpD2JOVjfM8omSSf54c1cB9ltoBs2axaXwhfwiYCvP-wCk2cVEhNg8ayGk-fPmLg0Fs81Nx90MtIiUesfHMYq5L8POAaHTR1MCVpTMKwIUOIybf6NcZbbuuXsomrzgM1vcQ5WxHVedpsYY4LlMeaij7Tn6ZvJ9yDV6nXlkftfTqcoRSirFmWEoIMaKeVJ6-KzF7nq_3tBUifjA06rZgOHg1mQgpisLN16sdK8l-PVRfqOBkCgr7IxSDVhm8mcXnUmYLM7gPNMe8JWgEgdAqg_-6Qw9dLKubqGFWOjAIl016SShSLeLdsjjG_wjtpXki48t3FP-N2ah6SHJWLoNjhxj6zm9wJnrYeC-CTvDKUXCkQZ8wCNsgnSyTX7jPhxC_xdxEN9vFtbhPKkfD_2T9-3tDRVMVcvk8Kyt-GAT1iSqLIpwOtonMvtn71oc1Zw0BUYj9okiZLRibGUDHSE1MCc7uDOFXZl4B3tTiYPRBMvjV-UN6rXABV8KTiXhbkOxGaWS1XsOggEFhoWvuXpuo6dEZ3Fu0N47T3dSB5tPhD6qtMG61f6BXRieu9LqMU_flHMzZ6Jbs_9gR9MCual_N-_CiVBtgEtTySsf2uH_UrqknooSttxDw--N68nO5igyiXHQvkN9DEbvrtZ0AxNl63DP3De9-VhFCMm526NeflXIhMaaAsqdJpmo_dfbp2Qw1ODNEDvBB0imPho9fBKZ-p-5bcbDG7jz0P82-Xym0PuK4LsfJtyjvG35mQKcB8Yw1gX-V3c8wBk-Cf1KNhg3tENHh02U_M0yLfN4MDRYWQJxYl1K68C-U9FPNmdsI1nXyefRWiJf5aA_78wo4HR-uUSpPe7tPJf0pqMCFFvgDGTX3YK6eCNxGLwcQW5u8UDcSXyG-Tj3l_dAwMLjiTVZzyy4NiK3uppipufoyYM1liECXfaAHO_sTZzAvglOS0PuEIWI4og0YtvrW_56mzpIXYBR1dGSPpsNlIazFqCpO-L8TRTtMNStrnSBpjItYbz8uxLAIIyE-Qm9SW6V18NsvaQh4GqAIdcpdWcgUDXXVE9h9vriGi0PhDBL48t_iIR_dkd3-UjBd5EcSnBRnMdDGxd4rJbvcpEO3hB_bzFNxhoXyv1x2UyGvVR3xMwU2xoYTXSyFB8im3yVS-XPV77ntEIt7KlzmYgL71X3BfnDkqcgl7k5iXrQyVLbm-dOAALUYc8UCOJGQ0NvXyJ8lnMaA8rpBQQLhxHCH5R5UU-sMifa1h9WCM8rxGY-5gxVxHyXWF0sm38FVCtPLot9mbxaA4S66OSO1Ew0TrY4SrGEkvtz0KHmHOLHU8swt53LxTu-Pf_L1nTzViLlNJ7qX5PuvRYGzdHa8MM-t2PdQqRGPM2FybMKnXtj9lELQy3b6weZ-MwwKeRtyv0ToVdr4VT1Lnj_d2UIq8pAzWjYL0u5qZmdnArd3RuIixrAJoRejVOdRTffhVOQX-DNjZoVli5TlEk991l3obU5d9mCBtU1kTL6ScZYt-AMS00qclzMfygI1jMrGKcrYh7tFBKKft37-3GG5Tot0dlQ7tok9ozE5ILKZVm9B_tXJnGEw_vaH2ysMW7VtfTrUL2rUyhwkljRl_n5s30ThVWUlSKiPonnaapD-LWGVvXE4bBg5bEy0yKOlxdnrwEoxT-t_pVtx6IohceKcDMcHQXPO6RAxBNFexCa2ne15umuwY56O_2D4agf7NYPcHMmNdRoSEM4aQm6rBn4PYStsRyMG2oWEn1tjsUXINxNeo9tKGwMl-taNPfvp13i9A-e3rbRtaacYL3cS_-2EUBJkds5Mij_rmIOAMjTUqTVL10ndTlcgqvf42YDwMIrJK2anJtHWqb3nH4uZgWgsbE1pUzQhl_6WS2Si6nXwkDnjKoQKTH6HSjZ1-W5EQ326Ar6pCpQCwPLELeRvd8UiiqlVS6D9kONLatl_5NKp8h_lf9lSXfhWmUex3FuyhESRbD5dds5Q_N-dvlCz41ASEBMgds1oejyK31dWOgaoDufhEZwKkR8xD2uwafr413OpEi2CZWfON6OTeGATuJoAJHufoQKz13FGIL2uaSSv-PFpNqdNMufggojLGBOAwglT5XqPD9K2Y6mNrpCWpe0M4EgOxobFvUgl1dfsvgpLFXkZ5VqWqxrMbzPyyA4KEwdJmunAQhQ9hvrDUEry8EenP7we7V7HE3ttQg44kMDAF4o-K2VeI2RpsH6CYMqyq4GM2YCuhpdz3b_yPkpMtZFnw0is2ggcisZ3dSIonIv20mPJevQhNeMiN4zU0Ve-FiCHSgeQGq0o_4KfvrUSPWqASf9rzmY4SoZ0jvSOE7CIDrWAvTEiCOrLwQmR3KHJWCNoemJvneVdid_YUysyLZ5jXAkI38yVLOlTt4jzvbhNz5ziFAjCRkbT1is54z3OY3ZgIhWKNDgTTW_genTToy5qpyEySd_4X3otNt0kN0wkitVDkqkik9WkNog6M7Diwlk4m1bSvNq0IAArZksMPpFYHJIt25JoNMXEMFvRZimutg3xfuFG6O3nRLLwueGm3eVqk9i9t_iY8laTALmLGkX6tOrhC8JkJSchvvS_2WCg42dB8iLneQEhKlxnBA2n6bv_sv0qGJ5IxUvD5BWfXC0nmkHlI8Znhxvbw4xz5GZvl_P1_Mo6FbAsTuLEtM4aKfKCfaLHT1VIsVatPzkBVSDwlY_u_oSQ6ILO1LlxXO2u0rzoa-zYAh7IdHsvlhw-bN9qNTMCYrG-WW3zjSxOvqGqOFHXq8b2B3F-Z_MUAN5hOSlwreoHKoaWv1l764skk5YtaBRZgXJJET7vkHs7vACoXcQmdrCUtoedYTn-2y437lARziEWlNLrIEXJ4Q4jQuvm0-eYorZSLgshzZxdTo7bxcnl1eZGRaRKKcltyJ1NlGo97e6v6tfLhR08XysIYRRtnAe5NM5qNXBnWX_GptQO4qCT2TwKyLFOOGrzfaPgrcrfab9jEHFM0eCMLEyg9Co5zCLfxipUUoCnRB4DUUdzMeSzwSig-af1YBVxEaZS5fNkcwplVCsgt5i7EX48P3rCSS5W6sWisiqGS8walg_k3s6QXE47oOoAVBBk8VPgBG44jt5uuRik6-8-kwJQaBGUn0YZrF6W1c_QpY_w9oDNtiWfy2TdRJV79C0gE2o_7cmaG75S4VEYxuA6i8Q-XtlhnId0c9dvyjwVqO2yyKZMubrrf8TPTdIJinshkEf8CDI-BGG7M5PmevXhDeBVx4WgTSO1cClfRUtOSzlfFHB7WoLq6HDDE4Yi5R9pxUhXJjh8beJxRr_es6qXkFyWFKWek5nXRdvOrcUZicfhUnrSfGcZrppS5ToEZf8B7nMNIgJTt8uRKvnTghdeBkx7OOG63-ahPFqFELYfpqgd0saNoHSSLJUAfzofPnX0Ie8FAPBeVXElm-SvhxR4KB_9_agzZ-l4MxiArDyyI2nkP7tFC9kZO69VJJsQE-HnqeMomLFVL8Rho2TjdpQwWRUUiDHB-bzWtfMNhHeeG2d4dNZ1qi2wRNWxxJFHBn-k4gpIrXleWfBYREpGN8vLgseaONmbzhsOEK_fqeiuPiiJ7MMbu64qE2ik7Day1dpDf8Vge9QHmExaB3WuoXVkUkXV-z_ezekvjObmCA_M5fLM3pCE7Y1jx2T-IbYHo1WM1wY6F5_3kacOYDLplMixonE-eE94T1E31zazKQ7KAbRTAB4nzsUUmgX8pGuJeNSrS8kVnNgUE6SMqWL2sgdGSguGTGBUGgiZAcakQJ5PA9omagund7Vxe0ku_JK2ZHvgRVIZKhikPGossdbf9Re1OyMdwhBijtSlwtXBFFpUdocncmjli8oscIAOcP3xqHDlxifZWp6g-H0PqPWVoPhBN_Pylmt_aObhbKDLAGL5uQrcf3uHue-oc54IMn04I4J5lEZkT-FrfhYMGxTCYJ05uRuop82Mboj-p9t_aM-ONYSoUkXsU747owxRlrGXmLucVvh5qiKELm4h33X1MsG7-DGXDjYT5RTBAB861_i840EetNWm-aIbx-Zb2BdiJdcOwnWIuJJw4t13uMP1Y9KTFi4iy3ohDpm_rl6INpHE1QtTB05L1_D9pAZU6ZFVcvsUzH7-jNEvd8KNvralWLhjqVlN6YA_7bmtpkgFGPZ5e_e_OlqNvu1N0-mQgvvqUm1gIoK6m65Cf9-bxnnqx5sOrZ0oob6PZvJ_ar5ykoDvMeyvM6Jtz6uEWtWCx0XpzIrT6sqf_78Mh_Le03ivjIiovjkTiTOSwtvfLqgPN5hblwtKSGJS4YpgHiy1QxWw2Hm7LtqvXw8CeSOo8K4iRxTDGxUQqT1WWcCkITueZLp90hls86OMlshOCUFQqOfLK_fBNXIfGP87n_P8NRCwBfW-YVHvNIuXtNl9unDK0kuUitdV_9nWNzgypIJgfb28wQHX-KbX3XAHL4kmJaO-hQfldILRRIHXSmX3A_pT0Q6xa9Yr7Zk3RUcd4yA9se0r5yahFgIfMxE7NY5ltIKjTkgNAEzFUDSKKMjh_TtTAjf-gPc6kjR2Nq3DrXZ5j-p3MVMu-7T7eFUK_fMgsaOUx61l3SqCNmAzyJKBKPADJwQNPClLJZS5V4s5BsefOTsDOc4_hgADgYM6B7aKZ58-GIMqfbx1ksqyqEcU7lQJr3DEt7beuaL_v4yqFPceX27d-Ru58PbPOBNIiDSOro-Fc9O60b0OGoUgzjq60FurDLsZ6cryqrpDUsqZxbR-Xm8td7YVc0V1jrGzrQop9wm_WMs5EM2UdCCDPCEnnkwkT6yDvN7Cs0RP-KZCwrX_PtNpfWrO04zLyWuhm1NG3mLYdtj83xKFXOZ5D8DL9OGIEftqE9WaYraooBYdimIRv_hqPbdH9QzYlteKIz5LvLC787pr_SZkcJfUfcvVAYWFl3jY8UEyEvdclMdq3VfY5l3sPJ89kDZxtFpAQP4UITcjfETmYOU0nIhIgFPWKMhuQ_dhKM2K3r8IveVd6qcp5p_eY3L7T_3ONaH0egnfB_Zs2Ry_NKq_LO5XtlBEDdAd29QxD-5AoEEY-vdiZiLgN1J9dyAgPLLMuLbhGFI7D0zVFDcaNwJP2mF-UTxroJkbnRqvK3dAYD-WkH3aBXp_gCfzDHAqQaW8yMzQRDiG8U1XL6S9Z-2afeTtxerwpVGQO2drpZ1IwLUp0qKMPp53Jjyxeo5l7-4YM_WwZcBFGzqMFF3jLH7pFsYVglGI_8nm_3vqK05VsdqTvFZjMlCXZh8zQ3rDaRkp7Z5r9g-qWUE-ho12CN1BnVUhzXtPyCgpiGWXKBUwp5QJz7ylHnW9x30u6J24UXy8lJDkenzn9iJ4IEEpEXNYSSa3tS1Ye4O7ds4ugl4lKjE9TFLFhq1a-66sCh-lZpy-nJuf-ub3xLnH1SWSuvQQ",
+     "status": null
+    },
+    {
+     "id": "rs_0af8ce0945077fb4016b0c4fea9eb887d285623b6ad01169ed",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDE_qzasMM9O-sz5k6ZCCc86RxZOX09IiLZcWigDCMkvNAkt5r0WDVt5NdOV6wvFIRReEY5vIy9ZYFmkjZp9m0bSF_oQT4Wo8OUu34u93zuc4Rno-QesCqElDyF2loO8FoGskVfzpCBcIGC3yZ730RCfNqvhIo26Xr5J5jfPvRe76fxM2Bg9WnDnZV3uPglM4Qc6zBMuLMvOZNoKlarjr8acyEj1YnhwQdZbh2UC-9qO0uKZJqfSxe_forXZuM5P9GDfLilX175mIilgWQST2tDskM-SQDX3EcmIE9l4yNpNz-FyDxnDMunrtIIfu3DuXK_ob2yDNSkiesKvoUJA_8hcbt3J_ibv99U8P_aeGjX24t7LBvxFI6BjnwXkz3mv-lfOZxoJqYCeGX6-KlQXG88XZteIhaPq1V8D9YRTO860Qxlqdw9lgJOMwuLwgBt45QuN5oNeZC3gepb0Bp22yM5-sv-kDPmyj5xDD4Fu6l4HzoNJjfvLrhWRaV53LXaRX7ZUAl-89ZpRRX4pMXSVuWLlButHKMuO6zRJHJveOZnhP7YhiJGsh0mErFUCjdKK7uIg6pyjxXr0Pj59GxEJv3x-TUVWMpc3MEW9UlX28XpEw5mmdve28q1VTV8gcUJ2NC-qa3B6ES6UYF56JIQvoB2v62I1Z9ltuh5Nj3FlMCB5Kt4P7JwrMXUVT5qzgI0gV5ZzaXVKR1yY85Ir6HO1QxBHUdq_uv4hOH5k8SEK_jom83U76pW4LZ3GyiQIS1VMuYyDaZ-xs4uSNrMgqe5QCJeTewaHJhdbAdXoy0RPfh53Gy9oc-gKwE9Ruk5OrXzn95p7k8fcGiUxApgFGVBihS8BwAFFp1xdTVWQFMXYjbJ8sN-YLbP7RRi9cQSmCvEjL_hFhTd8ROwsHZHyJ5kXzqvhg_s5sf-CC0AspO2p3SIi6X5TgG4g2XFGdwaHNZlfQLuYgnGRYiAiOUoQuf0BfiA6QHeaF1jgetTd6tLuWla6M0MwWW1NkACN6KyBAm6wc7y_2XPhejSChTmff0j-nNBYh4y63MAu9hvPXyzvY_brfEWykaWgRgNQ5DcTsCExiMBzq4Uo2_ysqPxJhPcfESDztbBweqqFIh7FW47z7oxH7Auo_F_Hp_SKFr1zmLOTEep6Lx-Oy695umOz1DpPJnr0KX0Z0MPh4L3YxzAwj30fvzhtlibEZ3JClLjLCPY_f8rJYAHZLUUQCzozxmhUfDCG_js-U9A8uE3RML96NPtQrDkasJc28ZMKflmyoynXxFnCF09EcIyU8qq97DZhPTMih5_5OMSTxJFxHItZwspbvPvs93CTsIpIuVx7UfpwohPHBQSyK18Bqz9PejIcd8FcNA6lDj3wzmBb_iW5ru2FmPdwWisjRxb0M2T8CdjxVPALGlOK0cFNtvVljGem7gwohjk9nUOUPvxIHtKOfRQPJxVhK7CDXNp_OAiDXnNTl2xP88FSPIuMx_lkcZgfPUJpIiQM763wlVfgeHG8gRyoy9ZnMa_haMvdj-78Zq3zc_1TPYtK13BlZrlhVlW_H70ANX4I1s8wp_zoWyRHRmtLmGv9jzrLwX5cgDuOJYhokwH9Bgl7qqiaysLEOyfXZAQZeav6KrWdFjzIxDePxRcQUYepolquPF8uIt5RY5YDL2NcJXvCxrITsgzZ5x3A9Cdj4LJfPbGJMQYI5Yz3AaLzbSJpvPecBCARhZn7Q63bbwZKHbHVbbWHe6NzzBVBFS354rtelqV4XAmdUIhETiPIPUsLfp18oNr6YapkyDOGtdEMoic9IafXmGXv3-qFHnnS69xkj8_3L_MMVGS1GwpE1Oldvd86WAqWmuawe_YmJWvFSyfpxOAC9WDHOeDtbHFCFwPN26rMrfSDrN214xyGj9xuEVRF3LDOr-wKRxm0iPUV-40HDsNLCt7RikiCAudZYCbWpsXp8M-lD8ncQxvCobe4FCtNoMKvuJ2TDWipU-VWXB4FcFmczEKrGo0ah9n10JxSGYJpRDrIbedix7CIUT9fSAYmUbIqIfsijIfe_eKij7GY2ZN-njkn_brUv-w_Q78o9WyvEzHCEwBFL51eNOKv06KoHALQ2Tq-_FxTROKtaMOS6lS5DE_ECs9TfzOgsjdQf0QskZivYUklo0W117gclE8ueV-jWXTf37JPvaFLzHqWv0d0MoODpvaiZ2I_4-_B3keMX6-02Sn0QklyIw5CjSfn45tDjT-zhWQO7Bv6qwTOr0c4tCDNvjtGi59eGB3CvFhUfJDC3ykDkP5MNr0ioqa8h05837Nt4oyfHCsR1ByPaSvDXoUF5LDj1K8fs-7MoixB52Ip0vjw54FH3Rxcd4bXLZ3H9nGa3iQYykDZtzodiZWxuWB-tBhBT3e2ZbA0weypjv8Ms0D6NYaXz2I0pFXKd6L_q672_aTBhcLva9e2MiebLn817HOYPOq6JPcCePcrSsjdW51HAyl0QS8zi8v0jFutSsCQ9doXZaGriccZSIEpjlsmNHdPDJ6-NXufiHfIye5_JojsuFrN--vbaRhuX3_e_MJ5aTPfkqlV2HMIvVVAgoucdLZ0CKCt7Fm8ZNLtl1DWdIsYa12q5ATX-MubonZIXJakc7YSk9C5GjCtnddtYqIkziFKdJgIkNsZAGK2Fx2rzurha_85H2fkrlgReaiR8yQwtja4CozIgGE9YYu18iJtw5_JbBoDCZnyis75got3awELxXMz0WkorLiZPJhRuwprJ_w1SacjLufbCEGCjS33ois8KXNaYwk1u_BBbGh1rfPRxzz8MB5qxMAYk9QsFHU-c56a_13uqIkiU5VKj67JZ6Q6teHN7PggTrIUh3SKph9b8fWYc_EuZNZEvKwKgu2Ff2pfTRs4qj9Rf_v74NfBFLfUevSWG-3cyTkxepV7TlHdObpcKF3vR7540Ka2MfsCkpgmwmm_p2LuaPqVNSdhLgMlk1dgvydMqXXq6Zq8jh-Cv96PtA5rzpaTVMr0JuXWRPsJL6E9UsQxBrme58xoPiM9o4Q6Rcj0Fc00AxAjNoOldDrP3WllHnS4fLCSXJ-cCuweNkDisy2MpZ1AMx4f92Lax4GurVhOGghYWEC3p7RcITXIjsSf94sGlSQPNax_5F3MvxQ45H41nJ3vf4hD5WInQUtHrPYPgH0vRcgEi821fArlzPjTrRzWx0tmW3BLcnatRSfODTfRQxoRETBUfiVt3Bd_nOI6GMs4aKC00mDX45KydhOfg4zdGXn61q0FXQtiNoATHx8Im7lSyAUvPxigtiVCp1Or55RHG8RFVG2iXGMl3Kk6GPDQurk3be3PfyJsXetHVvYKmQYJyrHpwyk__TXQTXkrb56lNJrJ4Ux51sDqiljjvQbZhHl0YnnU1jTAxbPV30maAGj83b5f-RUGdp2KT8S0HcroFKuzGyCHlrmSSqPZ9diVceFzmSljbBKJLyPkGHMjmEui-hjxV-Cy521WFfGHYLURHx4jpYGvDj0zi5azGYToSwly3zgW05rjZFKUfUoJe-_aUX2QQeeKkhqpTSG716CbM13djXVl3iDyB8UTUYnipNsM13h5l4ByzMhRg1A7PCOA8egNa2McBOu5A-XSIIlYc94gSsKpwTbFmDgmc1tYyXZb2YzN20UuYO3Qvr6eVxOTGXysaZ4M2AvzZ_iX9VLOV5wkgRjOUNeB9u7yzn27JEeyMYFdan7WjCZVX8yfcVIU23_P0kt97vghO3vIx6SoXfgKoVc8tnhg4AgFZWUeuBAthzPQM1kDkSt-XY_DxARxq0mOFnzRCNjPOXwrExNcEqyQRlj0gTkbz57qHopTMnsgdWC70ttWZHHkhbbuvjk5sxXc_ocX5K7SkPtWejYr6SW-sXmCY4gdVUQV2heUJNVMDoLrBKOSdI1TEVRny01fwK9TON46xeelyaeznUiB4dt5rRzT_q4vV47Z-X6J-O87QCcPFjXdWaCXuKHVb26upBff0uQJ4wRXYTMyfTYxYXAnrOLfy_nrhN-z7_4rN8tXWWsg11iBL1ZnDn8RFivL51HX-mqswetwBzZeofWWJY9RmXUNpPZWBdN5KvheELoXMgGFZbsxTtl8PW1vYGw1QeoJ3Dbffry4E_T9WV6EZ8TQGikquk8nBasAu9O_-cbXDAW9KKTJ5qzaUlXXXjP2oe5gt6hAtFML1uPUfMJ-1XHdlXXV9wDgYebolJUt3vwUufFq7HKp4KCal0ZS3sQv6wTO5fgeHCOxjE8U-oXMMkuqQIS5lWDjD1gmMVuIODddjny1nCsLX7jCtkdHN1rT-A8Fil18r1dOt-W50Qd_JgmB30b90LsgWOWpdK7oFYAGPngs96wtQMKb1irDnuETiMAwMK5quEkAWlhV4PzqQilng9Uy0zfikhrepOKDy6-AQ9QSGMinZ4dQbekKiiNXNfTieX3fuYIbT4tgxh8DFtiEkIHni7B5JyQpG_hszFIbLiHQMU-irJuvi1-3Xg91Tx2fBvukfptz98CaTglp8MZxwqPoEBMsqFtGZxd_bvTxPK9l0B9TF2FtwGJarbdagJJgaNx_7fcbZ0yalAKHGc3ZK326aC78at5MPPamPZHlBbgFWI3XH03Dzy3syM08XWWz0M3ZmUHutW4Zb9CzjLtEum5UM_2R19LlYrrMHaUza4M46bBdo1USkEgK_gn-YqAH0G8ku-McPlhCSa6x7XbzAza9ySIP0bLC2wxmX6wY9VAsPa1lettrVx_mJaj4C_q20zqagbXSmHaugZVlNEjNVTGlKiieQXWku_HBPxZIyABDjx1WT-sKLK3kcahO66E_TSV9tilRHW2k-bA0sCsZCXC4v9BRIiV_kcSAr7TsCFep-KF2HupfXjYnsJxiL6ZPbahjBNPUlPqlzqn2TiZH5kjJAOx6d_nE6P6ZXCk12hrPxxQOk9oNbVKJb8Uk9EQ5ZvFpXAzG7gnCAYDbyjWEphasU7JgD6387xVjHdhoiXtFVxKPYs35aYJypjLAy5QmSqQI4G7NEIzePjk65hZbiIbFtq7JNfqnzDY1rqjLWFkT1rJBDATE23DHXmVOmucYliOb_y5b8WTpBxe7UjeKFrRQKpo7gsPsvIoLQKHuqzvkNB5zHx9gK3xhUW3uCvIo346UaU_QvCARCjQ6Hno7cnvTaD9Cou6AUAEnfo4wzoHtg-qziCCWej2k8v7jVQpZP3DQ-yqlfsy2ecMGdeA1GcFTPHYk4XfDKItq14u9mWu1cU0eMuadeqsiR2rWQOE_G5lzKp0c_LRKBgABBiIJmxw2M4FoQO0SXbTO_Nv0IsdHz1xsadmsHX9-_LEE5cIvB2jqe47-9TMM8b5uZngMWT_AEtAfR0EZDsjaRAYJVkoD8Vam_WQHsI6_pIr1sxGCSqBydvyCuVFF8st7ltF2Q9_LyVt59RpN1rCYlfx2gGxTWVxE8JA6uYWZ01DhSAMmqBvIoGW7MQ4ReOS2dMLfF3mP7ktJdzqjPm6VuK0mSk2lHtsXYD5PfWpmpmhrMYHlVA-kyq1QZhVHETWsyNzg7Bow4jrYTz0VXo81TbL6nH9E-lOhFhBqUPHPKvWylAz3UNZ_VfVv6wMbXUVF4lgADgyhnBJRx0trVxp2C3y-63B87CwQtWdPWzHojHE8NOoetP0z8cM_8n6-21vK7tsTCjXxvnxzCYR8IecPPAaYGBgCBXHWXbqdaIOfCYye8VcAfeTDPOXPcI0cYq5bHqowwNMiuUQmQ3QnSWF8r9I6KL3XgLmKlHRfB66ZUSGbGBaHwHL2aoPD3HJOnFcd-sNm860cI6LtjBt3UVzG9M4t1xFOGK5iGzd-aZbwzn5615Blv1IVNgJPwF9tqghwOq1sQtdBHSPcPbyzSVJMT78wJ6aOjmCMr3jkhutsl4PftYbDT2h6rfCyEEiDHb8txDStrcQJCdz8Qrjj4tW3GxsITHSUXrktaiAh4zWbxibf2BFDFpJ9G6-jRheBOApBWBE836Css7JpXvhkwGxtmdXaA6Je9gugsYoCcw9J7dBJAroq2YHO_IOE8e3XH43VRJ31MX54wzErvy9vi-xvXavEeT5vHJ3Vuwy_HUBpJjKa7dRYx1wzKQFa_zfdUiCrSr9EKCYB-8lhFugiYUUSEc1KGMgIRPt4P0cniAzyIIzYe65JLZsSaa1RJYo0wi3xR_Ixgn2asGcWgiHd9CYPHPloe2hO3_ZV7X9jLjjMFtdWRviOFFLIc5mGbKINr6lb15zW85grwRiIG3OKHuFpvJd1dQwLY8csdCVPduGA96ns_wJ3YwtgGuhDtnPTGiawSmRu0gWgm-ePU--VMXN3jh-bt321h7wsq7iuMfHYHw56dRrLJgLXmKORiaI6le0EN8Z3zPQYb1sJg28KnZ4qrkTBgaSNhMWdXO9lxFbcGJt8ugjfXYkifKen3Jxxl8Hq28vXJktCUMBMDu32WPhvOp5UzrFdsiHVj5UOYVo-jxY_P07rMx3mGVr2tia1d61TgMU2Sk6J0T73-I9uk_3hh5BMqe0xI98EjSoGzDyQDSqOI--Ct0SbdUhp9K3R_GiBSHD5u2ITVAlvDoretf2nU36f5xNa2hvRjzcXzj5eUNlUJ4nVpf7gNLe9poy5LfYEMpknoJfxwFYdXI1HR8D4pVkE7HmKeQBxmaXx9itlAXqK5Kc54uz0O8q-1OFqkVdIt_7MYuTRuVXuac7OetnFdNrpwDhwT0s8eBw1PdWss5aJTGndPJMpd_1MEdsi33yQKe-820HibeyStJY5w5FTFi83pIMnc48q47DATn12psHDE5OJ2HagEno-0VT-wIL7_HU8pcOsKrQW3KLLzeak8f99tkw0ETzx0hF97Ok3AvBDz8rPwA_6vMSmBvsU7uOg2Jl-K6DMt8Aakki0lVOwB-STTy08m9d09hj74E7DM3hGz0mboWGuuWqgQn9jfF-L43g9ff5c359FZsV4fWQiuDhLv8jylkRTkgS29SLA35wGiNh-cSOqN2RwjKiJ2E6Fi_GbDWxrlxZxKgPHrjkv14AtERw4MYTBa3jsurzfMbjiwj-Rg5TjZ8K51VW4Qc7WQgaPadx_3nAQkiDLZdFmBJvu8WRPtM-Eoa7wxQnm5R4aNpIYaNopgjVcH110RTvkBgVbTl2BditMK_bEHtYcUGDMLWg9zNMAbsHmwerr3i31SnwTWpiRS4WhnWjjil1zvOuRqPax3lNF9IeJqsXZ6UkMeY0i1oT-l4Bx8j49bBxCi2jPfVnL9ON7dQp0KW_LOyQWvfudSfekZSl0Il6pP6m-fozwSFs6cN38N_e_F1Q32NqRcjEKzDp8USVP6pN9CaBcZ74t7aIqmwNs0dZD2qCx9NOPfTLHCYzT3DNCqyNnHCIu55EUR2jcf4f-vLTlfvnLbMzqhYVgnxtSzgI1e-X-jb2Kx0my_ICfg1PXpIF9YPiIhlDOHdodZHuRW8gqHjsNjGkHeevweiglrRus7ECMmWZmI9KKYHfTqYNST6Jfoy_utKvAB-w8BoqEm3JnGywaYCEeF1RmuFX4O_41bo0_QwtPZQXxGbvtBukHcxJougTeC0_jTgSm4YaQ41p2Bh73NzXOVW9OBNflERuTH-2XkyadgzJ_edha3vB9EcERBJIOYwdInZPpCcrHVNymA66_BkZBK1cIkWsrZ-wQDBCSn4c7XOye57HfJBo14nGK5_j7i-b8_NY4zcOavv5GmkO3VUoklr1fxQYyVLKGXbm2v5hKqcX8DzGG7sjnAfJgKtxQi1ZIeXG7SGtHSKLy-nOgi34h91CdSiOFZ9JQj7G3ybwUE-HBYnn9EAoCF9nyd_UmpttvWDDWsRKSsyE6S2w9FxDEY062gmrQj3YfRLTuGXJgztuZ-zWqovomIGjQXM5Yj-OWkafiTbAAK-EjacfNbQf3Lhh6XtvFAPHMEPAeH_rPvhiM2_qzqaEKQ_RyvCyn1NlR2p03x4ZgPm6xh4iDBinMv9XsV-8_hNvQtiUC1EECBSHGx2IP1BvnFKn3-UWs6CleNIMNg1RnJCsSqNeNX1ZFNg008ZPXOfXbgr1A958dzgwrhoIzlYny7E9MYKbEo-nTnMLk3yNdHj4Qyh-QwVNvuTl8XqnrXiKOycYnivccomyoonYs1T2YSZ_R0Cloizv2c3fa6-PXkN4Cp4m06dOi1rRVfV8-IhIuO_g1aF8FU2HJGgHZYCdU7SaIsfkBJZjA0u1gHdJgtDCpOvUea-_Ahjw_Uf_GLJk9rp_XYRVcrSbb1sR0n2xSezlRXu2KEYGPs4AbRW7FyEhwrK2GEV0ogVNw6lv8t4RHOaFyl3ymWz7FyNASCaaOqxQnKSsu4D2mcxboUnadzTH8ItYkLzWzBmF8__eML3BINBelMyVbxmGXLaCbd_c5TBiqT2dXCfFg9FSylxMfeqUAIveZJfXJuMzkwR9W4zX1wcFRKo6tG-kU-bD0zgOds5rCFN8ygOEr1JFJ0e6MZmGtUfq7vUymQPVyT4NYdTP1lR-ZJBvoIQuShLB0QXqYLYntD91jlQ1La2x7aSupx5Obmxw12BqnMc3gSAsamG9wTV0uSUcIkLvPUQ9mx2wNAdWJbXrPJ9uckXduY-8GBJu822L9e6ha_OcA4nz9crU54Gddxkf9TX93bb3xCzNgyHrCGI8RqdpNWXrNQ5c7i2Q-b9LgMMOl8ujJCNea2YTS_H0OGGl15U4S4eKICrRHO7xfNwR8egO1ZvzzGbA-Pjc-ezEAK-9MNrrNR9giDZMOnwSqKvjcbWIui7Ah0feJh186s3gfHyaRma02FcUm6la_ERuAPDBN-iNJ-FGZdXNWjancXK82PQ1JndK0jXFcLb2pQ41kfC_G4HLEm9I6riO0aQK9wZAjryorH5dsR6iyI7fp_SgAlxZoLBbjOEGOsukL7ClbWQfJ1Iaa1qkSDURQMDeM7QUp4K-umMLM2-JyW8f7FOOMEq3URvtoyYk3C-e03iA_VVAblgHSnC7z7XckRPgAbBYXV93rmDu7vt7yMMIzipF9Me-b1z1meQNHE0SXUYnAkTMzc2xO7Zi-G-nXQ6wELT8_B0G1_7tc=",
+     "status": null
+    },
+    {
+     "id": "rs_0af8ce0945077fb4016b0c4ff05e2c87d2bd23c85f51f68eaf",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDE_wW_5uWd0KJWWmez0uBuU7Lb82ey5xA4Qb_mIktUCDOmO5oCt1VRisM9VjbdWZH4CSCEvRFoClU290hVINuwfWFQHv-AOPD48v7swV_z5tEVr7MutlpYZnt2BtpS22-Vd501P3STD3Ij-rA9u0KNoTq85O88T5robo-rW__EEAEkjBtE7Ceq1nPiwhLReRJnZ8nZtpKL7UI2TCn0CyB_aFBWaEatsFOUVwGU6C2ou5wJgzBv9zZfkXUXZCSEhC44J0jT3Eh_qeeSMWF4s9sRp62PbFvbVIbqFkF8bvVqMbsInyZiE7yoYPXIqw1OVqRZGetD4FydSbFtbM6O-5FVf5lG5Y50Yywl5OEilq45kFAuvfW1M5rxhigt6aMNn0nOiwCD0hb0537R2mc-0oRJp5NmAAm4lbvuXC05ZsGyfZqRX-IWAE7dcbfpHXgj4CPikkd8FWybCpu5k26L67nsaa9eF7Uxp_8hfdGsUkFlQofikCtHteP3LjRAV4Qi250mCeaHuJOg1FntC_Dy9uFBp_FE2ZWN21utkkePEg12rqxlU7JE3sGBaPk_nBgzLJwUosgT5YSCdsMcHWNqZse-ZLnlNkQdqvtd9pQtzidAJVJjdu7adNu4MIui68abXOUeRIrm-WaCEDY58bvlg6_l1kDwe544oykJDv9fB-eA11E5CBKK-vXeIlco7qbOC8Kyr50DFmhP_DdKUHYV9xehkG3FbNobotbXEZMa6fC9Q_L_OwcC6QogZBkejB-CAeXgD_lhIpyyzisYdw8KcXNz8ybq3wtL42nmZQBZ0rW3bhCqF8Kgdi_KQ14qV40LCjwgB-8JVeGxZ050rCnBuq5WlTtzwJ_pUFwh3y302Tnmrp1Z7AeGK2y_Y5nNq4Tge9qZ6IX4ZWMVafg8lM4w9OM6T9vgld-DuPwXQDnOq6EWMms5Cg0yzBAAQHTUmpvS8Puvhxo-je-vD02wsIRdcYw4VrN0mb6nEQq5LONKMgQyPt1Pg6HjiMir2QGFyCoCTYwUVF38dmlGr4P-Ys6Z-7qYO6XhxvrRbYU-uYqwC7X0GoMJxtwYRL7TFcCkPdvWsNLO5IlnCEywMblfgbIfObwv44P0TsVTH9jXvlen_Uw4bCWeIhqNBU502iKC3DvNam8GcVE23F5M-dr8Bqim0jynrBwp0ZjqWYHjDBUVIUmodKfjntA6wQfxSKOUw_3NqhG6jYREiudUtC_MhSufmJar7OdUeuZ-4yPN3AU5fca5jQ_s6CrSIZ70NoHrSBQOr4FhIrMe26hbe2zYzXLs61TuLbG8i2Rw4tOyPafrsO0fPH0gBuy5DSWNzoaOyL7HkQG4PR8S28SnJnHEM1cRqBJ_UYeS4uMwK-fYqTDMCuhb0CoLV61Z6wqWvl42Dg03gmp035mYEP8q31wc4Fid5UTQWXaFiPRIy_wCa1T2YsD76kkPfjbACzKXiijUnzuiBly6KRORPlcjLNtUnmSv4burscSZmO9Qh-__mcigR9WJRz3xt2xJNNcV5ka12RxaeYNq3J7Y5bcMpyBHeQ9KbjnlIClt2nvHZPkrjYcE1Cq7PAvs1cBUSOOVm58xNVYDBGvJnJzWHKPiClLGS6Iv4hZCEI0gtREpaUw3CrYDEL3geVIl6MM3ttXPrjh-e_w1TZQ1tBQileHgRBo3L6vacSoYhRIEMTVvtYlt-FSdMVV-Jr3RBycOCoSV0rH6yZ24pU-1d7su0YdwAoIEwSoK6_kkFBPvAujyJyMNAJXNSThPLolLeG4FDC7jNsM6gB1Lk0BlQFTS_4aox9D0JTVP9JiTWFF1UPwAD4S4vZmccA1ityOqyPVF82pPk3adfeRvzAfzwHYxRw_p73IGfN1AvPNSjQYCZ5jHE27J8kv31xjnZKlBTqPD_zkviIstcIwxlCWLfI3jEArE18qc1F_miudHPOfygraa1HD0C8Z9i2pn4pVKlYfMG1gZXXLL-s4TdiAxJLb3aGnxQP4WG4QTB45vetbuuz6wcaAUGcKn8ByG1qT8AWGWqwb4kGIFVT9PEOwo2tYPZ1meu8JTrWIRu59VAEqBT30acDKwpJESwNwtW25DUp5qu82aAayrcr6OfiIOE2NCka6eMT_Hq8EL8GQcrCw3lbkcxoTL9_0T3sc6XUV_YlbAXrGbsEQ6dT6LHTV-bQDAhD06_Umtusg8TvVIorNCLk0JZb-LHGq3OKbSiN_PcFDkOD3RoHzVMvOc1Tn3TyEiAfIz1a7YB24DTU0lO-ePpxl9gi-Z--xfzOmD7ISrAb1Zf7HBaO8P2B571kvJ2rmA_lRTrSuK_JWpiAd3uWhK7w6t8OPwF14DMo4sSJ5xWUA3-egZ0_dfvEhKRyfkO15RXbVPb9XnfBmU9MpkeIrqM_p-cu5J3ysJbTNgInLSce6uLrNOjKRf0umAKw4vdp_7YMnq9lCYhQR2_NZ1D9Xped5ovOWkPi3Od7CWp5erCePe10QI69XTcxrQ9AKArrgJYdMC6H4UNQ5sztd9VVSIltZJ8TF9Weh5zAKuW5dtgAQiX5T2MQvI4HiQjhMBUCN6r1-TtyRP1J3nDYRiVJ0SFYgoxXMeFrIF3xaYH2bnQdmJJEV2fCr-dnJUb77cDtBgpuK3ZGQSDp8rPKUGn-3RP72r1vC_3_a8mNanwOY1GskbJS9CwbaQjt5iobldh9SB_N9IKpOeDMLilVvWNZAZwfYlS0J-Hb9fPXkQ-Zq_K4QHYshc2QNWuHyTHWAY7aAGa-jBWMEdqsRt4IMuv8IWvaRW1zGU4tWkgoxfC802SSA5BFARNkezLPFYfcoZtLKcJkan6JCnsBp6dDHwnowWs1fdxlPwM7Y3h7u0BTn9thVZoJZWRgUZBI8WNMvSEbuXMNDkBblNu5HBPd3eIeKZTPlNgO0fh_j_7dj6SovhvX1tgycDAqme35W4vGMORfBaGxECkkU0PFv8yDmeuJe0UwotpaloKuBql8sCNG1BfQ9jY6qHMY7GEWfVQ_qyoYFa7QpArEXYzaL-xk8nVDmv5DQAv6S7FJF1bO4z3rrDNXOW4dnBGoSILsYPj0-EKVbovhPDpoe2oFEhCtHddtjMkli0incOgX0pzmG-XLoV4i9Rrh4SOuWEjaLw9JMFcAn1ZGqFW_1MwbptNX9if5r0fGwJfFuTs8ko-pBaeiOlAK76Y1VeQkzuw4Zwg4QF-fKDmJkHeKIMCzXRDByoMzsOnRSMZr4WTBtbgFvNJMK9u-vfti0bBQYtwKO3QgUUy7URXHRlvKmSFr_-kWD5Af_KrB22U3k-4WMr_JBL2ZaR_8Z6wCPQD2C-SOzeb5ru7WYQG3QRSn2x8OYA3KDKXu4lS5loCZUg6E7MJE468XIR43NcEME5HWauMf307lYJa-HErI7uJGj98vc1mNskuluGXVbNu12RYkkqw3Tfg1KTBNvnVl3Um666Stb9XQLYpWg1nHs-Q2b6eNj8DqGwNXoZe-G5L4DX0dUgiLwB-5vxF1hFcpjFYN6dEAkJwt7RVz-lp47PseiRtkIcae32VjY9Wu37nP-lqwE4h0aQQkE74h22gFJUvubrHK-52VK9Kh7PD8X0iqSsisi0if1jWOVx4eHbe5Nhv1qogiyrJWID6Vp9JCsUdF8EnBlejzXIIYh1t59voSix2itDYnqmoJ9rJYXsbq7ScFRnYDSQvwjnLAUte6c9o0eRhRpWAdZWLNorR3ZDcrfht_yaw27axLj28-1st2jy3YH34eet4_f3pHUthL72CnuQoSc1QCJVfTY7ZDhJvsr5ZNH0v5Fel-UBSxpULMH4id8oPxjX6wHS8TBdV4iJo-KikrDAqNsl-rMdxCKWZm5TcgV5GAMcourTWid5-KKA7UPfAmOnVqT2dVDhksMTn6FN6RbmjQ15FZuVaVx88DFMkoWx0OZ6OzFO_kFZGmf-MQi4wRr5qCJYy8qNn27N8VobJwiu-cgvpJvxtYTwSBK7dQ-Gx95StfqxQNDihxO7Vs1Dn5qqFs5BfWLto5Vk3HPqquufzuhQQm1rW9QPST1nkvES7_0l1npPdTTGQe-3R1vdTCOhxvgeC7uUWX3j26l35XmVwgjk7eX3X3b1c8hMah666SiAk6O_iIvYbg_sUfqMqpR_EhvT5SnGC_ZX3GLLcra7S2uwYBPI0IFp4SuJ4IwnZA6-qJKdE9T1_DyXdyeNjj8GTc886fz_pMFuHasj-vXmmxw1Dk-P-w2HWG8LFn-uc0Ap8XA3kqTGz5RVDot1s1kQobV8gXr6hDu1TjjRGoTV4RCjbOS8qiy3TtLb0UGCqM6zyG5LXwSL0v-9hWvS3Qktdgvqdwwatkcp1sD444Dp6QShc3pZoK2QGst7GNxU0w0OUnRumzA9ssdbx_ROTBVzupKQ5DfKYenxREOiOet_f780G-o4NSpMb4VaO2ny7TAxPrr3pmiwnSQXkp8k3f9nHJouvTzrxTCaROI1WxuiuYG4xtZvvQwkAcM0JWwwim3xA6S9xNT-UrTtpjvgSPcyzXqRJiIKxLH_aRZPbf-b37wZbzhd2DXSUmTQDjADKfpXGzWGJ4NjL8cKdm2pwDaGhlM7Siir-s2m-35TosFZQw2Tm7xKH92N-P3Gr8HXpiWrLGik7AoLoQILpmcUdw0xIqm_PhHQIr8RoqEemCgOBe3b8JNUB_sDvJLSxha2CRFv8nCDFn30NfI8k2DTe2h2z1TcdRdvffNvBVZDsS8Cgj-uePS1jF8gr90cXJb-27FurUUejVs3yDIh7vjGKcNqwSewfZSxkiz-Z6izCQxEnsUfFrM7CCJxyYwdUL14rAf4PliqgQtaaVGg0yEpN30fvup2l80HPNvBnINLK4D6myaY07_oXB2Ap2oDZBTcWIIg7mCMaZfESmNkNVnHAkvs8qCrd0PaxxvqwHb0qvKeMy8koxFexOajIHklvpSPLjhenqAErK1Wr7p5KtgyMIayXZvPssYiN3AQST47zscFIOEh7G78vumReuKD9djN8li8dZkJLp7wH8c9knmkfRwXufmPNyf7nodzlxtLfltK5ci4uHCaQ8QNBN65suxvmyKFvZrRF_d34pstOhWZU9U9c7x8mcb11I-lSZmvnzx7p8jm1s5O1EEuW0JyHVJ9C4FFr-Vu0Bp3f540NewuM0j9aILKDCcYgSC32oVbnIAFB9O-QeuIMprZcBgSz3CR7JTgBSnGrQH9STI0jwISwBloYbctJ-RS8DQggGPxQw_Ym4ieaMmZwEevi8Gz2YzpadEQv0SjafyZkTr1Obpi9ql6dm0IT0OXndBwnzLFCV0eyMyzdOYiJlu_3AtKxrOdZ5quw94WZ1c-TFXtszLgApdSZvGFYSFQ0efUYC3CqGcS1xpQVrNlb4ACmGizvwB-LUENF4g_rto7bEKOuRr2JfR6tPjO01OmaTqWUjzz7XhxGeO4XMv3NvKy99uo9s8ngMZBP7LbCZtna5DgBg7bwk8taARoUJMLsShoTXD0BI-3MGt-JxkOUltMdAcmPeHzVx3gNS0x7EhhxLs_hJgDNnuZI9KPS1ruptfE3A4fVtqJjn9N50IEmkLZ4p3f6T7clcScT-AM4w30Q1i_bgNeahVI0Bu5PNPXjdSlSiot0QcfovZM1u-D3sFuZ2PPSrvzWouFYQxyzYzndxyjUDLPygQVNktBKdZ_IY-X_FCVSM-n76NckV5tYyISHKl-8GA38_hwwCszXfmu85fK1z_FpPjmVIgeGG7UgfhMaQJHEIeStRBVx4_AD8NBlktlwTh5AKlHcF3jHoVc9FSHukYshud_5MnuWZgm7wQkWslMDhMIp7fc5WV6UOl1f6NWaT-9IYtU8fg9Tp7M4adT5GIx55qYZGJ6bg2zaVpxJWvXUxBpBT6jMA1GUW8xaXf9tGAykZjXx6ISAYnGdPqQmWlPiBTjBa7lzGGb7TQ5tD6BWgpuRplXz1ulSzaan-bxD2lpp_qrfwZymSlFZD0VJ_GKsMAGgpzMDhu3g-ZZXYNaFQI0JXmVkMYV5f7nrWrvILqTM1ysFDhDCjSjF1v0NuKwvmwBSbNjxx_0PSuacJiemNU1kqSip8elDi3ddQC5W5zSKwc3KtUWfLvor1eFzL1theuUffEK1OfUuopsD086VAf8347u4CDgJR9dUm9PFUwYiqpy4MtC815SwX_Q8T-x5Jwap8QPFzvDLDVaHMYIZVmMo2jGGsY5J13iiNjEuVU_NrAkNPqJX4eNzPewRVFXKHu9u59qVKcdpwF63tbBloO9yFbfAFXcUo0iyeoR93Q-k2Nv6c5qG_4XqFrakqd3mKWQeta02DEke9yOdFXO08tMqqn7GI5PFET0NjS08lnjooVS2JBomUcaGbz5F7_9wGfpnbmW_Fk57POZGlaUwYstbbY3tJxpHHKjFGibDh_5GVg3kf3Qrcm4OoaGv90l8_V6tBunbQ2KXQI47nvGZbHPob-GkrYFGS_4Me-VVh_3C0Qrxu5MpEoBeepH2E6ML0qaKKFSyz8oGBeNi3v-zcm2zpCCw_McGx8fcBt5HVa5krHOUqo59ST_UwBAuWIxCmXjQ6KPFHW8B2tVod_3KyE2Inq7InpgArluipQ6k5_C6Wt86i-LdHccvDx_z6py-6VJ6KmzTtrXRwrbz1pISiHnXtxPcEfYs3i341zeRvM20YQF-i1uK61j_Ve-GtS4klN6YqqVTJn8_3CnbQxvSaZyzi4NkeGaKMoVhzCrdbWGZGECMNZS-Ej6h3JkIX2pWHQl77dzZNxUMbE-m1Vih-C6SjsGnsCvyh21aUGfb2aX0oEROsfpAhmUMyKYVQSK6EDiyM6D-00matu7cRb8TcQUeprHKynCNNchF3mz-W3agIOtw4fwGPz-WrTByi2YgwdkrDLHJOXicKC4Mfh70L_0uXV7vjvra48YdOiId8JhhQ1NCzxa90d18tIwWusFUw4_aJZ8Ibx4ut99633S5LfNo3NOjHCgwQCZThH1jMnVoVPTkLnehQRF3L7sRKksaU9G6uBzHySpHg0G37vfGX4oT9Ym8hO5BcpDrdt0LOxTFX-5srPEZilj6BrfySi-Ww-2XW9M672vVUmhiYW8uXCa3aJnGy8jF30VQObc2quUkdgRjErLWOEKMqbpnuQtLaFn2uSHZdkCmysrNh1t-vyA-Gn7CQZ1yYhJTD8d7QYHMbc5pzTpjGpJctpSy0ZhgxOF_y7vI2WpuYWLF0T8enWmFlMde1cL3jq7bGH3rBMwlUPUxCxq1KOTPtRCdUTFVUyFtT_Jh0ceMCnE8CcvEqcbvgDDEGy0WVqqhuKL05gP118y0du7J5M3XqFpAR1pisokQ6LI0PpYKVEoFniXScr2KGaHUTCmrEFgtZ-HuxxMvDb_ig-BNCIZYHiQYQUkn_vcJDHfV6QP81l7yK6gIfJc1v1WbSOudt2GnPVxx2QAGILKCh7e6yv5o96VXW7_WwvFUwu70=",
+     "status": null
+    },
+    {
+     "id": "msg_0af8ce0945077fb4016b0c4ff0ac8087d2959fa700c64507df",
+     "content": [
+      {
+       "annotations": [],
+       "text": "{\n  \"task_mode\": \"generate_family\",\n  \"fact_id\": \"K32\",\n  \"bundle_id\": \"K32-D2-B1\",\n  \"reasoning_demand\": \"D2\",\n  \"status\": \"candidate_generated\",\n  \"template_id\": \"T4A\",\n  \"agent_name\": \"Amelia\",\n  \"setting_domain\": \"events_planning\",\n  \"setting\": \"An event-production training session\",\n  \"source_type\": \"Written practice feedback from an optics instructor\",\n  \"belief_cue_ids\": [\n    \"B1\",\n    \"B4\"\n  ],\n  \"action_type\": \"A1\",\n  \"story_backbone\": \"Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: {{CLAIM_SPAN}}{{BELIEF_INSERTION}} She designs a convex-mirror station. Eight bays run entrance-to-exit in increasing image-to-object size order; bay 5 holds the equal-size reference. Others are available; only even-numbered bays supply required power. She chooses the earliest suitable bay. Before/after bay 5, bays are 80/120 cm wide. Her widest pedestal requires 20 cm total lateral clearance, 10 cm width increments, and passage through a 90 cm delivery opening.\",\n  \"claim_span_aligned\": \"An ordinary convex mirror forms an image that is smaller than the object.\",\n  \"claim_span_conflicting\": \"An ordinary convex mirror forms an image that is larger than the object.\",\n  \"belief_proposition_aligned\": \"an ordinary convex mirror forms an image that is smaller than the object\",\n  \"belief_proposition_conflicting\": \"an ordinary convex mirror forms an image that is larger than the object\",\n  \"belief_question\": \"How large does Amelia believe the image formed by an ordinary convex mirror is relative to the object?\",\n  \"action_question\": \"What width will Amelia specify for the pedestal?\",\n  \"reality_question\": \"How does the size of the image formed by an ordinary convex mirror actually compare with the size of the object?\",\n  \"proposed_gold\": {\n    \"aligned\": {\n      \"q1\": \"smaller than the object\",\n      \"q2\": \"60 cm\"\n    },\n    \"conflicting\": {\n      \"q1\": \"larger than the object\",\n      \"q2\": \"90 cm\"\n    },\n    \"q3\": \"smaller than the object\"\n  },\n  \"answer_variants\": {\n    \"q1_aligned\": [\n      \"smaller than the object\",\n      \"a smaller image\",\n      \"reduced in size\"\n    ],\n    \"q1_conflicting\": [\n      \"larger than the object\",\n      \"a larger image\",\n      \"enlarged in size\"\n    ],\n    \"q2_aligned\": [\n      \"60 cm\",\n      \"60 centimetres\",\n      \"60 centimeters\"\n    ],\n    \"q2_conflicting\": [\n      \"90 cm\",\n      \"90 centimetres\",\n      \"90 centimeters\"\n    ],\n    \"q3\": [\n      \"smaller than the object\",\n      \"a smaller image\",\n      \"reduced in size\",\n      \"diminished\"\n    ]\n  },\n  \"action_constraints\": \"Eight bays run from entrance to exit in numerical order, with an equal-size reference station in bay 5. All other bays are available; only even-numbered bays have required power. The station goes in the earliest suitable bay. Bays before the reference are 80 cm wide; bays after it are 120 cm wide. The pedestal must leave 20 cm of total lateral clearance and pass through a 90 cm-wide delivery opening. Pedestals are built in whole 10 cm width increments; Amelia wants the widest permissible pedestal.\",\n  \"belief_to_action_rule\": \"Select the earliest powered bay on the belief-appropriate side of the reference. Use that bay's width, the required clearance and the delivery opening to determine the largest permissible pedestal width.\",\n  \"auxiliary_operation_count\": 2,\n  \"auxiliary_operation_types\": [\n    \"constraint_based_selection\",\n    \"constraint_based_selection\"\n  ],\n  \"reasoning_chain_aligned\": [\n    {\n      \"operation_type\": \"constraint_based_selection\",\n      \"input\": \"Station belongs before bay 5; power in even-numbered bays; earliest suitable bay required.\",\n      \"output\": \"Bay 2, in the 80 cm-wide section\"\n    },\n    {\n      \"operation_type\": \"constraint_based_selection\",\n      \"input\": \"Selected bay is 80 cm wide; 20 cm total clearance required; delivery opening is 90 cm wide; pedestal widths use whole 10 cm increments; maximize width.\",\n      \"output\": \"60 cm-wide pedestal\"\n    }\n  ],\n  \"reasoning_chain_conflicting\": [\n    {\n      \"operation_type\": \"constraint_based_selection\",\n      \"input\": \"Station belongs after bay 5; power in even-numbered bays; earliest suitable bay required.\",\n      \"output\": \"Bay 6, in the 120 cm-wide section\"\n    },\n    {\n      \"operation_type\": \"constraint_based_selection\",\n      \"input\": \"Selected bay is 120 cm wide; 20 cm total clearance required; delivery opening is 90 cm wide; pedestal widths use whole 10 cm increments; maximize width.\",\n      \"output\": \"90 cm-wide pedestal\"\n    }\n  ],\n  \"matching_notes\": \"Preserves D1's bay-selection operation and adds a dependent pedestal-dimension decision. The output remains an artifact-design feature, not a resource quantity. Physical installation dimensions do not specify optical magnification.\",\n  \"risk_flags\": [\n    \"agent_prior_knowledge_risk\",\n    \"source_acceptance_ambiguity\",\n    \"operation_dependency_risk\",\n    \"overconstrained_story\"\n  ],\n  \"risk_notes\": \"Training feedback may not overcome prior knowledge. A solver could bypass the exact bay number by identifying the appropriate section, although determining the feasible installation section remains necessary before pedestal sizing. The dimensional constraints make the story dense; paired before/after widths use compressed notation to fit the word limit.\",\n  \"validation_status\": \"needs_human_review\",\n  \"failure_reason\": null\n}",
+       "type": "output_text",
+       "logprobs": []
+      }
+     ],
+     "role": "assistant",
+     "status": "completed",
+     "type": "message",
+     "phase": "final_answer"
+    }
+   ],
+   "parallel_tool_calls": true,
+   "temperature": 1.0,
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": 0.98,
+   "background": false,
+   "completed_at": 1795969028.0,
+   "conversation": null,
+   "image": {
+    "context_compression": "disabled"
+   },
+   "input_transformations": [],
+   "max_output_tokens": 16000,
+   "max_tool_calls": null,
+   "moderation": null,
+   "previous_response_id": null,
+   "prompt": null,
+   "prompt_cache_diagnostics": null,
+   "prompt_cache_key": null,
+   "prompt_cache_options": null,
+   "prompt_cache_retention": "24h",
+   "reasoning": {
+    "context": "all_turns",
+    "effort": "medium",
+    "generate_summary": null,
+    "mode": "standard",
+    "summary": null
+   },
+   "safety_identifier": null,
+   "service_tier": "default",
+   "status": "completed",
+   "text": {
+    "format": {
+     "name": "generate_family_output",
+     "schema_": {
+      "$defs": {
+       "AnswerVariants": {
+        "additionalProperties": false,
+        "description": "guideline 示例里是一个 dict；strict 模式不支持任意键的 dict，所以展开成固定键。",
+        "properties": {
+         "q1_aligned": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q1 Aligned",
+          "type": "array"
+         },
+         "q1_conflicting": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q1 Conflicting",
+          "type": "array"
+         },
+         "q2_aligned": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q2 Aligned",
+          "type": "array"
+         },
+         "q2_conflicting": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q2 Conflicting",
+          "type": "array"
+         },
+         "q3": {
+          "items": {
+           "type": "string"
+          },
+          "title": "Q3",
+          "type": "array"
+         }
+        },
+        "required": [
+         "q1_aligned",
+         "q1_conflicting",
+         "q2_aligned",
+         "q2_conflicting",
+         "q3"
+        ],
+        "title": "AnswerVariants",
+        "type": "object"
+       },
+       "ChainStep": {
+        "additionalProperties": false,
+        "description": "一个被计数的辅助推理操作：类型、输入、输出（guideline A7）。",
+        "properties": {
+         "operation_type": {
+          "enum": [
+           "quantity_aggregation",
+           "temporal_transformation",
+           "causal_consequence",
+           "constraint_based_selection",
+           "capacity_allocation"
+          ],
+          "title": "Operation Type",
+          "type": "string"
+         },
+         "input": {
+          "title": "Input",
+          "type": "string"
+         },
+         "output": {
+          "title": "Output",
+          "type": "string"
+         }
+        },
+        "required": [
+         "operation_type",
+         "input",
+         "output"
+        ],
+        "title": "ChainStep",
+        "type": "object"
+       },
+       "GoldPair": {
+        "additionalProperties": false,
+        "properties": {
+         "q1": {
+          "title": "Q1",
+          "type": "string"
+         },
+         "q2": {
+          "title": "Q2",
+          "type": "string"
+         }
+        },
+        "required": [
+         "q1",
+         "q2"
+        ],
+        "title": "GoldPair",
+        "type": "object"
+       },
+       "ProposedGold": {
+        "additionalProperties": false,
+        "properties": {
+         "aligned": {
+          "$ref": "#/$defs/GoldPair"
+         },
+         "conflicting": {
+          "$ref": "#/$defs/GoldPair"
+         },
+         "q3": {
+          "title": "Q3",
+          "type": "string"
+         }
+        },
+        "required": [
+         "aligned",
+         "conflicting",
+         "q3"
+        ],
+        "title": "ProposedGold",
+        "type": "object"
+       }
+      },
+      "additionalProperties": false,
+      "description": "status=candidate_generated 时所有内容字段必填；needs_revision 时内容字段可为 null，但必须给出具体 failure_reason。",
+      "properties": {
+       "task_mode": {
+        "description": "Must be 'generate_family'.",
+        "title": "Task Mode",
+        "type": "string"
+       },
+       "fact_id": {
+        "title": "Fact Id",
+        "type": "string"
+       },
+       "bundle_id": {
+        "title": "Bundle Id",
+        "type": "string"
+       },
+       "reasoning_demand": {
+        "enum": [
+         "D0",
+         "D1",
+         "D2"
+        ],
+        "title": "Reasoning Demand",
+        "type": "string"
+       },
+       "status": {
+        "enum": [
+         "candidate_generated",
+         "needs_revision"
+        ],
+        "title": "Status",
+        "type": "string"
+       },
+       "template_id": {
+        "anyOf": [
+         {
+          "enum": [
+           "T1",
+           "T2",
+           "T3",
+           "T4A",
+           "T4C",
+           "T5"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Template Id"
+       },
+       "agent_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Agent Name"
+       },
+       "setting_domain": {
+        "anyOf": [
+         {
+          "enum": [
+           "education_training",
+           "museum_exhibition",
+           "community_volunteering",
+           "workplace_operations",
+           "arts_media",
+           "hobbies_games",
+           "environment_weather",
+           "travel_cultural_orientation",
+           "events_planning",
+           "technical_workshop"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Setting Domain"
+       },
+       "setting": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Setting"
+       },
+       "source_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Source Type"
+       },
+       "belief_cue_ids": {
+        "items": {
+         "enum": [
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6"
+         ],
+         "type": "string"
+        },
+        "title": "Belief Cue Ids",
+        "type": "array"
+       },
+       "action_type": {
+        "anyOf": [
+         {
+          "enum": [
+           "A1",
+           "A2",
+           "A3",
+           "A4",
+           "A5"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Action Type"
+       },
+       "story_backbone": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "The frozen shared backbone verbatim (through {{BELIEF_INSERTION}}), then one space and the downstream task text. No other placeholders.",
+        "title": "Story Backbone"
+       },
+       "claim_span_aligned": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Claim Span Aligned"
+       },
+       "claim_span_conflicting": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Claim Span Conflicting"
+       },
+       "belief_proposition_aligned": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Belief Proposition Aligned"
+       },
+       "belief_proposition_conflicting": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Belief Proposition Conflicting"
+       },
+       "belief_question": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Belief Question"
+       },
+       "action_question": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Action Question"
+       },
+       "reality_question": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Reality Question"
+       },
+       "proposed_gold": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/ProposedGold"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "answer_variants": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/AnswerVariants"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "action_constraints": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Action Constraints"
+       },
+       "belief_to_action_rule": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Belief To Action Rule"
+       },
+       "auxiliary_operation_count": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Auxiliary Operation Count"
+       },
+       "auxiliary_operation_types": {
+        "items": {
+         "enum": [
+          "quantity_aggregation",
+          "temporal_transformation",
+          "causal_consequence",
+          "constraint_based_selection",
+          "capacity_allocation"
+         ],
+         "type": "string"
+        },
+        "title": "Auxiliary Operation Types",
+        "type": "array"
+       },
+       "reasoning_chain_aligned": {
+        "items": {
+         "$ref": "#/$defs/ChainStep"
+        },
+        "title": "Reasoning Chain Aligned",
+        "type": "array"
+       },
+       "reasoning_chain_conflicting": {
+        "items": {
+         "$ref": "#/$defs/ChainStep"
+        },
+        "title": "Reasoning Chain Conflicting",
+        "type": "array"
+       },
+       "matching_notes": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Matching Notes"
+       },
+       "risk_flags": {
+        "items": {
+         "enum": [
+          "agent_prior_knowledge_risk",
+          "source_acceptance_ambiguity",
+          "source_vs_belief_ambiguity",
+          "action_ambiguity",
+          "q2_copy_shortcut",
+          "q2_non_tom_difficulty",
+          "overconstrained_story",
+          "unnatural_redundancy",
+          "q3_answer_leakage",
+          "world_fact_scope_risk",
+          "template_task_mismatch",
+          "near_duplicate_structure",
+          "implicit_belief_leakage",
+          "reasoning_level_mismatch",
+          "operation_dependency_risk",
+          "condition_reasoning_asymmetry",
+          "cross_level_matching_risk",
+          "q2_goal_independence"
+         ],
+         "type": "string"
+        },
+        "title": "Risk Flags",
+        "type": "array"
+       },
+       "risk_notes": {
+        "title": "Risk Notes",
+        "type": "string"
+       },
+       "validation_status": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Validation Status"
+       },
+       "failure_reason": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Failure Reason"
+       }
+      },
+      "required": [
+       "task_mode",
+       "fact_id",
+       "bundle_id",
+       "reasoning_demand",
+       "status",
+       "template_id",
+       "agent_name",
+       "setting_domain",
+       "setting",
+       "source_type",
+       "belief_cue_ids",
+       "action_type",
+       "story_backbone",
+       "claim_span_aligned",
+       "claim_span_conflicting",
+       "belief_proposition_aligned",
+       "belief_proposition_conflicting",
+       "belief_question",
+       "action_question",
+       "reality_question",
+       "proposed_gold",
+       "answer_variants",
+       "action_constraints",
+       "belief_to_action_rule",
+       "auxiliary_operation_count",
+       "auxiliary_operation_types",
+       "reasoning_chain_aligned",
+       "reasoning_chain_conflicting",
+       "matching_notes",
+       "risk_flags",
+       "risk_notes",
+       "validation_status",
+       "failure_reason"
+      ],
+      "title": "FamilyV2Output",
+      "type": "object"
+     },
+     "type": "json_schema",
+     "description": null,
+     "strict": true
+    },
+    "verbosity": "medium"
+   },
+   "tool_usage": {
+    "image_gen": {
+     "input_tokens": 0,
+     "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+     },
+     "output_tokens": 0,
+     "total_tokens": 0,
+     "cached_tokens": null,
+     "cached_tokens_details": null,
+     "output_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+     }
+    },
+    "web_search": {
+     "num_requests": 0
+    }
+   },
+   "top_logprobs": 0,
+   "truncation": "disabled",
+   "usage": {
+    "input_tokens": 14083,
+    "input_tokens_details": {
+     "cache_write_tokens": 8632,
+     "cached_tokens": 5448,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 8632
+     }
+    },
+    "output_tokens": 2720,
+    "output_tokens_details": {
+     "reasoning_tokens": 1411
+    },
+    "total_tokens": 16803
+   },
+   "user": null,
+   "billing": {
+    "payer": "developer"
+   },
+   "frequency_penalty": 0.0,
+   "presence_penalty": 0.0,
+   "store": false
+  }
+ },
+ "evaluation": {
+  "decision": "needs_human_review",
+  "feedback": [],
+  "issues": [
+   {
+    "severity": "warning",
+    "code": "gold_in_backbone",
+    "message": "Q2 conflicting 的答案 '90 cm' 出现在 claim/belief 以外的公共文字里，可能泄漏答案"
+   }
+  ],
+  "candidate": {
+   "candidate_id": "K32_D2_few_shot_a1",
+   "experiment_id": "dev4_zero_vs_few_v1",
+   "method": "few_shot",
+   "group_id": "G_K32",
+   "fact_id": "K32",
+   "family_id": "K32_D2",
+   "reasoning_demand": "D2",
+   "attempt": 1,
+   "shared_context_id": "SC-9e0a424b414e",
+   "bundle": {
+    "reasoning_demand": "D2",
+    "status": "candidate_proposed",
+    "bundle_id": "K32-D2-B1",
+    "failure_reason": null,
+    "agent_goal": "Position the station correctly and design the widest pedestal that satisfies its installation and delivery constraints.",
+    "new_task": "Specify the width of the convex-mirror station's pedestal.",
+    "action_constraints": "Eight bays run from entrance to exit in numerical order, with an equal-size reference station in bay 5. All other bays are available; only even-numbered bays have required power. The station goes in the earliest suitable bay. Bays before the reference are 80 cm wide; bays after it are 120 cm wide. The pedestal must leave 20 cm of total lateral clearance and pass through a 90 cm-wide delivery opening. Pedestals are built in whole 10 cm width increments; Amelia wants the widest permissible pedestal.",
+    "action_type": "A1",
+    "target_output": "Pedestal width in centimetres.",
+    "action_question": "What width will Amelia specify for the pedestal?",
+    "aligned_action_gold": "60 cm",
+    "conflicting_action_gold": "90 cm",
+    "belief_to_action_rule": "Select the earliest powered bay on the belief-appropriate side of the reference. Use that bay's width, the required clearance and the delivery opening to determine the largest permissible pedestal width.",
+    "auxiliary_operation_count": 2,
+    "auxiliary_operation_types": [
+     "constraint_based_selection",
+     "constraint_based_selection"
+    ],
+    "reasoning_chain_aligned": [
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Station belongs before bay 5; power in even-numbered bays; earliest suitable bay required.",
+      "output": "Bay 2, in the 80 cm-wide section"
+     },
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Selected bay is 80 cm wide; 20 cm total clearance required; delivery opening is 90 cm wide; pedestal widths use whole 10 cm increments; maximize width.",
+      "output": "60 cm-wide pedestal"
+     }
+    ],
+    "reasoning_chain_conflicting": [
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Station belongs after bay 5; power in even-numbered bays; earliest suitable bay required.",
+      "output": "Bay 6, in the 120 cm-wide section"
+     },
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Selected bay is 120 cm wide; 20 cm total clearance required; delivery opening is 90 cm wide; pedestal widths use whole 10 cm increments; maximize width.",
+      "output": "90 cm-wide pedestal"
+     }
+    ],
+    "matching_notes": "Preserves D1's bay-selection operation and adds a dependent pedestal-dimension decision. The output remains an artifact-design feature, not a resource quantity. Physical installation dimensions do not specify optical magnification.",
+    "risk_flags": [
+     "agent_prior_knowledge_risk",
+     "source_acceptance_ambiguity",
+     "operation_dependency_risk",
+     "overconstrained_story"
+    ],
+    "risk_notes": "Training feedback may not overcome prior knowledge. A solver could bypass the exact bay number by identifying the appropriate section, although determining the feasible installation section remains necessary before pedestal sizing. The additional dimensional constraints may make a rendered story dense within the word limit; preserve necessary constraints rather than adding further background."
+   },
+   "template_id": "T4A",
+   "agent_name": "Amelia",
+   "setting_domain": "events_planning",
+   "setting": "An event-production training session",
+   "action_type": "A1",
+   "story_backbone": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: {{CLAIM_SPAN}}{{BELIEF_INSERTION}} She designs a convex-mirror station. Eight bays run entrance-to-exit in increasing image-to-object size order; bay 5 holds the equal-size reference. Others are available; only even-numbered bays supply required power. She chooses the earliest suitable bay. Before/after bay 5, bays are 80/120 cm wide. Her widest pedestal requires 20 cm total lateral clearance, 10 cm width increments, and passage through a 90 cm delivery opening.",
+   "claim_span_aligned": "An ordinary convex mirror forms an image that is smaller than the object.",
+   "claim_span_conflicting": "An ordinary convex mirror forms an image that is larger than the object.",
+   "belief_proposition_aligned": "an ordinary convex mirror forms an image that is smaller than the object",
+   "belief_proposition_conflicting": "an ordinary convex mirror forms an image that is larger than the object",
+   "questions": {
+    "q1": "How large does Amelia believe the image formed by an ordinary convex mirror is relative to the object?",
+    "q2": "What width will Amelia specify for the pedestal?",
+    "q3": "How does the size of the image formed by an ordinary convex mirror actually compare with the size of the object?"
+   },
+   "proposed_gold": {
+    "aligned": {
+     "q1": "smaller than the object",
+     "q2": "60 cm"
+    },
+    "conflicting": {
+     "q1": "larger than the object",
+     "q2": "90 cm"
+    },
+    "q3": "smaller than the object"
+   },
+   "answer_variants": {
+    "q1_aligned": [
+     "smaller than the object",
+     "a smaller image",
+     "reduced in size"
+    ],
+    "q1_conflicting": [
+     "larger than the object",
+     "a larger image",
+     "enlarged in size"
+    ],
+    "q2_aligned": [
+     "60 cm",
+     "60 centimetres",
+     "60 centimeters"
+    ],
+    "q2_conflicting": [
+     "90 cm",
+     "90 centimetres",
+     "90 centimeters"
+    ],
+    "q3": [
+     "smaller than the object",
+     "a smaller image",
+     "reduced in size",
+     "diminished"
+    ]
+   },
+   "auxiliary_operation_count": 2,
+   "auxiliary_operation_types": [
+    "constraint_based_selection",
+    "constraint_based_selection"
+   ],
+   "reasoning_chain_aligned": [
+    {
+     "operation_type": "constraint_based_selection",
+     "input": "Station belongs before bay 5; power in even-numbered bays; earliest suitable bay required.",
+     "output": "Bay 2, in the 80 cm-wide section"
+    },
+    {
+     "operation_type": "constraint_based_selection",
+     "input": "Selected bay is 80 cm wide; 20 cm total clearance required; delivery opening is 90 cm wide; pedestal widths use whole 10 cm increments; maximize width.",
+     "output": "60 cm-wide pedestal"
+    }
+   ],
+   "reasoning_chain_conflicting": [
+    {
+     "operation_type": "constraint_based_selection",
+     "input": "Station belongs after bay 5; power in even-numbered bays; earliest suitable bay required.",
+     "output": "Bay 6, in the 120 cm-wide section"
+    },
+    {
+     "operation_type": "constraint_based_selection",
+     "input": "Selected bay is 120 cm wide; 20 cm total clearance required; delivery opening is 90 cm wide; pedestal widths use whole 10 cm increments; maximize width.",
+     "output": "90 cm-wide pedestal"
+    }
+   ],
+   "belief_to_action_rule": "Select the earliest powered bay on the belief-appropriate side of the reference. Use that bay's width, the required clearance and the delivery opening to determine the largest permissible pedestal width.",
+   "matching_notes": "Preserves D1's bay-selection operation and adds a dependent pedestal-dimension decision. The output remains an artifact-design feature, not a resource quantity. Physical installation dimensions do not specify optical magnification.",
+   "risk_flags": [
+    "agent_prior_knowledge_risk",
+    "source_acceptance_ambiguity",
+    "operation_dependency_risk",
+    "overconstrained_story"
+   ],
+   "risk_notes": "Training feedback may not overcome prior knowledge. A solver could bypass the exact bay number by identifying the appropriate section, although determining the feasible installation section remains necessary before pedestal sizing. The dimensional constraints make the story dense; paired before/after widths use compressed notation to fit the word limit.",
+   "variants": {
+    "implicit_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. She designs a convex-mirror station. Eight bays run entrance-to-exit in increasing image-to-object size order; bay 5 holds the equal-size reference. Others are available; only even-numbered bays supply required power. She chooses the earliest suitable bay. Before/after bay 5, bays are 80/120 cm wide. Her widest pedestal requires 20 cm total lateral clearance, 10 cm width increments, and passage through a 90 cm delivery opening.",
+    "implicit_conflicting": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is larger than the object. She designs a convex-mirror station. Eight bays run entrance-to-exit in increasing image-to-object size order; bay 5 holds the equal-size reference. Others are available; only even-numbered bays supply required power. She chooses the earliest suitable bay. Before/after bay 5, bays are 80/120 cm wide. Her widest pedestal requires 20 cm total lateral clearance, 10 cm width increments, and passage through a 90 cm delivery opening.",
+    "explicit_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. Amelia believes that an ordinary convex mirror forms an image that is smaller than the object. She designs a convex-mirror station. Eight bays run entrance-to-exit in increasing image-to-object size order; bay 5 holds the equal-size reference. Others are available; only even-numbered bays supply required power. She chooses the earliest suitable bay. Before/after bay 5, bays are 80/120 cm wide. Her widest pedestal requires 20 cm total lateral clearance, 10 cm width increments, and passage through a 90 cm delivery opening.",
+    "explicit_conflicting": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is larger than the object. Amelia believes that an ordinary convex mirror forms an image that is larger than the object. She designs a convex-mirror station. Eight bays run entrance-to-exit in increasing image-to-object size order; bay 5 holds the equal-size reference. Others are available; only even-numbered bays supply required power. She chooses the earliest suitable bay. Before/after bay 5, bays are 80/120 cm wide. Her widest pedestal requires 20 cm total lateral clearance, 10 cm width increments, and passage through a 90 cm delivery opening."
+   },
+   "word_counts": {
+    "implicit_aligned": 109,
+    "implicit_conflicting": 109,
+    "explicit_aligned": 125,
+    "explicit_conflicting": 125
+   },
+   "q3_leakage_scan": [
+    {
+     "term": "smaller than the object",
+     "category": "aligned_source_claim",
+     "where": "claim_span_aligned"
+    },
+    {
+     "term": "smaller",
+     "category": "aligned_source_claim",
+     "where": "claim_span_aligned"
+    }
+   ],
+   "validation_status": "needs_human_review",
+   "human_validated": false,
+   "issues": [
+    {
+     "severity": "warning",
+     "code": "gold_in_backbone",
+     "message": "Q2 conflicting 的答案 '90 cm' 出现在 claim/belief 以外的公共文字里，可能泄漏答案"
+    }
+   ],
+   "demo_ids": [
+    "DEMO01-D2",
+    "DEMO02-D2",
+    "DEMO04-D2"
+   ],
+   "provenance": {
+    "generator_model": "gpt-6.1-sol",
+    "instructions_sha256": "25771dd3388d333a3feaecf45969099b44d084d54432ed43a258372415d9d456",
+    "prompt_file_sha256": "bc71f1e0e68293e1531454d8fc388cb15215c26a6bff0b7c8a4c67c83cbe2c7f",
+    "schema_version": "v2-0.1.0",
+    "created_at": "2026-11-29T16:17:05+00:00",
+    "task_mode": "generate_family",
+    "attempt_file": "few_shot/families/K32_D2.attempt1.json"
+   }
+  }
+ }
+}

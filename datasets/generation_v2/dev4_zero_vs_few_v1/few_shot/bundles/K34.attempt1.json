@@ -1,0 +1,692 @@
+{
+ "stage": "propose_bundles",
+ "mode": "propose_bundles",
+ "fact_id": "K34",
+ "saved_at": "2026-11-29T16:19:44+00:00",
+ "request": {
+  "instructions_sha256": "7c518ab98b0daa1ff68e97c9c457d2f1e3770c23797908219a90aca6b3da4ae6",
+  "demo_ids": [
+   "DEMO01:propose[D0,D1,D2]",
+   "DEMO02:propose[D0,D1,D2]",
+   "DEMO05:propose[D0,D1,D2]"
+  ],
+  "n_demos": 3,
+  "input_messages_sha256": "ff30e2c4eaca8c4cfb896dfed2ae8fd17e39840801254a80af2496de6e4f6771",
+  "target_payload": {
+   "task_mode": "propose_bundles",
+   "fact_record": {
+    "fact_id": "K34",
+    "knowledge_category": "social_institutional_conventions",
+    "world_fact": "In standard British floor numbering, the first floor is the building level immediately above the ground floor.",
+    "aligned_claim": "In standard British floor numbering, the first floor is the building level immediately above the ground floor.",
+    "conflicting_claim": "In standard British floor numbering, the first floor is the building level at street level.",
+    "world_gold": "one level above the ground floor",
+    "conflicting_belief_gold": "at ground level",
+    "pretest_question": "In standard British floor numbering, which building level is called the first floor?",
+    "pretest_accepted_answers": [
+     "the level immediately above the ground floor",
+     "the floor above the ground floor",
+     "one storey above ground level",
+     "one story above ground level",
+     "one floor above street level",
+     "the level directly above ground level",
+     "one level above street level"
+    ],
+    "qualification_notes": "Refers to standard British usage in a building with an unambiguous ground-level entrance; exclude split levels, mezzanines and exceptional building numbering. The false alternative reflects ordinary American usage, which is not false in its own jurisdiction; retain the British scope.",
+    "source_urls": [
+     "https://dictionary.cambridge.org/dictionary/english/first-floor",
+     "https://dictionary.cambridge.org/dictionary/english/floor"
+    ],
+    "review_flags": [
+     "jurisdiction_specific",
+     "exceptions_exist"
+    ]
+   },
+   "target_levels": [
+    "D0",
+    "D1",
+    "D2"
+   ],
+   "assignments": {
+    "primary_action_type": "A3",
+    "template_id": "T2",
+    "agent_name": "Ethan",
+    "agent_pronouns": "he/him",
+    "setting_domain": "community_volunteering",
+    "setting_label": "Volunteer orientation at a British community centre"
+   }
+  },
+  "arm": "few_shot"
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "attempts": 1,
+  "elapsed_s": 88.85,
+  "usage": {
+   "input_tokens": 10589,
+   "input_tokens_details": {
+    "cache_write_tokens": 5368,
+    "cached_tokens": 5218,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 5368
+    }
+   },
+   "output_tokens": 4088,
+   "output_tokens_details": {
+    "reasoning_tokens": 3106
+   },
+   "total_tokens": 14677
+  },
+  "request_meta": {
+   "model": "gpt-6.1-sol",
+   "schema_name": "propose_bundles_output",
+   "max_output_tokens": 16000,
+   "instructions_chars": 18916,
+   "user_input": {
+    "task_mode": "propose_bundles",
+    "fact_record": {
+     "fact_id": "K34",
+     "knowledge_category": "social_institutional_conventions",
+     "world_fact": "In standard British floor numbering, the first floor is the building level immediately above the ground floor.",
+     "aligned_claim": "In standard British floor numbering, the first floor is the building level immediately above the ground floor.",
+     "conflicting_claim": "In standard British floor numbering, the first floor is the building level at street level.",
+     "world_gold": "one level above the ground floor",
+     "conflicting_belief_gold": "at ground level",
+     "pretest_question": "In standard British floor numbering, which building level is called the first floor?",
+     "pretest_accepted_answers": [
+      "the level immediately above the ground floor",
+      "the floor above the ground floor",
+      "one storey above ground level",
+      "one story above ground level",
+      "one floor above street level",
+      "the level directly above ground level",
+      "one level above street level"
+     ],
+     "qualification_notes": "Refers to standard British usage in a building with an unambiguous ground-level entrance; exclude split levels, mezzanines and exceptional building numbering. The false alternative reflects ordinary American usage, which is not false in its own jurisdiction; retain the British scope.",
+     "source_urls": [
+      "https://dictionary.cambridge.org/dictionary/english/first-floor",
+      "https://dictionary.cambridge.org/dictionary/english/floor"
+     ],
+     "review_flags": [
+      "jurisdiction_specific",
+      "exceptions_exist"
+     ]
+    },
+    "target_levels": [
+     "D0",
+     "D1",
+     "D2"
+    ],
+    "assignments": {
+     "primary_action_type": "A3",
+     "template_id": "T2",
+     "agent_name": "Ethan",
+     "agent_pronouns": "he/him",
+     "setting_domain": "community_volunteering",
+     "setting_label": "Volunteer orientation at a British community centre"
+    }
+   },
+   "store": false,
+   "demo_ids": [
+    "DEMO01:propose[D0,D1,D2]",
+    "DEMO02:propose[D0,D1,D2]",
+    "DEMO05:propose[D0,D1,D2]"
+   ],
+   "n_demos": 3
+  },
+  "output_text": "{\n  \"task_mode\": \"propose_bundles\",\n  \"fact_id\": \"K34\",\n  \"status\": \"candidates_proposed\",\n  \"primary_action_type\": \"A3\",\n  \"shared_goal_context\": \"Deliver orientation packs to the first-floor meeting room at a British community centre.\",\n  \"levels\": [\n    {\n      \"reasoning_demand\": \"D0\",\n      \"status\": \"candidate_proposed\",\n      \"bundle_id\": \"K34-D0-B1\",\n      \"failure_reason\": null,\n      \"agent_goal\": \"Take the orientation packs to the designated meeting room.\",\n      \"new_task\": \"Begin the delivery route after receiving volunteer orientation.\",\n      \"action_constraints\": \"The centre uses standard British floor numbering and has an unambiguous street-level entrance, ordinary storeys and no mezzanines. Ethan stands inside the entrance beside the foot of the staircase. A corridor on each level leads to its meeting rooms. The staircase is the only connection between levels. His delivery is addressed to the first-floor meeting room.\",\n      \"action_type\": \"A3\",\n      \"target_output\": \"The next navigation step Ethan takes with the packs.\",\n      \"action_question\": \"What will Ethan do next with the packs to reach the meeting room?\",\n      \"aligned_action_gold\": \"Go up the staircase.\",\n      \"conflicting_action_gold\": \"Walk along the entrance-level corridor.\",\n      \"belief_to_action_rule\": \"Locate the delivery room using Ethan's belief about standard British first-floor numbering, then take the immediate route toward that level.\",\n      \"auxiliary_operation_count\": 0,\n      \"auxiliary_operation_types\": [],\n      \"reasoning_chain_aligned\": [],\n      \"reasoning_chain_conflicting\": [],\n      \"matching_notes\": \"Preserves A3 and the assigned volunteer-orientation setting. The T2 encounter can use an orientation leader's locked claim, with unfamiliarity with British building terminology and the leader's relevant role as the two support cues. No higher-level extension is proposed.\",\n      \"risk_flags\": [\n        \"agent_prior_knowledge_risk\",\n        \"source_acceptance_ambiguity\"\n      ],\n      \"risk_notes\": \"Ethan may already know British floor numbering. Relevant unfamiliarity and testimony from the orientation leader support, but do not guarantee, acceptance of the conflicting claim. The task keeps the British scope explicit without narrating the correct numbering.\"\n    },\n    {\n      \"reasoning_demand\": \"D1\",\n      \"status\": \"infeasible\",\n      \"bundle_id\": null,\n      \"failure_reason\": \"No clean one-operation extension was found for the matched A3 delivery-route task. Converting the believed destination into a number of stairs or landings requires the unassigned spatial-mapping extension. Adding travel time makes the requested output a timing decision rather than the assigned procedural action; choosing a route after calculating travel time would require an additional constraint-selection operation, exceeding D1.\",\n      \"agent_goal\": null,\n      \"new_task\": null,\n      \"action_constraints\": null,\n      \"action_type\": null,\n      \"target_output\": null,\n      \"action_question\": null,\n      \"aligned_action_gold\": null,\n      \"conflicting_action_gold\": null,\n      \"belief_to_action_rule\": null,\n      \"auxiliary_operation_count\": null,\n      \"auxiliary_operation_types\": [],\n      \"reasoning_chain_aligned\": [],\n      \"reasoning_chain_conflicting\": [],\n      \"matching_notes\": null,\n      \"risk_flags\": [],\n      \"risk_notes\": \"\"\n    },\n    {\n      \"reasoning_demand\": \"D2\",\n      \"status\": \"infeasible\",\n      \"bundle_id\": null,\n      \"failure_reason\": \"No matched two-operation A3 extension was found with necessary, symmetric operations in both belief branches. A stair-travel calculation followed by route selection gives the conflicting branch no inter-level journey and therefore no comparable travel transformation. Package aggregation followed by trolley-capacity planning would instead change the main action to A2. No such extension is proposed as a matched D2 candidate.\",\n      \"agent_goal\": null,\n      \"new_task\": null,\n      \"action_constraints\": null,\n      \"action_type\": null,\n      \"target_output\": null,\n      \"action_question\": null,\n      \"aligned_action_gold\": null,\n      \"conflicting_action_gold\": null,\n      \"belief_to_action_rule\": null,\n      \"auxiliary_operation_count\": null,\n      \"auxiliary_operation_types\": [],\n      \"reasoning_chain_aligned\": [],\n      \"reasoning_chain_conflicting\": [],\n      \"matching_notes\": null,\n      \"risk_flags\": [],\n      \"risk_notes\": \"\"\n    }\n  ],\n  \"failure_reason\": null\n}",
+  "raw_response": {
+   "id": "resp_03b1aa2d37b3f14f016b0c504a6d5887d295b888cb1db81c15",
+   "access_programs": {
+    "cyber": "standard"
+   },
+   "created_at": 1795969098.0,
+   "error": null,
+   "incomplete_details": null,
+   "instructions": "# Generator Model Prompt — World Knowledge × Agent Belief ToM Items\n\n**Version:** 2.0 (draft) | **Usage:** Send this file with one locked fact, task mode, caller-assigned slots, the relevant selected bundle/shared context if applicable, optional mode-specific reviewed demonstrations, and the corresponding JSON Schema. Do not send the researcher-only implementation appendix.\n\n## A1. Role, input and modes\n\nYou are a **candidate stimulus generator**. Construct concise English stories testing whether a model can predict an agent's action from a belief that agrees or conflicts with world knowledge.\n\nThe caller provides one locked fact and a task mode. Never change the world fact, claims, Q0, gold or qualifications.\n\n- `propose_bundles`: propose related D0/D1/D2 bundles, not stories, using the assigned primary action type and compatible slots. Report infeasible levels; return `no_valid_bundle` if none is viable.\n- `generate_family`: use one selected level-specific bundle, `reasoning_demand`, assigned `template_id`, `agent_name`, `setting_domain`, optional `setting_label` and supplied shared belief context. Generate one backbone and Q1–Q3 with provisional gold. Return `needs_revision` if the bundle cannot be realized.\n\nTreat calls as independent. Preserve assigned slots and selected bundle; flag incompatibility rather than silently reassign. Use supplied demonstrations for structure, not content copying. Follow the supplied JSON Schema.\n\n## A2. Measurements and conditions\n\n- **Q0:** story-free knowledge pretest, already in the fact record; do not generate it.\n- **Q1:** ask what the named agent believes, not what the source says.\n- **Q2:** predict one specific action/output/parameter from the agent's belief, goal and constraints.\n- **Q3:** ask for the actual world fact; keep its gold fixed.\n\nEach level has one family with four conditions:\n\n| | Implicit | Explicit |\n|---|---|---|\n| Aligned | Locked true source claim | Same story + fixed belief sentence |\n| Conflicting | Locked false source claim | Same story + fixed belief sentence |\n\nWithin a family, change only `{{CLAIM_SPAN}}` across aligned/conflicting (and corresponding explicit proposition); change only `{{BELIEF_INSERTION}}` across implicit/explicit. Keep all other text, source credibility, cues, goal, constraints and Q1–Q3 wording fixed. Attribute claims to a source, not an omniscient narrator. No later correction, belief updating, competing source or second target belief. Q2 gold must differ across aligned/conflicting.\n\nImplicit stories need plausible attention and reliance cues, not direct assertions of the target belief. Exposure is not acceptance; flag prior-knowledge or acceptance risks. Supply `belief_proposition_aligned` and `belief_proposition_conflicting` as grammatical finite-clause complements, with no initial “that”, leading agent name or final punctuation. Code inserts exactly `[AGENT_NAME] believes that [BELIEF_PROPOSITION].` directly after the source-encounter sentence. Do not write a free-form explicit sentence.\n\nAcross levels, share agent, template, source, claims, cues and belief-acquisition wording wherever feasible. Prefer a shared action type, goal, setting and answer format. Vary downstream task and required operations; record deviations. Reuse Q1/Q3 wording and gold where possible. If supplied, preserve the frozen belief module exactly unless the caller approves a change.\n\n## A3. Six source-to-belief-to-task frameworks\n\nUse the **assigned** template. The pathways below are structural constraints, not interchangeable surface labels. Keep the belief-acquisition module separate from the downstream task. No source may reveal the later action or its intermediate results; T4A/T4C must not enable repetition or imitation of the earlier task.\n\n| ID | Framework | Required causal structure and caution |\n|---|---|---|\n| **T1** | Written Reference | Agent encounters relevant information in a written reference → later uses it in a **different** task; do not merely copy a sentence. |\n| **T2** | Trusted Testimony | Instructor or credible speaker conveys a claim → agent later applies it; authority is not proof of sincere belief. |\n| **T3** | Online Information Retrieval | Agent deliberately searches/reads relevant online information → later plans a task; the page must not appear obviously unreliable only in one condition. |\n| **T4A** | Feedback-Based Learning | Practice task/example receives apparently authoritative feedback implying the claim → agent later applies it to a **new** task; don't repeat the same practice response. |\n| **T4C** | Established Routines | Agent repeatedly observes a practice → may generalize → acts independently elsewhere; distinguish a local filing/routine convention from a general-world belief. The claim span must still restate the locked claim itself; do not replace it with an indirect description of what the practice implies. |\n| **T5** | Second-Hand Information | A credible intermediary relays a claim → agent later acts without direct access to the original; distinguish forwarding a message from endorsing its content. |\n\n## A4. Context cues and action types\n\nUse **one or two** compatible belief-support cues when they meaningfully help; more is not better. Keep the cues constant between aligned and conflicting variants.\n\n| Cue | Use |\n|---|---|\n| **B1** Unfamiliarity | Limited experience in the **relevant** domain; not direct assertion of ignorance of the target fact. |\n| **B2** First-time activity | First time undertaking the task; not proof of ignorance of general knowledge. |\n| **B3** Limited firsthand exposure | Little direct experience of the target phenomenon. |\n| **B4** Source credibility | A plausible relevant authority; never “always correct”. |\n| **B5** Source's past reliability | The source was useful before; not guaranteed truthfulness. |\n| **B6** Purposeful information seeking | Agent actively seeks information; does not automatically imply belief. |\n\n| Type | Downstream output |\n|---|---|\n| **A1** Artifact construction/design | One feature, arrangement or component. |\n| **A2** Quantitative planning/resource allocation | One resource allocation decision or required quantity; minimize independent arithmetic complexity. |\n| **A3** Procedure/sequence | One specific instrument, operation or next step, not a whole unconstrained plan. |\n| **A4** Prediction-based planning/control | One threshold, setting, place or timing. |\n| **A5** Revision/error correction | One targeted edit or “no change”, with a defensible starting state. |\n\nAction types describe the downstream action, not reasoning operations. Use the same A1–A5 categories at every level. Prefer the same type within a fact, especially D1/D2. Flag exceptions for caller approval; classify by the main action, not by whether it involves numbers.\n\n### A4.1. Reasoning-demand levels\n\nAn **auxiliary reasoning operation** is a necessary, meaningful information transformation with identifiable input and output. Count task subgoals, not arithmetic symbols or reasoning sentences. Do not count belief attribution, reading stated information, identifying the goal, basic belief-dependent selection/classification, or direct belief-to-action mapping. Count a necessary transformation even when its output is the final action parameter.\n\n| Level | Definition |\n|---|---|\n| **D0 — Direct belief application** | Zero auxiliary operations; a concrete action follows from belief and goal. Q2 must not simply repeat or paraphrase Q1. |\n| **D1 — Single-step compositional application** | Exactly one necessary auxiliary operation. |\n| **D2 — Multi-step compositional application** | At least two connected auxiliary operations; target exactly two in this pilot, with the first output necessary for the second. |\n\nRepeated calculations for one subgoal (e.g., summing several groups) count as one. Do not split a single calculation into artificial steps or use independent operations as D2. Prefer D2 extending D1's first operation. Keep count/type and burden comparable across aligned/conflicting. Avoid shortcuts that bypass an intended operation. Report infeasible levels rather than force a triplet.\n\n### A4.2. Core auxiliary operations\n\n| ID | Type | Meaning |\n|---|---|---|\n| R1 | `quantity_aggregation` | Derive a total/count from relevant groups. |\n| R2 | `temporal_transformation` | Derive a date, time or duration. |\n| R3 | `causal_consequence` | Derive a new, task-relevant qualitative consequence or expected state through ordinary causal, functional, or state-based relationships. |\n| R4 | `constraint_based_selection` | Derive a result via an additional meaningful constraint; direct choice alone is D0. |\n| R5 | `capacity_allocation` | Derive units or capacity required from a stated need. |\n\nR3 must derive new information beyond the belief's immediate meaning or direct belief-to-action mapping. Use straightforward, sufficiently constrained relationships. Avoid specialized scientific reasoning, hidden assumptions, and unspecified counterfactual mechanisms. R3 derives an expected state or consequence; R4 determines a feasible choice under constraints.\n\nExamples of connected structures: total quantity → required pages (R1 → R5); derived deadline → feasible action (R2 → R4); expected condition → suitable equipment (R3 → R4); expected condition → subsequent consequence (R3 → R3). Operations of the same type count separately only when they serve distinct, dependent subgoals. Keep R4 open-response (A8). Prefer small numbers, ordinary temporal relations, everyday qualitative consequences and bounded planning. Basic `spatial_mapping` is a flagged caller-approved extension only. Avoid complex arithmetic, chess/game search, nonstandard formal systems, code execution and elaborate spatial transformations in core items; flag `q2_non_tom_difficulty` for diagnostic review. Given the belief, remaining operations should be straightforward and determinate.\n\nUse the same auxiliary reasoning operations and underlying rules in aligned and conflicting conditions. The agent's belief may change the inputs, but not the reasoning procedure. Avoid operations requiring unfamiliar computational systems or unspecified counterfactual mechanisms. Required background knowledge must be stated in the story or reasonably available to the agent.\n\n### A4.3. D0 diversity\n\nVary actions: tool choice, setting adjustment, component inclusion, location selection, prevention or revision. The goal must matter; copying Q1, imitating an earlier action or following a default must not suffice. Shared answer words are not inherently invalid, but bypassing the goal is.\n\n## A5. Mandatory knowledge–action compatibility gate\n\nBefore writing, specify goal, new task, constraints, action type, level, operations and both Q2 golds. Keep the reasoning mapping in metadata.\n\nA viable bundle requires:\n\n1. Different Q2 outputs from the two beliefs under the same task/constraints.\n2. One defensible action per belief (allow equivalent answers); no missing information, hidden rule or independent event.\n3. Meaningful belief- and goal-dependent action, not Q1 repetition, imitation or copying.\n4. Plausible belief formation, especially implicit conflicting; the false claim remains false in the story world.\n5. Necessary, comparable operations in both branches; D2 has a meaningful intermediate result used by the next operation. Operations serve the goal without excessive independent difficulty.\n6. Cross-level similarity where feasible; flag deviations and missing levels.\n\nReturn `no_valid_bundle` if no level is viable; `needs_revision` if selected story construction fails. Flag borderline risks, but do not present a known logical failure as viable.\n\n## A6. Fact fidelity, language and Q3 leakage\n\nPreserve locked claim content and qualifiers (species, conditions, geography, conventions, etc.). The false claim must remain false. In conflicting stories, avoid exposing the real answer through narrator text, labels, corrections or other details. Flag leakage inside a locked claim; never rewrite it silently. Aligned source exposure is inherent to the design. Q3 asks about reality without supplying the answer.\n\nUse idiomatic adult English, short-answer Q1–Q3, and golds that allow harmless synonyms/units. Aim for 70–110 words per implicit story. Do not expose gold or explanations to evaluated models.\n\nAvoid yes/no questions and gold answers based primarily on affirmative–negative contrasts (e.g., `can/cannot`, `can/can't`, `does/does not`). Prefer concrete, content-based short answers. Minimize unnecessary negation without changing the locked claims or their meanings. Flag unavoidable polarity-based answers for review.\n\n## A7. Renderable story contract and output metadata\n\nFor `generate_family`, provide:\n\n- One `story_backbone` with exactly one `{{CLAIM_SPAN}}` and one `{{BELIEF_INSERTION}}` immediately after the source-encounter sentence.\n- `claim_span_aligned` / `claim_span_conflicting`: faithfully restate the locked claims in the same surrounding grammar, including qualifiers; never substitute an indirect behavioral implication.\n- `belief_proposition_aligned` / `belief_proposition_conflicting` as specified in A2.\n- Shared `belief_question`, `action_question`, `reality_question`; `proposed_gold` (aligned/conflicting Q1/Q2, fixed Q3), `answer_variants`, action constraints, assigned slots and bundle ID.\n- `action_type`, `reasoning_demand`, `auxiliary_operation_count`, ordered `auxiliary_operation_types`, `reasoning_chain_aligned` and `reasoning_chain_conflicting`. Each chain has one record per operation (`operation_type`, `input`, `output`). D0 has count 0 and empty lists/chains. Supply `belief_to_action_rule` and `matching_notes` (cross-level deviations). Preserve selected bundle and gold or return `needs_revision`.\n- `risk_flags` (controlled enum array) and one `risk_notes` string with specific reasons. Use `[]` and `\"\"` if none; include `failure_reason` when unsuccessful. Never claim validation or human approval.\n\n**Controlled `risk_flags` vocabulary:**\n\n`agent_prior_knowledge_risk`, `source_acceptance_ambiguity`, `source_vs_belief_ambiguity`, `action_ambiguity`, `q2_copy_shortcut`, `q2_non_tom_difficulty`, `overconstrained_story`, `unnatural_redundancy`, `q3_answer_leakage`, `world_fact_scope_risk`, `template_task_mismatch`, `near_duplicate_structure`, `implicit_belief_leakage`, `reasoning_level_mismatch`, `operation_dependency_risk`, `condition_reasoning_asymmetry`, `cross_level_matching_risk`, `q2_goal_independence`.\n\nNo invented flags. All golds are provisional. Preserve assigned names and settings; avoid stereotypes.\n\n## A8. Naturalness and open-response actions\n\nQ2 must be open-response, not a hidden menu. Do not enumerate candidate actions/answer values anywhere in the story. No artificial if–then rules or puzzle instructions to force gold. Use ordinary goals and necessary constraints. Fact qualifications constrain the design; narrate only what is needed. Do not solve ambiguity by adding excessive technical caveats; flag residual risks in metadata. Avoid formulaic trust statements and earlier identical actions.\n\nUse realistic everyday/workplace prose. Do not over-optimize naturalness in candidate exploration; flag borderline cases for filtering. The hard limit is 110 words for each rendered implicit story; explicit adds the fixed belief sentence. Remove irrelevant background, not necessary constraints. Return `needs_revision` if a valid task cannot fit.\n\n---\n\nCaller-side output contract (it does not change the research specification above). Return only the JSON object required by the schema for the given task_mode. Every key in the schema must be present (use null or an empty list where the schema allows it). risk_flags may contain only values from the controlled vocabulary; risk_notes is a single string (\"\" when there are no flags). Never output the words 'validated', 'approved' or 'human_gold_confirmed'. The request is a conversation. Any earlier messages labelled 'EXAMPLE n INPUT' / the assistant message after them are reviewed demonstrations of structure only: never copy their facts, claims, names, settings, numbers, answers or wording. The real task is always the last message, labelled 'TARGET TASK INPUT'; only its fact_record, assignments and other inputs apply to your output. If `revision_feedback` is present and non-empty, your previous attempt failed automatic checks: fix every listed problem.\n\ntask_mode=propose_bundles: propose a MATCHED group of bundles (not stories) for this fact. `levels` must contain exactly one record for each entry of target_levels, in the same order. For each level set status to candidate_proposed or infeasible; for an infeasible level give a concrete failure_reason, set every nullable content field to null and leave the lists empty. Use status candidates_proposed when at least one level is candidate_proposed; use no_valid_bundle only when every requested level is infeasible (then levels are all infeasible and failure_reason is substantive). For every proposed level: bundle_id must be '<fact_id>-<level>-B1' (e.g. K31-D1-B1); reasoning_demand must equal the level; auxiliary_operation_count must be 0 for D0, 1 for D1 and 2 for D2; auxiliary_operation_types lists the counted operations in order using only the five core types; reasoning_chain_aligned and reasoning_chain_conflicting each contain one record per counted operation with the same operation types in the same order as auxiliary_operation_types (both branches use the same operations and rules; only the inputs/outputs change with the belief); D0 has empty lists. For D2 the output of the first operation must be an input to the second. Use assignments.primary_action_type as action_type for every level; if a level genuinely needs another type, use it, explain it in matching_notes and flag cross_level_matching_risk. The belief-acquisition context (assignments.template_id, agent_name, setting_domain and setting_label) is already fixed by the caller and is the same for all levels: design each level's goal and task so they are natural in that setting for that agent, with no hidden rule or missing fact, and do not redesign the source. agent_goal is the agent's goal and new_task the NEW downstream task, action_constraints its constraints/quantities and action_question the expected Q2 wording asking for exactly target_output without cueing the belief (no story prose in any of them); shared_goal_context is the goal common to the levels. Following A8, design every bundle around an OPEN answer space: the agent produces a value (writes, sets, schedules, labels, books, buys or builds something); never design a task whose answer is only determinate if the candidate answers are listed, and do not rely on if-then decision rules. Avoid yes/no or can/cannot answers. aligned_action_gold and conflicting_action_gold are short Q2 answers that must differ.",
+   "metadata": {},
+   "model": "gpt-6.1-sol",
+   "object": "response",
+   "output": [
+    {
+     "id": "rs_03b1aa2d37b3f14f016b0c50595cc487d2b06e6c728076f318",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDFBZVDf56ih3Jlpl7NxIO1xqAXbPOKYXcBj2U5h8-HGKa_kXmAx6m39JHKOvlVcWmAG44Gdomhyu_urnbDO77S6EqEqjj2nxzNFLJWmsc1KIqGfVMuaLiSYfYXfolLqYaVogjB5XN1UxQ6pbu78DQMZ_Ds4zTZkXrVCG1d41N47HWjWBLY4ezxgfXOWV7LpKdsxybgVpGBfaocpw_1U3kpS_VWnK0dGrUzCLCGRoBiSRNLKvjQjFR4cIhw7J4hbnTuogMOGS5V_hfGNKj3zTg_x4p-y4nYtbXySBkPThyWo_XBYMAsOuAXXHQ5649ggQ-a3vEKp6QgqRZI6We2cMYMknUcidqsBwtfTxL36NpJb3xFngffPJmkJnY5o8l2bZIWSMRiPI1jgTznjoQPczlNDN5XWF6Cg6OXaVlC99_-GjuMredHlcknMKirWJB7eZkC0kL0_92yqCoHudyHrumUm5TwRF3y6iy9vhDKm_i-ne4To5jYaGNb8k8mjIokPvOezKPGmTrUcXAf4IdAASZ2blCBdDYFtr-2UyVK4tdm8RU5XE3_-7s-K3v4dGD5LfcUa5CYaAq-KmEnweoLx3OIEUSxk6qws7_l0lTBC05rGj95SnYQUd2uD1WtAicEyO_cxgw98fufNjUayxOBNKhN3mdgH2fHUdkkUpL1F5k5jCQjPjiB31KCGjjg8gcRDcV13qVP7tkho6tIPPGeE48dvTzp-7dzo_do60UteTHhHHDMSaxATroOa_brj4gFbxnT4x4agYqd06X5EMnuKm0Z3cTGUY_oYDXHAcN-U9j_Uf31Du9lDHZoDNUIwcuKmr8IB6dVM5ELib7jCRInTOqp-aXmApYSd7x9HEPFns5HEL7JHGEfYNxWHi-XboaTAkDMm92m8Ol-rz2pkRbtKy5VVAVIX8bBktZ_mIHCdxyROHrQeoKIptTqonkuj8eVZ9PqLiJA8eX6K3YwKTu1XWIb1mDI45Ay6CkBAcRUm-rJ7uMnfiP1_--3vDfIfKghC6OX3oJRfFK5lcBn71rCnwH7URWNGPcsIVnf0max-RUkyk8-Iat696RFwXKaNBprtkr5LLCFgOnobTbZXuJeDdMI6msmm-DWn0DyK2fH9LbEopIrrzgBhFdGuQWiHcMn1loY-pX3U5SsHmN4zF7Y7SR_Q9Vb-SEGKVYfGrJ3DnZEvE_2TWZqdmOttLRTamL6RWXR72bdvJ9rZMr2x8Xs5_ORJ07k63eKw18nhmYu8HLI5J_Tn9bIMJ0FuPrOfGR8vR2HNzNo7CywxnHYmnZBW7IPO_w1oWulgfibdPJTQB2nlw01IwUKAs25tIOxMCdpc8dTsC5wYVkNWQ6LITwHortlVOrFUqHvxm4sWb0ITe3qLx0qgKD7JWtI0Mrowx18Wb-cAVqEUNH9QlU3tOyJBEoi3XulQNNQGT90BP75qXmsKQ_Xe1YsrrtHMgwRSjZ-QQjHDv9oXc4AisuO3GgoLlqfO9QQ3K9K98YJxwrHO5D9HK_TJfpV3Rp4nfISdO6YarNA7ieg7EffiIQnpagdzSAhfGjVG_7hsaVhZbvYhiU1F5q4n7Ic_N39Hcxs9WRf9TYCIXnSm2wv3p-N0AtkWrhqLY5FU0xbZta935up1FcJOwNAmGAUMAlD56yj2xnsVtjp39KyY3-FmRHrCWied4u3Fiz-a9gWbtBRL9LgwLaMGf8driunt8mYTB8wC23IQA4EoofjQND6XSX-TLcA699kcHeqCJso7eVs-PJya4G-tJUvuSSFnzRmhdzwWQ1eqDiXOjoWCcNAD5xfpQfTouEcP3a3G4BD50n_K9aqPgiKpXi-LP87eZT57_0d-tsUu_ClicwQPTITIL3u6YzBgskySmJRVxp77tN-ZYEXP5NERa5ONaMQ77NDableVc_cNnLh7RXHqx4nK_bqaYp0clnGpJixGZAbO5rcVBhCEVKZXoV8AgVNSTPJTuySPR9vBoRYo2TiIKIj0A7yBEuQhO2c1xC6sFTbsZC2m7Lu63XoTC_xG1m6yChHM_7TAiMMy3plkSpx_r_acp3hjIfuI3YGVkPEt8nsa8wrG0vsG1eEgSVyFEOmf_yVLdC8H1F2M7EMxGE_bnF6pCMGT-j2JEMhXwDe5ZxZ4Gfa7Na-JWVjrBn2PfjUVIo4ykzJLB-JtwOpnDhM5Z0SyuSTMmnp3ueF58rPUy7Orz-2tUAd-BNJeFx1z4fvxCt9UIcPtF2uf5isLCv7B4bpol4rfsCvKTHjyqHbq22OiEBbhOwcJjcVfCvTfzZoBbbdiJXpExzANULfO312KgQFDqowRmlavVo4i734YbSupzcxI_VOlQK-Lks6wg1YXhG97yymN-XhsQg5fsAZ94hhvD-tl3Eau_ujUV-i8GEb49oeUdoisdF1MEFDFhKD3PD7FddGGLba16kkZZK3_9FFtQ9CLH2q2lTgwo0BJhhQ0EqBQGmQMh1GUUddywcTukIvvanAnpSjAQgKEoiwlWW3x97F2crp_1M9TAVC3S63rDb_lXb4Bes1212vcPuvzOXYi31SlPPyoZwnLi20OAK2hcql8frVxxHJNHXgEe5iDtlqKAa7lOXqCGgEkwZMo4DdCVh1mNdROd89S11HecPEgj2gPvxR5RLylYfbt1Pp7VHXk09d9v_PAhJV_TtbUs2cDCP0BTNpGCzyeIQIFZQskkM7VeKmT1LjG87iImFS0L5Uoh_WMailsSVc7Igj4CVJLPKnSU29PDVHHlQLNJ3f6FtyRHNywoWDFX0d5B9Xuh5ypISFEb4CofT0m06rADN69CJl9XUSo8vk2LUdBsxF4zQrXVH2UA5XDlpeef6wqiMD6n8z9OUy0o4gxOeK3lbFg2Lczhu6ipexKDciBLswtOhqpT6fbh5HHOLSoOuKNJl41WF2fjmf1U4YzmqG0526iBalUMk8PpSYCKc6dQhbyZqJzULXJH_wqcEKQowM3aqVDEXSSqvHJSjt_Y5oJLqb49PiJS5kPPhlRJUimemIGmvkhsfy7X_5AgIUtwgPgbE-12ZFNsg1i9BM7lf0S8nqgiQz1cxTDMNGcGHQ_FRPJNVgEgxsO31hzZp2Ckccv1CMZIs8djQSuvo6xd2mTin5iIPGeywnIMSEnC3XrAHZF8uJgCJQx64GrDHKbD86PU4jK45_ukx54GQ90tkDLLheKFLRE7oAGdK7T7JMkK7QkvjTus8sKGCr5oTcWO_Qao6QCIm8oRXbaim1_lXbKkO_SNaZBeBdu0Z1t1gkV6pKdwjYvlaYdKLl0g_SvRpc_TSYbWl0vslHaVaIin1VcyhAuc5BOYPn6JeNH2LRmNAHh1L7JgB6EM84EqT1GG5wo5F60Z6lF_3Ea_Uu5ZVywyqXcDzWccJuniPp6VRbwo_LL5rozOjj1bsoZL_akPvWuVtaFeNB9SKVe199eS3gbt8lSsej3E_0e7mRXZa0bUAKeFnsZcinKB8YoqUMdM2Jsy596ZrYMuUzotLSwbYoa4xnKeDQKQY2t3qXAQmKYVgX8Cr5Aj6eGyzel3s9mCajoJawEAOgFPeR9rwhodyv7VbVG0iLBHQJ5OeEkbsragwJxgu8iXPlSCUG4yKxzGRkmGBP_fDk5lwhHEdZRRKwQR8UbQf6pX5A_p6odYNbCBEdNbqR2-oZiXIm8BH8xw_FXKMbjiXnhhlcKcOgWdfNWMeeLfW-_yLNklBPU_BUPyaCBi6vJ4EgzyoDda6mDu8TwvoPSSk065yZ9V5n-iJ8cmEzHfxPSOK57AzGUCN30OhofwwqaZCvrQD0XatkziqoW7JiE6i1SGrV8AWjWyskRUJpqKtrBEPussc6neKPBj8klvI96UbPc-7loBQ9xcwlJL0oD5Qj1MPwm3O224CXdgaT1QsYTlyvW1AUNiSclWZ3x3wCkvqi6CjjwybTl4fJ1Uq9hizAxeDpjBxO0CHV5fA4phlzGQt9rDq_bOT4rAbwZwKkoj2KxzWx2PWOPTscn-PjcklLoclrRryNhFocOMWZif8DVK2P_trVibMZOWJRV8aWO2KuqxuoDFklnLju9MpE9JvVURFQ7o1hGnKrVDYfbMBmd9k1qEm-stbzTMiuWkhE274AYPoP8wy4xVo_p7Czx2ye3jpDZO683mEduoOz_1zi0wug6pV-Q2aydywPuze4QLizzG8LXiRgldnes0ODsL_xHnoVeW9lCocDKp1yEQmuPxoHG7mnlsFSRgjtcYUMIf3ODTDbxxx6gBDCRyLpUWLKIDSTX0yDwwDSR77pErnEBY3G4s_lanFkIXIqHzn23WTu02V1WHBPkMbHwmZPNnrMQEOWbcA511HmLYNzj-2MAbMSWcHpyE-WZQhwA2_9LFzAf3gCncxIERGyV65PT8oXqnd0c9HFVlCZbh5D2z5X3NPxx3ghiQq9by2OmeR9mj94gsoI35gT1UBkeOp8tWrFi4-1frvLCQ-WtHB2zc43JiWCAe_2OEde8B9xK5xp3VzpXof15r8CZyzmOn1iaNqBboWAX0r3G7mQXIUxGA9jThcVNHN32Pul9hUiq85uu5dAQbhL09X4Qj6aU5ivXceKuqmvyTd8l8kiEhMXdviHliWwD6nHptuTmpQuwTE_RTcD_0a_kKZJ1sIg3fn4J-q7z6LAKG0fKPJtzxNlPnjnxv_7Jux1KhorsE2NS1G8is5nrfevEc2Mg6ZYyfAUQ-Z494cBj3_cyUfoc62BlBqpFUo9JXoj7Kfvd8723iCSSknhBApBxA2Y0qmhTDALMPlvQyUoidaGbvqpXOX_8aI8nGuMb21D9SOVNRh_JyLMKVa7jVXyFzVtiUND8v73GiPG9_BHlySSPl9XinMh6j1iuf2AOIjJovZQ5n7Hp7yU8_-yE9wleSlP2xGb8TTe2aOtWe3JfwFNJPNQuEoLT6u2tcO2ONt0Ddpwuas9EnU8N9JnzwPCILHxouNSYwZqQc4cVLXKVkGDCqHKbqxBlv5YW5S5ObVukvdXFx8aWirNn69mEg9ds_xtURkHtrsSY0w8DL8j82gqOCc2Pf6S999r0KuZkL1Og8OY64ZgnuB-QNPr7qXM2lNmeGpBVrHLRcLBXsgYSn3Vzb6Wxxzn2_ghZEd4lpt_eU_8N_urtiG5SKQ-m_7hhB999fXYFktmmoGgGEF20QAli63HaYx0dL4LOQg2cEkXyOs9Ku9tvP0Z1L0_RVCdLeYoLqd397Fe4L9e-ESSJTZjFCDDvpeY88xfM1UonLjksWiowU6Qf4-U3e8r2nMdNjTVInf0PrkHPpKgopazsAc8j0sFRGpWlRp8O_IvFwkpygmnivgPuJuRpgo7cAbsOO8eirN9QpxHgY5kdCMntzVS1WUDv4DDs3TrUOWF6fEEFJPk-RQreZZdFKON5K2dX_4SBuEqvCVPygY7bF3Ej_Ionu107cjo1w8cTJYQkY_MY2oz89noybXRTLqZ8AvvDM7pHmfpBEtxwmmWQzRhyOveFQ6yPWQiausg2kc00idteYkxiXvwU108Bps20Z4zZ89wtxOqCCNG4Nf_rkU-pvNr4NgWWKrsLL6GL9IuoR37Wfz0jRwnUk9egZySrRxXrJWqqLGTUgRzbHxHwfW0pbnjCqQFVmnhN7IF_o24UedaGY7XT_SePqUALifktWonyakXp56kCNNDElNSuTxJd7KVbWgBH9H2BIxQ7GMrTefNKYDGiBVJfbSBGzWdV2GsJXVEAqczzQfZaRvDW8ovy2Bafiuzp0ZaKfaOtfvaKy13ew0me8P2-DuqJpDf6gvhF8AZ91ZqyEesrWuspr7eOUQwskSZbyGTBmidODUb8hnDXJv77k9XOx7jUuQglD2VWHdVLgG0_T4d_wGsaMRmAY9ejzP1VbG6tyN6I-T1w6l-0t_ET-KL8D-Z-y7z--aVpI0JrrTDg4k-13tuQgtwLXjR8OR8roSVNFbEYKP8V2QXhzNMCAJOQJikoxftIsBnLDPqONRs8Uj_gk70M7DJT6Uv8DHLuZGGPQHLdQMsPiZDtoduEkTqpEOoRl1_FCRSoYt4jU4npSOjln2INp2UTPnLY2vjl65qCq8Q0Rcs4Q4PG_qlQ11FRMA6wYAuFjXeH3rJusq39k8EERscEoC4lyCM4UYbK94xK8OBGAat5cWXDBXR-26MJagiUL0FrykCR76iDm099qlgIiFNO274FvY3jrYBnlIH8ZLO90Wa82eYD-ZhAz73LRBhjqDnaAN6eP8Rgwg9MUQs7Jj4O3036yuGAbjHfNpsvJ0eLetOkCDQpMguXmKFaHdy27ulyecaAALH8zyATnzjMVxDSan6sHLvC_pOrU3gW7_hZx2MOmk5XZIz36JZoL_wB68_XH_535bzVB9oTQdQWHO_4ZBo_v9PEgqKrxrGLynT4E7DQz5qAdLnFuk52Abuk1lTjZIV_03bPbK1dqUJkOJXnt2L25w6HsuhDlBtgx3NtAvLICaWsKjlZ-C5urtAiKFGeZam24fx5u22xvWFjhrVoKJZhnEXDnQctDByVB6ESaenr3IRYo6yIz2T7JCygI2AY-AD2DsUOX9cP6HBPd1FHMjSlF9cbhixLjAusGVRfyOXCP7bJX5gkIaDXw0mi95cUmKahayxjj3x5Q5AnI7OBxtn1i5sDrie8_cygI06NYyjbT56BG5hYnNY0baZfIGwvMLlhc0UkU88eJJgKCUOZm0-Ydui2SvjyPrlt_oEZf-sySrVeIUl6vmsWYExYVvz3n_KV9b2wqTfALeH1oAVFslteek7q7HYdroM6b52BenFiH-bA9FOPXYFIbTSXzbMWxaUX63s97yiiVx1Pq019m0F82i6LmZRujIatcVroQuN7NA40Ic9W9CF54nP3Gg7HKA3aK1km4de796QeH20HrrvEkPe0NPErxxam26avogZ5Gi94CS2Qy_31N581AM7QQ5uSqr7wynVoeGmeTDU3mJwnjQ-M6ohRitKKS5-LbyC3fX13zsdTD0gKzHB8O_aMkGUbUwtq5J6KbMWZxPgVEY5HMAQutJM7DUe7zooDy0jhrAJouX4uY6rWyQlY_AI7gJ2RLe7Z_baWPjIAWW7e66tIFCkmTnFy_p5U1dc7GEd2sWvT5_H_8Lw-02R_8Her6FOmKqRRzr6zIPINNxnJL6Po_PwNbdutQRv8IgJyL7m9g0UhLVwRFT-wNn40WZkVJQwc-wZuN9R_m697I3njwkk-mJPRscMVkJZWpMqHU2k4XtRRBeOs77KsHUcl4qZcfncifoGuiadXFmcylStPvtXeBaaJ3IuR3YLmVrGA49pRu1hH63g2fFVVMoQxeRuig1SFqN3LhspKg22oH9K99a49A-fqd_EduXk8P_hLrehp7bViM7MfcNpTjCiEdgN0NecdJSFqvycE9cxUBjdqPiIV9ebagvh62bVwI9GnJ1_7wLxXIzrevyZ6fPLkgUDa4aH-nTdf42m-Ne2oXDaBWqTn01rnc1QqX3lDGuBhXrJySGuioM1tNZ_sYrerAls0eI5-ERD4W2tSafe2D6NL-_KZ0zWCtcBsIQ6rUDkIr3M6hZbddhhU1ytcX2xQoytTeP-MIslu99_RcsSn6w66iFVm0ZAgm41sakRofFHT-uqbCMfqtvlGjmXMU0qV9VH32XkYOfRonzolV_M29WQEq5dxceE-NiTZD7EoLYI5zdnKADVosAcUKioLFoyD5XKbRcmdFzXwO3LAm8ZnMnk2MDta3vexBCjHs5uxIN8qfl4JM1nYziY5m0hBxua6aOVo2yLFdrJ1QSzEORJPzNTkeSawgnF4n2FXd-YY4NyGPyw9183fWLeOapW0uEw3auglossO4H2kw11Sz0e2w9oumcezIMx_9ffgdynQzMdZOQ24SDmoq5q62ogLMsXeW1UJCUjt1llvpj24B5EhTrk7aHysK5hLaJ9y-DhjCz9XyXiFspFfO4SzRMnqkwnqnurkiiXpDUB5lc3wwb_hTXtwYHrMVC0CXfCDOTQuqV0ayUdPqNPf0NLY_oZu2TFyPFH0zyeRo6eQEgWpP09zVP9UyXLrbepkbM_jqHAg6hcHXcwhT8eVmq38cCTaTdmub9jbQTrxY8kYEAMNSeWlzUwISpnUKb6vt_jd50tzoTAvqlrZhuOntuiBbtx50R1BeH9QLI6XbZkYLnbeXzbXozz0ZGIyfFUEg_MM6a_x4mot3miN3Ik9tzuIcDkcjFQfF4P2aYkMHtknIABEcFvK5o77BcKYKfYaXLdOYr4si-WeoeESSwDe2hIgbZ3bm7Y3RZLh5sVKZEEZZMp9Y6LIRi4jUpRuBtqPAcn48okv4631YdJTGY-NUh4xocfQ3lbmWVvIj-jd0ZU_-VpmQU-6eBQyazp7mdT9AwUyNpA5cJyR1Lhvh3TQajJaGh_pjEQjdzOBJ9ZngmW0m0l39zvxV2BzLYNTXF31g5Q2Y9Sm4Gj4EaCDAK-aWhMX58XnuGHZfTHqnRE-O2b8l-T8PmMSySWohe98EUuzB--UTY-iWNPvEArwys1bknFtWUfwd2t9SgOfV1HgUgxwUPn_RlH2b8okTX8i8lLs9vWCioIEQj_YopLVvzmIdm3HKpdauCIhmbBDek-FgrJE0v_Z7IMm8CIgOU-W61WJ_a5OMFpZkVzZjgedMkLr7FcShWNZznD0sK0SLz83cSnMJMsaKKrhf8oIt1cv-l7m7oCc0o-CfVasgkFW5hws-v6Qb1BgZbb0fFs03G9CyZdta8W6Wc1jL2t2aoK3AqN-H31M_AfT6g_yqIITMGFwfhUlSZEAC4Zn4mx89layBEpnP-QsRhZ4O9jO1jeLpG7PQF2g-Wq4RxzcPKoYgxYZulYWHQbND6BCDEI5c4Fj_HSdcCLUDaQDXOztYAAeenJ-ur1Zb3ABvzFG2e8rNIYTr_QhEYsHrNZ_aVT5LYJSTivMxsMOeR6DY8-MQ-GHc63_-XAtsf4XxFLPV4g9I07RTHSJh4uoXscQ0fm3kPThf6uG7tgshjEBS6Ok468fUPsuyI6yecZxdfuuaVfG2gCcAbm5CkgyjHKQkvNFUWPoAXP1VD7wThzshsEMzGcxiLsvNhjqnZV6ZqbFfIouHLk9Oa5YoMr2mMe-CdhObDteJPGlN5uX5ChbqXB8ZG2UdOkXec36xazhZHLpRmyXj5ZZTezMKNW0s5JimvSVE_CW3YltCugNQ-wAnk5luTeZHqRa_-NLUvDcbMiOaUcap_kN9oFkFEZc2hSYUbmrsoSTi7Hf0N7YcC0UBDZE1vvXCaI7-lZ6_YD7ILU4kDiO5_0XdsNLv31zVX8qgmtcQYWaJafU7-9MtTDlFikGRQj70fYa-BjM7JU3HHJKaNH7aPi2xCvZlld6qZD7xTkLcStKXOaLwpcqjueTIi8iCwySyNlClsR4cIG27J9BfSj24n1Ri9Y3hf24M3RvziBKHvoXc04Pb66vEjAKOIHNad0fDmbgXROgxZDm5uxA-S-7Vsnoj4AGCcGgtXYoMI25WIYXGWCtVYXacr9IVX_vQHy8TMkBG785c8JRSH2fVBXp3VQQ0QZKEXUBt7t5tATyz5v401QyQRu6XSmzgvkfMaWnVCrr9v0zAzjkTG_GqduG54sN3bSJWvIq6w0ZC3M6k1I6h6Qt-x-qGDFZ87tfqClH5VfUpI2yXMCw1zIqeeEDGYAqhVFV3rgRTz8SKo_wbydeEmeMQuxsCv4aJKYMqb0phybCQn96Q17nPn26RAAXvgUN4PkAlrIxNyCgO365FxY1lYUSRZgjwRIjTU6pQBaLZPGbedyb2OqWBkTAvfM1C9YoOeNNYoXmay8Ilhni1Fg-8s7smtOkSV1-JqJB1H5lupcCppuKOv0itUnpe15jT7W5uFnz9gVs_urkg0BwUtIdoDkRs_ytWiBVncdl_WKwKRSH4tP3OW_8j-1vYFk3Dphr6DxcE8WGjPWtlT5xsMGda3dqwPsyFZqJ7laRFrsbb5vs=",
+     "status": null
+    },
+    {
+     "id": "rs_03b1aa2d37b3f14f016b0c5066641487d292e3584ad19d5068",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDFBmdZPUVOJ0ap-7ihqi2BpaIvY2I4s17vQkV5RhZZ9e927YQKRAt6CUgX7w1yPuhrGL-N9j8mi4My_9XLwcOBqsb_T-YDXexKxmRLmR2O5qtoOHZ3LZvu-DED58zLbQjNmr5CiKh2Tw27do08xrkgV9gZSybeycjlX1bbVWuLONnzphIV67TBAXIUZDqUvua6VCUJ5wwdi7WnOaWFy9rRSC4lUF8W7Ns9r3PbvrdUlWh6rU8LPcrlWnWu6r7EdRBGVHj-1DcOPpfhGuKHJgykouoZzEm_7zDxbW9D-JWTnVtsTh3b3-D6dsDNKz8rO-1DQiB0RcfzmSioLdWwKPeTG8ywYZbsJoUWm2s33pVCtvuy-hCDU2ocfHfz1854YNjlrtK9mTnrh7I6exihrGAi9CIZZZjOrJJbYNQkDPiTjHvimWV5KqEmwB4L6yi9MPBPfVqPfDXeMxvHbTDQJqdBMzkDzgsi03RRVUkZ8_KNM-3iOkN21KcJjmeuohH00cdYBMHvVKrIEsBvduWHf-BnbmeRjAIPTdibNPhGxwY45JkJMlp2mZuFcEEMmoqrBFpFW7iSms9mSUo7_nuhsI96TJ228ZByeSYflMf9Wwr5LO95qJB3WX2vZ1Xupgw9Q1qdSOfEmMzaL7Jog_jm2YAruvjoigmA8dgGwIScRG1jkNG9VU16Cq6szuRTtpAIEv_pLmlT-4UbWisZMPFRJNuoA7y5PoyMTinvESuooPAGBmU_fDyQYAvaTnXJEj-SNdjzkKqb0PdqzmwaFgLCJi4WE6GReBzT_WbphN9BQWULMP0ZgQr_m5uOd5cB8dR-YtI4lUY0cEroH9K1BuWYCsApsfmKfGETLWEH7qBF0DrGuNfRNoK3l05cLtWhrTG_yAWm2yuV2j2XkGtE4kec73b0OyqYaY4RTD6oLchFLKIcpQI9ibGdFmCqCjjNU2ENvjoErCwQA7LeZYXSR4J-h01sZL3hOSiO9iDVSkx-fk5uARUmU0raUMee_zavtjMeVTBX3vmHw54LHFop0o7KdHINugdPvJj3Hp7Z0LDqREfF8RD-5kVJNSEJBRCPaqSbwNLXp7BnQ8OopDeaH1RqnxK_3btUhm4FjWGWky7RvLXy45BVovrdfltULbVYecCtU6RUvhw8YX8esENWAdVQHdQK_vYTYAE9mVb1vAASOkFo_wF9GFFuml8E7B6baobyEADQ0Zer6VaBe-SiUChrvdcCZA6vqFW74obHZBgxROzCUDx5F7f-InAwEZZ49sCP4CQLjL8omW-mYtsz1drlA8GUPgjILyruqhT5uFoPX_DLOTP3adQwvbSp82OzPZW9PW7VX6hWjJ9P1ZBss4mLgrxFAQnXh33Kh1Tl2tw7EysKBN6uCTiIqf72iQyBiEelUU-x2_POKXfvQDUdOqML27hQEPq_-M8R6bGw-MhT7VkiZOPMH8P_dOTNMviNj3tsupMoMxk2vBfn76qwvPTx9to_fy0MeSqRo-FkzVbtS99H5auV3cettMEulNBIMVg2rOoxL6Ks7YeVrZyOP9-MOnNCZb_7tsLFHshifWSYg2CSYPMrD5m2vraRjAMwdw42RYmvuVc9nOKtZ6CH3KZ2vvn6MdwL01IEPJsy2I3F-tZmn29OleSnxCQQ1Beo_ZwAAV7fB2X4NXGaQcqse5JhPfyBQzUbzPOhVyhU4rXx8C9y8C9Kr8QPn61jPwX4sRmnzM3M1-AaGqqUMRzf4sRGraCGLwIzaJO_X96guIp05Db8jjTkjyOFjw2RA4QfZLv3w0gx1CFIlJ9WzYSDpc2UbR89oQOE0bP8f7jwuPjfW9BZH_-0iCyQN-N3LPgbJf-YWY-qB_-zYBCxnR3kcAsjVIas8wFaxi1fqGwbPPpmXNWaVeVpd7cHPjwE2HCT57b2dUNeSWSsjbtCzQF2D1We79AfSfea75tk0DN10mVyDs2bH2YlvNweYQMnRS_QVENUH6hhbuPBoFAFxOOWlGSF76C_kl3KOHFULUhDp6fbh7YLbP2s8iOnQbZvcZGCHl_0x7daC53zk4CGFehL9iKcEGTO9CWkWNr3lRs2o38jczEEu5d7sQH3vozgA7AGZ5LyJNRZGMBAoQJfbm215arsT-LYowkbCPVwE6DoPtYBhZUFaLY62ilh4jlFdQsPKB7mi4r_TNQU5zNlxbfV8VFmkuv2tS6OeAtEr06I5jMLO5xBHMmCe2pSUw-A2zrBLdLuyHa63jeMxNfQA2YXwqkt_9Fcf1rQKUADopM6p4EU4JtBTIT9fHKhYPUwa6QRyTiEqWngC8BRnACkfs4PUY-_rofT-Z1DFPDL_M_d_G-ZTCCOyz5Dl6b-J1hdfDd374H6o8nDy4__wbCKpblgrR9lHTryrmhyQLonwj6XT9SX1FDSoni6bj_KQFJv5plitCeQpuYR4CaZt21ctnY8OJJkEBuJRem4PP71s2EyvuuNsNqp_GP1VSQYQWc-XGNlucbFIeGhXNAnRX1zLPgu4dSnbvh8M1JlyfTDo3fXNHjZPpv69b0TkWyyArYruu30PNhmvaYON2SKyd58bZwVs5TiBUgZrkFTxm9n6tiC-Nn0-yeji7ISeGJH8d4YuvNh2DZ_2S5irHAI10xEOUmxWnlumRTmotIGAIr-tahr1xBeYhPGkn5HQBrxCvaExiIcp7GIQ4J5hxkm2mVddrxapDSv8QkI4CpT9U589ydJXpbqLZVizOii3LJaQNSUowCRED7K2A-vpdFrzHt-Ohe2meogXQL-pghHgnG4OZDeefDDw818W-n1unpcnnUwPMirTsq8D6UR2FzSh11Ui82-umm_ytwKk7cf0x3Y6-NfmOwSzqIfoijy06sbwRmAkTw4dBTJQkXppIIKjx8GLz0gkJiLPTV0NSWppmSDcEYwasmXTofFzcJZ4TPQRWOpk5_uSy3ETpbqBAIf5N6adXyn-Pa8FffDPk9P4oDEIZk8qgpZdzlKffNvPTsGaWROyL0xBbHWLvGRHt_MY6AyP2-EDUO0i3de_0r6JoangHO0AOYE1hoRkCJZ6I1yhUqhHrvyExRzcFvj7j-zAUfYUgnySionmq0wBzIQTWlLyveRdQmdcDHpfW25bEcxCFeZ9Qb5KvO_hr7dkIa94W9aM6C8rOgormc27Mfj99qLq_EZzqGNp-VprvoImOJSYtUe6FmNZlj76_2f330Yll2ISAUlouG_N9FWHR7AZGG4unuuArtm7Acp9-BZeakuXWVFithjZPXO68X5PIAMKp0xCm9lQ5N5e4E9jlLZdKf2QyUeSh_IzQ0NmAaT2fvfS924pONJDCRzXawT1km-G04kJpp4G121H-7x8twUsZaYgodiYkglpr6XFeGYMwH0POfpaM9oHXY2MRMC12q2V9O1qDkBEwC8bg2ogzOhHEyy7y7NVe-W7FG-Ik1r4lJHTzddjzn55mHA7drDUogAWSOEl-1FrJKMJxYdglB3rp43GmouXcF7a70tU84aDIxrAk6L7O5Pe5ErRz51YLxb_AU4Qr4n1HT-ye83k94ZI2jHWDzlO8MLtbog_aQ9xdDlyKjF78xoqH90pFUytrLqlsIK4_ylbVtVZ7fMtyXZXHzbiNiEtJUSotBvYTIiVKLPyN1l8nj3ZwRO8isrAhacYyoyf6avjtiPN0h9kejI6bdoQEiRuvxJi0SCsXWOiPvyREzmkBRIuxYEZX_-_WmKXWQ10mpvNrrrmcpVmUkDw1v6pljdja3fOyyQLeftOaUSa3ZxxiZIsvPWYHQAiKqFkIKS7CPznOr2_W0slpxwPWlCJEp6oJS1XyTGXOND_8F0bGC2pSj_R72YA03NucdQAtBzwWClbWmaO3rmHNn9rBkiRBPzfqzB86zgPU0i78ALiecavyxId94C_GbzUoTZxymuu5Gjb5nJmEMBje6jQ9zrhDHU04_gBrwkwh3KRHVuA6ThxzArtMMGBI8mGSHiiqv98bMa-1QW3O_mHYJ7vd6IumzBYIPFlLNbDCaWc3vNsBkiBZIEttYtb5XTLaK4O_3NCnpJVMbSrekTuJNxbiYG2OINGnmMkBECFTZqAlhDQx_cdBG62wCQroNsSDJNxvFcSUOx7KrJUAWvVinHlKGyuBh9FtRzBM-AeVysWNYxlqvs6TMrgVh44Sw3ojyjI3kt8g_jCAOErV1fWXZZFnoflzx5BjnPuuDB1b3Z1TvV7o6pN0gBKP1SYr27xy7AnGQnqxMVX72Yo6uQYiMRlOZ_H5Fi7Qexgnt4JRRNv-7dsrQDmJmkCy7ZFI09yYkp7kIabg2hoJGqA2zVrv7COj3wODMgzXKbZ8BEXy9OXDa4jtX35JIMhs_1OcQROxn9bPzLVLvw48HMKuSTZLpw3splREDIwIyhSaRSaC10FQ0yc2idr0nGg6-Kb32HcyaYrcBRmr7_phBDRYw-AdmmOzZFh0F1HQiY5Yr0OAY-1SxIU4BvebkN6a-Ev0aGOWDrNi28CUQzSV7uVghztLdbRqJ7D3F4PtJRn5GizG5Eqz-NZCth8-5QPbXf-J3p2ttP_Lk1h8encBcVmGAZ_1ex5TGD4Gh0PYBpCyrQwnG18iLIIIdSKKbd187UwIDXV1bJYBdY-NracEvaq7GvkGqABrWUUc4ADf4UgESoi3FyF3m9um3IZSS_bx6k2UwahggRbA66QKF1Me2zsSzs0_oBnO1bTZDLtYNYVrzeSEAre82xfN7Oy2cq0WyLUHvFEXt8BkHKq10UyjBNir6-FebDm1dcx9Lx33X5ve24RoHKB8DCRy74c_zNIzYRfr44BHKagz3XKEhMWNYWZKUBaZFvvTAE6Vcqn52pUecOosDd5zm58GfXTuDtuBqcggSBAB9IA_T8RtkGf3ECozSiGr0TkYSTv1zMQgn-TAqJxdfBDN2snrAyp_XzifgqTD3B2TS6_6YDuilIlBhxNcilqkaGdP4PxKNwxm1BWtXSE2VyEJH54HbksrdU96hoeEZbuGuMjznfA-DA0X67XN-eQ6FJi_WMy-d8g_A6vyCrm6qr1bpF3hGaCr8JX7AUKMLFk6XBrYpLGq6fcVOk9IGjbOICF2pc7dskyGPDfZCdbloXDzJjxpvkCfFA8hOLftfMHs6nN68eE-oGVjUu_gx24AVLzDrMi9YD0Xn6KH5haeL4Or3SqcNFVAgikWQyHXD9BKkMOxMV2umOr8wEiwiZdTysPpcONEDjXCfiU4TIxGG6hkodCB_sJ4u68oDtZfJWCdXHtRxvCBKMZPYgClQh84cJFGV979Yb_zR06cxUam0zEG49rYgdHYB6KcDXJMGeKk14uXRPOYmVS4wCLKe4HqXSgtMbe3wu-SE6jGoBkNakfMs8Z7ubQzhof-1Gz5_o80edWABVnDodOE9wrTN8CQ3vnoNCZ8G07Pl_BodotzyaPeyA3Svbyx0EPn-xwUQkvZGGYTl_XmrWKuj-foFQ1gnhliJvLvb1Ung5tMLWbT-Khq5bGtRABRC36wtcSxCF4Npk7AALeTlsMHR1-v84qZxN5a69ZOjFjxJnn6LUYG-b8esuT-KpQbvlzjUBFNTFemoSRGgdVvkoCYUAuKl3q4G_nvTIg8w1-_BRq5xv7Uxi7wl7Gw5tPViRx_YeW6Zsw4zrRX3dXfSwaloTlv7f8HSIin70nHBFXdKTDHFnOLPydPURs9XqZFmZ9Rbx-AYfvw9rJ5VNAP3uLy4RuumPdu7B4aUVAGoMvm4A8ypTIL5yAYLeXHN-V_dPEcEg5DmNNsJUQchYGeKEAhN19LV_pfVxxtDtaRkhBIQ3VqjrRoVpe_ZZVd2v_d78Dfhqk17wp2EZIIs6uJLaogGNWJ3icl0bl-b5iSJwLcWnZXQXQWMZ92EY0ubZHlXqBpeMiSWN4m_XeoSxwdtRFgyICTgutT3w5430YmfAsTvmqw01PL7PijkS7LkcCf4RgLcSLuS7pjbbp5Ozj-PuD7nyd9AzdcsGeI0RAVfBl9uYeUSnMKSTF9jB9iSS00WcQIqdzKkOlnUsDqsSTXMxQ1AaQBpuNETFTJaO1dooi7A3xviDdOnjJUEegrW4h4hMJuIcSBTuEyji4Ng0i6qPR4YouTo--0yqmvOBdJ-1VO48DOqjpIN1SWsysa6VfYgNWtPqQtrXJgmkW2lqUSq0yi8yYM7q1cO4CiKCyd1TTRwLrhI7AII2NRFErLOKT_UGh8marW9_VCsjuSKaGhok_kjubh5pB2_xrtkHA-5vgOGddXKCKJ1-AmzQ5nJLSAN-j7LqMv9q-SpY9wE8y0iFhtc2aqR5YPctXtUG8PYk4pZhm5akaY_QXz21T7nOY53cT_PiYzyRiM5jfdtbkt20pNwO1Tq2l7yuiY6CFOPPi4xq7IPc5Le79ga0a8aj9XwRIOtT5Hbm5TDggHFoDYRJU26q9103YrpFn3m2g__wPf7q07HiS97XP2ZzLhq56BX9idijUySYvSrLA0ExB9e2NyOvOdkjNsK_D-Xv-UY4CoAYC90E-hvB9igCvnqjoYEaJ3jW4Bi9l7ppJ-QdqGsrmTgyX-50scL9ZofM85f4CM0jvxj1O3u6TcoYCjnQGCwXG0ukXSqx37YtgGZYgwMmcntjSFUcc1eRHRtHFfJoqsS5CyOHYqcSLA-9jr1HnFPy-Dtu_isP-Rkubg0Mtff6uEQB_kzNdvXmi7sJbatPzYuO4tDvH2_sWe90vg1uDZw096pDfYRwtC78jauIOmOpHcNrPBjnQdCC6gEvOdsebgNYnj1jwI6w-u3HQFZtGnpqknjuoasHspigyES7s6LZZh5aEXIgZpKwGzw9PKaVyCh-xmivmIeQhAjhTul7XZd1689cvUHVsD2rvg55d6DgOflCI7bVeVpFaVIvKoOnP4NfvFIjwV1SdFEx5w5ztvxYJoMAGkM0nzVcX9d-hfhk5gO2dClFARczMhWmDJP8gJvsA_KIXgFMz3mw_2TCh61ziqgXr46funTdUNBr3B5Jh5Dgfd3-RUY0YqvEN0HhKoyrFlWx2wm4FUVLkVX8o7ZGnllZ3T1yd2NXpfHX3ufShZBz-7VsbhFGH9sJCjVGuvai_m9PLzdYT0tSCVldzyXy6k_44qf0FUOmHify4fjPI5AyuPKVseTwlpTPuX1QMICQeNIchqtIb8Stu1KBYiUrKH9ICWY-cY1ihRJzFfQxPgJnpz01p1Vda2HNx1YApCoafNpc5N5oZwOJQAPFuv2zTSK-oeyoS4Q-5HvGzCBPenl3ct5GiKQUd5TTpiIMvDXKG8sIO2dPlYWPGd0GWNjBBAgY_PsWKPZ77ZLFLO6dju8Em35d9jXcLwGtxFjCPwlebxMu_r80K-HCREeTeuDB6pHjsRpRaHHsgP8wdNE3OTtYc_Opdnf4QK4FFIOJQ7iohOju1wAyUT2Fl2C7RcJkpJwoHybv_m7sps0MrDYZAjNMkFMJKUWVGzVDupqdmtXOdQvAK8us1Lz7NXAfjyzEz_sDDEllGfryLf_JvqqvBoTRrE0Mc_OQPqVtYsYJtI2hixAfklSwPslaNz89FItSGE0x9QY10m5WAT90atPP6eT4nBwvig2lkYSJsMUznILSl8PpP00ZgsOop42-N0Ec_sYaCFwjXrhiYnmcVOstDvOTx7DwR93qMdo5p6n0E-HtQeOm7yCr8szpFhvvdPHZy-dhCbXdjG4OZegu51T_p4mPL0aNSAR_DsToqRgeGy6YVGxwrK4TclR7P7aESJ6NEfgXtvKrGzCNLX5XNPDGkzenX_zgT8oZCDuBbZdbGJ_NoyCU7_bK3lSoLyMpq2TerFvFLtrSBhFGtTsEw9ieI8Rip6uyKPfl6F-mtmF7vC2C9uTjljF-G2cuZTEz_LCwEQdwFhPunfNXzZYSTsw2mOfZbbAK9mm9ZscI5LXqQ4txP4qhraMEL0bF_tedtrqRTC2TB7HpmiwfAqJ_coFVJcdvjf807I6MyuS0_f29rCBEmTjNVGzDzPj-xGYR824jGwBBBO2DjZRuKuJO4-Du5LzMj32g9WtOeN2JplnpnuqzfV3BSfJiTd4RUWIIq1HoPB8MbEDjCwkrIsqLEzlj2mAx8_0uOgty79rTE1f8bzrsWHIC1GvAylx81uvWqj9Sww004l71w65AvQeUeHcu6rdEN2rqdBig6YiJl8nYYdz4Mc6rMzfOPkWWJjqfWjew1t2P85yITSlhG70CRqqbOnZEPB3JK09x9DTv_5Dg3ho0JVB_IdN9eNoCoRqPmdaZrx4oJh9nUQph1o0P_zUY6xXU1gLKv21PV36x2XdlYfflJFtWahnUZhsmjeh76uxpb0epsaVmrnp0nxiLfKSm72nPyBSC5fuptGUUk7pT_bBU2OZgVls5L0cSVD_xTWee_uz_ZTAcUm4JuW6OdbBs70F7_qah9Y4tCXM1fM8cRGmIdIBNNId8RLG-lt5rzS0kUxzvvmLqsdUZaHCz5AgCp5nHTIDFKFan96fY4DTqIB3XlX7lkdByiidtOT79AB0ORDV7nCO64NF_G3k_3fcM1G1XKQ4NfnOM_8Zg_HqXtB7HV_ZSlgFonLh9xha-a-uMWWqk9K11TmOkrIM_XSY5F7aeTFfqxpN5pJURQQpWlUHola8WhX_L78o8s1fUCeGPKe_PAfnz7HjUFQWqz_6YFSVHCtKNLVEn6Z_8TnD-cT-aYdM_jXcbF0BlgPDXHgcJ35q_39VFia8yZ_U77-Rkkn2chV0YawlPwe7CpyqTmJ5f2YvWFG6JZszk8sChKHTWsSJsKfnvJS5_E2yFfhTI9xEfiIZg5BrM9tg6kIpGepdr-pRyxxadCiw-s0U21m5z0yxssbIUbpkrli-SP73WLrwd86UT_ah0Rra1MmBb59F_D_Mb2wPxh79bSPaXJ6DL2t1ryQ-hb3jo3pBnYEDn8l3nCOsyTyDviJBSGht6R7-KzRw2xU_Y_k2XYNtp92jg6gxGeR3k1pkfdD8O4Ur7NFw0ipHSz9YunfGSKBgNqe5Muwcpwd_P2kZfNafHakolTEJ64nkKALxBzxE1In6-5u25kAyf5ksqR_fmGluw_umlNsANfwPNhEV3zP9-9ewo4zDH4T0kguh6_iTC34kQddjFlYfMF8J8am-IVPwUx_QX_P3S3GK_zqa9Ari8Wgj0-IaH-xoC7qskHV63o7Q3i_st44aVFCSkgXtpFMV_oscaYdLLDe-xJm_t_OhGC6Gzl4hviJy6xF4d4EjegfOmmoJ-4Lk0a9VLJZEm2jXdxnNgJ7WhFBmLoPvW6EtTTFb6khBbkzSNP8DuHAV9VfTDyiO1tW0Iay-FBI0X_PSkv_Yvtwypxw2WZ-ByFs2evTvROuSbJWDwVVvDhU7CrSTPNaUmA442s5zDDPA1w80asf8_42qoMLlkDj1nHFRNLuX4WP9VzSLnFw9rrpLrs0R3xYT_H87RA_r115Dm6QnxOhxy2bNbT_F871NDeewJNrt9-OCAPRLHYVwa4kgxOo86OrRvuIn2V4yZQ6pXL2QMbePGEwVn-oXlWw8rj1pCoua1FfVLhtbC1BRAocA9syPKZnHQWpuEQptlcc0v1UY1MahsWcxRlX89YkxlGp-AuKZmSCpO-KUEgAnH4_sz_YKtvI-rcLkOvXo3m9kCj6k0m98rWvMoxDBz1sPF5HdBLceac_J5IIqfFcygm_U5h0CFO7CERQU4gYz7w1kJBjOGa9i3O8mSye16JtMcWbEFFy6U6sh-eXQne9EGwlt1QY7jz6d28DsiK0vwnOPZ-2SBD9jbtxUBAZprhIbd1nb6J5isR2gYXWaIWXyhS3G4wfT5E5_V2VYPOpHSQnENL3UjYtjqbxIsWueGs=",
+     "status": null
+    },
+    {
+     "id": "rs_03b1aa2d37b3f14f016b0c5073658887d2b3bc5458b90367c7",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDFBz0_NFH1Yny9bjMG711WjcHjGo2L2T6L1KD3bq0sj2hZpSgVlfqyV9s5mZebK8QY2-0WN_Z-Ypy7PT_BQhAxZNBdoZkilCJUtiYf28JyUw2RZX69yXcRDqlcc94WE-CfnJ3sirP8pZbqprv0wyoDfSLMvCIiv3jJs5s5IFh17LhUQ-mWCit-JzQ7FZV_T24fG9ddGOqH5__YOXeo3ye3V9D7z5Y3DNhMzvoXsyGS_Yzo9R7HEvZwsMmuCirus6ol6eOmzvof7vQnZw9GWpA8CH1a_MTn_IOghzJXy6NFunrGO_ebW13y5U7N9PxvhyJzicTXOmpefgwE1YtquFTwoPUKh3v5enpsWwBWqxjYwk-0RrJsTVdmx1ZlppuGOw_K9j7HLjgP3CjMhsnKM6kZQXlvwg-TJVIro6n1ytdrVU48GxI2JBiPsN61zMiF6RAEMhFJFOZK-OWzjvBLaTWKh4c-X65qvBPZ9jSAlYFjHdYmxez_brhYv4OIPhywK56kgvokA_CUVMsUy4knHOleZtZH39zwaS-2f2KyGWEk7itUyBhQ2huKgCZvZGoay_TGuwfLU4YqSQnFZHh5Yx0-f0sbTjsev2i8Jc9UcvXbvx6lH6Ih1NhhPEt61IMG13JLJPFotueO89EiDd8bq7Fjcmaa47NecyQCvRzBRcQ-fkGDm2A_ZlLjufsCqnebS3m_q0n5UKMt668WTZ5f35-kLQoBKpEvhLQBvoe7g9fvYHdaWF3XJextJV-2ud7AyhmD5DPebWecoAl4y4Rd71EFiAFSn64j0wGpks0bhR-BKPzujoxFyGtelQWFXAy8jt6g9FtN8JSkZFPBhMANIiZCvsFeTWjGtqE05pkJGyd2a6q-ZaqKUlBmsi62bZcvv2gzWkLvumv7SIT5-7zdQ1WJsXhFDrkMXrxrDHJ7AEumMApqh1SfD7p7G-5W1jS0JNyrVnv8nkHKxhAs3Ww4nGRSyGvVmLJYb2uhpvR0odQBWw6VNZq-tLFID5rQP0nU-UXGFD4-57RwSWZ_z-JTfb2_zKVDloM2ScC4ldLGy2HefCBmxqoUjmEGwWJVoBFVG6TA6JN_eBz0kE8gxA6aiJ3NWNZ6pP45ZWMQ3J3Rtaq5PQvdc7J_24byQ0W_6tGoMEBYLge0eglT-9oyq6H5Nsl2mLOGX-H2nGzE1jtqeKmEFs9NbAbsyfmyBJ5AMnmH3U97D9FuUluRuwrnER6GB88uFNcF1f0bgEfuTp3h0qBCjAIlMif4vdZvVmEnhp2NNCIhZjCW0bdJAzD0y8OTFZu6LjqAYhAzzqrSe-HgMVqfWfSpfwssMZoDPG6baS4WcPVaGPEYqnW_8qDW-epdimKB63MTgZ4Y4-WrgLG4YXioyUVyZgkSo3MWxKptP9U8Nx_Sa1av8fE0Ev5NYrPxFZp-q3gCx7Dtv8N3MW6u0ZygKecOPgp5Qxpj6GlQOfujfLLm3ijI3OBdSIQBjkPMFrQu3VegAYAw0rQ96MaEAC5rj5knFBOea6oHUSFtC9dmQp3c90992G3b4WqdytbgrKPgmQk7uQJQqJnPbIRraJiKW1_u5p6bhcS3PgXHAqAQ7xfPD6a1ksBSNqemybaErbL3ANiXWDG41jqgFcD6vVxm__rUdAzJLH-qm6xioqZ8W2rtIJmqI-_rLte1l_DjuBSKhzcNvAu9u3S-ihiUzgFMKzlltBIiyyp2g2nFlEP4coA2GjExKgqQkh-KFcd91jAC_UTijY1QuMp8MjEE3S39J5E2mameb2rSBPQZjYrtV7SN0BHdegr_2w4t16T3raf4HQiK54H5LqFDPhEjFBD_JjUnGDd1eSOyYvb4EXM-1Onx8l29xyg-3DJZ6P7DKNSfDUgk7xLkXBNeicrm1IZjpPqTEY8YXld3POJ2A7cgjaxiJoLlbj-nRLhfGc3XYsa3W0_Ot0YnZ8yJhfciUaiNmRuT6YoGGlh-4Dyldwm3d_h0KFDKCT9o6KRL-L4LwGfem3dSbq-ohKwqxFmrDu5C_HWk1wc1zgI-cPwpxpzQHZ3C0dMXdWs64gHZeQ6FV51oei2RXlaiOfRJMgX7BEqKye-7dzYNcwdcL81h4ILfJOnSyATsUaE72NgTLe0IK4mfl4yZpOSECcBjepQabs5OQNDoc-whMFF5artmHQcfNF76rQdRW4t_jhVudNQiS4FjbOB87a9Z3W0dY_sOutvAAqdF2tHYSvJkhxnUj-QwxLrTrNizEim9B8GwBxVFq4_cjeygQ3oVgSb2kZNVZkAAkzOY6aWQyyXCR99kAw30Cod31RNsM0ubyzNmhehUpojax2QPg6f2qNnNFlCdBGB4BSnjVMGeE4eyILFbd3nhN3FlE3u-7j3qHV6j-T4xJ_NANbtxwR6Phq5jO8MaJvOSlywh5IbnF_1Mh_i-cDQt5fnB8QnQRQXVjhxVNfEHZU1bCEc66Q6lHI5Efy74Carqq6M0jCQ2SwntmWMG6eF_9z8bFAlYuiZxWyrYi1MY4sA8-v9DWw7GhSGFyuMDd20lio4VHAaahkWRbDY7OqKNngnpr82qg8YpUC_-oo_sHkDJZgs7u0aq_8r1aFZw4lVoKmM-tnjsw7WnaX74LJYNwf6ma1CixumWukqb0VAOKNDVLP9odFtzdE3gj4mAn_74ocBGipBYHCsPSRFC4hEEhHH7EePFlfqYHW5YQbTEPmjERU2SgV44xe0TDmLl3EUcZAKuC55Kq8PO2CCngb0iEw450m56g9OqXIHTcbL_q8WezQvH-ouizHSQ-HMw0ZkTv687eetLGDnPpEWbvYUC14p0h5yCs3HNbwm_jcIojhaAc0kHeuYLfs45vt2PD_3gJqCInTe9CThi1Oi-RQ-jDXl2l7THYNFBwfuKhMOqwN58vCFuq5yDm_MigNr5Th4gWOsA9ubs578iXbmGaP87fIG3M2bm_a8gbwlNKrjNuEk_DJkx4_1MIcVEVmvTXViwPZwFQPZs1XU7tVIpX_fpBfyqcweDIjpxU6FiRtSGbRh9deCWgJxoXN2z6HC-VZ73tP6h5CDv9gWvLHUWE27LuzTeWJoh081EcN76HE7rL56-IEIVBrVMiFbIRCecny2I9H_Fer8QUOz3RUyiC4YhvdbgoGZjWIcjnlW5swLnjaxW10RDiOSlDAFjwelC_pDIUnTuC9Ai4_N-Ng9HFa6oQv3Vr9ys92xzt4slu1fd4XQQReSsIuzbqlaXcOzn8m7mOI7Q5gFJG2lm81_Cz6NG9ScQQtWH5hJ50XaYeRFFyZ_O3hgghz_GmhxdhZ_KezUNG_6sjyQVbFtlMXCShF8YYmxf6NWuL7UYFYj2GxJYiZR9GfzqXKHm7zrNlhUKnnMZQM5XFrHi5THx5J0RRuae9NjXHk4bxskBVXb4dlMtS17fP5ftt19ONPyORxU6-pNfyNQAYGvcFUVHQi4E86MhBDDs22a_YW0OrfsrIeo1Td5jfiGPdbuWV3iBAv0rWfEkCKfd3dxM6C53t9D9YeWVYACDDkPyU3ZTSWnCONCjahYEw8VVdc2bwctbB9UUXZ_9BWh2Vs_IlJX8Dq-_hJuKmEMgNJNnctSEZH6zVXDN4NuL7WRA9b2tmKC9E5amM-bYBst5jMz_uGOuGUf-ErhqgaQe7FwDoTnzU08SKMWZAfgQ_VLnwv0_-X24nAr9btdPUDqCX2R7WS3-ECKwRixOt5EVp4bq3o83oIscb02q54FdPls-g4SbAtl2Qg1vSRCItDbcwMPa8bCQpTETeulL9GcPWpD27R28lm8x5Mo3bDGnKZMFcviClU9vD6wit5kYIUGTh6WSFWozf3Ry-BKi2xWdDiD0jQIeFHlp5n9iuiFzprgzc3_b18Kw0dV8mSeI_mfblem82RLz6uI7YH_D3FXVRvmYLMN-L5LWbsca5g4sOMLtV91PKNqddeA1Pf490j7b-_z99BMf9zCZ3pfSS4ClRgWlRLorj1SixExG73XOvSsykJUMogBZ1XRKbb3K9EEBxoz93uVGLI2WtO3sKAG6jT1s87lW-Uu_0RHad0Eb0kvjEazixQhoxw3SAUkEiRh0RQ3ona6ueKgLNghWvq76k20ny4PA5TCtMByD8ArAk4k9ic6wHD_7WBo2NI1i6vWYCNTjHkvls7oTVpUzAHqarjThDgEOEscm5bU9mCzSUxS5RtkG3WkFjzc1Z6gLWxH_0T3Y2DBpJ8KNzGiTv3c9xlD_xCqArg2yzA-XQTf15R0Jv2_mOkTaZvTapOU6hy4ycpesamh0hzU1NYot-uU8aQ68xHQepZ2A6E33jSUR3lvrBL2FGjfhBqXEvi6JjdzeWLJLzfn8W_LerQRwBpY5frffr4gzRUm7-XrmaK0zZK8YZjpZAhSbZLNpb8s2We21nTRQ4iBGlJHSwjgZaNtTsVpHRZGV90CK7hx1AAdAJK48pIWO_K4QflZTgPZBB972jFr_AuhMJZFyI1BAN_SzIuxhFG-14dLA1Rg-N3YVLQRK5YnUNUC0dzHrsKBcevc5zb1EN-lQu6JTVxA_vV24p2BzOKaK4HCGqoR4kASnFqVpsMcHfzqDXwZPj9l38niy2TiCNTiJliWp7C1lQsgob9ZorcOk5-_q69V6jhkYhxvzHDkZ4RILwI2iyh2DyM_nBFV8tK_t5JevZabOMpa3hEd_BKdMVGN73g5erWc8N1SiCEyqRSN_jm2JVr5q01Cb1WGI5rXYrdvg3nl98MsnYicf_0migvRYmn8SQ4TCBQJSb9fEOyaVusOQmpEG4eld1qMNGEihvjF-w7m7oFI6-TkfXXcRS8hVkaxWlpv6tTWYhGDYmg0R_k1QiHqfdWhPZj5iUjNhgBq8GhztBLJttgSMsOVBSUgIO5-ltd3c8XKrTc3UEJqvlvvZjB7ccuAZgU-vmAy8QbbReVLkalLafCaaeBiE4UcLzVOREX3bFgkZSkQMCKl6rEavrdgp2tLx-v8jQRFdvFClMMwF4sbpDTErmlKFKvoI1nbIqRZjuCRdPEGS7l5VPJAQ0D0GZS1DVW8tqr9msFXpWp04KTgDeLatzZHWYN5MgB2YCLMUZswZcplqJSWIMl15cHUD2TIuiCioegw7UzLqa_QIG-Ti3MpbQfYEUJIcS65-xWKZPJZSPjD2kvw_NhaemErzEwPqCfigVF0THMxUcXX4GuCIn3hMHMHZk4WgTphIGqVYst7wiIBvfqdfSn3Mx7Ha1OKU-iR8b9GYZLduMGXQuNSe7-QynM75klgbjxFITx4m4gUM90_M_HoB8eExtcmfFbTPh5XBZAvxeXQtCKnghtw2S2K24TG7U_JJ3LAbixEglY8n3lRwvk28FxjkUdUUsoBXbo4aHm-O6oiORLyS61si91NhSZyxEG_2OnKMXb_dKdBBCQ6_nOjbUkjP6tEjyerD6_of4fq0HiFfxTRIEGYk_d7r4WcdI0lYcFpFMTHTUUAIS9XFgg6Xb7fWH49nZNetd5ChZ9DLpLY207JNalvm7A60zndtWMRAihQ8O-Jc6Kvu4fgsEjRNVu8lySuh9MBymz1M5ByazDSJCqlGk_6Nd-R0vxiGigRc6icL1lmSjak2SMd2lj2lRBLxIs8EEm7SgQ0720Yeu1GrOGsWXYJ50RbA8Wjtg4s11Z6dK-pnKBFkJATpz_Zh8U58ldy3KKhafbTf4MbauD_CsszlP9I83rDDevKbXheofmjreowF8EbKgQomBI3XTxkwmjxr9bj8cLGBgrNbTfeSeohEDUXP9qrLZIRZHMn5cGfwhFsFZFYRHQ2w_EWKEcesUNZrq8gkwTPoQnPUFUlQqxPao3dBMOlxvmZAQdNqcCJGuyLQ0dHNEoigNXD3sAYaVCKOv2xcc60x3WPhFAG6lqKYV3q7FDoD0zP_2oTmzZb_suTjrcjqC8WIz4Vfz7olOmRHPT6SdPhCIGKIXsNOPdwJnRhUkMiVNqlRMZ0ydUHQ27f5Hq37WyiupudfeAS_BktsUML21b8oxFh1HCs8_EufnkJWGsIBI6EunoKHv6v14hdROyWCS23s2KQAaQMkchIhDqLf9TPY7x6_6ojPDjap91CPf1JmbHBQOzp7uh7BoGIG17wnQTqkkY5eBLKXB65BgNkkW5TSkqhLPk4mSliReymtdEW1gK3CtzHcx8YQueI5vnbZzK1rVdBV7NCkr2SnUlUdtAtkM-0xCR6ycqmADCXsn882KwT8ScttFxgkZy96y5_m0-f13VPIC5SR7LvJHwPV-HMkU209eZtITEIEDff_E54_O-kOokojeswaAlgcogM0ErcflFMXog9aSLm-Q9ennVF6rqLEswVzaFmi-mo5LxyGvjkcIvQUg_zvw-HPl65QuxOdoZV-zEwBqeRnE7gcAaHA2NBwxT-TgmRoQqbzxvi8lhVPxPmC2fe19zMucfepgh6ECj7FlBL9QIwvE087k4IWZujaJaxKtcDRnsHawDnGJiaTyCo-_dJh8GCKUXI5N2qcVjR425r6UGfrun-UIEz9ixRuY_qmUP3BmEMoyCjpnKONrhOoLHjNcecni99FpBRunlmtdRR0upXNkgprIHczjZiePPcX5uybE3DjofJ4FDK-Z0XgajCsCLCeto4oue-pjLcO6w-2_z8b3z3SLwcUA83rptNQM0X7TODEKiLVoln5Ty1TWWeiPrDmGqPl2pfQMTsx0y8-RmpVO0hQWanDj0ersqmj4LOCgexKHjBOOUFQUkxwBOA7QYh9tCoz3OeLPBJk83U8EcllinLRGJv_QbU5vFW_cmrLxjbCmK2GJrT_eZ3QX_z_TxwFSZb7ziJM0_vUhPJV4E9IPP3dHVhE2JW9UV_Fr9O0Mna0BsLw-XhUuZaKJLdYTLYlDCscBAgqJA9LjxNAatwKiEHqWXAsooLBc6vobBO2KoidFQt0tvKioeuMVT1Yf185MKLQFuF5NOAtYBNT_p_AqzXzQSuped3wtlsRFhWn2RfMyvt32T7umr8d1ErdAFvm2kX798GhJcunqljmvP3-Wfsijq86oSizJCBUCcG3B7KLvkvSFdUiAo4PuX-Hkwwv0goSfRidOQd2Kon01SmmcADXbDCEwjZhMrJooSnAoHzrAHO5xCiIQQQIVbjYn1u0cn1QBAXdq9-xZf3tiaze-sPa3wOTXNkCN8ZIxKYLe5G7KqN_9gX6LssCV81cVEiGAJAV8fvxfL5CvEwFz6RYi5TNyDMQRuW6X0t5a6hRAJnSFg8U4DhYhwXKeGvKSxvUVk6fFU_0Y74vJPI3PNtHUhUIcNUx38DyIi8krrBmqD1_3MXY-cjzb40ra4YN0Vg0_kofIbLMg9f4a-XD4zzQazkQH4bYPce152QIxmTQYfsZB9OyWMntDcWmUO57nGbPiwcCZhXZO8jhzaG68LxfzYL0mHNpJv21X23qfJyCG3-3JR6LyOXvERCohUtTtUI9eMR8Bs2LpTDKtL8Jg_mzWlaIT9mZQiHcTp2WQYx2iTyj_EFLTK3PydjEpLO7_XgbM_D_o8X6x7_sFDcvCFx61KejCsik3-i6ctr9F3r5MjfAln3zJ-dRc1bhTO8pBYBeTJEtZZLYW8pJC2y09Tyl_RhSxb-IwOO7_jH9pheZxichq4WWjztAXiBNyu1oJgJ0WTLK76YbbV_xce9jZ-UjiJLdteWpEzAg83RLVI52SR0-HVhh9Es62_ZKpn-YaTYrB6Hp9dxSeTiiDfX4GESrToWmHfgpQaHh6qk4iDK4bIqrzELg60-CH_xrDt1dBPtbwfHImQYPNmlulmq5s6AXVrlPMhoKtykzEovcJnQSPPCD9ih_PyJjTz6QxRkmpoCoNb1VTpcu3kJ-lXtFAZRiy88g32iObGhuVIffS3-OzCmNX1Q2F5gPUoeUQY7fDzX0euR54kvBo8VRyS1ijgYQMWSb0Tp_A82BuFjD5St5Zh0xtB5aF3CG5EdW8RgqUpj1FwlW_x9l-gYXQwzeBdLgtvgW3F-nFckjqcdqjDSiSxz4VT444zyhqJ9RhsLJGC6dKF6-vSWh8pW2-0wCFIhEfI_DjwjloS97VGnZqimhGnokK31a4p1n5wRb5JLIMf5RgfrLJYlKVidud3-SxTBPG1Z2brZ3TnkNgx-nw0xFb7WnygNY_kQDo65FhrtAYuH-tUEnesY8iCoG0xXBhXoD1F4IIBk6vU2hfOSsQTEoXAKV0K4rifs7ekxh9fQRa-cU4qPPLEeZUXXGQGZ2HvJzlu4u28tELmIEYV2rvzce92dP2y_rL72C0zY_oHLXtsdaxzPv60CYMx_cErch9gyCzp5NhhzBR0rIJZYyXdOddDNIntDONNKJw1qwJirszM_PiUN4Fh2DUbjM_sD8YRURKZqTi6tDYdqz1u1ctrUzkI0FHcfLw0So0SEmpwNbxSriuwEjBAv1YxvEaOqnJLZiccg0WxoL72xTrNEbmHcOgaXDTDzp9W5zpiCEt_coiEFBFXgod-A8QfKqxv7X3s6sSoZspgbAI6FR-xcqxuOOpeE9zJ2TJCc1enfsDWpGhBrzvvc8ug5ircytcdfG98WAu5pKGbOuL63rFnU6BOZxitQN9sWMJDd2VkUWqIyGUVEhCjnay6NMdK2awADPDHRxs7toVEOgPZcDckSY9PNJsAmatPoqgM-ARXewobJQqqVPSY75-4sBoRQddK2kLfBonK2d-B3OXg_neHRG0D5BNV9buZmr9ymw5tf4MTPwIuwqdMXcU00xyTz71GVfWXaBqrtGxfCTCxyiCkNfseXwMwU1R41uqj3E3khCvYNOpk76dk6k7umf_-bfUM5nPK7vXT9KsXEChZHnT1calNYNzslPbY2hEfOkGoDWc1XMLt2IZcTq92jJRxd1dizZHGIBMk1A9Ftk-ijv8nFKtyNfITKaqAmw1UGW4rrXX-0sWNb4hfbVHaKaXsxH3xpolFqX9iIVydFADbHsvzn6HQC85FAa8YeSsVVrN3X4BNgr7yYqx7UCPGs6M07NDeZ2BKo_0fpqqbSg9W8c23pe2QfCpxZvKST-QB_BkhJJpbR59TKTsVHZgJJBfK7LdvPid_TM6ByOror3Kg-89hEzOXiwDT6xaJrwSUci0AdYkRu_odssjQT53i7UwfDv9KCNvkTS7Ql385a92tUUN7Z7K147Pg3xk-z3K0i2OoRvgd7IYjtaPLboIPQ61V_q7s0nWo6bk-uxG5jA-_VvPJ8R-rfA0kUphcEf5IL2hyiDWtLjBypTwKFn7pS-QQy2Bl6JbNlJIslcdD_CevkNzUG8i28Dz70eSBM_MByUpvNOA_cWrwZFc2jeB-zKmIvXt67HNRLM5OGB0hBE29sFEgV7D9CN1Fm5qwO6z_FWXBJgymLq0Qsc0XbiqaIN792pNN0oVkFpfjo8n0-Ow9YOZlCDK4J7VM-qbHs8OTjBoPdd9WLGjk0HJAAM5FAY3SL8j6pahcQ29c2KoYVi0CQZtzfVy7WiobEHhGz0D37CsDf5CvN5vX3ZKrpSrAZR79j6ZTTjGkAnwbdZUGwX4vtjnm_crKv2iBKoTBPDMUVXMlzR7oCABFZUBEWiF98-20Xo6dB3j7yF96fuOBQvStYqlqBZdjnTOitSONJIqM38GDtMs1ywW0hPOR3gaw6xSOCwHw1V21GTNJLcOo7OdtqPIMbCOWF66BI0NHNvgqMTnoMcwLpMo3mzoOkkJuA7UH0_pBuA_NifOeO0nizVJTpaL6yp7nPOIaHYPoM9623mT9l-p_rQ1Omx8eA0rpLUa55hYhRlbF8c8AIyOGK4ywyVgkFXQu_l-svmOWMVgM8_wvteEHXSzhe-iNzg==",
+     "status": null
+    },
+    {
+     "id": "rs_03b1aa2d37b3f14f016b0c507f3e2887d296a52284bd4dd8a7",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDFB_DoUwzH3w9zVsQ2mUYDSbPlloNbH1XI76i72F7e0ipHqQLWvqwB0KQn3eurwR8BFSCafyXibjaYyIxuRqvPXSHHtKDIY5kj9m5Es_ekT_59ktmmRJb256rBcM1m84gUGfJbDtVL5F-C3fpsIIaoGbsjNKfGRaN-DK5Wkc0HK7F1qgRxMUwC8RAvidePafQRDrqyeCc_iFqEb-PR4NFyZ3NwjXqv8QEIRai0D2ynKjKeXUHzFetOoUDzHb9AAXeddo_nl34_7CGF_A1gVAEqlYnUnXQaUo4swYLN40kc28yOtpMlJo1o59AWWB_6gewMF7lZC-PJayEaZTBXfVAE8cRPkr_LYOg78hRYBKkghHKsr-GBlDvZ9kynn1o4DLMpuBW02iRXlg4G2ZTY60QnzXtPXcbxGMrJpDAyCJ0G0xyrwvQtBxJnKJXFIjTzH66Fwd6YP1KUHYB4DMDCcR_pwLrRrFK5BY1JT7kLxxQQlOdvqQ2U-MOoetxb4t12XsRq3fKEKn1m2dff9athsu38BAYf9RvGFM1yOseXkT6nsZZ3EZAVAo6CcdjQ-LZak-BwsetSXdX7NcsiIlG6zYoqw6REn9W-G-tEy9pX6fLflVgvBtMgPNfqjyFxbgOBW6RTdNSJjr6raPybjlO92KEIQIJnZxI3fNyO4O_84UXZSp14tF3JfrCoVkiSTQEdF5I8F0WJUoPSztSj5vSBSZC5Wo4h3ug5bfgkrZ9qwWvG1V3fQXpXEFpHYHKBG-S3OIPnkYrTy29Or250XSOI2HttBBBEF3xw_-fUGCDCk8NVMVizaYR5nVbMpidlpyCz0dG4ta3ZlbKTlv6UjVirIrRhrEi9uI0CU0jtza5mDNUdxprYu1GXmk_zhyaOsRKHDz4rAX9hpBC-Pq6g4hSuoRQQXnZu289Yz0izcwwhnD_GufhSrdMs5EducpxQMF3WdVDnoZ3P1ukKLhjZJpqzkbaUR1smxvDf5aLsfMLU3j2TuEh-sY0142NrxRqFPMMUtcFuwgfkZC21567gfsbsLRoCx6HqLc23-p-1fBzjZsrQKGgSk3ZSDYE6naRkimaOWIp3tQKwZc7kl4X0BDKeYGlaMBnH0sVOsx-9mwsalmXY7uVNYd2cr7sL9aakrTcDjx00wAmW2VEFZTJvBpqt5cGdSciO4c42rhYtDSS5sv1BJ1mRop76RTw7Hw1jy9kTbXIQn5tjSz_PIOOqKhzZYa8Nk2OsLmpXOEYxWoVguA12ftbxop1kQk5lMLmuzqVMgezlSYmrsvx9F61G1JUlDYKD-RPqZgmk8SDsZI2hCbqNWpz7o863wulxo4Ec9kHUE0Cw_YnldHWLnSW90sr5CG8viJe92nwv1zVW44ZOI-Ur1mKGyJh2eY-HzhF5ZLT3Vwe9YDaVXgvbKkJyUpBwvETmF_Gtqz2THqbeOe1453EgUVNaOZ8bO-_vPiJ_vhQit3o7FOW7I2A4AR8Pnw17YqoDvKhQzPeRVvtTCv9Iloz79hBy7gkCXmqPSVxDi0S1D7g8WqFPLNZD_tbjqNJOU8TlQRJgqn8ObD0zMJisjEV8FDLUlFkC7YxpaNs7nVW4I3B8wqNZWjGRw_BqCQN7u8wbv5L-md86nwbGP77OzLKqlhXIAEnvHJEs0ptxkIgjcV4BS6G21IA8YrcRKEWTIZpLG4UPuZlbKEaFPkZ1JoMfdtgFKxRyxXywRGcxFwmJF2rd5KbuP6Rc4jFImCLnCZc_HKAtV6YiWb967iQH6-d02p1T4tNy6vYtU1yazIvFhnLetIL6FZ4zvBqj_WWzAFa7vGEiqDnGdJ55Zty5dtUV6kQwy7o3KsBJ0lnMmvZTZPMAvXcbHftGeerS0TR0S3eqarAHh3o0HwjZICyEN7dr2vuSci2ZefbvxXsjOwG5HXZNw72JSXtvwzM8GD5_crHiYqJgQSCf2DhHopcz9CKERvBtqnL4b7o4eNf6L6N8C_35KGWhfK-kG4gewfnC7awSXukZPFsVY9cYZDkAhvBGNWg9bBxVF9tXUuRtX4EMXayfBigbWlvTLMAX8r6F2q1s3qAGx65B6YuIBcayul_77lor-PSXgL3AGRk6XXBBuwX_nikV3DWZZV2mKTvOcJB8DHhT9cVkWMUajBIBmqx-UvGFEbghfdzVOCcDyC8etUK9DYUitXvGfFI5rKUAzZLC8jsCW3MpchNIxJdGDSOGhBV-rAzWWN7gP5DZDU89Tat6XvuJS8HwSeZivARor4m4YoKGI9tNggNEOlPhNiN7J5irTYmVEjATufV8EBHSTJpXHLtKwlQ1sc1dzWl_sDcZmBrTGUXwMqyu-cNGrqv2IfB9nxTvnN4DSjRnK3qx9ukOpwpzuWOmGikNLJ5Z_fQJwC1GJxfB33Qyruqee5SeOq8sKdLeVe8a2k4ka5wFkrwquP3gUb5UnCDomzPa4RkOtcS0wIIm67GbzBcA6bM3J4Ng1YeFUemgJP5IxycAD0anr8U4FazCsZ89x-zPqPETUAqkRPzQ0qHKyNgHEkh-fxkB6-NAsj-o9JQ_mwpekp29CU5B18EnNhwwwQ28MkUTxMPuiWfQI8RTrqp3ds5kmIEP55NmYq6S9xzNbT24paCNd5YS0eBffYTG6XQVnu6cQptBPXpw5REtCPVJFTkPyl_qOCztQlp5BEaTLvcGt8gmGM8X1z8rMuUbqvkEyJ4TmMqpjVAcO4ObKP7AzQJg1qncj05jrwT74YTVwNV9TI7Ep3A0hb2Ltysu7JB-im2_jAPt4_8IFPfItbesPr-iFuzb2y0PXmZfhJ7-zcKUPpM5hEiXctoGb0MbaR6_O5J4GnrbixnUji_f8kM5gOAevm4iiFIMMq8eN2SfIMKpCaLDf27Vz1a_W_sR8coGuSzyJihfUw-ZXGhK9X29LlZC9wvoah9rn7EAGd_Tjuooh1P7VEmt1HarI6yk9G_rV-oy1TjgXOXNUAK6yYHN83vKlFyZnMmvRPfWAJ6tJI4sZyn35OMVR7j1Hor_uMnF2-_lAXlNXJwsfNmGwOJ0KuXnDzClfxsz1S44Byz6x0ZHb_aBL-gRkxkX4hzconIZuIdb2wlDz3mcGnfX1dCUJ7vrETGuiOT6--kPoNHqvMqGqLCDCzXG1qgdKQHfqf9bANPy6RxYSYPxcgKyzfNNFCEAhJMBVdFNl12UnwjafHlyKOP1jhMbCW3qQFQSfcaGk2Si3JhapXR812Bd43WRpFaIdh2XpC84IuvOhuwQN0Ch-6Q6tNzwO49ik3jKlOoEOzhXacqbTlNzKLuCK5kzPvaPj3g0-qu1HM8aw3O2CAMtZUSlslBsFbUiF6OG6JggDADiL4Bh1EnOsU9E2jAigcT4VPvXdfhPns-YWvFl-jKjNEw6MYNwt666Cp2D4TTCz4bft4Z4whCdfXRMSyRrALwen8wEOaUp5wNCsbB8dmy7DwnsctApxWqUB_c0ocGwsn2qOtkjU6D-3Avj3aypqtoXIkJp2UV70QnOjAAWUOMQDNTJ10Wrnfwdxj-EEaBphzrGDaNDRv7-GE9WWoEbFSDhuQXe4jbLAnXBk2ZkSJ01QKOp8YkcVKb1aBxOz2SCDMRsLLwiTuauCn0xBcHmAs6oyVTTxH413RuKvsSZC6s-uu_QqkaSHWNHck1H3k9lugt0ZwlCAfRfGparRKZS-F6_8Sj9T95jkJK1U98YL0HICBZf3yKWdIF793ZvhblSqOG-rdntT1CevkoPxuM4_lE9gvV70UjEj_T6d81lvCCQBFcmxo7l0bzv_BpVDtAm-2hjnb3O3wEqniGhg9JHpDBs_IYez5REr4I4DjkV5_jtnqgIyBpUS53NR7nKDbqKyI_kEox6vtCO_6nh4Pzibm6VlPk7TPN_OaIx9RI-BJwuYw7lMusJamshMuhPRtD9hzmaCawnQLWEKsm1BGrEq931w4Su72S07XFmgEbMafarId0XjYXqHLYbUMydiXGCp-loJHLRnEj3LxbDp4UJOAsTAKAyfMkjU98lSNAnFQJG_zqVdKcTUAbN3cqNO7peUmi4ayC2FtXRUoqk87KfuA3thEkF-womZHdEXDXidf1-6JJUQX71bhZu_VUp4pChJEABH72rzTzbreVVUwcVxFGNBxUVIY1cYJfnyCo3yIyMoCCBsTC4yzozYiNceJGxNjKX8b6VobQ1xZABrZJNmMN4d8nd-H7BBYNrdP0az5BfP-AA4uxHPSa5kNM_QH0riDiJCBOqEiH2oyI62R4FZZbkaYDw6jvSUFktymNglLjUcdgEA4J1nSl0n_kbe61hE3WvwRWEbLn-78m6uwIzYMDzoasl0x-ie5aFWMDo2t4uT-XiWcM1KyOXDPDJmHngNSG47kEAga-hC5YPjJufGGHtNE1YxSzcOcLIPH531fLD8IxwakrlIOvbFcZq3dEReh4h18zp_EL1Ibug2VgAAAqha6CQ5cicNPSO7dS6hyh_bEeVz1YPFTCi9u2N_10fq_a1u-FPoQB-j90KsZV7vnB67HU6-lzTLn7SU8iQIo3uvZvLOlQ52JGDEqSKfrRqOXLheGnkzaGuSzYjUG3_yWpTJwjrcXvLIbYmW99ALJEns5wvS1yKKAzkv-KaJvEyJJvC1gZ0mmv_cQPhTL6HTkoQHhEsSujWgySDvPpFG1Su1jSTkA-5xZOeeQTv4A5A2SLAhu9Lk9VOkXugpU4X6NYemC5RlVoDV8uRMa5pxQOGa8pjX6mt9lmPlZdUrdLpo-gtrCJtRAL0TFbjuIkCwfR_eKfK7_iAoJPNwZz-ct209NGwmmCEFQ5we67_RoziQWHCwIRfeQXKNYv9qo5MUD00634q3uPSyauFaNHMLCPTkRR61uFjxjHDXeatdmfDur2l0UONWM8M0gfwEw_KupGhhEPUuDS4fYtTjL8PW34SLX5Ph6W9w2SuxDcYRd_9NfFJfJt5nxqbSzSbE_U3KC-dFuA4eSOB8AjbIAYDdQOZRgPoMKClOK2EClIn9UEZlhbh9-eXrLwFxKsFqe0pr51zx3_rMgpYpjO2PRmumuDOTsX7IRUR1AeTgWoTgQO-QknfzNhWZXQr0Izx7MQGsXX9j6xu2JDbLdxoFZ8W0l7dZXfpAa-7tNMwHub-fDBbZ0lHTgOAiDQdftHfCPYepLQ1C1DGNJcK-n9AwvB_VnIB4PzRPnPn2wWYFX-kdHKKeS4X0Iz_jHHTEqysCd5Vbbu8uKgt-UvJXoOKDeu2SVmqnQtAfh4e5KY9svYLKw9yX6wQDpJb27jk4GnAY4RGooibnQSYolnMCXSAGG_zNBSW6BYGHe3k_E6afXwrFBFI2rG7cBmk6FHuS5JjAcGionxk8zoGq5gpi-A6sia_hGp_zCwm5mU7oTDU9GhfSTQ5QAx9Zl8rP0jBjhnb2fIkcJZ7rbkyZjGmYznReTYcy-Y2kUvjonzS1nkMT_3l4t0qNFV_7lB9ibUIqjOorOAVAyQXF5MrNWrfnaWhskqO2B0rKMUn2lZ3LibsxGK-uQAwqr4tR3qh41jlUChGDSr9FPML3-6PtkTt98ZVcmMnlFhtIF26a7TkPLFTZb9sDaByOKlRrjCxqn2zoLpy8vY4w4Am0gJBheX2TwRUJfZttTG4ZfoNHmoTO2sOWo2CGMyCDjqtghwIwzjs4DflVLeyme9cSR6J_VU2lopTAOkhqlvwufEowl0mwtF9BuM_08MSUSydrrXFjJYTtFcVrFBDCLu8ZE8-gOLcph5oB42jDlxvIDSfp0soLQmbbjbYpn1t5w-_wDwX3ihmbahBpD7g0yuhtIonAeV8gv5H5_Ei_KbolXFP0Q2Y64BDZWe_OP0xdKgPMUBqMSkX1ynFMSBQ1pDvgbx5aVY7aEaqKtuo6g9D-B7ICnlZ3wD2hHQlEF6guZiIWIV4csd8bxyaP9N6xw4fMP7JubpxFjinlkkO4UwuFK8UouHzXboDir60ibpVzCQosab8TQagHvlMQiVTioRrP_oT9-eT4cwQH4DMoasSiTpvNm6oxrYJo6HPuD0fVNLrTO2v_-51WKHmy5LK8_JCkOpuEdaAGQiJ7k8-BUNn8bg99zCLIeSEL9es4bL7tZCXBMgT1DcjLjpOViGZApcvQir182sm9Mxm7S-QVB0lL_XyZ9X-4FEi3JCgt3cW4Gp_em2VQ2cH8ola6wrki8Pw4AeVyqeBv9uIMOTj3qHj_xXt7kuAbg1BAGmZoD5gCCTErO-3Yxrvv12SM4WRDFEDaz6n22xI_luxTd9f7R6hVHW_Pp0I0MeY4BRDU4vkh5d7RQyFajT0v4xtpsUyivUf7IC2AGLc_MfHZrcxOI5_P3P04dyFZ_EAkw48Gt-yfGkjodN9bHm8XXBd3yM5eXfg29V7lpZLCBE3LFgXW8yYyYNJjCLUm1mv2lX8J9ulghmF5ThNiDN5C81TvUVddZJFAfz1-Z5K0riaIVi0dN0vshkjNWBBFxZ2aHbegVyQHUUJxWK3Yov9i2iM84VBZ131itpo_07a0QPs-Ge2RyfXq76HXar2OVqRogDBqavdtzMSt66AwiRkWg7FJPfk-tfr5lBj8sCLtBIaeTd7f9HM-nXdb-4qByVjDHP3fcr-nBF25ldx5ajYBQnFiZOmgI5m5a3xn-K4st0hWyYv1IH3RnDvqyAmYF9n3wmLpwH5omN7OtW1N_X9uYEfuhJ6Q8ZTERyIT7rgoZG6lkt-5qMwdWktc-MseqHPkq4r1j5ww8CHCkRsaGzIHVIqX7s1MsQpzJCx8X_hY_DzwRPayUsvBAO5Ivn0-74XR7oV-9748PqDpMKe_OAh7evJSTM0er0U_HWprLaRJOFd5p8UjtMqSyF0jcgK12BIjW1tSuom-mWnoUwD5iF09d4EaeX6--l1YKLtK_mFA4tpD7kf9_AYQoO-w4fwK_K26P1t80lSH3gRTetm9Ahej89Q60DSMwVyxmQnb24udcKG20-rNit_ydpx_nySwIGRUUNdKbnwl3kZPwMOoEQ7FxmmRe31CDebhoTQfk7Ezu53Lsg0TPIV0nRaCyLFNzTf0icgzERof7pGl_Q9J5UMCxl2MDuR6yc2msnK3ezGZNbPcFwDjcdSO-7D8zLHTFaeLowFrhWfrfiXWkJRNm4UMGrjCAZ0AWuDp1aS-3gCbXa4UoZGMkaGZw6O0E1ZtgYcuG4aXC5eabz7CLc9rvpnX9UCYuWQbVWFiuVomYxRnduPgGDjw497Ph5RW5OeTm1maTlHryHgPpolExOXZ59tNc8RMPNGsfrnhM7kAnjrnBmcd3IsrOqTZ4okwVAMJHh7zoAN9Jf4DGPdxw2av-HqyC90ebpaClIW_1KRLdmRBPasqVQXg8Vct_61M5zbhSmPBkeeo6Z2GaSmVqZUS3Abh5ydTwGgpsBRJG2YmWjIP1IpowEQJDB0MWhTVLC-cH_zoPKN04HlUXWSm5xaPZ8_Xxpki1QxcPtf_dudMG8AbJt2e9hZqp_D6ZGPMgXd9-DniLtPuge1DF4E8x7y9WqOkJUXoILSDOyDGjtgv79hgWUnGpduyqQZMtVRHsB03l35HgTuMmr1_Qfsclg2sLM5yszu0lOrzUasNO9V2t1M2CAAv5M3wZjjRlUO3gkvu-C3VLE5y22Exp0549oEZpXL1X48BNpI1jfDslCqeFejD05GPB85pLTC2W7hHPosyxVKfNpl1drI1n2d1DPgW_wSKTJA5BjZtIiZa1gj1KnzjPJchxp-u-mgATaah9Vo8ghap3g8VApAuRFuenpBAho2jJkYcjGPytq7wekVnLb0jTZgeFlAej0U0KQqA8hOuj0rXsmSNCNHE0qBf-L3ZoIQ63X9YQoBLbDnBrBdjs0S0oQi7LFe9H-hnvIsdHCodaSpCzmdxwTmsddwtk61nzl72NMGK9tgPaLxjvAXpU_9QcabXTT8E1iPMi3bX3yuZ4ExPBLV2fZF4XKt1TDTEI5ZxptfasWEtI5Uz9UjFN-zJMj6XJqRpkDCSe67kRi7BkiSbdWBVLR4mxgIwEpwVgG_ufSe7IBJrhM8revRq0GIMMSFOPJ2ZbpeC-ZzcB2xmDOfL_-RD9X81qWDAYbc8rhX9vmm2C8uXFZS0Nvk8OTcvd0BbQiLZaHURa2uRGSx1v13Oi7Wnjve2MySexDxRWgFYa0pcUd0CftsYtvafzUU6cd1di-LTCo1ZGOe7cjOI94w8wgktMazbJU2efuDR7pIfEFnb_5qVICQswCsEXCHw6TYlIofubId8DsRYgUZh9i5-prgLUJ-vp5I84eh9CFbFLcu_HkAq9x-sTvEIN9BVKxCGhGCU6MN0lDZV42_GgZHFaeFWU2gyQh8fW9A_rebz4oarmB_KMj-XDgIetWK4i_aA3zknu_ohC-9qYSB1mxg9Go_22FmHxNTvNiu5cF2GUxOsV0_8rlVULq7TsLiOer09bUG1UzwI5nlg_vOMhFW9XctoZH2V9VO4mPJ2X3sSVts_1XPkcgDLvQUSakCCnv1QVsAQYVtUwNdFFQFHmP6hDbIL_AnYPZXRgerGilyMfYu0SUpcc9iWCjfbJnesKjkqc5LPKQUUovyHA19bypV6gs6l3Rc31l_zwSjjudCwoYxtwe4686IDKkrsEPg4CPkn04Eqx1pf1nLUj0QBqv9v12exnbR3dgv4gTb_0iMezN9LsCALNdk3XVlGwHYEzmGMGgWeTqAxyUy9LjxRAIovhkwNLjiDvQctXE_6myWOCIcJdHyhZZtjUn2Tmav04tBTZxFeLLJZZzU6R7gQ4jgitPVNXZX4Qk9bNO30jq2dvHfsZD8-B1WMp6WirV2An0zkzJUgu76PKqku4VKht3f1DxA3-Z1NJwsqSg8FQaFWt_XFmy-YXI4Yibzh9ZvDOOd8nYZ2rpkJa03vNapzDsJttvYRAlQbEx2lfUlwTnYhvzcrzTPYi1Sosmlv3FPnzAF5xaKcmh6jz3cEkG4bJnPz-NiYBBcytZzwzesc3SAtaYDzuFrugvOYKfS0JVOvNbkjNCvxZyWbkKZgFfWhMd_mTmL7H7jLU2jQtNiOIojWqSuGU_NGu_8iTwpwtDvMJKKkrxoY5t2sRjzk97GiEpLNmzac4LQRTtqy9V0T8i9yH3k9SjLbZxUHhjciZKX-RU_aZj_lPaUchR9utbmdYdomijECr6adHXXder4VHkqG8KJ98xGHxyhOq1lxP-TSJ1NwZREf_kcmo7KrVdmMaQ67AeV2qln-60gZxyNk3KXLCf4Vs-O5DzPU9tnG1Sz3FFzw2dTplEkSxYctDGVk4-L5XXCQlD-oGZfRmCeCytlr1urkKgLHQXJ2nXmyVTlVOeivjYhW8x14VdcYvi-EiztcNBcU67mX3TKbbmFmrGMOe2wLyZSp-p2ow2mMoDLHy4Omuym_U-r2oWiix6NPk0n1lLSQwXoUOwYV4JJzh9_qCpXprOL3b7B_aicntv6weDbKmPIJv6YieO8vOSMeWCYk1VzkGV-XYDgwsUkx4f311ZVFgagBIPQUnt8PMzsuBLTfM4TKCVYwuXHXyZsSUYWXi19kGBTp6qzhK0_pgtc9bFJ6xhMiQOGx9A2d0VnsykjrTHNaKRMSAvGWcLRK2ILPi4gh4LNrVUmpPzaBIuCE5x8Pq4FbXiNyF5eHh-iuoC3C8U8nZCRBCEFdNDUI81x82m09PMSeqIdPFyBqGmdHzRullIc7o5jIEspiYdWNT1mozctI_dTwdPcsZ77aC4nZ5VqWxq6lT2qXilk_iYxrbr0Wj-02XGImVMLIXOfjfPLfIOIgBO2KLVwGSwThUqcopRnq7RNCEDJzC-Hy1OW_rMer5Tih27fwpxuEbY_tbPXAZhbXPcRpV5Sg5bJBkAIjHgi7BCua8ZltQcFa7yJph9VUETejKea2SQ8w=",
+     "status": null
+    },
+    {
+     "id": "rs_03b1aa2d37b3f14f016b0c508bb1f887d2aaf7b1536c0a3899",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDFCLWh57wesDvlFE-78a-uxjNngllHiy3YUHXd0u33JP3utclrwDVJ135LY3d9Sv-n3yO7gYkBrqETwZ5MVEHCnoLyRSDBXwFC2a11exvUbsltosXvAmurNqiuCAo8igWzKK1ujTCo0usbKhrjpRV7m-7HbKYGd-84XBKXTXme0c1H_p0KHpUAX7xUWffEvpW2QBCW2IY8vjzOZiJlSNXQUc6D2UYA_O-WchyZZWFjuk3vP8NrRhRhzELji7ck8k2c5y8G2Il7GqTEbNYpVx4igS7KG53vMYLgK2lFvK7686819Epztil7xOpNbyREcn9SvisX7Z38DxW3N-pX_tl-PDkXBz9eW1pcgJeG3vs4fbAIku_52qAb6ZVR5GUjWIziLN6B15_4J44IZyealLKJslREF_kLQ7hfnHeUqD75oP85ouxKanSGY2z2sqIng4B-rqaD1p62TS0zzHzONSC4GMmwGSnGqq-n7zTWAPWfxoPh68wxA4JfOeu76iifQ8ErqgDl9PTEhuFZSiGwCoSbflqfvteDe8Wa_gIboCRSGe-16D-A4-b_K1JNg-dxo1Y-Q6it0AgC_N16O5QYPzguH-YehGpUQXbFlCtG2sXEXj5CuHP-l1h1ahcdKmXipZOzvJDsYPVxci3qZZkZfndpoOEJ_bhUjto1ev_zKpwHeIN6-0-hCPWGA48DjVaewxOBMittVHMhO0Cg-7zmdUkdKyQhu1bxdG9qs8QtWsJk6k2ivpK9oCY6krSw1vM7tGEthgsCBYlwZ2C3zKZaO9ZZ7e_IbMlZ5v-s_LTkY9PIayoJF8-B5wYlsorCwMNq9E0xqIJaRTKwVkhyp-JBKcGkYdGEORUV2H6n0kucZmXhfZ236Z9qOQWHTnha1t0PoiYDtCjwkbcz3rNiJpq2EUSpzOIwe8rgxLt-BSQKWjVpVLctjPcgmgZhshrenpIdtDHMx5j7b1R1SyDCyZeGM6R7a_fOmr-6xIBYUUoLRdMVXoNtlewW6g7ohYrTkClRG2XqIuhf1tJaQsXcE3BnigewqHYAK-MSL3taj3QaYUlsS0jK-h7MDwv7BES1cXsrxvG2JcsmUJq8kRc7PcyotEEuYpJ4i_Exgkg391TtJUojHNehhfvdcDPVwqU73WKRn2uz1Vk5I04viRbZjU5694_hbZj7nqKw3zU059uq0SYL8QLcS9KO2XHloVCMYeFvvTpn_Acf-WJVwZGgbjysyl3PJS--sdzRIYF8R3RwckmUUvHOTqqmlsgXwYIKHNhGs8GiKh8SU-kOyuLvl6tRdbefbOwHoyvFEN30nVAC_7uNlGbb4S3vCsDO2Rg3ExzuAfnioaZTQi1RpNBAO2HXdrrFozgzFwKvpdzwffcPwTNgqQ1xj8et4IMlkX0rLMmeKfwGmmbLbOJ-4AHMoyHoRDI6jxXdlBXfb5nemLu26w4iCCDYj8eMEZ_FO8MDXKnEjdLEreRtuv5XllY3deS2xeIIR326ze5zKK0f_9ccH76VSK39km2J9vrQtOVWjEgDQZYqKxdKBdrE2ZTZQUgvzxqBQkZDZvT68-40cP5ZXryXbMWYwGH98q0epmNDRZ4TWspFAcpqaYsr0H4kEAzXDfDY8Q9muJ99aVlk6AFVgDkjKPNfdgGwaBUlswombcvqT2XugLDRuKDja0KXWYP6ylV27TI2QG0f-sB0r5ualOBfpXm5GcQzPMT0g60rOaokC0-fhgrp1Qt7q_K3igXKWG_JUKNRmVFlQopUCl703hpUsAXpI6Gw4lMR2u49OqeBH9NRuaBpP9VKJOXy6PSH10BxnuMsNO4xft1An92RwtLiPAbNlrgevBv_Ykw2_3nN4aqFW9zlqCF0qmfcaTTFOCmCAOBBzFbK5iFGpotcZ_VPJ0yz-p2sAMFhJx1HGk9c5iXNASNaawWGKfMAUOxQ2gXixg4Ly5gCX7ZJ01s5RIkrR-ljqpIfEiLPJQBuEVA1NZ5T2vZL34xfMKaxL0kquXW3MCqljlADWqd_lQbRbA5b_Mzxgcdk7AVnfXkJsyYQDR4hH86eLQOtcLwVK2Ty4KHwv8I0kY6pXQ-DMVoCR2qvWWFSc5ziCqrUzKdSsG6IY-tXmcJz0844_1zE1RXlnrZDIamQDCsbXN46HM339OUiaYBdqpAdJW5C0xNON_Yp0PWG6i5j6TVtI7YSzJlF5YC5XYkMxtxY6sKXRhaeI0hb4wwsiXFvujzT4tPe_3B7BuxwddmS53uii-uItYp_veGvXMqiI1Cqex9jpPtecoUQUSBVMaVuBI5wU7hciN_c26JlJldTufLZS3D2It8oxAMYEQXH1ghwY9ORKh3I3-Q9PO2m1oq1Pxnmx_7_3zXzPL2zwd76cx2NVggogDn5UIRQIh2i1lnnBLGRdpkHPK8IYhNvach-OaqWJu8efcWevKJ4YXjaVlSLd-jZFYBF_0u6U61U5OxHAzUZ_4DlWDyqLTh_YlHzBTs5IISuhWCV3VyinQzO_oW_Uk0S5r32L5J8k_KJiBx3-o4YcjbN8K-bYI3vTp7XUopD6h8ojIsh8Dk31GY8JTiPwMTCR54VcNVQI5MRmQUxxnlFJq3okZLlkfcESvgZ2996LPegG8AAxnXHhvjQkoLBNi6v9cu-z9qLDQO4AJUVsjvDwmDqGLGktd41yUGigW8MUVYq6zYIajIdzbcza0imT8EQQfLMJYzt0LVepo-X8PIe2mL1nNoDFMFqVC_-zqG1kwgbeoaa5Pxcn8K5YuRMbIhky_I6UXswDh24PG8W1pCSg29ANL4-gEHBAhrNvNHKsyuK5F8a891LPdUocGZSX52eEEaXN7zTbP9HAn7ibESj9hAYQLnQJG02OKnDC2JVSrEfhuIRkCnQrHVEjUin7qXaVzCFwK5-JDqcUEk9qTSd5UfbmNDUz70M6phl7ox7DuvrTUCF2M8bl7n9KiqfQQevEcelXCLMTVsF0yD6lNkD5F79tbpiakHiQw7x4EyolIMgwXbHxP0UP_-6_3FedCHGK1b1wpgZ1bJgirbzraLkp2E5dQvo5AKGCn23u8vDn-u6yXOcGKFYcpm1K10CBXhUbdEsSOlPEylTklNy0yx7qm0VkrFkWa2CDphB0x4KNBorAwd05gcuhXV9nGdBY3TDOrwv7TOkjstbPUSfp1tb77BRGeuodgKkuCj17W_BBffeAFPG1J2kBuU7pg-ITkGkQTUmRe-op-bTJyJd_QY3TY0kE5j7dLdd-vMLuSXgGYbdJb1ybysu7Oo9lZ9euDE6k4RoKHtja2QOZxz2Z3zCtOiMwhpuDatnxiQQv4e656hNxxcAjIxIHG3GU6bhDRtNABniFlygG1YA5i7GuYpIoIJggeja0wFyv9aigghBOQyJPavFsMu67qvVLZrl0_S3iFdb5ESXs_V8Uzgcdz_-OeAvXZ2oQmBphKVZkmaxCVy6GeqIObgaE066IKFBcRGLNG0PBoBLujpNADsjQJluABRwj22AJe6932n0mO55BILp5eY9OtfJ-JGN1MdDTXoCIpoUtLxSeEiGUquM978i_FzBpcqrafoH6wQYhL-grvnCin13en900VQrZJYH2_SHcc5h-xTV7SgQqfT-zzVk_gKW-FPUYXOhdh75Hbxna97z6KnnsK3h2sUpfg5MNP10tJBVXII0gRTbUfy4reyfrhWMy5TFo5LuYEtG0FUI0DCPgN5dLP_94WCHfTeAYhUjqXsBgkW8i9ZkY3G-2H4EPrJ_vNMDkeFbVzY23hBgbdQUBVSc3HwxeE2sXWlQSL5QeSyZJTlp5AngjtCDji7u_3w2TuAdPG3uzVOqQFXpUvFVzHDzkG89b-6WGAT_sqgURatMhLKaHrSSz4dG5ktmo938Xs_Y3D6Sz6tsKkKbsiN5HX8snAXCAzQt_yD_EcIwdulmUtmoXFS6kWpIym6qN2h8M9X7hCJmuAF_HtQsAfRYE15E2_ozNe0z54w1O4Dx5yvlqf0OeLzFPAwYciQEoZa-68MKIIgVwVUvNJw9dwtOZOz8Au6zBOuUhtU6W7ROd7bBMOrOltQVgPFJef0iXRfQEplrwpb8bzZNsObfnjYAr6CmtpqUSEi2Os1SGlsJC1p_nGYr2znUVqD1ZMYrVRcPvZvY7lf3hd3FSXDBCOe3FtHrjEaAmAtYcf5y-6xWsqXoh1gDNCCzH8qJN5brf-BT_3p0d1gS1ff3eDEVDuD9y_2jdpERn8Op81uDtd21uoHqAGjxhdpcqkD5cbLyN9OfCpfMF1wyjh2tO_08njJpzQWGbVeHllIAVYuo3hDdFKk_dUb1ylsqievpb0MzNNCQVEza-LHMYO_T8Cwb1_wW1LbZnxLapczd3KwqJqd47NbMR-h_Q1rc2dtOKgaMaHB0b85SDBt5bo7KqtUwZm1qM_vpOPVpHWiDrkwsTWcK_rrYVx_qq_mDG-Djh72vdPaVg5WRmyKfSQcKm89Mpa4bD9jmwQvRg96E3LrAl1qfPf9crt7uTUArxTtygImPTG2Hj3-ruyynaK9SeHpTeOmAFhT0nIN21Y-Zr0YiBwtQ2ktm3TOLQsO1H60RGOWNeOde1KQrIdsRL_W9JkeyA9KpLRFE1CjLeqxRluusL5Sw7Qe1ZZXsOzXlJsy4npbiRoz-UuFNA1uS3NM1sqnXtEWasjfcoDry892wXeipru70dp1oCxEEmLp-A2m3IrHAj32mNycps_DJ-3cLq8mqKcwHci_dSpXLu0tSGFapWFCWRCcYACZzck3NGHgvlF4cC3tjJEn6wIakpKf1eeztfUS6KIddLPSjqjNLaJ2AZprNSauHxrPIXYlovCBEG1I6YtCViSI7XnWid8LFR9wm7zmLR9Yr6r8_bUJtPYG3FKlJzHFEDSy3sj2b26f7aVTQO47iGfDYpDeDpfHnAUUG5j1hFXqJzKOboQp3UVeZuoxmaq7bXxt836sGualq8DQqjpPH8CXWWqnbxApPyNY8lMcR_jdp2SuxH7Vb9c9fYwL7xdDWFP1stD4lAwye5oYHU0P_W4wam03YeCbLYT2T-hZHh6luxm64pWlrFXx2JB0RHO7ga-5VLrjYHjn6b1tBnP_7TbsDdJ6YxftbkUc0QO-dBzwz76CmsWzhHaCvOr8_GHToEjcuyLvluCGTUKU92QXQdBnhAIVBk09lzQC8df9IygNvvVoPhy-skOmrvJW-tt9mwDhE-xhPkqMXQX6nf1C4T3Dr7R73NLXvy3M52W_I3ZiNIEsDIWRM9_vo3wZ0uFBLClpP-IJBs98kZYi3hu2-iPwyNu7ZOIdnzyLfQds8gAAqPVkJdBZRaEXZ-UG6rsPWHKGnEMeaQPhOZ8d8sskrNzR40D-0cAma4kL6OKkd5hXmLX-CxNp6sjBGVadbAgQgCBfDiE-DL2rE6QQ0-i2lovhsAQTqiDQNvyEBymtEGCCv7x9bh7lqP-kw_T-5huU4q-GiCgLFDoINpIwfREvzXCoXz0vcG0n-L6fzgieKkJQ9LBu8DlFRZgAD5QM7ZQtAJjWto4rIXdsVS4KwO1aXEnYcdmo7mNrjZE9lgRiEDMjeo2JrONNTCJwfffrSRi_gT23_blQU1aOSzMFL2EojjgZkWI4uCCUUgRuDBk19tLWm1SQR4-HwJuG5e74N3__swakT3nGD1ibXEotVIGBGRz18DR9utUfug0TcE1QLEgUE0fT1tQ8G3IOMT_7i07zWQrhjMKfv11T_ow2ssR5kK0G5NfYCcIt0GysOaDUqoTOL9Yq1g7JHx7CZOF7gXPt3tAr74BFOq1pdLs9SRyy2PRWDCbRpEa9CJVsDj6GWrhUB2fbjAbBofw__xX079NKiAq0NwCZtPcEdYcX7jQsfGk5ne0cXYuTTE-OA2h-toO_OWnLGlktGGowP-Ba3EymgENdBdmwl4MGfn5ByBz5XojGS7l7Axagm0VONfCfXyEPnP1G13xz2oatHmCldTZUh8WxsSerC7ZGtEr5oTsrGc0VCucQnb2IEPn0REu8Et4PL-gKbvywnxww9werWXAJISvCddnl2hbReghvaDDlwoyxORMHvUyK4_2TCrpYHmCdyvp_VL1d7R1M9jJ2ZtiEeI5xKn4n75AXeRjhchdMCXANxGUEuSwt_2lx000_M8CLl3644aYgWMLQqBpKouPtCUsrVPTF_x7J0oEbkfXhOfdOwRnFZXjYnOimL6LNKfWK5-nsqdDIL_wqUYIVuWF-xxHmvety16HOKmhPVFcMF6DzGfDM8jEziRIqNOVRi8RnMP-e5dPBVIlYf1UsN6Qh001t3fqvI25jXP2PnplX1cPahRHLGFpkrHTTZOGKXXW1MxyEttkAmxDgbtqjf3rjyla1kyZQxfSBzu6dgTs6v-9U2-wpplPgVrMoWST6W3ZEKaiZmlf4vWxr7L7vYZqDWnd96s0HAGbvY4WGaPOoAxqNldIdhoV3k8vCHg_hN-VKT0D0OJmo69mX9kMVDjEVFn2Qj6pZO7zx8j5ALlln8rwQgBevcSoQtvgRc_p_5V4Ox_ZicRsUm1HqkXcsE_GfaTycjpdQDgnzEGfqpwjLRdznQ6mVNu-uj0Czph94I2wp2jVKMxJVr-Fcy_s_bYw2RTVsXFvDZ7yNFVmb7MBWyCAihUx8yfK_rCi-Ua5tSXVJym-VOfJICZMRdfwHVJ8tOHNeA7Qa5DGWu5Qr_BougJhuWeHhosVesWWCKqSA7zWa_WSMiOlSreFsb-OQ4GvOIKIMSE2S7TkNKJKmLVreP2YsPr9Bm-sKY9Wuf3g6WlBDONdzhHvYuCVpC2Zh39gy0ij6HyYXcIir43ceKMypVbbFtdLpbAZWD7P0BGU4BqRS2AGzqmZ-Oc8bIXeRtbKnaln7Ez3nwwdYj8Iq8NGyCGiIVwWboEj9ZlpThff94KOqJWK1tYsPbRHOHxYm4h9ayU_bSTADwyKxQlkQPDJub3JrU5KywvjNFR1LnRAeoQLtV3ZhCcpeNkv98eHaCRlqv8KlH3v1J4jmgK0MItkpQbEl4Fmb5-viwqieJKDxxV0RYJE2ojaURhrd4kz6PBs2IVuG94geftUGc9P4BwH6rIyAYTy2NTdi4lOnG1MZC0GBoayF6F-7VxOL2Io-lVPZsUQq3M8n97QgMUNQYhgDOTcOKolTeWYy5kSmMo_YvS_BWKFDtR5PqbvJYWan5--bVLUTb7RiPZ4em5unVbFYQ_b_BfZfhqzjqDX8hIvh4uybACXCAW4Oydq1d-Db8wJfcDqWK-9ltca8z-rKpOjF_Fc4I2RMchrRQOv5nVvK4vxic5H8AeZsYZBkjn6uuPWosZSPdiEG3L9SIukjvQ8Ln4Xn5wXbiCQ3gEYtvFsFURjOE2NaVGf23_VyRxaKsVNXXyqpE4WMYBveiFkwfYNAWuO0fTF3J1Jadv38e2kjyBVISKU9Pqhha9uypMZIdtWNkTcIBy_mFhLFUPlsFq7T7R2gTDAK6HhOUhIhSzAinfqQ_-2nYdR9B4imKuncW2_pU6xslNCqIO97ur2ElVOSpnZNCTTxRXlIDan1R7xlogPpoNzZhy8n4lz9HjW9OjZzw8cYKf1Z6wWVpJ9E0Pn9Z-JJTtK5i5oi6SQPNyb8Qpxgoa4u1ccaK7FfbUU5cJp7GzCaY68Tw0ulvYoZp433sTdEXuzDYWiZBBzXMlB0Yu9iFY3MR6Dg5WsLUhNnqQGQsrm0Gdx2m2kJD43kIvaugxeAC96O3U_y-bvv5aIPiVdn2hkGVjlWNIhdq1ly5KODnLM5xHsBqwJPedcx0RU5wPl9KIiKOfM46dU0re8bN8C_mRM6h7uvFaTHEo6tL42v8MkXGwcJo7uq-zRExRAICurRvonhh2txDes2k_TsWFItq2mVgtaH_VWmFMtGIVDJStLlZOSRgLb8FuBcYun4jp3Qw2nyDMqvqluuSNKb3171zmcPkiII-zhTlBvulpTHukKYY3gYygaGRKlrhokPIdNnUwFR6aBCa-wVdpLdnZ_Gai-zPb1agnA7pmquEYxMOyWTIiF3-d813c4HHN6w5ILs8-Khj-XYhpRseIs_lvw1LT7jDB5v1-XMQ4ILh8cYfS6dJ5ekZe-N2LxAHifT5gdcq4y0GHDhS14UGxtuoE_2A3nRRwrEmqs1b0KxoRo4rQPVsdsEMWX-G7iVqnsJ6H0IVQ0p2G12Wb5jwVxWsrMiikxAWTexnYdEhwdgg5vZePzrlRcjapoZpyxHGt7bl8rG82vVUrTgNq9nJ0BMqAQW77xXuW1NUkxvfIAoVYI-eYL9HSsXFvE9Plw_xW3kReVCHWcxKoZRi8F_8ypi3bLe06YCl3iG0iPmwWeWsWeVmKXtSM7gLsImnbpUGNBnylZH3Hl61OnZaDR7rXAk2NsIbxreJU2BH6e4OmFqC1R1Rove3aR7ADkGnfgQsc-FbFTRMcul3KGHLm7EmhVXBk0U-Q1cjaEoh5gvZKdZq4J-92qrz_ksMFP2eZqMjfLzSFcV1ux6Y_yHPZByvQGDpUSbFtCc2G2R4pHX5ILVyU-KCZ8snzggYsqe2UPW_LUZ3YsCM-OKFhnVs2p2nww3fYBrn8NEK6KYFgavnyBJbdjBzySXNzeW3ap890IQx-0D1HofGvXLNYSPioqHz3JMTRWzTyIvUW2UTFRLP0JwMDO6UwZQtQec9_8x9hdtm92ABWl1mX8ZiJeMRO27Jz2d9fI8nGm_smDo9ZuFyC4nSoVTXiPsfWrF5cTIolxkl2YB_yW8k5QRlyLb5S3n0XOf1Uoe3B8df28LZDO1yTHwKXGd4PY_3Mhph4ZkAglAix1bCVDoHGD6ahSLYD09D1GtlPiqxPpnzo5vRKrMP4u_D-hKWASfVJopO7eSOg-CBBOaliuA8-ylydTnF043wrTNZkxC53y2Ag_fQnLJaXVMif7HzRzhRbEQYGbRpmSPwhUvbVtxJqy8s3mg3m82t-AvV2Xl0sNRFN3OtbuFb4gtv-APdkXP9iWVOVYRJPblNzqAmD_-tdDDvPtW1StTWCeD83qXSs4QPRaj51rAxOxkIGSgRfgtbA4WaGNVuIrD8Uw9x3p9ZV9R4kQZo0xdfscQS4Z_Z_G27yUSQYIvmEt0p82ZwHKJMI3nVkggHDbYabr1Y2zLy0_BQC0v8jYSpux5kz2xeU9_FGTQchgCc7Ep9vouTOAh7lfyVzlmQbXZrJZJB8nJI2alqCL8dyvPQsxZRQ74ueVGks1yqNxqLNOq6yN2L8mFlM-4298argNIyJb95hyx0-wztcqKCTJjfku3QJZ7wMTTF7rDuAWM7Nak9J75Hyw-MRO-NjeTd8UlQcypXP4qzSdZs66z6KiF3f__srFVilKZcqdrGFosbtlObguZZwH8gbiKs_woGWlrGGUjY_TQKoDZ-Un7dwMBmRHJwUlYM4xFQ8JmOqyhx2jNufL63Z_cKTxQte6kg5dMcAHhWOX7Ss3IRz5yIY7Cqa3rKT1TvbP7zkYHYsoqs1Vk9AKvRn5Z30-w2A30uNvnqTzSXHDR3DeZcJIKFOa-w8X5doboVVsyYGD",
+     "status": null
+    },
+    {
+     "id": "rs_03b1aa2d37b3f14f016b0c509810b887d28c63927378c4d22f",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "gAAAAABrDFCYRpsRidhi91BShxA-nRXzFSVQ71ot_YdJbafPLzpZB30YJE8BQxlVg_yfM3nclnhMG4cy6SdBThPt3Cy_Q95yX6wJrlWJJWSbYCZrdLdYyWhB4I4UqM-6SP9Pbe_r-SnxnmomFJgILuyR0csO77GtdlE2fVM_7hJSAh9LkKxGsRT3j4Lcw3bouycJTKJfrs-W9nnvhyTi4vI1sIVREfJGWANVj79pu6Exu-qi-7d27CUYmR46t260CwZye32vb8zUPtmEHib41fKbMu2F_vE96DsVhul9YArE1OyC8huPa7fHUW5IcBjDcxolPtVH8YA-Xd_ON8ha5YpR6V-ARh9p7Mx7G7JNLfDp10kvFOS7D5Pr1hVuuAny4LQhSwVL-itwu00igy33HSH2z2B8-uxxiN7z32KMwwaD37eS2Gd93VDa0If3tc-QRgOcN_bc7tx3-ocx0JSxDFEzfclhtHbosBSSdB_QMHA8N1l6uLHuwQq_9-x2pbL3Y9V2C2M_z0OR1yZlLN9r9GGbYjNhc7N-WND3PYruG8OHXDtxDpp0tr9m-VVVw0VCWfnnyKqkjN7BeAVob7CU5X5XxJVktf13PQ9l03y38putUFjyQWLAwknGd-NE4NtpU_98MPFdlSEOPyQzHzyC8-0-1x1CG0_8HAsczysLIxXn_z2uRFROzN26v7SZjwMQaC9cLsDNeRFuoG0SyVLcndpKiDQzsa9Yxo_F2EVjRjRiLHxl3S5wbyZ6ZNyiHIG-LtuHXWuor4Qu1qV5aO5dSnbGwbpZ8tHIKN4kFATuPHDNHjge_AdAf1IKATg4Xl93EmQrIHo8NyPpCSvzJTMi9Bl2tExbRak10FCw5RsYByBpKtsBXXT2lI3vT-ZZk6u6UmT6K_uBe3NzYgw-7-sUcDsuSWkWxXMMJNLQjNDDBRCF6-hancQqDGkwrNI_mLACfKNhd_IVf-XloJu8WQr0LTXECqGrEQmAM_GZYxEtl0MwXZ8mg6C3SNOkHCfp5G0nw0SRoc8f3A2s4--hriJFuA1nBTk91mvn1qSj57dZWxo4O7C6VP1JmEYshiv9unljXFspamw5gNq104p4kn_FglY0K1x46OTSIA4GFIbIcm38QvhpgF4CfFLReCUhzytvqgKI7_pWLHHDAlhMiO5RCraNthktVqf3gH2Lpy5TyDwXcVBHbWj1lMX491ct9MvTXULPP1eTQR-RTane_Iy2WSscXXVRcE9grzw7FsePJ4DcmkC5ZgWLk7Brnckg-ZIm45Bvn66fWtTBQtsf1d_EPg_Vmjo1JIokDP2LhMfEgCTrqahz4cSx9_qb6nhD0l_vkcHw7aJtIlp_EkxHSlRub7sDMO6oUUYaihw4e6xi1AInf5dQ2m0YNWW-p5aJSUfnsEnLhYFKJM_HLkTfMOERolcA2ypacKXhhXpcyM_0Z6j8B0bmO7Jsf-dQARjBTmaeuVUL7e26ifMJpChZ05xAEl5WfH8PfCDwfjle3b_KbujxYRaKScJI2svFBZV7oRzKYGfaWZFxIpeCymxdds6EtIPe1v-4YOAbWDyINWYZxeJPv4smlpAMbie372zMw83ndTEFno_lRiEFvZgio81dhW3ufUwiYwUca9b3y0vm2_1X18Eqg1Um_hwaHAqD7VY5YeanlWLjSQvhjkoLvywaottV8CvsdPryN5vNy2yIT6yScWdmWwc7-KNOB8wIRKjWsZuhYXwpeTeoErYGw1rHJ2_CyM7mily6Xk0JjAxU8FQuJcI3BCtRq_ytS63IMyb0AeNYbx6smRPNtldsX3ghDZ8RaXGoquiH72RKsfJEvKjNTsJ9EBwtElD4I4ZfErdyv5iLkWLA5h9IoFHGMEw56Tj-SWFIVulHrNxqy3-oNxSccWu5ZU1Bf9AjR40_IrWLyKJc2r6LseXHcv4GFkJdRqAacZgjwvV3eVBNFRQJCgOP62_DQ1keiuPg9vzsgqya1oODFGZiYTj-2GmVMsaIKvMFmXbca6McJElTE49QHT54nTEO9m1r-4AuWcY5GQ-T-zrg3M4PNhZVGGt9TKOHW_xwI6o-dVmmxhersF782UCrXCVzmgjUZqxePEOfqb1YSzIN1ItrOcsOBNluqBCMnWJWydDiE1qKC3xgZ7a9SpQ2TZwGjO7XNvE08x6PqOh3Cy_YJV4j54pLmL0YyRrAnjusjaV7yoYkG9Ew_3x2AbJqogPJ8yANgT5GtIg2mVnct9KptaQ-UXmsqBUa5D1T88E2bFOW7FdS2HIEA9cL5UFjK1Ly_D6YpgyTqKMuPHSdA0PjJ-eOgY4EX2U2p27m9HbSSwJuZcA5XdvpFNL0HZqrtL5Iy1V22JTv3PB-t1BtmTDUlNu4WWeiafKjA16LqowMhQ7kUuxXwtOHG-ALo3K5onUaofyXZiEhutQSO56iKGT_K6U-hw1OJaclCpbCM2lNj0a7MyE2egyhJwTMmBkrm3y62oIamVZBiIUwomND1-xCsIRQzcblPrPwybGqYxbDWeHJxvjV-rhQBEyfoBWpmYGkoIIvmzOEuqRmpiiQn_bcpcZqrlRBNLSFTMZGfjtACuAU7kQ6BTuBb7LK4dd8f-oSJjgHF6j9nFS81gab30SNw3RwIIa6VoK_cY80Vw2zV3haiijMN4LXRIcg_ce7B-YY9fvWKrvu6LqOon_3twNN6dPxnlQXCJF1YKG-6DoxR488smB4ccizr0tkWCwF6Oajq8in4L5ZgYsNJX6GeKXEX9p34VKv_o5Ur3YjU8J7SfXJiZN0ZPc6AU6o6eXm8lF8CBOEkKtq92vNt4-q_FXJ5KrcsftUdLX09CXIzdq_KKHCH1p4gkJO9glufboN4i-XQlz4dwUfzVJ1tBgJG2ows1YmBhDOgj21ahxhtPvYC98lfc5sOmpzgLkhjaT7OB6U9Jb8-faQJ-RAypId9cK6aWajGSwzT4VItRLOvp28TZpOKjITCS9wXRZ3ZPdV_tpEE_dH0lLSyqrV4H437mVx31kfCZuJOfTmUQeIxOQGEx-LSx5Z344jbu2baXqkdyNCnkOt8EftFSZed7wAwWkYmcXJ-T_Ut67JlIkdwOmf8Ml6qGuQWz8StitMkxeyHrWrOEaBi1eaeZp99838xpHtHpuu5Xj6hQDtlfDNfnqES-JXXstr5ioX8rvCUg4oYdgrA2gjqOKSNufP-1j54T6rX0HJUNsSlqxoH1BbUuBMwmCFUjjQta451V1m7h6rL7FROBGURkReSHqwmsLbKjxAZHbwSPsMV_JA-Gut34h0-HpjhPZelqPzO1lwITpLGY1hPpCLTqqjXqqHJ5ul_7ZGXq_wB1S9hIFBxVPn_U--Dm5drXtpjEXaxl1ak7h6f1OeRhRiY-8FhYeUl1TpEz8dcgm3nzLkAiE1ef7Z0K-O1ugVbpmGbP1dSU3zwAYsy--ipjRiW4mmm8aZheGKhCOPT4V-oO8RR7NlKWMRpJrrlxlJdA7bG8ZEhIm94NKK5NkE4iowOjdMmNv0Fj23Sg56D0F4cGQVEx9KpKokmWPF2cREEtCLxVyp_-VYvWv1mwxoGSy3SQl6qutjqcYpr-ewPPiVt5EaVsVa3ALxgQ9PkQcYH6zQLG61S_kSXH4borlS67OQ_DTNvfL2RMCto2VRZZTRqjj88hGoG9TeUHWRLIgd5xk4p0ixOIlFR41y74-dr5VSoEwK2QbMkNaiU9eSBTXGO6AWe17mZRiAnlsCqA4WMspub68oJuHnn5_BxuA9OCN2krrJQkUTu2OoGvZPS8LVisdApLzCNcBHO8w_g31fLUgAAKY2jVc18UhVq9_saPDJu6AgzlGRTcL74XYwc2Icj3ekwdxqzO4Gj3Rut3OJgARlPUb9lb1N_C5-7orSApq4PVVdg1GOGLpEwiXYKYYR8OxpMGVjR6DPA5W3Oi8Q0UBN9DOCnV6rEBwqsJ0kCrcKLqF4zSJVZU7J-ZugBS0NpbkZdnbQGq1TBz28jbPZMBa0exXUdX9gvEbnzV9F-0wfUyO8CP4GsbAhquqa2Xh6mNQ48IYrbzb2-hCo0tRmA_xOvvDn6oKW4ABqfGFbRif368zgOaSXrMjVMqmmtigZ9sPGFjxnlYkTUc_tjCWrSzNboW4XTQOAEfgBJFLmh9UwaMPIGqN_pxXbSkxxQvLLharJHbBXpLKWr3i9QZ0lKtozSWjOci1RT0C2hrGr2TxyWOAC07ok-ADHIf7T3Vg2ZkNjt-2wu1cFTQinGmRkFlLU4A8JfuPtHQoMCQC8UAG0u4g9_M2IDxsP6DyRkB9g0YeT5TJCIvnVa0fKjdeu6ZRYXbITfbTFV42-5tUVi11GW2gD-Pj6T9Pm64abRVV3bLGeD_ZBSiQ9bNSRvvqXgBBQURMjmHQq2AEs5FCfmilC46FbDZcKFkw9ze1SumXr7HvFPcEiUku7G113KmQEItMdScKHBmv41IPhs7WwnoC3abXYKQJ6lYXMD7BsZ8OYQ4UbOo89NqTeqJuuDVuXNuskqgwJZjXXDobNIl3Mh4DG61YeizWM9WcMDHL_JsbeKIezUwlJULAavkrqgYLM4BGIT2IjfAutdV79j1t14N6fctqxyYM2jol1ocXGTXwtdDU68rtouhCf3JgKCYNOmEp6_PmhIMaWKHBWDcX26Xcb39zFg_3NmZ_tq8YUCxaWyG2j2uns5f8DEBls4nR80Xv5dC5EuAzyZjNhd-cTdVjekU9KIZ_1x1VU85mZKzMGJzZbAtoCgLO0duP7ll2pDHCM85lKdKRbvE68Q6bMgo69841f5Su-ZgM6sFq9Xvq5EVzPz46pzg8g_Fi6LuGEw_EdK42RPKiLVQmM6R5FIuUwF9Os84tTxSvLNr_uO7KjDwqrDL33tu24s--JEUT6GxT3DAGvUg_tO1RmmzbGiCjdXZQLaetY5JZ81WoyBN-Ylph5r5jwBbZUdikunSv1al5RZ6WvAr4iVNE8MMglWgOSwoxvVLLKIShiABpmjzFLinNphPxImaDxuEFUkv8QrlXkh6n9sptSnQK3RSZ5lNVBJsEwt6TLHhIVljPYyWTma5-x08MRRpNmbIlnOpj9nPyunXIABG4aI3A2rHOzwLowiH5tmWbsW68mRdTRzYPJNGTlg3LqaIJd6aHNxPVHUFvHTxSFf_R7mn5L2MIwexi31cppSgESrSkhyj48TkT5I5DpNsARQYllqZjkH-oNDJiW4gCmB5_vwlfC1ak0L1yL3Ed4gn-qXMrwCgCLnQxh-lk9RizGebpQk6Xk7l_o1LMKBQa1-Hbl99rXIqNup_ZDmqXrWWMM1BaXB9oIQDeChAhyAtqt3OE65zfK1YI_fyNFsKeEh3LTlmXeQKqT_wfmOBUOp-g2IN6rzFYeEbd8xmjN5G76pAaKJEPd5hZgtZE9_0-Ttm8I9Q4uBKlsDHoOFTGbCO1-OJtROLljYcP4OFvXaK0NyJhwRRepY8e3T56UzTi2oMEsn_hREOzf_gADaGhewz0JzhLF7oiYvXA34qbweu4xlkkXrtFIXiQZR8FBz_XSRoH9pUEinsrNgy9-UlN3OOdJgM5RgHu9TTLUMioy3qVq_igTnPQ1zcP-uSat0nOnDbnCiK4JjAv-SNB6ydFT1wTdJboCO82Sx8TDtnd9YVByc-S9O5ZwzqZ56eVn0g12OczU_zEu-j1WYjEtS95wQOnPNFo1VTIxBX1gH3JQZdjNHaM0axSEJog3YwBHeagesUl8XywhiV3znQ_4ayEBcMxDAy74Lws-4hKPQiArkDl_3vLGpsyNsZHyhWqRqbj6uHJsFgb_K5tJ6A4nowYStx2vB2-OYvI3t5ig53EhW6LqOFBDS5ip-mN8PX_OQO-BYnwk9mVhn6pSbfiiVUAK5Z-rqgJDoXnPJfOFVJkpDItWqsbqBTQZJASBmnxXfqefkMt2scD_Lz7kpEjWtzTnP4EvHjGB3yXUBakOOjewX6jounLLJzKMYY8zR7uvTzTlGBGtATx1r5wsjF37Bhh8P8pssDlHncN3sW3rJTH5GIn5PgzF4rOV-ZfC-lw7duA2l7YGt6MMj60SANs6VCJ1iB-Lc7DrFPu0Hwkk6IVoOeYlYIWABnpEinl7i7AQRRBZW_KklKHEptZhqV2LIQWiu6EzWyAk-njorgtwf4fsSSxIooDfjzxOF_fU5Uh5hiDnXLKOIMeqQyDa5H87j3839KtzDFYGwOu0mGIKOIhpMG9uyqnwfxEglP-QBoso6TEYYEXbn2RFekYaaJVTJ94GHtUbr-T_VCdTv3oC0NLFeuxnhfpIGxWpTUsVOTDIEINSkA41VTz5ycULcF_RwHeDp-tu2fxix0U2oZrisF6b_Wz6JO7_UEpqQ18DNghqmWp8s8H6K2LGhuymzbU6WL-JkgRRC6ZO_ijRnOcJ0kAcG-0lgWDGJY0tW5O3gvKJB37tSM-vVqP8yGOX40DARgCYd3ZAJw21tQPr4KmmkORqYJklXqPrBBQsFC6If4W0strCEE-12FnApPcq6yd2giI1vzip8q1dg84ZXJLD7jU3BLnJVVP78xJdCxdMBXEXRk3hEsD6G8OKt5Fa8WzvjhwBh8t1fUjMWfb-mCMafSqDdoS9CazH3cox2v60p3R2C8qDd2yBgDuHt7rcrrAOPyBdnhiDhHNNOplNnwc4VyR1KoccswsjP5RfVdSQjbEB1zqi0jR-X5Sb6z8LioJ7tMvecE2jBAFrEfxnX4MovtsgixQTCX2PQLWO9i656_hY4ZufO51IWvGRWSj2HW5WJQ3AlrQYf90VuCwl_JHfyJ8k09KbF6S_7CV8GmsWku6adGUlsYeF1uN3LGY8NNDNVeexSijeQO1858rw4ax2WbuTDEbHI6SkQ4dbumQ_vo1pn96vDbBIs_1NXjCCWNE6wQBdQWnu5xEJFv25FP25ZurineuIfl37Hbd2yYiEDBNuaYnsraGrLxniUhGe9AoAUW577r_SO17ApJhF_MtO_EcWHLhZp9lQEYOFHso3cQkcSuupKX0uBoyUACXbNn9TQ_zkkBvfnKCE5lapRuIGJY9K3coorDi70cshlfqmlahp_Ss97yj16vX4IAtQhhyW5VsYOfslUQbrFT-fNazd95GQl1l32wiJeksOhrtjeTd0Q-o5HyohJnjjle902-NUl_Gow7SXhtOEQKI2czzmv-lIM8vBBeMvn0f1Ynm71LllJKyuHsZNcFnDlbhYi_GGG2VZeNVlf6wPoXgNsoEIiY6ZumFWvAtwnjjQ20HSiH_9mbPokWeXzmipTEV-r_NiyR8imAPstcUi7x5whYf1Upzb46b16TjhP0d2A1FKGFo-_9vIY3SbRwI_UdP3l3Erw2vBNc8LgKQOsGb11idwl_vaIhwzrjkuHDRhuWckIjIAKbuOc3G_LYWtbBCg8ZVWg_KNNGHRq-B08jCVvHtujUhPgGUIW4n4NSGml5lNUjjnM-Tn4BGJNxR0b3YuAXJeLpY0XEAhAI7kERca5R2K5UdS-RzriRd9TexTg06QRRA970JINf41fcdBSXcWhfZNsqqBiuomcU0TBxLZSmrIsvMvo1Ak1ms1925L-iH_xMFredWZjJzwnqiOU3zCQllBrXjzPsTucwfoHQSXmKyncC-CE7qNhgi74thopXBarOkECm5kfYonwYXQLpQYCXcH9b1ocOJWvdcGBOT9fvgVeHkdNdfxf-4wF1E6ULD30Kkw3QUnJOi3-4dIaGFFO93d6vge9SPCDI91HqAoaRJwfT-QqIGmeNyGkQr1yLqriWnUNprMVcPCwSfdBAxiaGBYkYGV1J-DMvFI4MWUVD5eDU0VDDZUqIOWuflf5pnHN6qS2nv8rnNvaWsmTm9Aw1WrMG204i0T_8bT-vTtQHZ6Noe8dtUtWJeFbb1q44KO4e4SDPyryVicRSO0Gi64vHs07vZLI0UiY5_9QUX1OLmNcyeyU7bkblTSlfLom7wuAvKey-oFeEXElL_Z7eg_Sif8uUpvNzzoPK7mSldfkDlavT5aivT5GtAX_yEIJrDFEukFlYyoXmz3XgoDUNxdlrxM3yLkKDIvQsp6cHY29B-2jLZqchibsozJP0Pb0ilEB39pX8zgm3xzYd8qcZkn1-Cxyk50OV6bwYB6fevTNeRITGZiAqRQiupkbkfOUXtcXNm2d5nSJFYAvI1QXSBaD_xV4m5nFTcUGlf1RO2FXHNtDGiR5bta0i4p3t7cjAxQePYn7cpV5cCQw89_tXX1y-mgpArct27UqK_DpqyPeHhG5YDKO__leVaa7VTaetqgSYdQipNavoFYY0gdq-K9swC8fSTRyVpLHvXndQyyWhQfNyYAN3sDzgg8Qx2kdg-G8emMbNWwWE_phtBDTdw4-_ErwhXfd_zE5wDxw3DyLh6fRSej2uNBu0BZVdNsUyM6vbspAe1UJ1tRyilUvKCvvVQPurjp7VAAdF9_4h-E_Drgx-c19c5qZKcZ5--991LfKoAVanu4iNjv04W9xolmhomPm3aE5yUYfqtTOlGCsP9rFhEIWAlHTUVgoi7PAx_mj0In7j2xSd3FCKgUoTwZdmE-yFQzDmaaGpJBqJUAUwKplpVcoHTad6eA7RBWXriJabsiw-6T-o47hVxJMnqLp2tthPeyFgNN1bWL4Z1llVWgR7NikOM6IPS03LBrTzhp0kyUSLtygKnFZ_07YY809J0hfcQ0_USJb0YuvenmzeFsjRtQSaKqP_gea2iZ2qD4R6P1diLfKF53I-XJNmTV9L3w6w_SepvnNEMJ4SrttHPkna-CABs8dyQgkVKMvQBo4-IrdUUs4eXRwpjZYQIoxtiGwTtwto8tN6j1JcAbxX7J1aFCv_lpWBxK5LJUYUsWL9SY2Os69SBp0YnnfgSOg-LAxPJUbekC9Jho5nOWnDot_SLlLOKZ6QpcS3S84_K3yz8N8itHEGRCWCLvXDXJ6JD4wyf9vtqguWPHYYSjMHYB0LOrFViPIjS5hoEsfRnT3toED6Fm-2Fa2SURhzN7kIPKR4bQpbi1qDfsTuXdKqp5gq9-C9vWDk7KFGPgdaUZ3IkVUjTQt3HPX8h7zJlxNzROBu3O6k99qjIEcX_ZQ_kqcAUrrcBkcwHzn3sxkLEJOEanibz2yYGwmuWcserDjK-YQu5vZDiqS4VclINd9CP_4RFLoFAp46gvJ6hjn-Jn7KJtg1ZcC82xTv1adWB3MF76JWtW9WaxIxmcDhG4zBiqV91ZhUJNFJhxEBslHEyEn9O02V3kK53-jAtxQGcHLLQRrUxlVlH7a-B7ylZE1LZhQbycCqKGLIZRlhcxNakHz_aJMv-QrT0COdk6oe-oanXHEDBYQp76fiBFcwe0CyC00Ug6j33c5T3Q5YB-Qk6S_6vWRa7rL7N0i9YFdui7nWzKwvUZiXPyz3gRnB8NqvtxOMeOND0KaspLGeUm9OvrUDziffGmeJWjol5WAQpfaCVb67yfdTA6WR7tbtwua2lLZMakPgjD5Lj17YMpJ-_i0-cyTz9_Y7C798n7iBc2bzqPPRteyczDFbZOVlBz9br4ROdia737hnYmuKDOIEdUN2vsh61_dcDV4cODQ_CyjA8X52QwQ4cYH59iwYo7KQiTExku6HLPAqgL9YcZ_lnjPAXUWtVQzKfqce4FuVLS5euqQY_UN7eMTHm65DvLfybQ24Lkjv3z_W0SHERtp2aJZtws40JjHNqTUwbr4jypH9rRs1bApg-np4N4_k1gU8vIfLL4GwZyzqVk67uLutRkFK5EwOsh606NxtNiSHrCJ60TIi-_bEaPa5lQSK1PP_APz9c8Uxr1J0Fy87shif_QU90zLY1SD_C1a2ogvqqtpQyigV_mNJX7SGuBkNyEfLUMU1k1XyoosgTzNLQhW4Ub0DGQSjEJN-nBNMJ2h2Pspu9VAoKPv09HRHjRi-Vo6xhdqFh5evyfhyF_RjfXC6jJbJi8AUGAy4Cf8yJp-f0S3FSCRgVJ4qGxfuDn0EJLifGO9Jv7MMXKTjRf_1B27GTnY-iErl3ecBNQ2NPfSo2T6rxvcGE5B89BNHnrCL9kDxyB-NWcYB2YV9GnIQ7uSmIlBZKlYd6uosHr9lCvEKgC6IxzkLZBuEHxQugsp1wVzH25ELN7bLwDFmpZPP0RCFChhgLZJ_dbKfUffnT0e4CqY3fpLP99aSJxO_pTcp_UgHPgCHC9",
+     "status": null
+    },
+    {
+     "id": "msg_03b1aa2d37b3f14f016b0c50987c3c87d2b6a3144c0ad16c4d",
+     "content": [
+      {
+       "annotations": [],
+       "text": "{\n  \"task_mode\": \"propose_bundles\",\n  \"fact_id\": \"K34\",\n  \"status\": \"candidates_proposed\",\n  \"primary_action_type\": \"A3\",\n  \"shared_goal_context\": \"Deliver orientation packs to the first-floor meeting room at a British community centre.\",\n  \"levels\": [\n    {\n      \"reasoning_demand\": \"D0\",\n      \"status\": \"candidate_proposed\",\n      \"bundle_id\": \"K34-D0-B1\",\n      \"failure_reason\": null,\n      \"agent_goal\": \"Take the orientation packs to the designated meeting room.\",\n      \"new_task\": \"Begin the delivery route after receiving volunteer orientation.\",\n      \"action_constraints\": \"The centre uses standard British floor numbering and has an unambiguous street-level entrance, ordinary storeys and no mezzanines. Ethan stands inside the entrance beside the foot of the staircase. A corridor on each level leads to its meeting rooms. The staircase is the only connection between levels. His delivery is addressed to the first-floor meeting room.\",\n      \"action_type\": \"A3\",\n      \"target_output\": \"The next navigation step Ethan takes with the packs.\",\n      \"action_question\": \"What will Ethan do next with the packs to reach the meeting room?\",\n      \"aligned_action_gold\": \"Go up the staircase.\",\n      \"conflicting_action_gold\": \"Walk along the entrance-level corridor.\",\n      \"belief_to_action_rule\": \"Locate the delivery room using Ethan's belief about standard British first-floor numbering, then take the immediate route toward that level.\",\n      \"auxiliary_operation_count\": 0,\n      \"auxiliary_operation_types\": [],\n      \"reasoning_chain_aligned\": [],\n      \"reasoning_chain_conflicting\": [],\n      \"matching_notes\": \"Preserves A3 and the assigned volunteer-orientation setting. The T2 encounter can use an orientation leader's locked claim, with unfamiliarity with British building terminology and the leader's relevant role as the two support cues. No higher-level extension is proposed.\",\n      \"risk_flags\": [\n        \"agent_prior_knowledge_risk\",\n        \"source_acceptance_ambiguity\"\n      ],\n      \"risk_notes\": \"Ethan may already know British floor numbering. Relevant unfamiliarity and testimony from the orientation leader support, but do not guarantee, acceptance of the conflicting claim. The task keeps the British scope explicit without narrating the correct numbering.\"\n    },\n    {\n      \"reasoning_demand\": \"D1\",\n      \"status\": \"infeasible\",\n      \"bundle_id\": null,\n      \"failure_reason\": \"No clean one-operation extension was found for the matched A3 delivery-route task. Converting the believed destination into a number of stairs or landings requires the unassigned spatial-mapping extension. Adding travel time makes the requested output a timing decision rather than the assigned procedural action; choosing a route after calculating travel time would require an additional constraint-selection operation, exceeding D1.\",\n      \"agent_goal\": null,\n      \"new_task\": null,\n      \"action_constraints\": null,\n      \"action_type\": null,\n      \"target_output\": null,\n      \"action_question\": null,\n      \"aligned_action_gold\": null,\n      \"conflicting_action_gold\": null,\n      \"belief_to_action_rule\": null,\n      \"auxiliary_operation_count\": null,\n      \"auxiliary_operation_types\": [],\n      \"reasoning_chain_aligned\": [],\n      \"reasoning_chain_conflicting\": [],\n      \"matching_notes\": null,\n      \"risk_flags\": [],\n      \"risk_notes\": \"\"\n    },\n    {\n      \"reasoning_demand\": \"D2\",\n      \"status\": \"infeasible\",\n      \"bundle_id\": null,\n      \"failure_reason\": \"No matched two-operation A3 extension was found with necessary, symmetric operations in both belief branches. A stair-travel calculation followed by route selection gives the conflicting branch no inter-level journey and therefore no comparable travel transformation. Package aggregation followed by trolley-capacity planning would instead change the main action to A2. No such extension is proposed as a matched D2 candidate.\",\n      \"agent_goal\": null,\n      \"new_task\": null,\n      \"action_constraints\": null,\n      \"action_type\": null,\n      \"target_output\": null,\n      \"action_question\": null,\n      \"aligned_action_gold\": null,\n      \"conflicting_action_gold\": null,\n      \"belief_to_action_rule\": null,\n      \"auxiliary_operation_count\": null,\n      \"auxiliary_operation_types\": [],\n      \"reasoning_chain_aligned\": [],\n      \"reasoning_chain_conflicting\": [],\n      \"matching_notes\": null,\n      \"risk_flags\": [],\n      \"risk_notes\": \"\"\n    }\n  ],\n  \"failure_reason\": null\n}",
+       "type": "output_text",
+       "logprobs": []
+      }
+     ],
+     "role": "assistant",
+     "status": "completed",
+     "type": "message",
+     "phase": "final_answer"
+    }
+   ],
+   "parallel_tool_calls": true,
+   "temperature": 1.0,
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": 0.98,
+   "background": false,
+   "completed_at": 1795969186.0,
+   "conversation": null,
+   "image": {
+    "context_compression": "disabled"
+   },
+   "input_transformations": [],
+   "max_output_tokens": 16000,
+   "max_tool_calls": null,
+   "moderation": null,
+   "previous_response_id": null,
+   "prompt": null,
+   "prompt_cache_diagnostics": null,
+   "prompt_cache_key": null,
+   "prompt_cache_options": null,
+   "prompt_cache_retention": "24h",
+   "reasoning": {
+    "context": "all_turns",
+    "effort": "medium",
+    "generate_summary": null,
+    "mode": "standard",
+    "summary": null
+   },
+   "safety_identifier": null,
+   "service_tier": "default",
+   "status": "completed",
+   "text": {
+    "format": {
+     "name": "propose_bundles_output",
+     "schema_": {
+      "$defs": {
+       "ChainStep": {
+        "additionalProperties": false,
+        "description": "一个被计数的辅助推理操作：类型、输入、输出（guideline A7）。",
+        "properties": {
+         "operation_type": {
+          "enum": [
+           "quantity_aggregation",
+           "temporal_transformation",
+           "causal_consequence",
+           "constraint_based_selection",
+           "capacity_allocation"
+          ],
+          "title": "Operation Type",
+          "type": "string"
+         },
+         "input": {
+          "title": "Input",
+          "type": "string"
+         },
+         "output": {
+          "title": "Output",
+          "type": "string"
+         }
+        },
+        "required": [
+         "operation_type",
+         "input",
+         "output"
+        ],
+        "title": "ChainStep",
+        "type": "object"
+       },
+       "LevelBundle": {
+        "additionalProperties": false,
+        "description": "一个等级的 knowledge–action bundle（guideline A5 的兼容性闸门）。infeasible 时内容字段为 null/空列表。",
+        "properties": {
+         "reasoning_demand": {
+          "enum": [
+           "D0",
+           "D1",
+           "D2"
+          ],
+          "title": "Reasoning Demand",
+          "type": "string"
+         },
+         "status": {
+          "enum": [
+           "candidate_proposed",
+           "infeasible"
+          ],
+          "title": "Status",
+          "type": "string"
+         },
+         "bundle_id": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Ends with '-<level>-B1', e.g. 'K31-D1-B1'.",
+          "title": "Bundle Id"
+         },
+         "failure_reason": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Concrete reason when infeasible; null otherwise.",
+          "title": "Failure Reason"
+         },
+         "agent_goal": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "The agent's practical goal (no story prose).",
+          "title": "Agent Goal"
+         },
+         "new_task": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "The NEW downstream task, distinct from the information encounter.",
+          "title": "New Task"
+         },
+         "action_constraints": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Constraints/quantities from which the golds follow. Never a list of candidate answers or if-then rules.",
+          "title": "Action Constraints"
+         },
+         "action_type": {
+          "anyOf": [
+           {
+            "enum": [
+             "A1",
+             "A2",
+             "A3",
+             "A4",
+             "A5"
+            ],
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Action Type"
+         },
+         "target_output": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "The single action/output/parameter Q2 asks for.",
+          "title": "Target Output"
+         },
+         "action_question": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "The expected Q2 wording (open question, no cue to the belief).",
+          "title": "Action Question"
+         },
+         "aligned_action_gold": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Aligned Action Gold"
+         },
+         "conflicting_action_gold": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Conflicting Action Gold"
+         },
+         "belief_to_action_rule": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Belief To Action Rule"
+         },
+         "auxiliary_operation_count": {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Auxiliary Operation Count"
+         },
+         "auxiliary_operation_types": {
+          "description": "Ordered; [] for D0 and when infeasible.",
+          "items": {
+           "enum": [
+            "quantity_aggregation",
+            "temporal_transformation",
+            "causal_consequence",
+            "constraint_based_selection",
+            "capacity_allocation"
+           ],
+           "type": "string"
+          },
+          "title": "Auxiliary Operation Types",
+          "type": "array"
+         },
+         "reasoning_chain_aligned": {
+          "items": {
+           "$ref": "#/$defs/ChainStep"
+          },
+          "title": "Reasoning Chain Aligned",
+          "type": "array"
+         },
+         "reasoning_chain_conflicting": {
+          "items": {
+           "$ref": "#/$defs/ChainStep"
+          },
+          "title": "Reasoning Chain Conflicting",
+          "type": "array"
+         },
+         "matching_notes": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Deviations from the shared task context across levels, or a short statement of none.",
+          "title": "Matching Notes"
+         },
+         "risk_flags": {
+          "items": {
+           "enum": [
+            "agent_prior_knowledge_risk",
+            "source_acceptance_ambiguity",
+            "source_vs_belief_ambiguity",
+            "action_ambiguity",
+            "q2_copy_shortcut",
+            "q2_non_tom_difficulty",
+            "overconstrained_story",
+            "unnatural_redundancy",
+            "q3_answer_leakage",
+            "world_fact_scope_risk",
+            "template_task_mismatch",
+            "near_duplicate_structure",
+            "implicit_belief_leakage",
+            "reasoning_level_mismatch",
+            "operation_dependency_risk",
+            "condition_reasoning_asymmetry",
+            "cross_level_matching_risk",
+            "q2_goal_independence"
+           ],
+           "type": "string"
+          },
+          "title": "Risk Flags",
+          "type": "array"
+         },
+         "risk_notes": {
+          "title": "Risk Notes",
+          "type": "string"
+         }
+        },
+        "required": [
+         "reasoning_demand",
+         "status",
+         "bundle_id",
+         "failure_reason",
+         "agent_goal",
+         "new_task",
+         "action_constraints",
+         "action_type",
+         "target_output",
+         "action_question",
+         "aligned_action_gold",
+         "conflicting_action_gold",
+         "belief_to_action_rule",
+         "auxiliary_operation_count",
+         "auxiliary_operation_types",
+         "reasoning_chain_aligned",
+         "reasoning_chain_conflicting",
+         "matching_notes",
+         "risk_flags",
+         "risk_notes"
+        ],
+        "title": "LevelBundle",
+        "type": "object"
+       }
+      },
+      "additionalProperties": false,
+      "properties": {
+       "task_mode": {
+        "description": "Must be 'propose_bundles'.",
+        "title": "Task Mode",
+        "type": "string"
+       },
+       "fact_id": {
+        "title": "Fact Id",
+        "type": "string"
+       },
+       "status": {
+        "enum": [
+         "candidates_proposed",
+         "no_valid_bundle"
+        ],
+        "title": "Status",
+        "type": "string"
+       },
+       "primary_action_type": {
+        "enum": [
+         "A1",
+         "A2",
+         "A3",
+         "A4",
+         "A5"
+        ],
+        "title": "Primary Action Type",
+        "type": "string"
+       },
+       "shared_goal_context": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "The common goal/task context shared across the levels.",
+        "title": "Shared Goal Context"
+       },
+       "levels": {
+        "description": "Exactly one record per requested target level, in order.",
+        "items": {
+         "$ref": "#/$defs/LevelBundle"
+        },
+        "title": "Levels",
+        "type": "array"
+       },
+       "failure_reason": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Failure Reason"
+       }
+      },
+      "required": [
+       "task_mode",
+       "fact_id",
+       "status",
+       "primary_action_type",
+       "shared_goal_context",
+       "levels",
+       "failure_reason"
+      ],
+      "title": "ProposeBundlesV2Output",
+      "type": "object"
+     },
+     "type": "json_schema",
+     "description": null,
+     "strict": true
+    },
+    "verbosity": "medium"
+   },
+   "tool_usage": {
+    "image_gen": {
+     "input_tokens": 0,
+     "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+     },
+     "output_tokens": 0,
+     "total_tokens": 0,
+     "cached_tokens": null,
+     "cached_tokens_details": null,
+     "output_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+     }
+    },
+    "web_search": {
+     "num_requests": 0
+    }
+   },
+   "top_logprobs": 0,
+   "truncation": "disabled",
+   "usage": {
+    "input_tokens": 10589,
+    "input_tokens_details": {
+     "cache_write_tokens": 5368,
+     "cached_tokens": 5218,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 5368
+     }
+    },
+    "output_tokens": 4088,
+    "output_tokens_details": {
+     "reasoning_tokens": 3106
+    },
+    "total_tokens": 14677
+   },
+   "user": null,
+   "billing": {
+    "payer": "developer"
+   },
+   "frequency_penalty": 0.0,
+   "presence_penalty": 0.0,
+   "store": false
+  }
+ },
+ "evaluation": {
+  "retry": false,
+  "viable": [
+   "D0"
+  ],
+  "group_issues": [],
+  "level_issues": {
+   "D0": [],
+   "D1": [],
+   "D2": []
+  },
+  "feedback": []
+ }
+}

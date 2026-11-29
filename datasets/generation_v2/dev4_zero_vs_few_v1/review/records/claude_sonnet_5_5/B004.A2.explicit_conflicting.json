@@ -1,0 +1,78 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_conflicting",
+ "blind_id": "B004",
+ "saved_at": "2026-11-29T16:20:55+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "At a nature-photography club meeting, Daniel chats with a member whose wildlife information has been useful before. The member recently attended a talk by a local wildlife rehabilitator, which Daniel did not attend. The member relays this point from the talk: European hedgehogs are primarily diurnal. Daniel believes that European hedgehogs are primarily diurnal. Later in the meeting, Daniel allocates equipment for the club's European hedgehog project. Field photography is organized into time-of-day shifts. He has one spare camera and wants to reserve it for the shift most likely to encounter active European hedgehogs, based on their typical activity period.",
+   "questions": {
+    "action_question": "For which photography shift will Daniel reserve the spare camera?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"operations\":[{\"operation_type\":\"constraint_based_selection\",\"input\":\"Belief that hedgehogs are primarily diurnal; shifts organized by time of day; one spare camera reserved for the shift most likely to catch active hedgehogs\",\"output\":\"Daytime shift selected as the match for the diurnal activity period\",\"necessary\":false}],\"classification\":\"D0\",\"d2_dependency\":\"not_applicable\",\"bypass_possible\":true,\"bypass_explanation\":\"The belief 'diurnal' maps directly onto the day shift. Choosing the shift whose time of day matches the animal's activity period is direct belief-to-action mapping, not an additional constraint or inference. The single spare camera and shift list do not add a meaningful extra constraint.\",\"reason\":\"Daniel's belief that hedgehogs are diurnal immediately identifies the daytime shift as the best one for the camera. No quantity, time conversion, or causal inference is required beyond matching the belief to the shift labels, so this is D0.\"}",
+  "usage": {
+   "prompt_tokens": 2445,
+   "completion_tokens": 329,
+   "total_tokens": 2774,
+   "cost": 0.00818,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00818,
+    "upstream_inference_prompt_cost": 0.00489,
+    "upstream_inference_completions_cost": 0.00329
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 3.0,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Azure"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "constraint_based_selection",
+    "input": "Belief that hedgehogs are primarily diurnal; shifts organized by time of day; one spare camera reserved for the shift most likely to catch active hedgehogs",
+    "output": "Daytime shift selected as the match for the diurnal activity period",
+    "necessary": false
+   }
+  ],
+  "classification": "D0",
+  "d2_dependency": "not_applicable",
+  "bypass_possible": true,
+  "bypass_explanation": "The belief 'diurnal' maps directly onto the day shift. Choosing the shift whose time of day matches the animal's activity period is direct belief-to-action mapping, not an additional constraint or inference. The single spare camera and shift list do not add a meaningful extra constraint.",
+  "reason": "Daniel's belief that hedgehogs are diurnal immediately identifies the daytime shift as the best one for the camera. No quantity, time conversion, or causal inference is required beyond matching the belief to the shift labels, so this is D0."
+ }
+}

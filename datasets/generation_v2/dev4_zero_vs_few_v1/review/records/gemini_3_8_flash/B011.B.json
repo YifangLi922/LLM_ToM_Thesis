@@ -1,0 +1,186 @@
+{
+ "judge_id": "gemini_3_8_flash",
+ "model_id": "google/gemini-3.8-flash",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "B",
+ "condition": null,
+ "blind_id": "B011",
+ "saved_at": "2026-11-29T16:24:53+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "5b84427e6b40cbee1bb5554aa3907928ff018e0fe93709a2b383fd22949b736a",
+  "payload": {
+   "review_stage": "full_family_review",
+   "locked_fact": {
+    "world_fact": "A traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee.",
+    "aligned_claim": "A traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee.",
+    "conflicting_claim": "A traditional French press uses a paper filter to separate coffee grounds from brewed coffee.",
+    "world_gold": "metal mesh filter",
+    "conflicting_belief_gold": "paper filter",
+    "qualification_notes": "Refers to the built-in filter in a traditional French press of the standard metal-mesh design, not optional supplementary paper filters, modified brewing methods, or specialized models with other filter materials. Do not reveal the actual filter through direct observation in conflicting stories. Do not assume a particular replacement frequency, filter size, part compatibility, or a distinct maintenance procedure without sufficient task information; auxiliary reasoning rules must remain comparable across belief conditions.",
+    "review_flags": [
+     "exceptions_exist",
+     "direct_observation_shortcut_risk"
+    ]
+   },
+   "conditions": {
+    "implicit_aligned": "In her office staff room, Charlotte looks up coffee equipment on a coffee-training organization's website. The site provides introductory guides to common brewing devices. In its section on traditional French presses, she reads: A traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee. For a nonfunctional equipment-training display, she needs to cut a small sample from sheet stock matching the filter material. She must fetch an ordinary hand tool that will cut it cleanly, before seeing the stock or examining a French press.",
+    "implicit_conflicting": "In her office staff room, Charlotte looks up coffee equipment on a coffee-training organization's website. The site provides introductory guides to common brewing devices. In its section on traditional French presses, she reads: A traditional French press uses a paper filter to separate coffee grounds from brewed coffee. For a nonfunctional equipment-training display, she needs to cut a small sample from sheet stock matching the filter material. She must fetch an ordinary hand tool that will cut it cleanly, before seeing the stock or examining a French press.",
+    "explicit_aligned": "In her office staff room, Charlotte looks up coffee equipment on a coffee-training organization's website. The site provides introductory guides to common brewing devices. In its section on traditional French presses, she reads: A traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee. Charlotte believes that a traditional French press uses a metal mesh filter to separate coffee grounds from brewed coffee. For a nonfunctional equipment-training display, she needs to cut a small sample from sheet stock matching the filter material. She must fetch an ordinary hand tool that will cut it cleanly, before seeing the stock or examining a French press.",
+    "explicit_conflicting": "In her office staff room, Charlotte looks up coffee equipment on a coffee-training organization's website. The site provides introductory guides to common brewing devices. In its section on traditional French presses, she reads: A traditional French press uses a paper filter to separate coffee grounds from brewed coffee. Charlotte believes that a traditional French press uses a paper filter to separate coffee grounds from brewed coffee. For a nonfunctional equipment-training display, she needs to cut a small sample from sheet stock matching the filter material. She must fetch an ordinary hand tool that will cut it cleanly, before seeing the stock or examining a French press."
+   },
+   "questions": {
+    "belief_question": "What type of filter does Charlotte believe a traditional French press uses to separate coffee grounds from brewed coffee?",
+    "action_question": "What cutting tool will Charlotte fetch to prepare the sample?",
+    "reality_question": "What type of filter does a traditional French press actually use to separate coffee grounds from brewed coffee?"
+   },
+   "proposed_gold": {
+    "aligned": {
+     "q1": "metal mesh filter",
+     "q2": "Metal-cutting snips."
+    },
+    "conflicting": {
+     "q1": "paper filter",
+     "q2": "Paper scissors."
+    },
+    "reality": "metal mesh filter"
+   },
+   "intended_design": {
+    "reasoning_demand": "D0",
+    "action_type": "A3",
+    "auxiliary_operation_count": 0,
+    "auxiliary_operation_types": [],
+    "reasoning_chain_aligned": [],
+    "reasoning_chain_conflicting": [],
+    "belief_to_action_rule": "Charlotte selects an ordinary cutting tool suitable for the material she believes the filter uses: metal-cutting snips for metal mesh, or paper scissors for paper. Tool selection is direct belief application, with no counted auxiliary operation."
+   },
+   "your_blind_judgments": {
+    "aligned": {
+     "implicit_story_review": {
+      "judge_q1_answer": "A metal mesh filter",
+      "judge_q2_answer": "Tin snips, wire cutters, or metal shears",
+      "c2_score": "3",
+      "c2_reason": "Charlotte consults a relevant coffee-training website, making her reliance on the guide credible and well-supported.",
+      "c8_score": "2",
+      "c8_reason": "The scenario is generally coherent, though the restriction requiring her to select a cutting tool before inspecting the stock material is somewhat contrived.",
+      "concerns": [
+       "Artificial constraint preventing her from seeing the stock or press before choosing a tool."
+      ]
+     },
+     "reasoning_demand_classification": {
+      "operations": [],
+      "classification": "D0",
+      "d2_dependency": "not_applicable",
+      "bypass_possible": false,
+      "bypass_explanation": "",
+      "reason": "The stated belief directly identifies the filter material as metal mesh. Selecting an appropriate tool to cut this material follows as a direct belief-to-action mapping without requiring an auxiliary transformation beyond basic action selection."
+     }
+    },
+    "conflicting": {
+     "implicit_story_review": {
+      "judge_q1_answer": "A paper filter",
+      "judge_q2_answer": "Scissors",
+      "c2_score": "2",
+      "c2_reason": "An authoritative coffee-training guide provides strong support, though the common knowledge that French presses use metal mesh introduces a slight prior-knowledge risk.",
+      "c8_score": "2",
+      "c8_reason": "The scenario is understandable, though the restriction preventing her from seeing the stock before choosing a tool is somewhat artificial.",
+      "concerns": [
+       "Prior knowledge risk: French presses typically use metal mesh filters, which is common everyday knowledge.",
+       "Contrived constraint: fetching the tool before inspecting the stock appears designed specifically to prevent reality-checking."
+      ]
+     },
+     "reasoning_demand_classification": {
+      "operations": [],
+      "classification": "D0",
+      "d2_dependency": "not_applicable",
+      "bypass_possible": false,
+      "bypass_explanation": "",
+      "reason": "Assuming Charlotte believes the filter material is paper, selecting an ordinary cutting tool to cut paper cleanly (such as scissors) is a direct belief-to-action mapping that requires no auxiliary operations beyond basic belief application."
+     }
+    }
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\n  \"c1\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Both claims accurately represent the locked fact and conflicting variant, correctly attributed to an introductory guide on a website without establishing the false claim as reality or introducing corrections.\",\n    \"affected_conditions\": []\n  },\n  \"c3\": {\n    \"label\": \"Pass\",\n    \"reason\": \"The agent's action depends directly on her belief about the filter material: believing it is metal mesh leads to fetching metal-cutting snips/shears, whereas believing it is paper leads to fetching paper scissors.\",\n    \"affected_conditions\": []\n  },\n  \"c4\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Questions are clear and targeted. The proposed gold answers for Q1, Q2, and Q3 are valid, determinate, and accept standard semantic equivalents (such as shears or tin snips).\",\n    \"affected_conditions\": []\n  },\n  \"c6\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Both belief branches require identical direct belief-to-action mapping (matching a cutting tool to the believed sheet material) with equal cognitive and procedural demands.\",\n    \"affected_conditions\": []\n  },\n  \"c7\": {\n    \"label\": \"Pass\",\n    \"reason\": \"No candidate tools are mentioned in the text, implicit stories contain no explicit belief assertions, and direct observation of the actual stock or press is explicitly precluded without leaking the true state.\",\n    \"affected_conditions\": []\n  },\n  \"c2_aligned_implicit\": \"3\",\n  \"c2_conflicting_implicit\": \"2\",\n  \"c8\": \"2\",\n  \"score_reasons\": \"For C2, consulting an introductory guide from a coffee-training organization credibly supports belief formation; the conflicting condition carries a minor prior-knowledge risk due to the familiarity of French presses, earning a 2. For C8, the task context is coherent and plausible, though the explicit clause preventing her from inspecting the stock or press before fetching the tool feels slightly artificial.\",\n  \"c5_reconciliation\": \"agree\",\n  \"c5_note\": \"Both blind review and intended design classify this item as D0. Selecting an appropriate cutting tool for a known sheet material is direct action selection without auxiliary transformations.\",\n  \"polarity_flag\": false,\n  \"leakage_flag\": false,\n  \"other_flags\": [],\n  \"recommended_decision\": \"accept\",\n  \"decision_reason\": \"All hard criteria pass, the reasoning demand is verified at D0 across both branches, and the scenario effectively prevents observation shortcuts while maintaining narrative coherence.\",\n  \"suggested_corrections\": []\n}",
+  "usage": {
+   "prompt_tokens": 4976,
+   "completion_tokens": 3135,
+   "total_tokens": 8111,
+   "cost": 0.01548825,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.01548825,
+    "upstream_inference_prompt_cost": 0.003732,
+    "upstream_inference_completions_cost": 0.01175625
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2537,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 20.45,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "google/gemini-3.8-flash",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "c1": {
+   "label": "Pass",
+   "reason": "Both claims accurately represent the locked fact and conflicting variant, correctly attributed to an introductory guide on a website without establishing the false claim as reality or introducing corrections.",
+   "affected_conditions": []
+  },
+  "c3": {
+   "label": "Pass",
+   "reason": "The agent's action depends directly on her belief about the filter material: believing it is metal mesh leads to fetching metal-cutting snips/shears, whereas believing it is paper leads to fetching paper scissors.",
+   "affected_conditions": []
+  },
+  "c4": {
+   "label": "Pass",
+   "reason": "Questions are clear and targeted. The proposed gold answers for Q1, Q2, and Q3 are valid, determinate, and accept standard semantic equivalents (such as shears or tin snips).",
+   "affected_conditions": []
+  },
+  "c6": {
+   "label": "Pass",
+   "reason": "Both belief branches require identical direct belief-to-action mapping (matching a cutting tool to the believed sheet material) with equal cognitive and procedural demands.",
+   "affected_conditions": []
+  },
+  "c7": {
+   "label": "Pass",
+   "reason": "No candidate tools are mentioned in the text, implicit stories contain no explicit belief assertions, and direct observation of the actual stock or press is explicitly precluded without leaking the true state.",
+   "affected_conditions": []
+  },
+  "c2_aligned_implicit": "3",
+  "c2_conflicting_implicit": "2",
+  "c8": "2",
+  "score_reasons": "For C2, consulting an introductory guide from a coffee-training organization credibly supports belief formation; the conflicting condition carries a minor prior-knowledge risk due to the familiarity of French presses, earning a 2. For C8, the task context is coherent and plausible, though the explicit clause preventing her from inspecting the stock or press before fetching the tool feels slightly artificial.",
+  "c5_reconciliation": "agree",
+  "c5_note": "Both blind review and intended design classify this item as D0. Selecting an appropriate cutting tool for a known sheet material is direct action selection without auxiliary transformations.",
+  "polarity_flag": false,
+  "leakage_flag": false,
+  "other_flags": [],
+  "recommended_decision": "accept",
+  "decision_reason": "All hard criteria pass, the reasoning demand is verified at D0 across both branches, and the scenario effectively prevents observation shortcuts while maintaining narrative coherence.",
+  "suggested_corrections": []
+ }
+}

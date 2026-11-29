@@ -1,0 +1,117 @@
+{
+ "judge_id": "claude_sonnet_5_5",
+ "model_id": "anthropic/claude-sonnet-5.5",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "C",
+ "condition": null,
+ "blind_id": "G001",
+ "saved_at": "2026-11-29T16:38:17+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "0245af9dc9b42670845b5251ffb130d756abc7670ceb7b30388c4e09b7eaebdb",
+  "payload": {
+   "review_stage": "matched_group_review",
+   "shared_belief_context_template": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}",
+   "levels": {
+    "D0": {
+     "implicit_story_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. Later, she designs an exhibit along a single entrance-to-exit visitor route, with image size relative to the object increasing along the route. A fixed reference station shows an image equal in size to its object. Installation space is available on both sides of it. She must position an ordinary convex-mirror station.",
+     "action_question": "On which side of the reference station along the visitor route will Amelia install the convex-mirror station?",
+     "action_type": "A1",
+     "auxiliary_operation_types": [],
+     "proposed_gold": {
+      "aligned": "Entrance side",
+      "conflicting": "Exit side"
+     }
+    },
+    "D1": {
+     "implicit_story_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. Later, she arranges stations showing identical objects in increasing image-size order. Eight bays run from entrance to exit, numbered 1–8; the equal-size reference station occupies bay 5. All other bays are free, but only even-numbered bays supply electricity. She must place the convex-mirror station, whose lighting needs electricity, as close to the entrance as the order permits.",
+     "action_question": "Which bay will Amelia specify for the convex-mirror station?",
+     "action_type": "A1",
+     "auxiliary_operation_types": [
+      "constraint_based_selection"
+     ],
+     "proposed_gold": {
+      "aligned": "Bay 2",
+      "conflicting": "Bay 6"
+     }
+    },
+    "D2": {
+     "implicit_story_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. She designs a convex-mirror station. Eight bays run entrance-to-exit in increasing image-to-object size order; bay 5 holds the equal-size reference. Others are available; only even-numbered bays supply required power. She chooses the earliest suitable bay. Before/after bay 5, bays are 80/120 cm wide. Her widest pedestal requires 20 cm total lateral clearance, 10 cm width increments, and passage through a 90 cm delivery opening.",
+     "action_question": "What width will Amelia specify for the pedestal?",
+     "action_type": "A1",
+     "auxiliary_operation_types": [
+      "constraint_based_selection",
+      "constraint_based_selection"
+     ],
+     "proposed_gold": {
+      "aligned": "60 cm",
+      "conflicting": "90 cm"
+     }
+    }
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"shared_context\":{\"label\":\"Pass\",\"reason\":\"All levels share the same fact (convex mirror image smaller than object), agent Amelia, identical template/source (optics instructor feedback), and the same equal-size reference at bay 5 / station.\",\"affected_conditions\":[]},\"task_similarity\":{\"label\":\"Pass\",\"reason\":\"All are A1 placement/specification tasks on the same exhibit route with the convex-mirror station; D2 changes the answer from bay to pedestal width, a modest format shift but same goal and setting.\",\"affected_conditions\":[]},\"d2_extends_d1\":\"Pass\",\"d2_extends_d1_reason\":\"D2 keeps D1's constraint-based bay selection (even bays with power, earliest suitable: bay 2 aligned / bay 6 conflicting) and adds a connected second constraint chain: width 80 or 120 cm minus 20 cm clearance gives 60 or 100, rounded to 10 cm increments, capped by 90 cm opening gives 60 or 90. Gold answers are consistent.\",\"deviations\":[\"Answer format shifts from side (D0) to bay number (D1) to width in cm (D2).\",\"D2 compresses the story and drops the 'identical objects' phrasing and the explicit 'closest to entrance' wording, replacing it with 'earliest suitable bay'.\",\"D0 has no explicit 'later' bridging to a different goal wording than D2, but the goal remains similar.\"],\"notes\":\"Gold values check out: aligned convex image smaller leads to before bay 5, so bay 2 (even), width 80-20=60; conflicting leads to after bay 5, bay 6, width 120-20=100 capped at 90 by the opening. The 90 cm cap only matters in the conflicting case, which is a nice discriminating design.\"}",
+  "usage": {
+   "prompt_tokens": 3055,
+   "completion_tokens": 596,
+   "total_tokens": 3651,
+   "cost": 0.01207,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.01207,
+    "upstream_inference_prompt_cost": 0.00611,
+    "upstream_inference_completions_cost": 0.00596
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 6.17,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "anthropic/claude-sonnet-5.5",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "shared_context": {
+   "label": "Pass",
+   "reason": "All levels share the same fact (convex mirror image smaller than object), agent Amelia, identical template/source (optics instructor feedback), and the same equal-size reference at bay 5 / station.",
+   "affected_conditions": []
+  },
+  "task_similarity": {
+   "label": "Pass",
+   "reason": "All are A1 placement/specification tasks on the same exhibit route with the convex-mirror station; D2 changes the answer from bay to pedestal width, a modest format shift but same goal and setting.",
+   "affected_conditions": []
+  },
+  "d2_extends_d1": "Pass",
+  "d2_extends_d1_reason": "D2 keeps D1's constraint-based bay selection (even bays with power, earliest suitable: bay 2 aligned / bay 6 conflicting) and adds a connected second constraint chain: width 80 or 120 cm minus 20 cm clearance gives 60 or 100, rounded to 10 cm increments, capped by 90 cm opening gives 60 or 90. Gold answers are consistent.",
+  "deviations": [
+   "Answer format shifts from side (D0) to bay number (D1) to width in cm (D2).",
+   "D2 compresses the story and drops the 'identical objects' phrasing and the explicit 'closest to entrance' wording, replacing it with 'earliest suitable bay'.",
+   "D0 has no explicit 'later' bridging to a different goal wording than D2, but the goal remains similar."
+  ],
+  "notes": "Gold values check out: aligned convex image smaller leads to before bay 5, so bay 2 (even), width 80-20=60; conflicting leads to after bay 5, bay 6, width 120-20=100 capped at 90 by the opening. The 90 cm cap only matters in the conflicting case, which is a nice discriminating design."
+ }
+}

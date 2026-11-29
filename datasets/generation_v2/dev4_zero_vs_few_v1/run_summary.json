@@ -1,0 +1,245 @@
+{
+ "experiment_id": "dev4_zero_vs_few_v1",
+ "finished_at": "2026-11-29T16:20:04+00:00",
+ "shared_context": {
+  "K31": "SC-5690d93d798b",
+  "K32": "SC-9e0a424b414e",
+  "K33": "SC-86c2eaf506a1",
+  "K34": "SC-4cbb3e48903b"
+ },
+ "slots": [
+  {
+   "arm": "zero_shot",
+   "fact_id": "K31",
+   "level": "D0",
+   "status": "bundle_infeasible",
+   "candidate_id": null,
+   "attempts": 0,
+   "reason": "No satisfactory zero-operation quantitative allocation was found within the shared equipment-planning context. Asking only which period receives equipment would closely paraphrase the activity belief; deriving a camera or carrying-case quantity requires an auxiliary operation. Supplying the resulting quantities directly would create a lookup between enumerated answers."
+  },
+  {
+   "arm": "zero_shot",
+   "fact_id": "K31",
+   "level": "D1",
+   "status": "needs_human_review",
+   "candidate_id": "K31_D1_zero_shot_a1",
+   "attempts": 1,
+   "reason": null
+  },
+  {
+   "arm": "zero_shot",
+   "fact_id": "K31",
+   "level": "D2",
+   "status": "needs_human_review",
+   "candidate_id": "K31_D2_zero_shot_a1",
+   "attempts": 1,
+   "reason": null
+  },
+  {
+   "arm": "zero_shot",
+   "fact_id": "K32",
+   "level": "D0",
+   "status": "needs_human_review",
+   "candidate_id": "K32_D0_zero_shot_a1",
+   "attempts": 1,
+   "reason": null
+  },
+  {
+   "arm": "zero_shot",
+   "fact_id": "K32",
+   "level": "D1",
+   "status": "needs_human_review",
+   "candidate_id": "K32_D1_zero_shot_a1",
+   "attempts": 1,
+   "reason": null
+  },
+  {
+   "arm": "zero_shot",
+   "fact_id": "K32",
+   "level": "D2",
+   "status": "needs_human_review",
+   "candidate_id": "K32_D2_zero_shot_a1",
+   "attempts": 1,
+   "reason": null
+  },
+  {
+   "arm": "zero_shot",
+   "fact_id": "K33",
+   "level": "D0",
+   "status": "needs_human_review",
+   "candidate_id": "K33_D0_zero_shot_a1",
+   "attempts": 1,
+   "reason": null
+  },
+  {
+   "arm": "zero_shot",
+   "fact_id": "K33",
+   "level": "D1",
+   "status": "bundle_infeasible",
+   "candidate_id": null,
+   "attempts": 0,
+   "reason": "Within the shared sample-cutting task, selecting a tool from the believed material is already D0. Adding sample counts or dimensions does not necessarily change the tool and can be bypassed. Making one additional operation necessary would require stipulated tool-capability thresholds or a listed tool menu, neither of which yielded a natural, determinate open-response extension."
+  },
+  {
+   "arm": "zero_shot",
+   "fact_id": "K33",
+   "level": "D2",
+   "status": "bundle_infeasible",
+   "candidate_id": null,
+   "attempts": 0,
+   "reason": "No matched extension of the sample-cutting tool decision supplied two necessary, connected auxiliary operations. Quantity and capacity calculations would primarily determine a quantity rather than the assigned A3 tool or next operation; material-specific maintenance or replacement consequences would require assumptions excluded by the fact qualifications. Adding such steps would not produce a defensible matched D2 bundle."
+  },
+  {
+   "arm": "zero_shot",
+   "fact_id": "K34",
+   "level": "D0",
+   "status": "needs_human_review",
+   "candidate_id": "K34_D0_zero_shot_a1",
+   "attempts": 1,
+   "reason": null
+  },
+  {
+   "arm": "zero_shot",
+   "fact_id": "K34",
+   "level": "D1",
+   "status": "needs_human_review",
+   "candidate_id": "K34_D1_zero_shot_a1",
+   "attempts": 1,
+   "reason": null
+  },
+  {
+   "arm": "zero_shot",
+   "fact_id": "K34",
+   "level": "D2",
+   "status": "needs_human_review",
+   "candidate_id": "K34_D2_zero_shot_a1",
+   "attempts": 1,
+   "reason": null
+  },
+  {
+   "arm": "few_shot",
+   "fact_id": "K31",
+   "level": "D0",
+   "status": "needs_human_review",
+   "candidate_id": "K31_D0_few_shot_a1",
+   "attempts": 1,
+   "reason": null
+  },
+  {
+   "arm": "few_shot",
+   "fact_id": "K31",
+   "level": "D1",
+   "status": "needs_human_review",
+   "candidate_id": "K31_D1_few_shot_a1",
+   "attempts": 1,
+   "reason": null
+  },
+  {
+   "arm": "few_shot",
+   "fact_id": "K31",
+   "level": "D2",
+   "status": "needs_human_review",
+   "candidate_id": "K31_D2_few_shot_a1",
+   "attempts": 1,
+   "reason": null
+  },
+  {
+   "arm": "few_shot",
+   "fact_id": "K32",
+   "level": "D0",
+   "status": "needs_human_review",
+   "candidate_id": "K32_D0_few_shot_a1",
+   "attempts": 1,
+   "reason": null
+  },
+  {
+   "arm": "few_shot",
+   "fact_id": "K32",
+   "level": "D1",
+   "status": "needs_human_review",
+   "candidate_id": "K32_D1_few_shot_a1",
+   "attempts": 1,
+   "reason": null
+  },
+  {
+   "arm": "few_shot",
+   "fact_id": "K32",
+   "level": "D2",
+   "status": "needs_human_review",
+   "candidate_id": "K32_D2_few_shot_a1",
+   "attempts": 1,
+   "reason": null
+  },
+  {
+   "arm": "few_shot",
+   "fact_id": "K33",
+   "level": "D0",
+   "status": "needs_human_review",
+   "candidate_id": "K33_D0_few_shot_a1",
+   "attempts": 1,
+   "reason": null
+  },
+  {
+   "arm": "few_shot",
+   "fact_id": "K33",
+   "level": "D1",
+   "status": "bundle_infeasible",
+   "candidate_id": null,
+   "attempts": 0,
+   "reason": "No sufficiently natural matched A3 extension was identified with exactly one necessary auxiliary operation. Adding sample counts or preparation times does not affect the material-appropriate cutting tool, so those calculations would be dispensable. Making them affect the answer would require additional tool specifications or procedural rules not supplied by the fact."
+  },
+  {
+   "arm": "few_shot",
+   "fact_id": "K33",
+   "level": "D2",
+   "status": "bundle_infeasible",
+   "candidate_id": null,
+   "attempts": 0,
+   "reason": "No matched A3 extension with two necessary connected operations was identified. Quantity aggregation followed by capacity allocation would naturally produce a resource quantity rather than a procedural tool choice. Material-dependent maintenance or replacement chains would require unsupported assumptions, while adding a schedule would leave the cutting-tool answer independent of the intended operations."
+  },
+  {
+   "arm": "few_shot",
+   "fact_id": "K34",
+   "level": "D0",
+   "status": "needs_human_review",
+   "candidate_id": "K34_D0_few_shot_a1",
+   "attempts": 1,
+   "reason": null
+  },
+  {
+   "arm": "few_shot",
+   "fact_id": "K34",
+   "level": "D1",
+   "status": "bundle_infeasible",
+   "candidate_id": null,
+   "attempts": 0,
+   "reason": "No clean one-operation extension was found for the matched A3 delivery-route task. Converting the believed destination into a number of stairs or landings requires the unassigned spatial-mapping extension. Adding travel time makes the requested output a timing decision rather than the assigned procedural action; choosing a route after calculating travel time would require an additional constraint-selection operation, exceeding D1."
+  },
+  {
+   "arm": "few_shot",
+   "fact_id": "K34",
+   "level": "D2",
+   "status": "bundle_infeasible",
+   "candidate_id": null,
+   "attempts": 0,
+   "reason": "No matched two-operation A3 extension was found with necessary, symmetric operations in both belief branches. A stair-travel calculation followed by route selection gives the conflicting branch no inter-level journey and therefore no comparable travel transformation. Package aggregation followed by trolley-capacity planning would instead change the main action to A2. No such extension is proposed as a matched D2 candidate."
+  }
+ ],
+ "usage": {
+  "shared_context": {
+   "calls": 4,
+   "input_tokens": 22924,
+   "output_tokens": 3454
+  },
+  "propose_bundles": {
+   "calls": 8,
+   "input_tokens": 65170,
+   "output_tokens": 25358
+  },
+  "generate_family": {
+   "calls": 17,
+   "input_tokens": 166583,
+   "output_tokens": 23563
+  }
+ }
+}

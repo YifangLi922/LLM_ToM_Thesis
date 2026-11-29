@@ -1,0 +1,84 @@
+{
+ "judge_id": "gemini_3_8_flash",
+ "model_id": "google/gemini-3.8-flash",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_aligned",
+ "blind_id": "B006",
+ "saved_at": "2026-11-29T16:22:46+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: In standard British floor numbering, the first floor is the building level immediately above the ground floor. Ethan believes that the first floor in standard British floor numbering is the building level immediately above the ground floor. He must book the earliest reachable packet handover in a first-floor room. Leaving the street-level entrance at 09:56, he needs three minutes along that storey's corridor, plus two minutes per flight; stairs alone connect storeys. All appointments are available, starting every ten minutes from each hour; arrival must precede or match the start.",
+   "questions": {
+    "action_question": "For what time will Ethan book the handover?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\n  \"operations\": [\n    {\n      \"operation_type\": \"temporal_transformation\",\n      \"input\": \"Departure time of 09:56, transit time of 2 minutes for 1 flight of stairs, and 3 minutes along the corridor\",\n      \"output\": \"Arrival time at the first-floor room at 10:01\",\n      \"necessary\": true\n    },\n    {\n      \"operation_type\": \"constraint_based_selection\",\n      \"input\": \"Arrival time of 10:01 and appointment schedule rule (slots every 10 minutes from the hour, arrival must precede or match start)\",\n      \"output\": \"Earliest available appointment time of 10:10\",\n      \"necessary\": true\n    }\n  ],\n  \"classification\": \"D2\",\n  \"d2_dependency\": \"connected\",\n  \"bypass_possible\": false,\n  \"bypass_explanation\": \"\",\n  \"reason\": \"Answering the question requires deriving arrival time (09:56 + 5 min = 10:01) via temporal transformation, and then feeding that arrival time into constraint-based selection to pick the earliest valid appointment slot on the 10-minute cadence (10:10).\"\n}",
+  "usage": {
+   "prompt_tokens": 1397,
+   "completion_tokens": 1984,
+   "total_tokens": 3381,
+   "cost": 0.00848775,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00848775,
+    "upstream_inference_prompt_cost": 0.00104775,
+    "upstream_inference_completions_cost": 0.00744
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1701,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 14.59,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "google/gemini-3.8-flash",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "operations": [
+   {
+    "operation_type": "temporal_transformation",
+    "input": "Departure time of 09:56, transit time of 2 minutes for 1 flight of stairs, and 3 minutes along the corridor",
+    "output": "Arrival time at the first-floor room at 10:01",
+    "necessary": true
+   },
+   {
+    "operation_type": "constraint_based_selection",
+    "input": "Arrival time of 10:01 and appointment schedule rule (slots every 10 minutes from the hour, arrival must precede or match start)",
+    "output": "Earliest available appointment time of 10:10",
+    "necessary": true
+   }
+  ],
+  "classification": "D2",
+  "d2_dependency": "connected",
+  "bypass_possible": false,
+  "bypass_explanation": "",
+  "reason": "Answering the question requires deriving arrival time (09:56 + 5 min = 10:01) via temporal transformation, and then feeding that arrival time into constraint-based selection to pick the earliest valid appointment slot on the 10-minute cadence (10:10)."
+ }
+}

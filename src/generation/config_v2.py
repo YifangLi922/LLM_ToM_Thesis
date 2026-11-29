@@ -98,8 +98,9 @@ class JudgeCfg(_Cfg):
     api_key_env: str
     pinned_provider: str | None = None      # OpenRouter 后端服务商；null = 不固定（运行时会记录实际服务商）
     thinking: bool | None = None
+    reasoning_effort: str | None = None     # low | medium | high（OpenRouter reasoning.effort；设置后优先于 thinking）
     temperature: float | None = None
-    max_tokens: int = 8000
+    max_tokens: int = 8000                  # 含推理 token，推理型 judge 需要足够大
     structured_outputs: bool = False        # OpenRouter：是否请求 strict json_schema（否则 json_object + 本地校验）
     enabled: bool = True
 
@@ -107,6 +108,8 @@ class JudgeCfg(_Cfg):
     def _check(self) -> "JudgeCfg":
         if self.provider not in ("openai", "openrouter"):
             raise ValueError("judge.provider 必须是 openai 或 openrouter")
+        if self.reasoning_effort is not None and self.reasoning_effort not in ("low", "medium", "high"):
+            raise ValueError("reasoning_effort 必须是 low / medium / high")
         if not self.judge_id.replace("_", "").replace("-", "").replace(".", "").isalnum():
             raise ValueError("judge_id 只能含字母数字和 _-.（用作目录名）")
         return self

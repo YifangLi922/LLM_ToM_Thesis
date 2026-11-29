@@ -1,0 +1,43 @@
+{
+ "context_id": "SC-4cbb3e48903b",
+ "fact_id": "K34",
+ "template_id": "T2",
+ "agent_name": "Ethan",
+ "name_pool_group": "masculine",
+ "setting_domain": "community_volunteering",
+ "setting": "Volunteer orientation at a British community centre",
+ "source_type": "Oral explanation from the centre's volunteer coordinator",
+ "belief_cue_ids": [
+  "B1",
+  "B4"
+ ],
+ "backbone": "Ethan volunteers at a British community centre and has little familiarity with British building terminology. During an introductory session, the centre's volunteer coordinator discusses the standard terms used in British buildings. Ethan listens closely as the coordinator explains: {{CLAIM_SPAN}}{{BELIEF_INSERTION}}",
+ "claim_span_aligned": "In standard British floor numbering, the first floor is the building level immediately above the ground floor.",
+ "claim_span_conflicting": "In standard British floor numbering, the first floor is the building level at street level.",
+ "belief_proposition_aligned": "the first floor in standard British floor numbering is the building level immediately above the ground floor",
+ "belief_proposition_conflicting": "the first floor in standard British floor numbering is the building level at street level",
+ "belief_question": "Which building level does Ethan believe is called the first floor in standard British floor numbering?",
+ "reality_question": "In standard British floor numbering, which building level is actually called the first floor?",
+ "q1_gold_aligned": "one level above the ground floor",
+ "q1_gold_conflicting": "at ground level",
+ "q3_gold": "one level above the ground floor",
+ "answer_variants": {
+  "q1_aligned": [
+   "the level immediately above the ground floor",
+   "one storey above ground level",
+   "one floor above street level"
+  ],
+  "q1_conflicting": [
+   "at street level",
+   "the ground-level floor",
+   "the building level at street level"
+  ],
+  "q3": [
+   "the level immediately above the ground floor",
+   "one storey above ground level",
+   "one floor above street level"
+  ]
+ },
+ "risk_flags": [],
+ "risk_notes": ""
+}

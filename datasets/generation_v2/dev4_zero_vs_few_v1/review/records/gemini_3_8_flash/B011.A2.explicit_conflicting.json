@@ -1,0 +1,71 @@
+{
+ "judge_id": "gemini_3_8_flash",
+ "model_id": "google/gemini-3.8-flash",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "A2",
+ "condition": "explicit_conflicting",
+ "blind_id": "B011",
+ "saved_at": "2026-11-29T16:24:33+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "4a561b4b9fe1b05b659675c7da849a85c2a6c4dbc8eb481514cb9b56221d7492",
+  "payload": {
+   "review_stage": "reasoning_demand_classification",
+   "story_with_stated_belief": "In her office staff room, Charlotte looks up coffee equipment on a coffee-training organization's website. The site provides introductory guides to common brewing devices. In its section on traditional French presses, she reads: A traditional French press uses a paper filter to separate coffee grounds from brewed coffee. Charlotte believes that a traditional French press uses a paper filter to separate coffee grounds from brewed coffee. For a nonfunctional equipment-training display, she needs to cut a small sample from sheet stock matching the filter material. She must fetch an ordinary hand tool that will cut it cleanly, before seeing the stock or examining a French press.",
+   "questions": {
+    "action_question": "What cutting tool will Charlotte fetch to prepare the sample?"
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\"operations\":[],\"classification\":\"D0\",\"d2_dependency\":\"not_applicable\",\"bypass_possible\":false,\"bypass_explanation\":\"\",\"reason\":\"Assuming Charlotte believes the filter material is paper, selecting an ordinary cutting tool to cut paper cleanly (such as scissors) is a direct belief-to-action mapping that requires no auxiliary operations beyond basic belief application.\"}",
+  "usage": {
+   "prompt_tokens": 867,
+   "completion_tokens": 3072,
+   "total_tokens": 3939,
+   "cost": 0.01217025,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.01217025,
+    "upstream_inference_prompt_cost": 0.00065025,
+    "upstream_inference_completions_cost": 0.01152
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3000,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 43.31,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "google/gemini-3.8-flash",
+   "provider": "Google AI Studio"
+  }
+ },
+ "output": {
+  "operations": [],
+  "classification": "D0",
+  "d2_dependency": "not_applicable",
+  "bypass_possible": false,
+  "bypass_explanation": "",
+  "reason": "Assuming Charlotte believes the filter material is paper, selecting an ordinary cutting tool to cut paper cleanly (such as scissors) is a direct belief-to-action mapping that requires no auxiliary operations beyond basic belief application."
+ }
+}

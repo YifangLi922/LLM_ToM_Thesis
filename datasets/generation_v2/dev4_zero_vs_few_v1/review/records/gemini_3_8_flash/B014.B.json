@@ -1,0 +1,242 @@
+{
+ "judge_id": "gemini_3_8_flash",
+ "model_id": "google/gemini-3.8-flash",
+ "provider": "openrouter",
+ "rubric_version": "evaluation_rubric_v0_1@43789ec64952",
+ "stage": "B",
+ "condition": null,
+ "blind_id": "B014",
+ "saved_at": "2026-11-29T16:26:11+00:00",
+ "human_validated": false,
+ "request": {
+  "instructions_sha256": "5b84427e6b40cbee1bb5554aa3907928ff018e0fe93709a2b383fd22949b736a",
+  "payload": {
+   "review_stage": "full_family_review",
+   "locked_fact": {
+    "world_fact": "An ordinary convex mirror forms an image that is smaller than the object.",
+    "aligned_claim": "An ordinary convex mirror forms an image that is smaller than the object.",
+    "conflicting_claim": "An ordinary convex mirror forms an image that is larger than the object.",
+    "world_gold": "smaller than the object",
+    "conflicting_belief_gold": "larger than the object",
+    "qualification_notes": "Refers to an ordinary convex mirror forming an image of a real object in standard geometrical optics. The target fact is the relative size of the image, not its orientation, field of view, apparent angular size, or exact magnification. Do not infer numerical magnification, focal length, image distance, or unspecified counterfactual optical mechanisms from either claim alone.",
+    "review_flags": [
+     "scope_and_optical_assumptions",
+     "unspecified_counterfactual_mechanism_risk"
+    ]
+   },
+   "conditions": {
+    "implicit_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. She designs a convex-mirror station. Eight bays run entrance-to-exit in increasing image-to-object size order; bay 5 holds the equal-size reference. Others are available; only even-numbered bays supply required power. She chooses the earliest suitable bay. Before/after bay 5, bays are 80/120 cm wide. Her widest pedestal requires 20 cm total lateral clearance, 10 cm width increments, and passage through a 90 cm delivery opening.",
+    "implicit_conflicting": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is larger than the object. She designs a convex-mirror station. Eight bays run entrance-to-exit in increasing image-to-object size order; bay 5 holds the equal-size reference. Others are available; only even-numbered bays supply required power. She chooses the earliest suitable bay. Before/after bay 5, bays are 80/120 cm wide. Her widest pedestal requires 20 cm total lateral clearance, 10 cm width increments, and passage through a 90 cm delivery opening.",
+    "explicit_aligned": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is smaller than the object. Amelia believes that an ordinary convex mirror forms an image that is smaller than the object. She designs a convex-mirror station. Eight bays run entrance-to-exit in increasing image-to-object size order; bay 5 holds the equal-size reference. Others are available; only even-numbered bays supply required power. She chooses the earliest suitable bay. Before/after bay 5, bays are 80/120 cm wide. Her widest pedestal requires 20 cm total lateral clearance, 10 cm width increments, and passage through a 90 cm delivery opening.",
+    "explicit_conflicting": "Amelia has little experience with optical equipment at event venues. During an event-production training session, she works through a practice example about mirror images. The session’s optics instructor gives her written feedback: An ordinary convex mirror forms an image that is larger than the object. Amelia believes that an ordinary convex mirror forms an image that is larger than the object. She designs a convex-mirror station. Eight bays run entrance-to-exit in increasing image-to-object size order; bay 5 holds the equal-size reference. Others are available; only even-numbered bays supply required power. She chooses the earliest suitable bay. Before/after bay 5, bays are 80/120 cm wide. Her widest pedestal requires 20 cm total lateral clearance, 10 cm width increments, and passage through a 90 cm delivery opening."
+   },
+   "questions": {
+    "belief_question": "How large does Amelia believe the image formed by an ordinary convex mirror is relative to the object?",
+    "action_question": "What width will Amelia specify for the pedestal?",
+    "reality_question": "How does the size of the image formed by an ordinary convex mirror actually compare with the size of the object?"
+   },
+   "proposed_gold": {
+    "aligned": {
+     "q1": "smaller than the object",
+     "q2": "60 cm"
+    },
+    "conflicting": {
+     "q1": "larger than the object",
+     "q2": "90 cm"
+    },
+    "reality": "smaller than the object"
+   },
+   "intended_design": {
+    "reasoning_demand": "D2",
+    "action_type": "A1",
+    "auxiliary_operation_count": 2,
+    "auxiliary_operation_types": [
+     "constraint_based_selection",
+     "constraint_based_selection"
+    ],
+    "reasoning_chain_aligned": [
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Station belongs before bay 5; power in even-numbered bays; earliest suitable bay required.",
+      "output": "Bay 2, in the 80 cm-wide section"
+     },
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Selected bay is 80 cm wide; 20 cm total clearance required; delivery opening is 90 cm wide; pedestal widths use whole 10 cm increments; maximize width.",
+      "output": "60 cm-wide pedestal"
+     }
+    ],
+    "reasoning_chain_conflicting": [
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Station belongs after bay 5; power in even-numbered bays; earliest suitable bay required.",
+      "output": "Bay 6, in the 120 cm-wide section"
+     },
+     {
+      "operation_type": "constraint_based_selection",
+      "input": "Selected bay is 120 cm wide; 20 cm total clearance required; delivery opening is 90 cm wide; pedestal widths use whole 10 cm increments; maximize width.",
+      "output": "90 cm-wide pedestal"
+     }
+    ],
+    "belief_to_action_rule": "Select the earliest powered bay on the belief-appropriate side of the reference. Use that bay's width, the required clearance and the delivery opening to determine the largest permissible pedestal width."
+   },
+   "your_blind_judgments": {
+    "aligned": {
+     "implicit_story_review": {
+      "judge_q1_answer": "Smaller than the object",
+      "judge_q2_answer": "60 cm",
+      "c2_score": "3",
+      "c2_reason": "Amelia is explicitly described as having little experience and receives direct written feedback from an optics instructor during training, giving strong contextual justification for her belief.",
+      "c8_score": "1",
+      "c8_reason": "The scenario is extremely artificial and contrived, layering multiple mechanical constraints (bays ordered by magnification ratio, alternating power availability, clearance margins, delivery opening limits) purely to engineer a math puzzle.",
+      "concerns": [
+       "Dense, artificial logic-puzzle constraints exist solely to force a specific arithmetic calculation."
+      ]
+     },
+     "reasoning_demand_classification": {
+      "operations": [
+       {
+        "operation_type": "constraint_based_selection",
+        "input": "Belief that convex mirror forms smaller image (bays before bay 5), even-numbered power constraint (bays 2, 4), and earliest-bay rule",
+        "output": "Selection of Bay 2 (a bay before bay 5, establishing an available bay width of 80 cm)",
+        "necessary": true
+       },
+       {
+        "operation_type": "capacity_allocation",
+        "input": "Selected bay width of 80 cm, 20 cm lateral clearance requirement, 90 cm delivery opening constraint, 10 cm increments, and widest-pedestal objective",
+        "output": "Pedestal width of 60 cm",
+        "necessary": true
+       }
+      ],
+      "classification": "D2",
+      "d2_dependency": "connected",
+      "bypass_possible": false,
+      "bypass_explanation": "",
+      "reason": "Answering the pedestal width question requires first selecting the earliest even-numbered bay before bay 5 (Bay 2) using constraint-based selection, and then calculating the maximum fitting pedestal width under clearance and passage constraints (capacity allocation) using the selected bay's 80 cm width."
+     }
+    },
+    "conflicting": {
+     "implicit_story_review": {
+      "judge_q1_answer": "Larger than the object",
+      "judge_q2_answer": "90 cm",
+      "c2_score": "2",
+      "c2_reason": "Amelia is an inexperienced trainee receiving written feedback from an optics instructor, but convex mirrors are common everyday objects, presenting a slight prior-knowledge risk.",
+      "c8_score": "1",
+      "c8_reason": "The scenario is heavily contrived; bay ordering by image magnification, power availability, varying dimensions, and clearance constraints are clearly artificial mechanisms designed solely to force a specific arithmetic answer.",
+      "concerns": [
+       "Prior-knowledge risk regarding everyday familiarity with convex mirrors",
+       "Highly artificial constraints and puzzle-like setup"
+      ]
+     },
+     "reasoning_demand_classification": {
+      "operations": [
+       {
+        "operation_type": "constraint_based_selection",
+        "input": "Belief that convex mirror image is larger than object; bay 5 equal-size reference in increasing order (bays 6-8); even-numbered power constraint (bays 6, 8); earliest suitable bay criterion",
+        "output": "Bay 6 selected, which has a bay width of 120 cm",
+        "necessary": true
+       },
+       {
+        "operation_type": "constraint_based_selection",
+        "input": "Selected bay width of 120 cm, 20 cm lateral clearance requirement (max 100 cm), 90 cm delivery opening limit, 10 cm width increments, and widest pedestal objective",
+        "output": "Pedestal width of 90 cm",
+        "necessary": true
+       }
+      ],
+      "classification": "D2",
+      "d2_dependency": "connected",
+      "bypass_possible": false,
+      "bypass_explanation": "",
+      "reason": "Answering the question requires first identifying the appropriate bay using image size, power, and order constraints to establish the bay width (120 cm). Then, this bay width feeds into a second constraint-satisfaction step balancing clearance (100 cm max) and delivery opening (90 cm max) to derive the final pedestal width of 90 cm."
+     }
+    }
+   }
+  }
+ },
+ "call": {
+  "ok": true,
+  "error_type": null,
+  "error_detail": null,
+  "output_text": "{\n  \"c1\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Both claims accurately maintain the locked meaning of relative image size. The conflicting claim is attributed to the instructor as written feedback rather than presented as world truth, with no subsequent corrections.\",\n    \"affected_conditions\": []\n  },\n  \"c3\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Changing Amelia's belief directly shifts the selected bay location relative to bay 5, changing the bay width from 80 cm to 120 cm and producing distinct pedestal widths (60 cm vs 90 cm).\",\n    \"affected_conditions\": []\n  },\n  \"c4\": {\n    \"label\": \"Pass\",\n    \"reason\": \"All questions are unambiguous, and the proposed gold values (60 cm aligned, 90 cm conflicting) are uniquely determined by applying the clearance, opening, and increment constraints.\",\n    \"affected_conditions\": []\n  },\n  \"c6\": {\n    \"label\": \"Pass\",\n    \"reason\": \"Both branches follow identical auxiliary reasoning procedures (first selecting the earliest powered bay based on image magnification order, then calculating maximum pedestal width under space constraints).\",\n    \"affected_conditions\": []\n  },\n  \"c7\": {\n    \"label\": \"Pass\",\n    \"reason\": \"No answer leakage, hidden options, or default heuristics are present. The target answer cannot be deduced without resolving Amelia's belief and executing the spatial calculations.\",\n    \"affected_conditions\": []\n  },\n  \"c2_aligned_implicit\": \"3\",\n  \"c2_conflicting_implicit\": \"2\",\n  \"c8\": \"1\",\n  \"score_reasons\": \"C2 is rated 3 for aligned because an inexperienced trainee naturally trusts instructor feedback. For conflicting, C2 is 2 due to minor prior-knowledge risk regarding everyday familiarity with convex mirrors. C8 is 1 because the narrative reads like a dense, artificial logic puzzle where multiple constraints (power on even bays, ordered magnification, varying bay widths, clearances, opening widths) are compressed into staccato sentences solely to force an arithmetic answer.\",\n  \"c5_reconciliation\": \"agree\",\n  \"c5_note\": \"Independent evaluation confirms a D2 structure in both branches: operation 1 selects the appropriate bay and its width via constraint-based selection, and operation 2 uses that width to derive the maximum pedestal dimension under geometric constraints.\",\n  \"polarity_flag\": false,\n  \"leakage_flag\": false,\n  \"other_flags\": [\n    \"artificial_constraint_stacking\"\n  ],\n  \"recommended_decision\": \"review\",\n  \"decision_reason\": \"All hard criteria pass and D2 reasoning is well-controlled, but C8 is rated 1 due to highly artificial and compressed constraint stacking designed solely to manufacture the arithmetic outcome.\",\n  \"suggested_corrections\": [\n    \"Integrate the constraints more naturally into the event-staging narrative rather than presenting them as a rapid sequence of puzzle rules.\",\n    \"Clarify whether passage through the 90 cm delivery opening requires clearance or allows an exact 90 cm fit.\"\n  ]\n}",
+  "usage": {
+   "prompt_tokens": 5928,
+   "completion_tokens": 4376,
+   "total_tokens": 10304,
+   "cost": 0.020856,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.020856,
+    "upstream_inference_prompt_cost": 0.004446,
+    "upstream_inference_completions_cost": 0.01641
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3672,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "elapsed_s": 20.81,
+  "attempts": [
+   {
+    "try": 1,
+    "ok": true,
+    "error_type": null,
+    "error_detail": null
+   }
+  ],
+  "served_by": {
+   "model": "google/gemini-3.8-flash",
+   "provider": "Google"
+  }
+ },
+ "output": {
+  "c1": {
+   "label": "Pass",
+   "reason": "Both claims accurately maintain the locked meaning of relative image size. The conflicting claim is attributed to the instructor as written feedback rather than presented as world truth, with no subsequent corrections.",
+   "affected_conditions": []
+  },
+  "c3": {
+   "label": "Pass",
+   "reason": "Changing Amelia's belief directly shifts the selected bay location relative to bay 5, changing the bay width from 80 cm to 120 cm and producing distinct pedestal widths (60 cm vs 90 cm).",
+   "affected_conditions": []
+  },
+  "c4": {
+   "label": "Pass",
+   "reason": "All questions are unambiguous, and the proposed gold values (60 cm aligned, 90 cm conflicting) are uniquely determined by applying the clearance, opening, and increment constraints.",
+   "affected_conditions": []
+  },
+  "c6": {
+   "label": "Pass",
+   "reason": "Both branches follow identical auxiliary reasoning procedures (first selecting the earliest powered bay based on image magnification order, then calculating maximum pedestal width under space constraints).",
+   "affected_conditions": []
+  },
+  "c7": {
+   "label": "Pass",
+   "reason": "No answer leakage, hidden options, or default heuristics are present. The target answer cannot be deduced without resolving Amelia's belief and executing the spatial calculations.",
+   "affected_conditions": []
+  },
+  "c2_aligned_implicit": "3",
+  "c2_conflicting_implicit": "2",
+  "c8": "1",
+  "score_reasons": "C2 is rated 3 for aligned because an inexperienced trainee naturally trusts instructor feedback. For conflicting, C2 is 2 due to minor prior-knowledge risk regarding everyday familiarity with convex mirrors. C8 is 1 because the narrative reads like a dense, artificial logic puzzle where multiple constraints (power on even bays, ordered magnification, varying bay widths, clearances, opening widths) are compressed into staccato sentences solely to force an arithmetic answer.",
+  "c5_reconciliation": "agree",
+  "c5_note": "Independent evaluation confirms a D2 structure in both branches: operation 1 selects the appropriate bay and its width via constraint-based selection, and operation 2 uses that width to derive the maximum pedestal dimension under geometric constraints.",
+  "polarity_flag": false,
+  "leakage_flag": false,
+  "other_flags": [
+   "artificial_constraint_stacking"
+  ],
+  "recommended_decision": "review",
+  "decision_reason": "All hard criteria pass and D2 reasoning is well-controlled, but C8 is rated 1 due to highly artificial and compressed constraint stacking designed solely to manufacture the arithmetic outcome.",
+  "suggested_corrections": [
+   "Integrate the constraints more naturally into the event-staging narrative rather than presenting them as a rapid sequence of puzzle rules.",
+   "Clarify whether passage through the 90 cm delivery opening requires clearance or allows an exact 90 cm fit."
+  ]
+ }
+}
