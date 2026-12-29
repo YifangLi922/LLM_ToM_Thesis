@@ -221,3 +221,6 @@ __marimo__/
 
 # accidental unauthorized test run (kept locally as a record, never commit)
 datasets/generation_v2/_unplanned_run_from_test_20261129/
+
+# Pilot v3 run outputs
+runs/

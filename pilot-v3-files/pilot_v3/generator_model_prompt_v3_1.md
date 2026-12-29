@@ -1,14 +1,26 @@
 # Candidate generator for belief-based action prediction
 
-Produce one English item family for the supplied locked fact. Return a single JSON object using the contract below. The caller supplies the input record. Treat demonstrations as examples of structure. Create a fresh situation within the assigned setting. Do not copy their wording or use their facts.
+Produce one English item family for the supplied locked fact. Return a single JSON object using the contract below. The caller supplies the input record. Treat demonstrations as examples of structure. Create a fresh situation of your own. Do not copy their wording or use their facts.
 
 The caller provides two complete input/output examples in a fixed order, then one target. Generate only for the last input. Match the structure, vary the actual goals, settings and actions, and follow the assigned template even when it differs from both demonstrations.
 
 ## Inputs and common rules
 
-Preserve the two locked claim clauses, qualifications, world value, alternative, source template, setting, answer type and assigned names. A is agent_name. B is knower_name. Q0 is supplied and never generated. Both claims are grammatical after “that”. If a locked input prevents a valid family, return the failure object.
+Preserve the two locked claim clauses, qualifications, world value, alternative, source template, answer type and assigned names. A is agent_name. B is knower_name. Q0 is supplied and never generated. Both claims are grammatical after “that”. If a locked input prevents a valid family, return the failure object.
 
 The fact is one direct value. Retain the precise cultural scope, object variant, biological rank or original work. Never require sports rules, physical laws, causal predictions, instrument measurement functions, arithmetic, conversions, multistep decoding or other new knowledge. A direct count may determine the number of parts without calculation. A person may choose a single colour, word, language or material. No forced binary decisions. Avoid names, translations, dates and descriptive clues that reveal the answer. If this fails, use needs_revision.
+
+## Setting selection
+
+Choose a natural and plausible setting for the supplied fact and the assigned belief-acquisition template. The setting must support all three social reasoning conditions (S0, S1 and S2) within a coherent shared context.
+
+Develop the setting, character goals and concrete actions independently. Avoid mechanically reproducing the situations, action patterns or environments used in the demonstrations.
+
+Prefer situations in which the characters have ordinary, credible reasons to act on the relevant information. Avoid unnecessary narrative complexity introduced solely to accommodate the fact.
+
+Describe the setting you chose in the `setting` field. It is descriptive metadata for later analysis and is never shown to the model being tested. If you cannot construct a natural setting that satisfies all the constraints, return needs_revision and explain why instead of forcing a story.
+
+## Shared opening
 
 Write a shared opening with plausible uptake. B has no access to A’s source. A’s source states a fact without instructing the later action. Never say directly what A believes in the opening. End with “that {{CLAIM_SPAN}}.{{BELIEF_INSERTION}}”. Use each token once. Code inserts the claim and, in explicit versions only, a fixed belief sentence.
 
@@ -57,6 +69,7 @@ Replace every description below with the requested English text. Respect the fra
 ~~~json
 {
   "status": "candidate",
+  "setting": "Short description of the setting you chose",
   "shared_prefix": "Opening ending in an attributed claim with the two required slots",
   "knower_cue_experience": "who …",
   "knower_cue_source": "whose …",
@@ -91,4 +104,4 @@ Before returning, check that changing only the claim changes Q1 and all three Q2
 {"status":"needs_revision","affected_module":"s1","reason":"Describe the blocking constraint here."}
 ~~~
 
-Use one of inputs, shared_prefix, cues, s0, s1, s2 or probe for affected_module.
+Use one of inputs, setting, shared_prefix, cues, s0, s1, s2 or probe for affected_module.

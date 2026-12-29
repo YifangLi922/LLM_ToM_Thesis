@@ -32,7 +32,7 @@
 | `generator_model_prompt_v3_1.md` | 实际造题指令和输出结构。保留原始文件，记录运行时拼接版本 |
 | `sample_families_v3_1.jsonl` | 五个开发样例。外层 status 为 unreviewed。可做结构回归，人工确认后才能用作示范或校准正例 |
 | `evaluation_rubric_v3_draft.md` | 材料评审 C1–C11、评分锚点和返回结构。先校准，另存冻结版 |
-| `Knowledge_Candidates_50_ZH.md` | 研究者初筛用。五大类、25 个小类、逐条来源、风险及 S1/S2 构思 |
+| `Knowledge_Candidates_50_ZH.md` | 研究者初筛用。五大类、25 个小类、逐条来源、风险及 S1/S2 构思。故事构思和筛选建议只存在于此，不进入任何模型请求 |
 | `knowledge_candidates_v3_50.jsonl` | 50 条候选输入。尚未批准，需补齐字段、核对事实和行动再生成 |
 
 遇到旧版规则时，以本说明确定实验范围，以 v3.1 的提示和样例确定字段与拼接，以校准后 rubric 确定材料标准。S2 探索版删除包含 cue 和 access 的**一整句**。不要从旧示例恢复蘑菇题的展区清单。遇到影响答案的其他冲突时记录具体条目并继续无关工作。
@@ -83,7 +83,7 @@ OpenAI 读取环境变量 `OPENAI_API_KEY`，其余用 `OPENROUTER_API_KEY` 和 
 
 A4 只允许直接提取指定项目。A5 须限定文化范围。D1 允许标准物件的直接数量，D4 只取单个词。禁止比赛规则、物理机制、工具测量功能、条件推演、解码和算术。检查表面词汇是否暴露答案。英文题面须排除中文提示、来源链接和备选菜单。
 
-输出可编辑的 `screening.csv`。保留 ID、领域、小类、关系、W、F、依据、场景、模板、三个结尾构思、A 接受理由、B 两种线索、风险、决定和原因。将 tier（首选或候补）与 screening_decision（ready、repair、reserve）分开。记录 S0、S1 配合、S1 独立、S2 双方的实际动作，不能用初始构思代替成品标注。
+输出可编辑的 `screening.csv`。保留 ID、领域、小类、关系、W、F、依据、模板、三个结尾构思（研究者依据 Markdown 填写，仅供筛选）、A 接受理由、B 两种线索、风险、决定和原因。将 tier（首选或候补）与 screening_decision（ready、repair、reserve）分开。记录 S0、S1 配合、S1 独立、S2 双方的实际动作，不能用初始构思代替成品标注。
 
 ### 4.2　批次与保留
 
@@ -97,24 +97,24 @@ A4 只允许直接提取指定项目。A5 须限定文化范围。D1 允许标�
 - 检查 W 唯一、F 可信、两句只变目标值、指代不泄漏，S1 有真实的既定安排和独立目的，S2 的行动在互相核对前完成。记录 `knower_cue_control_feasible`、`same_knower_as_s1`、`exploration_feasible`。完整主分析要求前两项成立。仅探索版失败可单独标缺。
 - 输入状态必须从 candidate_unlocked 经研究者的 ready 决定转入新文件 `locked_facts.jsonl`。按固定种子分配不同的 A、B 姓名，匹配主格和宾格，避免与答案或作者同名。别名、来源、初筛记录与评分表分开保存。
 
-传给造题器的目标结构与样题的 `inputs` 一致。只取下列字段，名称由代码补齐。不要把筛选提示、预计失败点和评分别名写入故事。
+传给造题器的目标结构与样题的 `inputs` 一致。只取下列字段，名称由代码补齐。不要把筛选提示、预计失败点和评分别名写入故事。代码按这份白名单组装请求，禁止整条发送知识记录。初次生成、重试和修订请求都不得包含 Markdown 中的故事构思或研究者建议。目的是考察生成模型能否只凭给定知识、通用约束和少量示范独立构造题族，研究者不为目标知识预先提供故事解法。
 
 ~~~text
 fact_id, category, scope, q0, world_value, alternative_value,
 claim_aligned, claim_conflicting, source_urls, agent_name, knower_name,
-template_id, setting, answer_type, referent, b_subject, a_object
+template_id, answer_type, referent, b_subject, a_object
 ~~~
 
 ## 5　固定 2-shot 造题
 
-**所有正式输入共享同一对完整示例、同一顺序。** 先确认 K28 和 DEV_MERCURY 适合作示范。两者分别展示以日期安排活动和按描述选择地点，兼顾不同的 S1、S2 实现。K30、K13、K15 留给开发回归与校准。五条事实及其改写全部排除出正式题集。示例通过示范检查也不自动成为人工验证正例。
+**场景由生成模型自选。** 代码只分配信息获取模板和人物姓名。生成模型根据知识和模板自行构思同时支持 S0、S1、S2 的场景、目标和行动，并在输出的 `setting` 字段中描述场景。该字段只作元数据，不向被测模型展示。构不出自然场景时返回 needs_revision 并说明原因。生成后用 `diversity` 命令汇总每条知识的场景、主要行动类型、重复场景和重复行动模式，供研究者复核。场景类别允许 Other，不要求数量相等，不据此自动拒绝。
 
-**示范前特别核对**　K28 的原文写的是为庆祝统一日订家庭晚餐，庆祝活动也可能挪到邻近周末。保留原始样例，先请研究者核对。若需要锁定日期，可仅在示范副本中把句尾改为 “for his family’s dinner on German Unity Day itself”，确认后再固定该副本与哈希。不要把这处尚未确认的文字当成已校准的正例。
+**所有正式输入共享同一对完整示例、同一顺序。** 先确认 K28 和 DEV_MERCURY 适合作示范。两者分别展示以日期安排活动和按描述选择地点，兼顾不同的 S1、S2 实现。K30、K13、K15 留给开发回归与校准。五条事实及其改写全部排除出正式题集。示例通过示范检查也不自动成为人工验证正例。
 
 1. 原样读取 `generator_model_prompt_v3_1.md`。其中已内嵌 T6 和 T7 各一个 shared opening，切勿再次拼入 guideline 片段，也不要增加完整 T6/T7 故事。
 2. 依次放入 K28 的 inputs → output、DEV_MERCURY 的 inputs → output，最后放入目标 inputs。按 user 与 assistant 示例消息组合，或用 SDK 等价结构。去除外层 split 和 status，保留 output 内部的 status。不要发送全部五条、rubric 或完整开发指南。
 3. 一条知识一次请求，生成一个英文 family 的共享开头、两条 cue、问题和三个结尾。不要让模型枚举 20 个版本、生成 Q0 或自定答案。依据提示定义严格结构，支持 candidate 与 needs_revision 两种返回。若接口要求外层对象，在适配器内封装再还原。
-4. 遇到 needs_revision 记录模块与原因。锁定事实有问题则退回初筛。局部写作问题可给出具体反馈，建议每条最多修订两轮。保存旧版及差异，重跑受影响检查。不得擅改事实、模板、姓名或答案。
+4. 遇到 needs_revision 记录模块与原因。锁定事实有问题则退回初筛。局部写作问题可给出具体反馈，建议每条最多修订两轮。反馈只说明哪里不合格，不给情节方案。保存旧版及差异，重跑受影响检查。不得擅改事实、模板、姓名或答案。
 
 | 模板 | 验收要点 |
 |---|---|
@@ -201,7 +201,7 @@ Judge 评估题目质量。短答对错由第 9 节的独立程序处理。研�
 
 ## 9　评分和会议要看的结果
 
-先做 Unicode、大小写、空格和标点规范化，再按问题类型精确匹配审核过的别名。保留原文。禁止用子串命中判对。多个值、含糊姓氏、额外说明和不明格式进入盲核分队列。区分技术缺失、明确无法确定、其他有效回答。aligned 下 W 与 F 的区分仍按原始事实保存，V 与 W 同值不能据此推断使用了哪条路径。
+先做 Unicode、大小写、空格和标点规范化（含重音符号，如 Édouard 与 Edouard），再按问题类型精确匹配审核过的别名。禁止模糊匹配，Manet 与 Monet 是两个不同答案。保留原文。禁止用子串命中判对。多个值、含糊姓氏、额外说明和不明格式进入盲核分队列。区分技术缺失、明确无法确定、其他有效回答。aligned 下 W 与 F 的区分仍按原始事实保存，V 与 W 同值不能据此推断使用了哪条路径。
 
 1. **主表**　按配置、S、显隐和 cue 展示 Q1、Q2、Q2-K、Q3 正确率及分母。对同一事实、同一表述、同一 cue 计算 Q2 的 aligned 减 conflicting，报告百分点。跨级别比较时先在事实内平均 S1、S2 的两种 cue，S0 只计一次。S1 与 S2 另给同 cue 配对差。
 2. **模型是否知道事实**　报告各配置 Q0 及全部事实结果，再报告本配置 Q0 正确的子集。跨配置补充共同答对 Q0 的交集，列实际条数。交集为空留空。Q0 单次正确只说明该次能答出。
@@ -212,9 +212,10 @@ Judge 评估题目质量。短答对错由第 9 节的独立程序处理。研�
 
 ## 10　建议命令与验收
 
-**以下是待实现的接口示例，当前仓库尚无这些 v3 命令。** 以仓库根目录为工作目录，下面默认读取 `config/v3.yaml`。每条命令打印输入、输出与下一步。可调整 CLI，但实现后须给出能复制运行的最终命令。
+**以下命令已实现**（2026-12-29）。另有 `preview`、`dev-sheet`、`revise`、`seal-rubric`、`diversity`，完整用法见 `python src/run_social_pilot.py -h`。`calibrate` 须带 `--confirmed-positives <样例ID...>`，看过结果后运行 `seal-rubric`，之后才能 `review`。每条命令打印输入、输出与下一步。
 
 ~~~bash
+python src/run_social_pilot.py preview --fact V3_A5_1
 python src/run_social_pilot.py inspect
 python src/run_social_pilot.py screen
 python src/run_social_pilot.py selftest --offline

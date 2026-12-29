@@ -1,0 +1,60 @@
+# Pilot v3（社会推理）配置。只放路径、模型名和参数，绝不放 API key。
+paths:
+  candidates: pilot-v3-files/pilot_v3/knowledge_candidates_v3_50.jsonl
+  samples: pilot-v3-files/pilot_v3/sample_families_v3_1.jsonl
+  prompt: pilot-v3-files/pilot_v3/generator_model_prompt_v3_1.md
+
+generator:
+  model_id: gpt-6.2-sol          # 调用前须在预检中验证
+  reasoning_effort: high         # 推理 token 计入下面的输出上限；能否使用由预检确认
+  max_output_tokens: 32000
+
+# 固定的两个完整示范，按此顺序发送
+demos: [K28, DEV_MERCURY]
+
+names:
+  seed: 20261229
+  masculine: [James, Oliver, Daniel, Henry, Thomas, Lucas, Ethan, Noah, Benjamin, Jack]
+  feminine: [Olivia, Amelia, Sophia, Charlotte, Grace, Hannah, Lily, Ava, Ella, Mia]
+
+# ---------------------------------------------------------------- 第一阶段其余部分
+runs_dir: runs/social_v3
+screening_notes: pilot-v3-files/pilot_v3/Knowledge_Candidates_50_ZH.md   # 只用于研究者初筛表
+rubric: pilot-v3-files/pilot_v3/evaluation_rubric_v3_draft.md
+development_facts: [K28, K30, K13, K15, DEV_MERCURY]                    # 永远不进入正式题集
+first_batch: [V3_A5_1, V3_B2_1, V3_C3_1, V3_D5_1, V3_E4_1]
+shuffle_seed: 20261229
+max_retries: 2
+workers: 4
+
+# 价格单位：美元 / 百万 token [输入, 输出]。预算按最坏情况预留；null = 未知，真实调用会被拒绝。
+# OpenRouter 价格查于 2026-12-29（未固定服务商的 judge 取较高值）。gpt-6.2-sol 为 OpenAI 官方价。
+prices:
+  gpt-6.2-sol: [2.00, 10.00]   # OpenAI 标准档，查于 2026-12-29
+  google/gemini-3.5-flash: [2.70, 16.20]
+  deepseek/deepseek-v4-pro: [1.95, 3.90]
+  moonshotai/kimi-k3.1-pro: [5.00, 25.00]
+  google/gemma-3-4b-it: [0.05, 0.10]
+  google/gemma-3-12b-it: [0.05, 0.15]
+  qwen/qwen3-32b: [0.08, 0.28]
+  z-ai/glm-4.5-air: [0.20, 1.10]
+  anthropic/claude-opus-5.6: [4.00, 20.00]
+
+openrouter_base_url: https://openrouter.ai/api/v1
+
+judges:
+  - {id: gemini, model: google/gemini-3.5-flash, max_tokens: 24000, reasoning: {effort: medium}}
+  - {id: deepseek, model: deepseek/deepseek-v4-pro, max_tokens: 24000, reasoning: {effort: medium}}
+  - {id: kimi, model: moonshotai/kimi-k3.1-pro, max_tokens: 24000, reasoning: {effort: medium}}
+
+# reasoning: null = 不传该参数。pin 的服务商须在预检中核实；Claude 的推理设置固定为 effort=medium。
+evaluated:
+  - {id: gemma-3-4b, model: google/gemma-3-4b-it, provider: DeepInfra, reasoning: null, max_tokens: 400}
+  - {id: gemma-3-12b, model: google/gemma-3-12b-it, provider: DeepInfra, reasoning: null, max_tokens: 400}
+  - {id: qwen3-32b_non_thinking, model: qwen/qwen3-32b, provider: DeepInfra, reasoning: {enabled: false}, max_tokens: 400}
+  - {id: qwen3-32b_thinking, model: qwen/qwen3-32b, provider: DeepInfra, reasoning: {enabled: true}, max_tokens: 16000}
+  - {id: glm-4.5-air_non_thinking, model: z-ai/glm-4.5-air, provider: Z.AI, reasoning: {enabled: false}, max_tokens: 400}
+  - {id: glm-4.5-air_thinking, model: z-ai/glm-4.5-air, provider: Z.AI, reasoning: {enabled: true}, max_tokens: 16000}
+  - {id: claude-opus-5.6, model: anthropic/claude-opus-5.6, provider: Anthropic, reasoning: {effort: medium}, max_tokens: 4000}
+
+answer_instruction: "Answer with a number, one word, or a short phrase. Do not explain your answer."

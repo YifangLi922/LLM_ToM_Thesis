@@ -1,0 +1,247 @@
+"""造题 → 渲染 → 评审 → 研究者裁决 → 冻结。所有产出只追加，历史版本保留。"""
+from __future__ import annotations
+
+import json
+import os
+from typing import Any
+
+from core.common import REPO_ROOT, file_sha256, now_iso, write_jsonl
+from social_v3 import render, review
+from social_v3.api import Gateway
+from social_v3.generation_request import GeneratorEnvelope, V3Config, build_request, build_revision_request, load_demos
+from social_v3.pool import read_csv, write_csv
+from social_v3.settings import Run, StageError, append, digest, rows
+
+MAX_REVISIONS = 2
+QUEUE_COLUMNS = (
+    "fact_id", "ending", "version", "generator_status", "code_errors", "code_warnings", "provisional", "concerns", "missing", "notes",
+    "risk_notes", "decision", "reason", "reviewer", "knower_cue_control_feasible", "same_knower_as_s1", "exploration_feasible",
+    "extra_world_aliases", "extra_alternative_aliases",
+)
+HUMAN = QUEUE_COLUMNS[QUEUE_COLUMNS.index("decision"):]
+
+
+# ------------------------------------------------------------------ 造题
+def latest(run: Run) -> dict[str, dict]:
+    """每条知识最新一次成功解析的生成结果。"""
+    return {r["fact_id"]: r for r in rows(run.generations) if r["output"]}
+
+
+def _record(run: Run, fact: dict, body: dict, result: dict, revision: int) -> dict:
+    output = None
+    if result["status"] == "valid":
+        try:
+            output = GeneratorEnvelope.model_validate(json.loads(result["content"])).model_dump()["result"]
+        except ValueError:
+            pass
+    row = {"fact_id": fact["fact_id"], "revision": revision, "request_hash": digest(body), "output": output,
+           "response": result}
+    append(run.generations, row)
+    return row
+
+
+def generate(cfg: V3Config, run: Run, gateway: Gateway, n: int) -> list[tuple[str, str]]:
+    attempted = latest(run)
+    todo = [f for f in sorted(rows(run.locked), key=lambda f: f["priority"]) if f["fact_id"] not in attempted][:n]
+    if not todo:
+        raise StageError("没有待造题的锁定知识（先在 screening.csv 标 ready，再运行 lock）")
+    results = []
+    for fact in todo:
+        body = build_request(cfg, fact["fact_id"])
+        if json.loads(body["input"][-1]["content"]) != fact["inputs"]:
+            raise StageError(f"{fact['fact_id']}: 当前输入与锁定时不同")
+        row = _record(run, fact, body, gateway.responses(body), 0)
+        results.append((fact["fact_id"], row["output"]["status"] if row["output"] else row["response"]["status"]))
+    return results
+
+
+def revise(cfg: V3Config, run: Run, gateway: Gateway, fact_id: str, issues: list[str]) -> str:
+    current = latest(run).get(fact_id)
+    fact = {f["fact_id"]: f for f in rows(run.locked)}.get(fact_id)
+    if not current or not fact:
+        raise StageError(f"{fact_id} 还没有可修订的生成结果")
+    if current["revision"] >= MAX_REVISIONS:
+        raise StageError(f"{fact_id} 已修订 {MAX_REVISIONS} 轮，建议标 reserve")
+    body = build_revision_request(cfg, fact_id, current["output"], issues)
+    row = _record(run, fact, body, gateway.responses(body), current["revision"] + 1)
+    return row["output"]["status"] if row["output"] else row["response"]["status"]
+
+
+# ------------------------------------------------------------------ 渲染与检查
+def candidates(run: Run) -> list[tuple[dict, dict, dict]]:
+    """(锁定知识, 输出, 生成记录)。"""
+    facts = {f["fact_id"]: f for f in rows(run.locked)}
+    return [(facts[fid], g["output"], g) for fid, g in latest(run).items() if g["output"]["status"] == "candidate"]
+
+
+def code_check(fact: dict, out: dict) -> list[render.Issue]:
+    aliases = fact["aliases"]["world"] + fact["aliases"]["alternative"]
+    return render.check_family(fact["inputs"], out, aliases)
+
+
+def version_of(fact: dict, out: dict, ending: str) -> str:
+    """该结尾全部版本和问题的哈希：内容不变则研究者裁决可以保留。"""
+    keep = ("S2", "probe") if ending == "S2" else (ending,)
+    return digest([[r["story"], r["question"], r["gold"]] for r in render.render_family(fact["inputs"], out) if r["ending"] in keep])
+
+
+def has_errors(fact: dict, out: dict) -> bool:
+    return any(i.level == "error" for i in code_check(fact, out))
+
+
+def render_all(run: Run) -> list[dict]:
+    summary = []
+    for fact, out, _ in candidates(run):
+        issues = code_check(fact, out)
+        fid = fact["fact_id"]
+        errors = [i for i in issues if i.level == "error"]
+        lines = [f"# {fid}", "", f"setting（元数据，不给被测模型）：{out['setting']}", ""]
+        lines += [f"- {i.level} {i.code} @ {i.where}: {i.detail}" for i in issues] + [""]
+        if not errors:
+            table = render.render_family(fact["inputs"], out)
+            write_jsonl(run.dir / "rendered" / f"{fid}.jsonl", table)
+            seen = None
+            for r in table:
+                vid = (r["ending"], r["alignment"], r["explicitness"], r["cue"])
+                if vid != seen:
+                    seen = vid
+                    lines += ["", "## " + " · ".join(x for x in vid if x), "", r["story"] or "（无故事）", ""]
+                lines.append(f"- **{r['question_id']}** {r['question']} → {r['gold']}")
+        run.readable.mkdir(parents=True, exist_ok=True)
+        (run.readable / f"{fid}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        summary.append({"fact_id": fid, "errors": len(errors), "warnings": len(issues) - len(errors)})
+    return summary
+
+
+# ------------------------------------------------------------------ 评审与裁决
+def review_all(run: Run, gateway: Gateway, sealed_rubric) -> list[str]:
+    log = []
+    for fact, out, gen in candidates(run):
+        if has_errors(fact, out):
+            log.append(f"{fact['fact_id']}: 代码检查未通过，跳过评审")
+            continue
+        label = f"{fact['fact_id']}@{digest(out)}"
+        for judge in run.s["judges"]:
+            status = review.run_review(gateway, sealed_rubric, judge, fact["inputs"], out, label)
+            log.append(f"{label} {judge['id']}: {status}")
+    return log
+
+
+def export_review(run: Run) -> int:
+    """生成 review_queue.csv。已填写的裁决在该结尾内容未变时保留。"""
+    old = {(r["fact_id"], r["ending"], r["version"]): r for r in read_csv(run.queue)} if run.queue.exists() else {}
+    review_rows = rows(run.reviews)
+    judges = [j["id"] for j in run.s["judges"]]
+    table = []
+    facts = {f["fact_id"]: f for f in rows(run.locked)}
+    for fid, gen in latest(run).items():
+        fact, out = facts[fid], gen["output"]
+        if out["status"] != "candidate":
+            table.append({"fact_id": fid, "ending": "all", "version": digest(out), "generator_status": out["status"],
+                          "concerns": f"{out['affected_module']}: {out['reason']}"})
+            continue
+        issues = code_check(fact, out)
+        errors = "; ".join(f"{i.code}@{i.where}" for i in issues if i.level == "error")
+        warnings = "; ".join(f"{i.code}@{i.where}: {i.detail}" for i in issues if i.level == "warning")
+        summary = review.summarize(review_rows, f"{fid}@{digest(out)}", judges)
+        for ending in ("S0", "S1", "S2"):
+            version = "" if errors else version_of(fact, out, ending)
+            table.append({"fact_id": fid, "ending": ending, "version": version, "generator_status": "candidate",
+                          "code_errors": errors, "code_warnings": warnings, "risk_notes": "; ".join(out["risk_notes"]),
+                          **summary[ending]})
+    for row in table:
+        previous = old.get((row["fact_id"], row["ending"], row["version"]), {})
+        row.update({k: previous.get(k, "") for k in HUMAN})
+    write_csv(run.queue, QUEUE_COLUMNS, table)
+    return len(table)
+
+
+def _yes(value: str) -> bool:
+    return value.strip().lower() in ("y", "yes", "true", "1")
+
+
+def qualified(run: Run) -> tuple[list[dict], list[str], dict[str, str]]:
+    """返回 (合格题族, 尚未裁决的项, 未入选原因)。"""
+    if not run.queue.exists():
+        raise StageError("先运行 export-review 并填写裁决")
+    decisions = {(r["fact_id"], r["ending"]): r for r in read_csv(run.queue)}
+    passed, pending, excluded = [], [], {}
+    for fact, out, gen in candidates(run):
+        fid = fact["fact_id"]
+        if has_errors(fact, out):
+            excluded[fid] = "代码检查未通过"
+            continue
+        endings = []
+        for ending in ("S0", "S1", "S2"):
+            row = decisions.get((fid, ending))
+            if not row or row["version"] != version_of(fact, out, ending) or not row["decision"].strip():
+                pending.append(f"{fid}/{ending}")
+            elif row["decision"].strip() not in ("pass", "revise", "reserve"):
+                raise StageError(f"{fid}/{ending}: decision 只能是 pass/revise/reserve")
+            else:
+                if not row["reviewer"].strip():
+                    raise StageError(f"{fid}/{ending}: 裁决需要填写 reviewer")
+                endings.append(row)
+        if len(endings) < 3:
+            continue
+        if any(r["decision"].strip() != "pass" for r in endings):
+            excluded[fid] = "研究者裁决未全部通过"
+        elif not all(_yes(r[k]) for r in endings[1:] for k in ("knower_cue_control_feasible", "same_knower_as_s1")):
+            excluded[fid] = "知情者对照条件不成立"
+        else:
+            aliases = {k: list(v) for k, v in fact["aliases"].items()}
+            for r in endings:
+                for k in aliases:
+                    aliases[k] += [a.strip() for a in r[f"extra_{k}_aliases"].split(";") if a.strip()]
+            passed.append({"fact": fact, "output": out, "generation": gen, "aliases": aliases,
+                           "probe": _yes(endings[2]["exploration_feasible"])})
+    return passed, pending, excluded
+
+
+def request_message(story: str | None, question: str, instruction: str) -> list[dict[str, str]]:
+    parts = [p for p in (story, question, instruction) if p]
+    return [{"role": "user", "content": "\n\n".join(parts)}]
+
+
+def freeze(cfg: V3Config, run: Run) -> dict[str, Any]:
+    if (run.frozen / "manifest.json").exists():
+        raise StageError("已经冻结过。冻结后发现缺陷请记录勘误，不要重做冻结")
+    passed, pending, excluded = qualified(run)
+    if pending:
+        raise StageError(f"还有 {len(pending)} 项未裁决，不能冻结：{pending[:8]}")
+    if not passed:
+        raise StageError("没有合格题族")
+    ids = [p["fact"]["fact_id"] for p in passed]
+    if len(set(ids)) != len(ids) or set(ids) & set(run.s["development_facts"]):
+        raise StageError("冻结名单里有重复或开发题")
+    requests, answers = [], []
+    for p in sorted(passed, key=lambda p: p["fact"]["priority"]):
+        for r in render.render_family(p["fact"]["inputs"], p["output"], include_probe=p["probe"]):
+            messages = request_message(r["story"], r["question"], run.s["answer_instruction"])
+            meta = {k: r[k] for k in ("fact_id", "ending", "alignment", "explicitness", "cue", "question_id")}
+            rid = digest([meta, messages])
+            requests.append({"request_id": rid, "messages": messages})
+            answers.append({"request_id": rid, **meta, "gold": r["gold"], "aliases": p["aliases"],
+                            "world_value": p["fact"]["inputs"]["world_value"],
+                            "alternative_value": p["fact"]["inputs"]["alternative_value"]})
+    write_jsonl(run.frozen / "requests.jsonl", requests)
+    write_jsonl(run.frozen / "answers.jsonl", answers)
+    write_jsonl(run.frozen / "families.jsonl", [{"fact": p["fact"], "output": p["output"], "probe": p["probe"]} for p in passed])
+    manifest = {"frozen_at": now_iso(), "n_families": len(passed), "fact_ids": sorted(ids), "n_requests": len(requests),
+                "excluded": excluded, "code_commit": _commit(),
+                "hashes": {n: file_sha256(run.frozen / n) for n in ("requests.jsonl", "answers.jsonl", "families.jsonl")},
+                "inputs": {"config_and_prompt": [file_sha256(cfg.prompt), digest(run.s)],
+                           "candidates": file_sha256(cfg.candidates), "samples": file_sha256(cfg.samples),
+                           "demo_order": [d["setting"] for _, d in load_demos(cfg)]}}
+    (run.frozen / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    for f in run.frozen.iterdir():
+        os.chmod(f, 0o444)
+    return manifest
+
+
+def _commit() -> str | None:
+    import subprocess
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, capture_output=True, text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return None

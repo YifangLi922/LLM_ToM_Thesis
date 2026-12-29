@@ -279,10 +279,10 @@
 | 顺序与模板 | ID 与事实依据 | 知识 | W | F | 建议行动 |
 |---|---|---|---|---|---|
 | 20 · T3 | [V3_E3_1](https://www.gutenberg.org/ebooks/84) | 小说 Frankenstein 的作者 | Mary Shelley | Bram Stoker | 传记选取 |
-| 45 · T7 | [V3_E3_2](https://www.moma.org/collection/works/79802/) | 1889年画作 The Starry Night 的画家 | Vincent van Gogh | Claude Monet | 影片策划 |
+| 45 · T7 | [V3_E3_2](https://www.metmuseum.org/art/collection/search/436947) | 1874年画作 Boating 的画家 | Édouard Manet | Claude Monet | 展区陈列 |
 
 - **小说 Frankenstein 的作者**　S1 · 肖像已印，按图中作家配生平音频；另为原作者专题选传记。S2 · 独立选原作者照片和传记。复核 · 不提其他书名，单答 Shelley 人工复核。
-- **1889年画作 The Starry Night 的画家**　S1 · 人物纪录片已锁，按片中画家调取片头肖像；另选原画作者的书信集。S2 · 各自选作者专题短片与画集。复核 · 不泄漏国籍、风格、馆藏网页。
+- **1874年画作 Boating 的画家**　S0 · A 把这幅画的复制品放到对应画家的展区。S1 · A 已将复制品固定在某位画家的展区，B 行动前无法更改；B 得知实际的展区安排后前往该展区安装照明设备；B 另为一场独立的艺术史讲座借阅原画作者的传记。S2 · A 和 B 约定在这幅画的作者所对应的展区见面，两人在获悉对方的选择之前分别出发。干扰值理由 · Manet 与 Monet 姓名非常相似，两位画家在创作时期和绘画风格上有交集，容易合理混淆。复核 · 不泄漏国籍、风格、馆藏网页；Manet 与 Monet 是两个不同的姓氏，评分可规范化重音符号，不得模糊匹配。
 
 ### E4　文学人物与原著设定 · Literary characters and fictional knowledge
 
@@ -306,6 +306,6 @@
 
 ## 数据说明
 
-对应数据为同目录的 `knowledge_candidates_v3_50.jsonl`。以 `fact_id` 为主键，版本为 `v3-25x2`。请勿与原数字编号按行合并。英文 Q0、完整的两条 claim、scope、代称、答案别名及场景均在 JSONL 中。所有记录目前均为 `candidate_unlocked`，别名需按问题单位人工核分。货币与其他现行约定在冻结前复核。
+对应数据为同目录的 `knowledge_candidates_v3_50.jsonl`。以 `fact_id` 为主键，版本为 `v3-25x2`。请勿与原数字编号按行合并。英文 Q0、完整的两条 claim、scope、代称、答案别名均在 JSONL 中。场景由生成模型自行决定，不预先指定。所有记录目前均为 `candidate_unlocked`，别名需按问题单位人工核分。货币与其他现行约定在冻结前复核。
 
 `category` 为领域，`subcategory_id` 和 `subcategory` 给出小类，`knowledge_relation` 表示知识关系，`answer_type` 表示答案单位，`action_type_hint_zh` 是初步行动构想。最终按实际写出的各个行动另行标注。中文字段、来源、评分表和审题记录不进入测试请求。T6 和 T7 只使用短开头示范，完整示范固定用开发集 K28 和 DEV_MERCURY。五条开发事实及同事实改写均不参与正式测试。
