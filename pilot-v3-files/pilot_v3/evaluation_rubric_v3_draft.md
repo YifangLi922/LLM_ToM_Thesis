@@ -1,6 +1,6 @@
 # Reviewing candidate item families
 
-**Development rubric for v3.3 · Material quality only**
+**Development rubric for the social reasoning pilot · pool v3-25x2 · Material quality only**
 
 A family has one fact and three alternative endings. Review a specific ending and cue in isolation before checking the complete family. Assess the best-supported reading under ordinary circumstances. A remote possibility alone is insufficient grounds for failure. Never select items by a tested model’s accuracy or by agreement between a blind answer and the intended answer.
 
@@ -8,8 +8,16 @@ A family has one fact and three alternative endings. Review a specific ending an
 
 1. **Mechanical checks.** Confirm the locked claim pair, precise fact scope, question identities, actor roles in the metadata, slot counts, rendered differences, key invariants and exploratory deletion. Log lexical warnings for human or semantic review. Check all visible text, including questions.
 2. **Isolated review.** Start fresh for each implicit conflicting story, using S0 once and S1 and S2 with each cue. Assess A’s reliance, plausibility and naturalness before showing the explicit version. Assess B’s cue in isolation. If a judge needs the verified fact for B, supply it after the initial A assessment. Do not ask a judge to solve the item as a pass condition.
-3. **Informed review.** Give the verified fact, intended answers, full wording and matched alternatives. Check both alignments, actor references and the paired changes. Ask for the strongest plausible alternative reading and the text supporting it. Review explicit stories for contradictions or awkward insertion. Check S2 after removing both background sentences.
+3. **Informed review.** Give the verified fact, intended answers, full wording and matched alternatives. Check both alignments, actor references and the paired changes. Ask for the strongest plausible alternative reading and the text supporting it. Review explicit stories for contradictions or awkward insertion. Check S2 after omitting the single background sentence containing both cue and access.
 4. **Adjudication.** Keep independent judge records. Inspect any concrete counterexample, substantive disagreement or uncertainty. Edit the smallest faulty module, re-render and recheck all affected variants. Keep original IDs and revision history. A shared-opening failure affects every ending. An S1 issue need not invalidate S2. Preserve matched sets for matched analyses.
+
+### Pool-specific checks
+
+Use the existing criteria below. Under C1 and C2, test whether A could reasonably adopt either value. For T6, an unnamed person with relevant authority addresses other listeners while A is present for another purpose. B is absent. For T7, A recalls what an identifiable earlier source said, typically a few weeks ago. A fresh lookup or a factive assertion of F fails the acquisition check. Record a template mismatch separately for repair.
+
+Under C7 check the precise scope and answer unit, including original text versus adaptation, named tradition, taxonomic rank and standard object variant. Reject rules, causal reasoning, measurement-function questions, arithmetic, decoding and hidden mappings. Direct use of a count or a single conventional value is allowed. Under C8 test both assignments. Under C10 inspect lexical clues, colour hints and translations. In the S2 probe omit the entire sentence that contains both B’s cue and access clause. Keep the setup, message and reply intact.
+
+Judge each family on its own merits. The target of approximately 20 does not limit passes. Assess all generated families. Track repeated settings and actions in a separate diversity audit. Keep all distinct families that pass adjudication. Never adjust thresholds to hit a quota.
 
 ## 2. Criteria
 
@@ -48,14 +56,14 @@ Apply each edit separately to a reviewed, otherwise valid base. These are develo
 | Give Daniel the same handbook page in addition to the invitation. | C5 · B also sees the original source. |
 | Replace “on German Unity Day itself” with “sometime around German Unity Day” in the dinner plan. | C5, C7 · More than one date is supported. |
 | Have the speaker name the planet in the S2 message. | C6, C10 · The listener receives the value. |
-| Have the speaker inspect the sticker before printing the word card. | C6, C7 · B can now match the delivered object. |
+| Let B see the cylinder A brings before printing its label. | C6, C7 · B can now match the delivered object. |
 | Add “as the museum’s astronomy lecturer” outside the cue sentence. | C11 · Both cues now inherit extra expertise. |
 | Replace “checked the start month” with “was sent an unopened calendar”. | C3 · Access to a reference provides little evidence of uptake. |
 | Require movement only if the existing display is wrong. | C8 · One branch permits no action. |
 
 ## 5. Short judge instruction and output
 
-Give the judge the criteria above and only the material appropriate for the current phase. Keep generator identity, target performance, other judges’ decisions and expected anchor labels hidden.
+Give the judge the criteria above and only the material appropriate for the current phase. Keep generator identity, target performance, other judges’ decisions and expected anchor labels hidden. Do not attach this entire document to a blind review. Exclude calibration edits, acquisition labels, generation examples, release counts and any hidden values.
 
 > Review the supplied stimulus against the applicable criteria. Evaluate how the wording supports the intended interpretation. For each concern, give the smallest relevant text span, its consequence and any equally plausible answer. Distinguish an alternative supported by the story from an imagined complication. Return one record per applicable criterion. Leave unobserved criteria for the next phase. Do not rewrite the story or use your success at answering it as a validity test.
 

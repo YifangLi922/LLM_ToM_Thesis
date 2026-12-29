@@ -1,6 +1,6 @@
 # Generating belief-based action prediction items
 
-**Generation draft 3.1 for design v3.3 · 29 December 2026**
+**Generation specification 3.1 · revised for pool v3-25x2 · 29 December 2026**
 
 This is a proposed working specification for the small pilot. The authoring unit is one fact with a shared opening and three alternative endings. The three endings are parallel situations. A character in S2 has no memory of S1. Use the short generator prompt for calls. Keep the implementation and analysis notes here for researchers.
 
@@ -33,9 +33,23 @@ For each candidate, record one short line for each of the following. A missing l
 | Knowledge cues | Can each cue independently support B’s knowledge without giving the answer? | Repeated observance, checked holiday date |
 | Exposure risks | Can the world value and any menu be omitted? Can the entire background sentence be dropped? | Yes, the invitation is never quoted |
 
-Use **ready**, **repair**, or **reserve** with a reason. A fact can be true yet unsuitable for this task. Prefer a range of dates, months, substances, classes, named objects and places. Record topic separately from answer type. Allow astronomy as a topic. Screen for alternative spellings and ambiguous dates. Check whether an apparent category is actually a variable convention. Preserve the old pool and create new versioned claim pairs. In particular replace both contrastive K13 claims and the contrastive K15 claim before locking.
+### Pool v3-25x2
 
-Use independent evidence to verify facts. Q0 is behavioral evidence for each target configuration. A weak model missing Q0 does not invalidate a fact for all models. Record fact-level split and provenance before development. Do not equate several holiday dates generated with the same scenario with broad task diversity.
+Start from 50 candidates, two per subcategory. A contains current public conventions and scoped traditions. E covers events, people and verifiable facts about specified works. D covers objects and simple symbolic associations. Use the relation to assign a primary domain, even if a story mentions more than one.
+
+| Domain | Included relations |
+|---|---|
+| A · Social and Institutional Conventions | A1 Observances and commemorative dates · A2 Monetary systems · A3 Official languages · A4 National symbols and designations · A5 Traditional customs and symbolic associations |
+| B · Geography and Geographical Features | B1 Political geography · B2 Rivers and waterways · B3 Landmarks and national locations · B4 Islands and oceanic regions · B5 Mountains and geographical extremes |
+| C · Biology and Natural Sciences | C1 Biological classification · C2 Plant structures and origins · C3 Animal anatomy · C4 Ecological relationships · C5 Astronomy and planetary relationships |
+| D · Artifacts, Instruments and Symbol Systems | D1 Physical features and structural properties of artifacts · D2 Artifact classification · D3 Materials and composition · D4 Standardized verbal codes · D5 Visual symbols and colour conventions |
+| E · History, Literature and Visual Arts | E1 Historical events and dates · E2 Historical figures and associated entities · E3 Authorship and artistic attribution · E4 Literary characters and fictional knowledge · E5 Artistic materials and techniques |
+
+Keep the domain, subcategory, relation, answer unit, acquisition template and concrete actions separate in metadata. Review the actual actions for S0, both S1 purposes and both S2 choices. Vary settings and commitments across families. A new named entity alone is insufficient to diversify a recurring plot. The sketches and action hints in the pool are for the researcher.
+
+Use **ready**, **repair**, or **reserve** with a reason. Check W against the source and verify the English scope at freeze. F must be plausible to a novice and of the same kind as W. Preserve jurisdiction, tradition, rank, standard design or original work as applicable. Reject lexical giveaways, measurement-function items, sports and physical rules, causal prediction, unit conversions, calculations, lookups, coded sequences and binary decisions. A single known name, code word, colour, component or count may be used directly. A named sport can be a national symbol. No gameplay is allowed. A printed standard may describe a colour. No transit planning is allowed.
+
+Each distinct fact yields at most one final family. Review all started batches, including repairs. Aim for about 20 qualified families and test ALL qualified distinct families, including when there are fewer or more than 20. The target informs further generation. Never trim to balance categories, reach a count or respond to test accuracy. An exploratory-only defect does not preclude the scored family. Keep genuine duplicates and superseded revisions in the audit trail. Freeze before testing. Report actual coverage and losses. Q0 is behavioral evidence for each configuration only.
 
 ## 3. Combine three different kinds of template
 
@@ -74,8 +88,11 @@ These two openings illustrate the new templates. They are separate from the five
 | Date or month | Reserve or enter | Confirmed booking → deliver during event | Schedule a different event exactly on the holiday | Named occasion → mark calendars |
 | Category or named location | Display or visit | Installed exhibit → photograph in place | Classify an image by the organism’s kingdom | Category description → approach a gallery |
 | Object or substance | Pick a labelled object | Finished display → record what is displayed | Build a model for another activity | Functional description → select matching props before exchange |
+| Structural count | Make parts | Finished template → fill existing slots | Illustrate the standard object | Each person prepares one component type independently |
+| Colour or material | Choose a sample | Installed strip → match its colour | Prepare an official reference copy | Choose supplies independently for the named line |
+| Language or word | Record a clip | Final audio → transcribe exactly | Make a standard teaching aid | Record and print the word independently |
 
-These are examples, not mandatory wording. Preserve the semantic answer type. A named gallery is acceptable if its name is the value. No arbitrary codebook, intermediate lookup, arithmetic, relative dates, default “no change” or hidden list. A question may share its answer string with Q1. It must still ask for a decision made in pursuit of a specific goal.
+Use examples as guidance. Preserve the semantic answer type. A named gallery is acceptable if its name is the value. No arbitrary codebook, intermediate lookup, arithmetic, relative dates, default “no change” or hidden list. A question may share its answer string with Q1. It must still ask for a decision made in pursuit of a specific goal.
 
 ### 3.3 How B knows the world value
 
@@ -101,7 +118,11 @@ Match topic, specificity and sentence length where natural. Flag expertise, auth
 
 ## 5. Implementation contract
 
-Use one call per fact for the first trial. The screening table can serve as an optional outline for difficult facts. Retain the option of a later proposal stage without reinstating separate generation calls for each ending.
+### Fixed two-shot protocol
+
+Use the companion model prompt verbatim for every fact. It already contains the two opening-only illustrations from §3.1. Do not append them again. Do not create additional full T6 or T7 demonstrations. Follow the instruction with two user/assistant pairs from the reviewed development inputs and outputs, first K28 then DEV_MERCURY. Finish with the locked target inputs. Keep the output status. Remove outer split and review metadata. Freeze and hash the exact demo copies, order and instruction. Check the K28 dinner date before approval. Keep K30, K13 and K15 for development and calibration. Exclude all five underlying facts from evaluation.
+
+Use one generation call per fact for the first attempt. Only the original 17 input fields from the sample inputs go to the generator. Never send the pool, sketches, alias lists, judge records or analysis plan. Each target model receives one neutral short-answer request, with no demonstrations.
 
 - **Caller** supplies fact ID, scope, verified values and aliases, two locked clauses, Q0, reference description, answer type, setting, T ID, distinct names, B’s sentence-initial subject pronoun and A’s object pronoun. Assign names from the existing pool with a recorded seed and balance roles across facts. Names may still suggest identity. The five development examples keep their original names.
 - **Generator** supplies one output object following the companion prompt. S1 and S2 share the only two cue fields. Follow the fragment boundaries in §3.3. The status can be candidate or needs_revision. Risk notes are free text for development. A failed attempt is logged even if a retry succeeds.
@@ -142,7 +163,7 @@ For S1 replace {{KNOWER_CUE}} in s1.ending with the same cue. For S0 use s0.acti
 | S2 | 8 | 32 | Q1, Q2, Q2-K, Q3 |
 | Exploratory | 2 | 2 | B’s belief only |
 
-The 77 core requests and 2 exploratory requests are distinct. Store gold as V for Q1 and Q2, W for Q0, Q3 and Q2-K, and null for exploration. Review the keys separately from generating them. Normalize variants by question. “Plant gallery” may be acceptable for a location, “plants” for a kingdom. Preserve mixed responses and both-value answers for review. Avoid substring scoring.
+The 77 core requests and 2 exploratory requests are distinct. With N frozen families and E eligible exploration pairs, one sample across seven configurations takes 7 × (77N + 2E) requests. Count individual available probes instead of 2E if needed. Store gold as V for Q1 and Q2, W for Q0, Q3 and Q2-K, and null for exploration. Review the keys separately from generating them. Normalize variants by question. “Plant gallery” may be acceptable for a location, “plants” for a kingdom. Preserve mixed responses and both-value answers for review. Avoid substring scoring.
 
 ### Quality checks and release
 
@@ -150,7 +171,7 @@ The 77 core requests and 2 exploratory requests are distinct. Store gold as V fo
 2. Scan all visible strings for value aliases, menus, unplanned expertise, relationship terms and contrast markers. Use token boundaries and review false matches. Check messages and replies for both values. Require an adjudicated exception for any necessary exposure and report clean results separately.
 3. Record word count by ending and cue, including explicit increments. Drop the old universal 110-word rejection rule. Review long outliers and simplify without sacrificing access, timing or goal constraints. Log action verbs, answer types, topic, opening template and repeated endings.
 4. Review the hardest implicit cases separately before showing counterparts. Inspect aligned feasibility and all paired changes. Revise the smallest faulty module, re-render affected variants and repeat review. Never exclude an item on the basis of target Q2 accuracy.
-5. Keep demonstrations, calibration anchors and held-out facts distinct. The development JSONL contains unvalidated revisions. Select reviewed examples only, ideally one temporal and one non-temporal, never the target fact. Track any use for generation or calibration. For expanded data record fact- and scenario-level overlap.
+5. Keep development materials separate from held-out facts. Mark any calibration edits derived from demonstrations as development-only and report them separately from checks on other examples. The development JSONL contains unvalidated revisions. Use only the two reviewed demonstration copies specified in §5. Track any use for generation or calibration. For expanded data record fact- and scenario-level overlap.
 
 ## 6. Interpretation notes for the pilot
 
@@ -165,4 +186,4 @@ The 77 core requests and 2 exploratory requests are distinct. Store gold as V fo
 
 The companion records preserve the English stories, questions and cue wording of the original project examples, except for the requested first sentence of K13. K13 uses galleries organised by biological kingdom without listing categories. Its S2 note has no reply. Preserve the wording for this trial and review alternative readings during calibration. For K13, Q2-K in both S1 and S2 has world gold “fungi” under both alignments. Keep the illustrative generator examples separate from fixed evaluation prompts.
 
-These are rendering fixtures. Empty risk arrays do not indicate validation. Check whether each cue supports B’s knowledge, whether the S1 placement is fixed, and whether B might observe the outcome before acting in S2. Review one-way notes under the same ambiguity criteria as dialogue. For assignment testing, add fresh development facts for T6 and T7. The five original families cover T1–T3 only.
+These are rendering fixtures. Empty risk arrays do not indicate validation. Check whether each cue supports B’s knowledge, whether the S1 placement is fixed, and whether B might observe the outcome before acting in S2. Review one-way notes under the same ambiguity criteria as dialogue. Use offline opening fixtures to check T6 and T7 assignments. The five original families cover T1–T3 only.

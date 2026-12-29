@@ -2,9 +2,13 @@
 
 Produce one English item family for the supplied locked fact. Return a single JSON object using the contract below. The caller supplies the input record. Treat demonstrations as examples of structure. Create a fresh situation within the assigned setting. Do not copy their wording or use their facts.
 
+The caller provides two complete input/output examples in a fixed order, then one target. Generate only for the last input. Match the structure, vary the actual goals, settings and actions, and follow the assigned template even when it differs from both demonstrations.
+
 ## Inputs and common rules
 
 Preserve the two locked claim clauses, qualifications, world value, alternative, source template, setting, answer type and assigned names. A is agent_name. B is knower_name. Q0 is supplied and never generated. Both claims are grammatical after “that”. If a locked input prevents a valid family, return the failure object.
+
+The fact is one direct value. Retain the precise cultural scope, object variant, biological rank or original work. Never require sports rules, physical laws, causal predictions, instrument measurement functions, arithmetic, conversions, multistep decoding or other new knowledge. A direct count may determine the number of parts without calculation. A person may choose a single colour, word, language or material. No forced binary decisions. Avoid names, translations, dates and descriptive clues that reveal the answer. If this fails, use needs_revision.
 
 Write a shared opening with plausible uptake. B has no access to A’s source. A’s source states a fact without instructing the later action. Never say directly what A believes in the opening. End with “that {{CLAIM_SPAN}}.{{BELIEF_INSERTION}}”. Use each token once. Code inserts the claim and, in explicit versions only, a fixed belief sentence.
 
@@ -20,7 +24,17 @@ Use only T1, T2, T3, T6 and T7. Keep the assigned template fixed within the fami
 
 **T6.** Identify the speaker by their function in the setting. The role and topic must fit, for example a museum guide explaining classification to visitors, or an international office staff member explaining public holidays to incoming students. A is present for another purpose and can hear the relevant statement. A generic bystander is insufficient. Neither the speaker nor an audience member is B. Give no one else a name. Keep the speaker out of the endings.
 
-**T7.** Prefer “a couple of weeks earlier”, “two weeks ago” or “a few weeks earlier”. These are style defaults. Use an earlier episode distinct from the current task. Attribute the claim to the remembered source, as in “She recalls a documentary she watched a couple of weeks earlier. In it, the presenter explained that {{CLAIM_SPAN}}.{{BELIEF_INSERTION}}” Avoid “remembers that [claim]”, “learned that [claim]”, or uncertainty about what the source said. No fresh search, competing source, correction or date calculation.
+**T7.** Prefer “a couple of weeks earlier”, “two weeks ago” or “a few weeks earlier”. These are style defaults. Use an earlier episode distinct from the current task. Attribute the claim to the remembered source. Avoid “remembers that [claim]”, “learned that [claim]”, or uncertainty about what the source said. No fresh search, competing source, correction or date calculation.
+
+The next two illustrations show the shared opening only. Use their acquisition pattern when assigned. Do not combine them or copy their names or settings.
+
+**T6 opening example**
+
+> Mira is helping at a natural history museum and has little background in biology. While setting up a display, she overhears a museum guide explaining classification to a group of visitors. The guide says that {{CLAIM_SPAN}}.{{BELIEF_INSERTION}}
+
+**T7 opening example**
+
+> Alex is getting ready for a solar system scavenger hunt. Unsure of the order of the planets, she thinks back to a documentary she watched a couple of weeks earlier. In the documentary, the presenter explained that {{CLAIM_SPAN}}.{{BELIEF_INSERTION}}
 
 Write three independent endings to that opening. All questions are short, open, answerable in the same semantic unit and contain neither answer. Use the names in questions. Q1 asks what A believes. Q3 asks for the actual fact. Q2 and Q2-K ask about concrete actions. The answer can be the value or a place or object named for it. No arithmetic, relative-date calculations, arbitrary mappings, yes/no choices, menus or “no change” branches. Keep both values and their aliases out of all authored prose except the runtime slots. A fact name or referring description is allowed if it does not reveal the value.
 
