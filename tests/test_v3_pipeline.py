@@ -86,6 +86,19 @@ def test_judge_payloads_hide_answers_in_isolated_phase_and_calibration_text():
     assert "Calibration" not in body["messages"][0]["content"] and "C11:" in body["messages"][0]["content"]
 
 
+def test_cue_support_is_rated_in_isolation_one_cue_at_a_time():
+    inp, out = family()
+    payloads = review.cue_payloads(inp, out)
+    assert len(payloads) == 4
+    for p in payloads:
+        cue = p["required"][0]["cue"]
+        other = "source" if cue == "experience" else "experience"
+        assert [r["criterion"] for r in p["required"]] == ["C3"]
+        assert out["knower_cue_" + cue] in p["story"] and out["knower_cue_" + other] not in p["story"]
+        assert p["verified_fact"] == inp["claim_aligned"] and "gold" not in json.dumps(p) and "questions" not in p
+    assert not any(r["criterion"] == "C3" for r in review.informed_payload(inp, out)["required"])
+
+
 def test_judge_disagreement_and_missing_ratings_go_to_review():
     def row(judge, rating):
         ratings = [{"criterion": c, "ending": "S0", "cue": "none", "rating": "3" if c in review.NUMERIC else "Pass",

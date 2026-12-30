@@ -1,4 +1,4 @@
-"""三位 judge 的两阶段材料评审：请求组装、结果归并（只看题目质量，从不看被测模型的表现）。"""
+"""三位 judge 的两阶段材料评审（隔离阶段中 C3 单独成题）：请求组装、结果归并（只看题目质量，从不看被测模型的表现）。"""
 from __future__ import annotations
 
 import json
@@ -15,8 +15,9 @@ from social_v3.settings import append, digest, rows
 
 NUMERIC = ("C1", "C3", "C9")
 ISOLATED = {"S0": ("C1", "C2", "C9"), "S1": ("C1", "C2", "C9"), "S2": ("C1", "C2", "C9")}
-INFORMED = {"S0": ("C7", "C8", "C10", "C11"), "S1": ("C3", "C4", "C5", "C7", "C8", "C10", "C11"),
-            "S2": ("C3", "C6", "C7", "C8", "C10", "C11")}
+CUE = {"S1": ("C3",), "S2": ("C3",)}       # 隔离评线索：单一故事 + 核实事实，不给答案和另一种线索
+INFORMED = {"S0": ("C7", "C8", "C10", "C11"), "S1": ("C4", "C5", "C7", "C8", "C10", "C11"),
+            "S2": ("C6", "C7", "C8", "C10", "C11")}
 
 INSTRUCTION = (
     "Review the supplied stimulus against the applicable criteria. Evaluate how the wording supports the intended "
@@ -58,7 +59,7 @@ def criteria_text(rubric: Path, ids: set[str]) -> str:
 
 
 def required(phase: str, endings_cues: list[tuple[str, str]]) -> list[dict[str, str]]:
-    table = ISOLATED if phase == "isolated" else INFORMED
+    table = {"isolated": ISOLATED, "cue": CUE, "informed": INFORMED}[phase]
     return [{"criterion": c, "ending": e, "cue": cue} for e, cue in endings_cues for c in table[e]]
 
 
@@ -71,6 +72,14 @@ def isolated_payloads(inp: dict, out: dict) -> list[dict[str, Any]]:
         payloads.append({"phase": "isolated", "story": render.story(inp, out, ending, "conflicting", "implicit", real_cue),
                          "questions": qs, "required": required("isolated", [(ending, cue)])})
     return payloads
+
+
+def cue_payloads(inp: dict, out: dict) -> list[dict[str, Any]]:
+    """4 个独立会话：初次评审之后才给出核实事实，只问这一条线索能否支持 B 知道它。"""
+    return [{"phase": "cue", "story": render.story(inp, out, ending, "conflicting", "implicit", cue),
+             "verified_fact": inp["claim_aligned"], "scope": inp["scope"], "person_B": inp["knower_name"],
+             "required": required("cue", [(ending, cue)])}
+            for ending in ("S1", "S2") for cue in ("experience", "source")]
 
 
 def informed_payload(inp: dict, out: dict, endings: tuple[str, ...] = ("S0", "S1", "S2")) -> dict[str, Any]:
@@ -111,7 +120,8 @@ def _parse(content: str) -> list[dict] | None:
 def run_review(gateway: Gateway, rubric: Path, judge: dict, inp: dict, out: dict, label: str) -> str:
     """对一个题族跑一位 judge；成功的调用按请求哈希缓存，重跑不重复扣费。返回 ok 或失败原因。"""
     done = {r["request_hash"]: r for r in rows(gateway.run.reviews) if r["ok"]}
-    queue = [("isolated", p) for p in isolated_payloads(inp, out)] + [("informed", informed_payload(inp, out))]
+    queue = [("isolated", p) for p in isolated_payloads(inp, out)] + [("cue", p) for p in cue_payloads(inp, out)]
+    queue.append(("informed", informed_payload(inp, out)))
     failure = "ok"
     while queue:
         phase, payload = queue.pop(0)
@@ -146,7 +156,7 @@ def summarize(review_rows: list[dict], label: str, judges: list[str]) -> dict[st
         for judge in judges:
             got = {(x["criterion"], x["cue"]): x for r in mine if r["judge"] == judge for x in r["ratings"] if x["ending"] == ending}
             for cue in (("none",) if ending == "S0" else ("experience", "source")):
-                for crit in sorted(set(ISOLATED[ending]) | set(INFORMED[ending])):
+                for crit in sorted({*ISOLATED[ending], *CUE.get(ending, ()), *INFORMED[ending]}):
                     x = got.get((crit, cue)) or got.get((crit, "both")) or (got.get((crit, "none")) if ending == "S0" else None)
                     if x is None:
                         missing.append(f"{judge}:{crit}/{cue}")

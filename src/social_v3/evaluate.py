@@ -35,7 +35,7 @@ def plan(run: Run, facts: int | None, samples: int, from_frozen: bool = False) -
     return {"facts": facts, "samples": samples, "configs": len(configs), "core_requests": core * len(configs) * samples,
             "probe_requests": probes * len(configs) * samples, "total_requests": per_config * len(configs),
             "rough_eval_cost_usd": round(cost, 2), "unpriced": unknown,
-            "judge_calls_estimate": facts * 6 * len(run.s["judges"]), "generator_calls_at_least": facts}
+            "judge_calls_estimate": facts * 10 * len(run.s["judges"]), "generator_calls_at_least": facts}
 
 
 def body_for(model: dict, messages: list[dict]) -> dict[str, Any]:
