@@ -10,7 +10,7 @@ from pathlib import Path
 from core.common import REPO_ROOT, file_sha256, read_jsonl
 from social_v3 import review
 from social_v3.api import Gateway
-from social_v3.generation_request import V3Config
+from social_v3.generation_request import V3Config, load_config
 from social_v3.pool import write_csv
 from social_v3.settings import Run, StageError, digest, rows
 
@@ -52,6 +52,16 @@ def planned(run: Run, rubric: Path, todo: list[dict]) -> list[str]:
             for p in review.plan_payloads(j, c["inputs"], c["output"])]
 
 
+def judges_version(run: Run) -> str:
+    keys = ("id", "model", "provider", "reasoning", "max_tokens", "chunk_informed")
+    return digest([{k: j.get(k) for k in keys} for j in run.s["judges"]])[:12]
+
+
+def materials_version(cfg: V3Config, confirmed: list[str]) -> str:
+    """正例、反例的内容和期望标记；样例改一个字就变。"""
+    return digest([[c["case"], c["inputs"], c["output"], c["ending"], list(c["expect"])] for c in cases(cfg, confirmed)])[:12]
+
+
 def calibrate(cfg: V3Config, run: Run, gateway: Gateway, confirmed: list[str]) -> Path:
     """每一轮写到 calibration/<rubric版本>-<请求指纹>/，旧轮次保留供对比。"""
     rubric = REPO_ROOT / run.s["rubric"]
@@ -86,26 +96,36 @@ def calibrate(cfg: V3Config, run: Run, gateway: Gateway, confirmed: list[str]) -
     (folder / "ratings.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in ratings_log),
                                           encoding="utf-8")
     (folder / "meta.json").write_text(json.dumps(
-        {"round_id": round_id, "rubric_hash": version, "confirmed": confirmed,
+        {"round_id": round_id, "rubric_hash": version, "confirmed": confirmed, "judges_hash": judges_version(run),
+         "materials_hash": materials_version(cfg, confirmed), "judges": [j["id"] for j in run.s["judges"]],
          "complete": all(r["outcome"] != "incomplete" for r in table)}), encoding="utf-8")
     return path
+
+
+def _matches(run: Run, meta: dict, version: str) -> bool:
+    return (meta.get("complete") is True and meta.get("rubric_hash") == version
+            and meta.get("judges_hash") == judges_version(run)
+            and meta.get("materials_hash") == materials_version(load_config(), meta["confirmed"]))
 
 
 def seal(run: Run) -> Path:
     """研究者看过校准结果后封存当前 rubric。正式评审只用封存版。"""
     rubric = REPO_ROOT / run.s["rubric"]
     version = review.rubric_hash(rubric)
-    metas = [json.loads(p.read_text(encoding="utf-8")) for p in run.calibration.glob("*/meta.json")]
-    if not any(m["rubric_hash"] == version and m["complete"] for m in metas):
-        raise StageError("当前版本的 rubric 还没有一轮完整的校准：先运行 calibrate 并查看结果")
+    metas = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(run.calibration.glob("*/meta.json"))]
+    meta = next((m for m in metas if _matches(run, m, version)), None)
+    if meta is None:
+        raise StageError("当前的 rubric、judge 名单和校准材料还没有一轮完整的校准：先运行 calibrate 并查看结果")
     target = run.calibration / "rubric_frozen.md"
     shutil.copyfile(rubric, target)
-    (run.calibration / "seal.json").write_text(json.dumps({"sha256": file_sha256(target)}), encoding="utf-8")
+    (run.calibration / "seal.json").write_text(
+        json.dumps({"sha256": file_sha256(target), "rubric_hash": version, "round": meta}), encoding="utf-8")
     return target
 
 
 def sealed_rubric(run: Run) -> Path:
     target, record = run.calibration / "rubric_frozen.md", run.calibration / "seal.json"
-    if not record.exists() or json.loads(record.read_text(encoding="utf-8"))["sha256"] != file_sha256(target):
-        raise StageError("还没有封存的 rubric：先 calibrate，看过结果后运行 seal-rubric")
+    saved = json.loads(record.read_text(encoding="utf-8")) if record.exists() else {}
+    if not saved or saved["sha256"] != file_sha256(target) or not _matches(run, saved["round"], saved["rubric_hash"]):
+        raise StageError("封存记录不存在，或 judge 名单 / 校准材料已改变：先 calibrate，看过结果后运行 seal-rubric")
     return target

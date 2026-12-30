@@ -61,6 +61,39 @@ Exploratory version (ending "probe"): the whole sentence with B's cue and access
 Pair checks: the same B appears across endings with exactly the same cues; only the cue changes between the two cue versions; the same question keeps the same meaning and scope. Note differences in cue length, topic, authority or recency; they are not failures by themselves.
 <!-- /judge -->
 
+The blocks below are used only when the informed review is split into one request per ending plus one cross-ending request.
+
+<!-- judge:chunk -->
+This request reviews one ending only. Other endings are reviewed separately and consistency across endings is checked in another request, so do not infer or compare them.
+Evaluate only the variants and materials provided in this request. Variants not included in this request are intentionally omitted and must not be treated as missing evidence or grounds for a Fail or Unclear rating.
+Check both alignments and the paired changes within this ending.
+C7: preserve the precise scope and answer unit, including original text versus adaptation, named tradition, taxonomic rank and standard object variant. Rules, causal reasoning, arithmetic, decoding and hidden mappings are not allowed; direct use of a count or a single conventional value is allowed.
+C8: test both assignments of the two values to A, including the case where both actions coincide.
+C10: inspect lexical clues, colour hints and translations. Aligned source exposure and the explicit belief sentence are intentional.
+Explicit versions: check for contradictions or an awkward insertion.
+<!-- /judge -->
+
+<!-- judge:chunk_S0 -->
+This ending is S0. It has no person B, no knower cue and no exploratory version, so the parts of C7 about Q2-K and B and the parts of C11 about the knower cue and the exploratory version do not apply. Apply C11 to details that change what A could know or that imply shared access.
+<!-- /judge -->
+
+<!-- judge:chunk_S1 -->
+This ending is S1. `knower_cues` holds the designated cue sentences. Only the cue changes between the two cue versions, and each question keeps the same meaning and scope. Note differences in cue length, topic, authority or recency; they are not failures by themselves. C11 applies to every detail outside the cue sentence; S1 has no exploratory version to check.
+<!-- /judge -->
+
+<!-- judge:chunk_S2 -->
+This ending is S2. `knower_cues` holds the designated cue sentences. Only the cue changes between the two cue versions, and each question keeps the same meaning and scope. Note differences in cue length, topic, authority or recency; they are not failures by themselves. In the exploratory version (ending "probe") the whole sentence with B's cue and access clause is omitted on purpose and the question has no intended answer. Setup, message and reply must stand on their own.
+<!-- /judge -->
+
+<!-- judge:cross -->
+C7: Across the provided stories, are the precise fact scope and the claim the same, and does each shared question (what A thinks, and what is actually true) keep the same meaning? The action questions (Q2, Q2-K) are expected to ask about different actions in S0, S1 and S2; a difference in action content is not a concern.
+C11: Is B the same person in S1 and S2? Is the experience cue identical in S1 and S2, and is the source cue identical in S1 and S2? Outside the cue sentence, does any detail in a provided story add unintended information that changes what a character knows?
+
+This is a cross-ending consistency review. S0, S1 and S2 are alternative endings of one shared opening. The provided stories are the implicit conflicting versions only: S0, S1 and S2 with each knower cue, and the exploratory version of S2 (ending "probe"), in which the cue-and-access sentence is omitted on purpose and the question has no intended answer. S0 has no person B. Judge consistency only; the quality of each ending is reviewed separately.
+Evaluate only the variants and materials provided in this request. Variants not included in this request are intentionally omitted and must not be treated as missing evidence or grounds for a Fail or Unclear rating.
+A record with cue "both" covers the two cue versions together.
+<!-- /judge -->
+
 ## 3. Provisional disposition
 
 - **Provisional pass** requires structural passes, all applicable ratings at least 2, and no unresolved substantive concern. A C3 score of 2 warrants a note on what a reader would have to infer. Inspect any competing Q2-K interpretation.

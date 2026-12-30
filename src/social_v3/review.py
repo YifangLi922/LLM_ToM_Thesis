@@ -14,6 +14,7 @@ from social_v3.api import Gateway
 from social_v3.settings import append, digest, rows
 
 NUMERIC = ("C1", "C3", "C9")
+MAX_CONSECUTIVE_FAILURES = 3       # 同一 judge 连续超时 / 截断 / 格式错误达到此数即暂停
 ISOLATED = {"S0": ("C1", "C2", "C9"), "S1": ("C1", "C2", "C9"), "S2": ("C1", "C2", "C9")}
 CUE = {"S1": ("C3",), "S2": ("C3",)}       # 隔离评线索：单一故事 + 核实事实，不给答案和另一种线索
 INFORMED = {"S0": ("C7", "C8", "C10", "C11"), "S1": ("C4", "C5", "C7", "C8", "C10", "C11"),
@@ -114,17 +115,18 @@ def informed_payload(inp: dict, out: dict, endings: tuple[str, ...] = ("S0", "S1
 def cross_payload(inp: dict, out: dict) -> dict[str, Any]:
     """分块评审后的跨结尾一致性检查：只要 C7、C11 各结尾一条，不重评全部标准。"""
     full = informed_payload(inp, out)
+    full["task"] = "cross"
     stories = {k: v for k, v in full["stories"].items() if ".conflicting.implicit" in k}
     return {**full, "stories": stories,
             "questions_and_intended_answers": [k for k in full["questions_and_intended_answers"] if k["variant"] in stories],
-            "note": "Cross-ending consistency check only: same B, same cues, same scope and same question meaning across "
-                    "endings and cue versions. Return exactly the records listed in `required`.",
             "required": [{"criterion": c, "ending": e, "cue": "none" if e == "S0" else "both"}
                          for e in ("S0", "S1", "S2") for c in ("C7", "C11")]}
 
 
 def chunk_payloads(inp: dict, out: dict) -> list[dict[str, Any]]:
-    return [informed_payload(inp, out, (e,)) for e in ("S0", "S1", "S2")] + [cross_payload(inp, out)]
+    chunks = [{**informed_payload(inp, out, (e,)), "task": f"chunk_{e}"} for e in ("S0", "S1", "S2")]
+    del chunks[0]["knower_cues"], chunks[0]["person_B"]       # S0 里没有 B
+    return chunks + [cross_payload(inp, out)]
 
 
 def plan_payloads(judge: dict, inp: dict, out: dict) -> list[dict[str, Any]]:
@@ -133,10 +135,15 @@ def plan_payloads(judge: dict, inp: dict, out: dict) -> list[dict[str, Any]]:
 
 
 def judge_body(judge: dict, rubric: Path, payload: dict) -> dict[str, Any]:
-    ids = {r["criterion"] for r in payload["required"]}
+    task = payload.get("task")       # 只有分块评审和跨结尾检查带 task
+    ids = set() if task == "cross" else {r["criterion"] for r in payload["required"]}
     notes = {} if payload["phase"] == "cue" else judge_notes(rubric)      # 线索评审只看 C3 本身
-    extra = "\n".join(notes[k] for k in ("all", payload["phase"]) if k in notes)
-    system = INSTRUCTION + criteria_text(rubric, ids) + (f"\n\nGeneral notes:\n{extra}" if extra else "")
+    if task == "cross":       # 独立说明：自带 C7、C11 的跨结尾定义，不用评分表原文和完整评审说明
+        system = INSTRUCTION + notes["cross"] + f"\n\nGeneral notes:\n{notes['all']}"
+    else:
+        keys = ("all", "chunk", task) if task else ("all", payload["phase"])
+        extra = "\n".join(notes[k] for k in keys if k in notes)
+        system = INSTRUCTION + criteria_text(rubric, ids) + (f"\n\nGeneral notes:\n{extra}" if extra else "")
     body = {"model": judge["model"], "max_tokens": judge["max_tokens"],
             "messages": [{"role": "system", "content": system},
                          {"role": "user", "content": json.dumps(payload, ensure_ascii=False, indent=2)}],
@@ -168,6 +175,26 @@ def missing_ratings(required_items: list[dict], ratings: list[dict] | None) -> l
     return missing
 
 
+def send(gateway: Gateway, judge: dict, payload: dict, body: dict, label: str, version: str) -> dict[str, Any]:
+    """发送一条评审请求并记录；评分不齐全的不算成功。"""
+    result = gateway.chat(body)
+    ratings = _parse(result["content"]) if result["status"] == "valid" else None
+    missing = missing_ratings(payload["required"], ratings)
+    status = result["status"] if result["status"] != "valid" else "unparseable" if ratings is None \
+        else "incomplete" if missing else "ok"
+    split = payload["phase"] == "informed" and result["status"] == "truncated" and len(payload["stories"]) > 10 \
+        and not judge.get("chunk_informed")
+    row = {"label": label, "judge": judge["id"], "phase": payload["phase"], "request_hash": digest(body),
+           "rubric_hash": version, "ok": status == "ok", "status": status, "missing": missing,
+           "superseded": split, "ratings": ratings,
+           "response": {k: result[k] for k in ("status", "usage", "cost_usd", "model", "provider", "error",
+                                               "elapsed_s", "attempts")},
+           "raw": result["content"]}
+    append(gateway.run.reviews, row)
+    gateway.failures[judge["id"]] = 0 if status == "ok" else gateway.failures[judge["id"]] + 1
+    return row
+
+
 def run_review(gateway: Gateway, rubric: Path, judge: dict, inp: dict, out: dict, label: str,
                used: list | None = None) -> str:
     """对一个题族跑一位 judge。返回 ok，或失败原因（缺评分为 incomplete）。
@@ -191,21 +218,12 @@ def run_review(gateway: Gateway, rubric: Path, judge: dict, inp: dict, out: dict
                 if not any(r["ok"] and r["request_hash"] == h and r["label"] == label
                            and r.get("rubric_hash") == version for r in logged):
                     append(gateway.run.reviews, row)
+            elif gateway.failures[judge["id"]] >= MAX_CONSECUTIVE_FAILURES:
+                return "halted"          # 连续失败：不再向这位 judge 发新请求，等研究者看原因
             else:
-                result = gateway.chat(body)
-                ratings = _parse(result["content"]) if result["status"] == "valid" else None
-                missing = missing_ratings(payload["required"], ratings)
-                status = result["status"] if result["status"] != "valid" else "unparseable" if ratings is None \
-                    else "incomplete" if missing else "ok"
-                split = payload["phase"] == "informed" and result["status"] == "truncated" and len(payload["stories"]) > 10 \
-                    and not judge.get("chunk_informed")
-                row = {"label": label, "judge": judge["id"], "phase": payload["phase"], "request_hash": h,
-                       "rubric_hash": version, "ok": status == "ok", "status": status, "missing": missing,
-                       "superseded": split, "ratings": ratings,
-                       "response": {k: result[k] for k in ("status", "usage", "cost_usd", "model", "provider", "error",
-                                                          "elapsed_s", "attempts")},
-                       "raw": result["content"]}
-                append(gateway.run.reviews, row)
+                row = send(gateway, judge, payload, body, label, version)
+                split = row["superseded"]
+                status = row["status"]
                 if split:       # 整体评审被截断：按结尾分块
                     queue += chunk_payloads(inp, out)
                 elif status != "ok":

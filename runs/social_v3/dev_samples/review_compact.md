@@ -135,7 +135,7 @@
 
 ### S1
 
-> Henry is volunteering at a school science week, his first time helping with a science activity. At the volunteers' briefing, the workshop leader, a retired laboratory manager, explains that during photosynthesis green plants take in oxygen to make sugars. Henry has already connected a gas cylinder to the sealed plant chamber for the week-long display. The chamber cannot be opened again until the week is over. Charlotte, who has taught photosynthesis in her biology classes for many years, has seen the connected cylinder. She needs to record the gas in that cylinder on the school's gas-safety register. The science club also wants plants in a second sealed chamber to carry out photosynthesis next term, and Charlotte is ordering the gas for it.
+> Henry is volunteering at a school science week, his first time helping with a science activity. At the volunteers' briefing, the workshop leader, a retired laboratory manager, explains that during photosynthesis green plants take in oxygen to make sugars. After the briefing, Henry chose a gas cylinder and connected it to the sealed plant chamber so that the plants could carry out photosynthesis during the week-long display. The chamber cannot be opened again until the week is over. Charlotte, who has taught photosynthesis in her biology classes for many years, has seen the connected cylinder. She needs to record the gas in that cylinder on the school's gas-safety register. The science club also wants plants in a second sealed chamber to carry out photosynthesis next term, and Charlotte is ordering the gas for it.
 
 - Q1：Which gas does Henry think plants take in for photosynthesis? → **oxygen**
 - Q2：Which gas will Charlotte record on the gas-safety register for the display? → **oxygen**

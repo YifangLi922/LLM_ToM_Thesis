@@ -1,6 +1,7 @@
 """v3 离线验收：全部用模拟接口，不联网。"""
 import copy
 import json
+import re
 import socket
 
 import pytest
@@ -108,7 +109,7 @@ def test_cached_reviews_are_recorded_under_the_new_version(tmp_path):
     for label in ("v1", "v2"):
         for judge in SETTINGS["judges"]:
             assert review.run_review(gateway, rubric, judge, inp, out, label) == "ok"
-    assert len(rows(run.ledger)) == 33      # DeepSeek 分块：10 + 13 + 10
+    assert len(rows(run.ledger)) == 30
     assert review.summarize(rows(run.reviews), "v2", ids)["S1"]["provisional"] == "provisional_pass"
 
 
@@ -117,7 +118,7 @@ def test_pinned_judges_disable_fallbacks():
     payload = review.isolated_payloads(inp, out)[0]
     rubric = mock.Path(CFG.prompt).parent / "evaluation_rubric_v3_draft.md"
     pins = {j["id"]: review.judge_body(j, rubric, payload).get("provider") for j in SETTINGS["judges"]}
-    assert pins["deepseek"] == {"order": ["DeepInfra"], "allow_fallbacks": False}
+    assert pins["mistral"] == {"order": ["mistral/zdr"], "allow_fallbacks": False}
     assert pins["kimi"] == {"order": ["Moonshot AI"], "allow_fallbacks": False}
 
 
@@ -345,14 +346,14 @@ def test_incomplete_reviews_are_never_counted_as_results(tmp_path, damage):
 
 def test_chunked_judge_and_later_pass_cannot_hide_earlier_fail(tmp_path):
     inp, out = family()
-    deepseek = next(j for j in SETTINGS["judges"] if j["id"] == "deepseek")
+    deepseek = SETTINGS["retired_judges"][0]
     plan = review.plan_payloads(deepseek, inp, out)
     assert len(plan) == 13 and all(p["phase"] != "informed" or len(p["stories"]) <= 10 for p in plan)
     assert [(r["criterion"], r["ending"]) for r in plan[-1]["required"]] == [
         (c, e) for e in ("S0", "S1", "S2") for c in ("C7", "C11")]
     fail_in_chunk = answering(lambda p, rs: [
         {**r, "rating": "Fail", "issue": "chunk problem"}
-        if p["phase"] == "informed" and "note" not in p and (r["ending"], r["criterion"]) == ("S1", "C7") else r for r in rs])
+        if p.get("task") != "cross" and p["phase"] == "informed" and (r["ending"], r["criterion"]) == ("S1", "C7") else r for r in rs])
     run = Run(SETTINGS, "r", tmp_path)
     assert review.run_review(Gateway(run, 100, post=fail_in_chunk), RUBRIC, deepseek, inp, out, "x") == "ok"
     result = review.summarize(rows(run.reviews), "x", ["deepseek"], review.rubric_hash(RUBRIC))
@@ -380,3 +381,81 @@ def test_deadline_timing_log_and_interrupted_spend(tmp_path):
     with open(run.dir / "pending.jsonl", "a", encoding="utf-8") as f:       # 进程被杀：只有预留，没有结算
         f.write(json.dumps({"id": "killed", "cost_usd": 0.5}) + "\n")
     assert Gateway(run, 100).spent == pytest.approx(spent + 0.5)
+
+
+def system_and_user(payload):
+    body = review.judge_body(SETTINGS["judges"][0], RUBRIC, payload)
+    return body["messages"][0]["content"], json.loads(body["messages"][1]["content"])
+
+
+def test_split_review_prompts_match_their_inputs():
+    inp, out = family()
+    s0, s1, s2, cross = review.chunk_payloads(inp, out)
+    full = review.informed_payload(inp, out)
+    assert "task" not in full and "knower_cues" in full
+    only = "Variants not included in this request are intentionally omitted"
+    for payload, ending in ((s0, "S0"), (s1, "S1"), (s2, "S2")):
+        system, user = system_and_user(payload)
+        assert only in system and f"This ending is {ending}." in system
+        assert "Pair checks" not in system and "cross-ending consistency review" not in system
+        assert {v.split(".")[0] for v in user["stories"]} <= {ending, "probe"}
+        assert {r["ending"] for r in user["required"]} == {ending}
+        assert ('ending "probe"' in system) == any(v.startswith("probe") for v in user["stories"]) == (ending == "S2")
+    assert "knower_cues" not in s0 and "person_B" not in s0
+
+    system, user = system_and_user(cross)
+    assert only in system and "expected to ask about different actions" in system
+    for absent in ("Check both alignments", "Explicit versions", "Can each action follow directly", "Check in particular",
+                   "C8:", "C10:"):
+        assert absent not in system
+    assert all(".conflicting.implicit" in v for v in user["stories"])
+    assert {k["variant"] for k in user["questions_and_intended_answers"]} <= set(user["stories"])
+
+    covered = {(r["criterion"], r["ending"]) for p in (s0, s1, s2) for r in p["required"]}
+    assert covered == {(r["criterion"], r["ending"]) for r in full["required"]}
+    text = " ".join(system_and_user(p)[0] for p in (s0, s1, s2, cross))
+    for item in ("both alignments", "C7: preserve the precise scope", "test both assignments", "inspect lexical clues",
+                 "awkward insertion", "cue length, topic, authority or recency", "Is B the same person",
+                 "Setup, message and reply must stand on their own"):
+        assert item in text
+
+
+def test_full_isolated_and_cue_prompts_are_unaffected_by_split_blocks(tmp_path):
+    inp, out = family()
+    plain = tmp_path / "without_split_blocks.md"
+    plain.write_text(re.sub(r"<!-- judge:(chunk\w*|cross) -->.*?<!-- /judge -->", "", RUBRIC.read_text(encoding="utf-8"),
+                            flags=re.S), encoding="utf-8")
+    judge = SETTINGS["judges"][0]
+    for p in review.isolated_payloads(inp, out) + review.cue_payloads(inp, out) + [review.informed_payload(inp, out)]:
+        assert review.judge_body(judge, plain, p) == review.judge_body(judge, RUBRIC, p)
+    assert review.rubric_hash(plain) != review.rubric_hash(RUBRIC)
+
+
+def test_seal_is_bound_to_judges_and_materials(tmp_path):
+    run = Run(SETTINGS, "r", tmp_path)
+    calibrate.calibrate(CFG, run, Gateway(run, 1000, post=mock.mock_post), CONFIRMED)
+    assert calibrate.seal(run) == calibrate.sealed_rubric(run)
+    other = Run({**SETTINGS, "judges": SETTINGS["judges"][:2] + SETTINGS["retired_judges"]}, "r", tmp_path)
+    for action in (calibrate.seal, calibrate.sealed_rubric):
+        with pytest.raises(StageError):
+            action(other)
+    meta = next(run.calibration.glob("*/meta.json"))
+    saved = json.loads(meta.read_text(encoding="utf-8"))
+    meta.write_text(json.dumps({**saved, "materials_hash": "old"}), encoding="utf-8")
+    with pytest.raises(StageError):
+        calibrate.seal(run)
+
+
+def test_consecutive_failures_halt_only_that_judge(tmp_path):
+    def post(url, key, body):
+        status, resp = mock.mock_post(url, key, body)
+        if body["model"].startswith("mistralai/"):
+            resp["choices"][0]["message"]["content"] = "not json"
+        return status, resp
+    run = Run(SETTINGS, "r", tmp_path)
+    path = calibrate.calibrate(CFG, run, Gateway(run, 1000, post=post), CONFIRMED)
+    sent = [r for r in rows(run.ledger) if r["model"].startswith("mistralai/")]
+    assert 3 <= len(sent) <= 3 + SETTINGS["workers"] * 2          # 并发中的请求可能多出几条
+    table = pool.read_csv(path)
+    assert {r["outcome"] for r in table if r["judge"] == "mistral"} == {"incomplete"}
+    assert {r["status"] for r in table if r["judge"] != "mistral"} == {"ok"}

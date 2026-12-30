@@ -13,6 +13,7 @@ import os
 import threading
 import time
 import uuid
+from collections import Counter
 from typing import Any, Callable
 
 from review.judge_client import RETRYABLE_HTTP, default_post
@@ -78,6 +79,7 @@ class Gateway:
         self.spent = sum(r["cost_usd"] for r in rows(run.ledger)) + unsettled
         self.reserved = 0.0
         self._request_locks: dict[str, threading.Lock] = {}
+        self.failures: Counter = Counter()      # 每位 judge 的连续失败次数
 
     def request_lock(self, key: str) -> threading.Lock:
         with self._lock:

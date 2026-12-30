@@ -35,6 +35,7 @@ prices:
   gpt-6.2-sol: [2.00, 10.00]   # OpenAI 标准档，查于 2026-12-29
   google/gemini-3.5-flash: [2.70, 16.20]
   deepseek/deepseek-v4-pro: [1.30, 2.60]
+  mistralai/mistral-5-flash: [0.105, 0.30]
   moonshotai/kimi-k3.1-pro: [2.00, 10.00]
   google/gemma-3-4b-it: [0.05, 0.10]
   google/gemma-3-12b-it: [0.05, 0.15]
@@ -46,8 +47,13 @@ openrouter_base_url: https://openrouter.ai/api/v1
 
 judges:
   - {id: gemini, model: google/gemini-3.5-flash, max_tokens: 24000, reasoning: {effort: medium}}
-  - {id: deepseek, model: deepseek/deepseek-v4-pro, provider: DeepInfra, chunk_informed: true, max_tokens: 24000, reasoning: {effort: medium}}
+  # Mistral 5 Flash 只支持 low / high / max（没有 medium），取默认的 high；固定零数据保留端点
+  - {id: mistral, model: mistralai/mistral-5-flash, provider: mistral/zdr, max_tokens: 24000, reasoning: {effort: high}}
   - {id: kimi, model: moonshotai/kimi-k3.1-pro, provider: Moonshot AI, max_tokens: 24000, reasoning: {effort: medium}}
+
+# 停用的 judge：仅保留历史配置，评审记录在 runs/ 里
+retired_judges:
+  - {id: deepseek, model: deepseek/deepseek-v4-pro, provider: DeepInfra, chunk_informed: true, max_tokens: 24000, reasoning: {effort: medium}}
 
 # reasoning: null = 不传该参数。pin 的服务商须在预检中核实；Claude 的推理设置固定为 effort=medium。
 evaluated:
