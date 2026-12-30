@@ -25,6 +25,8 @@ development_facts: [K28, K30, K13, K15, DEV_MERCURY]                    # 永远
 first_batch: [V3_A5_1, V3_B2_1, V3_C3_1, V3_D5_1, V3_E4_1]
 shuffle_seed: 20261229
 max_retries: 2
+# 单次请求总时限（秒）：超过即放弃、按预留额记账
+deadline_seconds: {judge: 900, generator: 1200, default: 180}
 workers: 4
 
 # 价格单位：美元 / 百万 token [输入, 输出]。预算按最坏情况预留；null = 未知，真实调用会被拒绝。
@@ -44,7 +46,7 @@ openrouter_base_url: https://openrouter.ai/api/v1
 
 judges:
   - {id: gemini, model: google/gemini-3.5-flash, max_tokens: 24000, reasoning: {effort: medium}}
-  - {id: deepseek, model: deepseek/deepseek-v4-pro, provider: DeepInfra, max_tokens: 24000, reasoning: {effort: medium}}
+  - {id: deepseek, model: deepseek/deepseek-v4-pro, provider: DeepInfra, chunk_informed: true, max_tokens: 24000, reasoning: {effort: medium}}
   - {id: kimi, model: moonshotai/kimi-k3.1-pro, provider: Moonshot AI, max_tokens: 24000, reasoning: {effort: medium}}
 
 # reasoning: null = 不传该参数。pin 的服务商须在预检中核实；Claude 的推理设置固定为 effort=medium。

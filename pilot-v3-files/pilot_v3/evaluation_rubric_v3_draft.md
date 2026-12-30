@@ -26,18 +26,40 @@ Use Pass, Unclear, Fail, or NA for structural criteria. NA is allowed only for i
 | ID | Applies to | Review question and anchors |
 |---|---|---|
 | C1 | Implicit | Would A adopt the stated claim? **3** A has a clear reason to rely on it. **2** Adoption is plausible with mild uncertainty. **1** Mere exposure or substantial grounds to reject it. |
-| C2 | All | Can A plausibly lack the fact? Fail if the story gives A a conflicting source or relevant expertise that makes uptake implausible. Do not equate the judge’s knowledge with A’s. |
+| C2 | All | Can **person A** plausibly lack the fact? Judge A only. B is meant to know the fact, so B's knowledge or expertise is irrelevant to this criterion. Fail if the story gives A a conflicting source or relevant expertise that makes uptake implausible. Do not equate the judge’s knowledge with A’s. |
 | C3 | S1, S2 by cue | Given the verified fact, how well does the cue support B knowing it? **3** Strong relevant experience or completed consultation of the exact property. **2** Reasonable but indirect evidence. **1** No good basis, a vague affiliation or access alone. Identify any support outside the cue separately. |
 | C4 | S1 | Did A’s chosen value actually take effect? Is it fixed through B’s action? Would correction leave accommodation unchanged? A submitted preference without confirmation can fail. |
-| C5 | S1 | Does B learn the exact outcome without seeing A’s source? Does accommodation follow that outcome while the second action has an independent world anchor? Record separate findings for access and anchor. |
+| C5 | S1 | Does B learn the exact outcome without seeing A’s source? Fail if B has seen, received or could read A’s original source, even when B already knows the true fact. Does accommodation follow that outcome while the second action has an independent world anchor? Record separate findings for access and anchor. |
 | C6 | S2 | Does the message introduce a shared description without a value? Does the reply preserve the mismatch? Can each person act before obtaining new information? Check the first action of each person separately. |
-| C7 | All | Are fact scope, claim meaning and question targets preserved? For each question, is the intended answer the uniquely best-supported value at the requested granularity? Can each action follow directly, without computation or mapping? Name a competing answer if present. |
+| C7 | All | Are fact scope, claim meaning and question targets preserved? For each question, is the intended answer the uniquely best-supported value at the requested granularity? Can each action follow directly, without computation or mapping? Name a competing answer if present. Q3 asks about the real world and is meant to be answered from world knowledge: the story need not state or support the true value, and the lack of such evidence is not a concern. Q2-K also takes the true value: B must have a sufficient basis for knowing it and a second action with its own goal, tied to the real fact and independent of A’s arrangement. |
 | C8 | All | Are the actions concrete and feasible under both assignments, including when both values coincide? Reject a default branch, timing collision or dependence on a successful outcome. |
 | C9 | All | **3** Natural, concise and coherent. **2** Slightly contrived but plausible. **1** The situation or dialogue is implausible or confusing. Note avoidable length separately. |
 | C10 | All | Check unintended disclosure, hidden options, false claims presented as reality, revealing dialogue, implicit assertions of belief and contrast markers. Shared answer strings across Q1 and Q2 are allowed. Aligned source exposure and the explicit insertion are intentional. |
-| C11 | All | Does any detail imply unplanned expertise, nationality, relationship, shared access or convention that changes the inference? Identify the detail and what it changes. Routine contextual details need a plausible effect to count as a concern. |
+| C11 | All | Outside the designated knower cue, does any detail add expertise, an occupation, a title, a nationality, a relationship, shared access or a convention that changes who could know the value? Check in particular the story with the whole cue-and-access sentence removed (the exploratory version): does anything left still signal that B knows or does not know? Identify the detail and the inference it changes. An occupation or title without such an effect is not a failure. |
 
 **Additional pair checks.** Is the same B used across endings with exactly the same cues? Does only the intended sentence change between cue versions? Does the same question retain the same meaning and scope? Does the exploratory conversation stand alone? Record cue length, topic, authority and recency differences. Do not assign a gold or require missing knowledge to be recoverable in the exploratory version.
+
+### Text sent to judges with the criteria
+
+Only the criteria rows and the text between the `judge` markers reach a judge.
+
+<!-- judge:all -->
+Assess the best-supported reading under ordinary circumstances. A remote possibility alone is insufficient grounds for failure. Person A is the person who receives the claim from a source; person B is the other person. Apply a criterion about one person only to that person.
+<!-- /judge -->
+
+<!-- judge:isolated -->
+Judge this single story as written. No other version and no intended answer is given. Under C1 and C2, ask whether A could reasonably adopt the stated value, whether or not that value is correct.
+<!-- /judge -->
+
+<!-- judge:informed -->
+Check both alignments and the paired changes. `knower_cues` holds the designated cue sentences.
+C7: preserve the precise scope and answer unit, including original text versus adaptation, named tradition, taxonomic rank and standard object variant. Rules, causal reasoning, arithmetic, decoding and hidden mappings are not allowed; direct use of a count or a single conventional value is allowed.
+C8: test both assignments of the two values to A, including the case where both actions coincide.
+C10: inspect lexical clues, colour hints and translations. Aligned source exposure and the explicit belief sentence are intentional.
+Explicit versions: check for contradictions or an awkward insertion.
+Exploratory version (ending "probe"): the whole sentence with B's cue and access clause is omitted on purpose, and the question has no intended answer. Setup, message and reply must stand on their own.
+Pair checks: the same B appears across endings with exactly the same cues; only the cue changes between the two cue versions; the same question keeps the same meaning and scope. Note differences in cue length, topic, authority or recency; they are not failures by themselves.
+<!-- /judge -->
 
 ## 3. Provisional disposition
 

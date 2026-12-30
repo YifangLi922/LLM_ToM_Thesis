@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 import json
 import shutil
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from core.common import REPO_ROOT, file_sha256, read_jsonl
@@ -45,31 +46,60 @@ def cases(cfg: V3Config, confirmed: list[str]) -> list[dict]:
     return out
 
 
+def planned(run: Run, rubric: Path, todo: list[dict]) -> list[str]:
+    """本轮要用到的请求哈希（不发送）。"""
+    return [digest(review.judge_body(j, rubric, p)) for c in todo for j in run.s["judges"]
+            for p in review.plan_payloads(j, c["inputs"], c["output"])]
+
+
 def calibrate(cfg: V3Config, run: Run, gateway: Gateway, confirmed: list[str]) -> Path:
+    """每一轮写到 calibration/<rubric版本>-<请求指纹>/，旧轮次保留供对比。"""
     rubric = REPO_ROOT / run.s["rubric"]
-    table = []
-    for c in cases(cfg, confirmed):
+    version = review.rubric_hash(rubric)
+    todo = cases(cfg, confirmed)
+    round_id = f"{version}-{digest(sorted(planned(run, rubric, todo)))[:8]}"
+    folder = run.calibration / round_id
+    ratings_log: list[dict] = []
+
+    def one(job):
+        c, judge = job
         label = f"{c['inputs']['fact_id']}@{digest(c['output'])}"
-        for judge in run.s["judges"]:
-            status = review.run_review(gateway, rubric, judge, c["inputs"], c["output"], label)
-            flagged = [(x["ending"], x["criterion"], x["issue"]) for r in rows(run.reviews)
-                       if r["label"] == label and r["judge"] == judge["id"] and r["ok"]
-                       for x in r["ratings"] if x["rating"] in ("Fail", "Unclear", "1")]
-            hits = [f for f in flagged if f[0] == c["ending"] and f[1] in c["expect"]]
-            table.append({"case": c["case"], "judge": judge["id"], "status": status, "expected": " ".join(c["expect"]),
-                          "outcome": ("false_reject" if flagged else "ok") if not c["expect"] else ("detected" if hits else "missed"),
-                          "flags": " || ".join(f"{e} {k}: {why}" for e, k, why in flagged)})
-    path = run.calibration / "calibration.csv"
+        used: list[dict] = []
+        status = review.run_review(gateway, rubric, judge, c["inputs"], c["output"], label, used)
+        ratings_log.extend({"case": c["case"], "judge": judge["id"], "phase": r["phase"], **x}
+                           for r in used for x in r["ratings"] or [])
+        flagged = list(dict.fromkeys((x["ending"], x["criterion"], x["issue"]) for r in used
+                                     for x in r["ratings"] or [] if review.concerning(x)))
+        hits = [f for f in flagged if f[0] == c["ending"] and f[1] in c["expect"]]
+        outcome = "incomplete" if status != "ok" else (("false_reject" if flagged else "ok") if not c["expect"]
+                                                       else ("detected" if hits else "missed"))
+        return {"case": c["case"], "judge": judge["id"], "status": status, "expected": " ".join(c["expect"]),
+                "outcome": outcome, "flags": " || ".join(f"{e} {k}: {why}" for e, k, why in flagged)}
+
+    table = []
+    with ThreadPoolExecutor(max_workers=run.s["workers"] * 2) as ex:
+        for positives in (True, False):          # 先跑正例：反例里没改动的部分直接复用缓存
+            jobs = [(c, j) for c in todo if (not c["expect"]) == positives for j in run.s["judges"]]
+            table += list(ex.map(one, jobs))
+    path = folder / "calibration.csv"
     write_csv(path, ("case", "judge", "status", "expected", "outcome", "flags"), table)
+    (folder / "ratings.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in ratings_log),
+                                          encoding="utf-8")
+    (folder / "meta.json").write_text(json.dumps(
+        {"round_id": round_id, "rubric_hash": version, "confirmed": confirmed,
+         "complete": all(r["outcome"] != "incomplete" for r in table)}), encoding="utf-8")
     return path
 
 
 def seal(run: Run) -> Path:
     """研究者看过校准结果后封存当前 rubric。正式评审只用封存版。"""
-    if not (run.calibration / "calibration.csv").exists():
-        raise StageError("先运行 calibrate 并查看结果")
+    rubric = REPO_ROOT / run.s["rubric"]
+    version = review.rubric_hash(rubric)
+    metas = [json.loads(p.read_text(encoding="utf-8")) for p in run.calibration.glob("*/meta.json")]
+    if not any(m["rubric_hash"] == version and m["complete"] for m in metas):
+        raise StageError("当前版本的 rubric 还没有一轮完整的校准：先运行 calibrate 并查看结果")
     target = run.calibration / "rubric_frozen.md"
-    shutil.copyfile(REPO_ROOT / run.s["rubric"], target)
+    shutil.copyfile(rubric, target)
     (run.calibration / "seal.json").write_text(json.dumps({"sha256": file_sha256(target)}), encoding="utf-8")
     return target
 

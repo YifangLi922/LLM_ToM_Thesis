@@ -99,6 +99,19 @@ def test_cue_support_is_rated_in_isolation_one_cue_at_a_time():
     assert not any(r["criterion"] == "C3" for r in review.informed_payload(inp, out)["required"])
 
 
+def test_cached_reviews_are_recorded_under_the_new_version(tmp_path):
+    inp, out = family()
+    run = Run(SETTINGS, "r", tmp_path)
+    gateway = Gateway(run, 100, post=mock.mock_post)
+    rubric = mock.Path(CFG.prompt).parent / "evaluation_rubric_v3_draft.md"
+    ids = [j["id"] for j in SETTINGS["judges"]]
+    for label in ("v1", "v2"):
+        for judge in SETTINGS["judges"]:
+            assert review.run_review(gateway, rubric, judge, inp, out, label) == "ok"
+    assert len(rows(run.ledger)) == 33      # DeepSeek 分块：10 + 13 + 10
+    assert review.summarize(rows(run.reviews), "v2", ids)["S1"]["provisional"] == "provisional_pass"
+
+
 def test_pinned_judges_disable_fallbacks():
     inp, out = family()
     payload = review.isolated_payloads(inp, out)[0]
@@ -242,3 +255,128 @@ def test_preflight_generator_uses_development_material_only(tmp_path):
     result = evaluate.preflight(run, Gateway(run, 100, post=mock.mock_post, openai_client=mocked), CFG)
     assert json.loads(bodies[0]["input"][-1]["content"])["fact_id"] == "K30"
     assert len(result) == 1 + 3 + 7 and all(r["status"] == "valid" for r in result)
+
+
+RUBRIC = mock.Path(CFG.prompt).parent / "evaluation_rubric_v3_draft.md"
+CONFIRMED = ["K28", "K30", "K13", "K15", "DEV_MERCURY"]
+
+
+def answering(rate):
+    """按 (payload, 条目) 决定评分的假接口。"""
+    def post(url, key, body):
+        status, resp = mock.mock_post(url, key, body)
+        payload = json.loads(body["messages"][1]["content"])
+        ratings = json.loads(resp["choices"][0]["message"]["content"])["ratings"]
+        resp["choices"][0]["message"]["content"] = json.dumps({"ratings": rate(payload, ratings)})
+        return status, resp
+    return post
+
+
+def test_rubric_text_reaching_judges():
+    inp, out = family()
+    iso = review.isolated_payloads(inp, out)
+    assert iso[0]["person_A"] == inp["agent_name"] and "person_B" not in iso[0]
+    assert iso[1]["person_B"] == inp["knower_name"]
+    assert all(k not in p for p in iso for k in ("world_value", "verified_fact", "alternative_value"))
+    system = lambda p: review.judge_body(SETTINGS["judges"][0], RUBRIC, p)["messages"][0]["content"]
+    first, informed = system(iso[1]), system(review.informed_payload(inp, out))
+    assert "General notes" not in system(review.cue_payloads(inp, out)[0])
+    assert "Judge A only" in first and "A remote possibility alone" in first and "Pair checks" not in first
+    for text in ("Q3 asks about the real world", "Outside the designated knower cue", "Fail if B has seen", "Pair checks"):
+        assert text in informed
+    assert "Calibration edits" not in informed and "museum’s astronomy lecturer" not in informed
+
+
+def test_old_rubric_ratings_do_not_leak_into_a_new_round(tmp_path):
+    run = Run(SETTINGS, "r", tmp_path)
+    old = tmp_path / "old_rubric.md"
+    old.write_text(RUBRIC.read_text(encoding="utf-8").replace("Judge A only.", "Judge A."), encoding="utf-8")
+    inp, out = family()
+    judge = SETTINGS["judges"][0]
+    failing = answering(lambda p, rs: [{**r, "rating": "Fail"} if r["criterion"] == "C2" else r for r in rs])
+    review.run_review(Gateway(run, 100, post=failing), old, judge, inp, out, "x")
+    used = []
+    assert review.run_review(Gateway(run, 100, post=mock.mock_post), RUBRIC, judge, inp, out, "x", used) == "ok"
+    assert not any(review.concerning(x) for r in used for x in r["ratings"])
+    old_v, new_v = review.rubric_hash(old), review.rubric_hash(RUBRIC)
+    assert old_v != new_v
+    assert "C2" in review.summarize(rows(run.reviews), "x", [judge["id"]], old_v)["S0"]["concerns"]
+    assert review.summarize(rows(run.reviews), "x", [judge["id"]], new_v)["S0"]["provisional"] == "provisional_pass"
+
+
+def test_cache_is_reused_across_cases_without_losing_ratings(tmp_path):
+    run = Run(SETTINGS, "r", tmp_path)
+    gateway = Gateway(run, 100, post=mock.mock_post)
+    judge = SETTINGS["judges"][0]
+    inp, out = family()
+    changed = json.loads(json.dumps(out))
+    changed["s2"]["message"] = '"A different message."'
+    first, second = [], []
+    review.run_review(gateway, RUBRIC, judge, inp, out, "a", first)
+    sent = len(rows(run.ledger))
+    review.run_review(gateway, RUBRIC, judge, inp, changed, "b", second)
+    assert 0 < len(rows(run.ledger)) - sent < sent
+    assert len(second) == len(first) == 10
+    result = review.summarize(rows(run.reviews), "b", [judge["id"]], review.rubric_hash(RUBRIC))
+    assert result["S1"]["missing"] == "" and result["S0"]["missing"] == ""
+
+
+@pytest.mark.parametrize("damage", ["missing", "truncated", "unparseable"])
+def test_incomplete_reviews_are_never_counted_as_results(tmp_path, damage):
+    def post(url, key, body):
+        status, resp = mock.mock_post(url, key, body)
+        choice = resp["choices"][0]
+        if damage == "truncated":
+            choice["finish_reason"] = "length"
+        elif damage == "unparseable":
+            choice["message"]["content"] = "not json"
+        else:
+            choice["message"]["content"] = json.dumps({"ratings": json.loads(choice["message"]["content"])["ratings"][1:]})
+        return status, resp
+    run = Run(SETTINGS, "r", tmp_path)
+    path = calibrate.calibrate(CFG, run, Gateway(run, 1000, post=post), CONFIRMED)
+    assert {r["outcome"] for r in pool.read_csv(path)} == {"incomplete"}
+    with pytest.raises(StageError):
+        calibrate.seal(run)
+    label = rows(run.reviews)[0]["label"]
+    ids = [j["id"] for j in SETTINGS["judges"]]
+    assert review.summarize(rows(run.reviews), label, ids, review.rubric_hash(RUBRIC))["S0"]["provisional"] == "review"
+
+
+def test_chunked_judge_and_later_pass_cannot_hide_earlier_fail(tmp_path):
+    inp, out = family()
+    deepseek = next(j for j in SETTINGS["judges"] if j["id"] == "deepseek")
+    plan = review.plan_payloads(deepseek, inp, out)
+    assert len(plan) == 13 and all(p["phase"] != "informed" or len(p["stories"]) <= 10 for p in plan)
+    assert [(r["criterion"], r["ending"]) for r in plan[-1]["required"]] == [
+        (c, e) for e in ("S0", "S1", "S2") for c in ("C7", "C11")]
+    fail_in_chunk = answering(lambda p, rs: [
+        {**r, "rating": "Fail", "issue": "chunk problem"}
+        if p["phase"] == "informed" and "note" not in p and (r["ending"], r["criterion"]) == ("S1", "C7") else r for r in rs])
+    run = Run(SETTINGS, "r", tmp_path)
+    assert review.run_review(Gateway(run, 100, post=fail_in_chunk), RUBRIC, deepseek, inp, out, "x") == "ok"
+    result = review.summarize(rows(run.reviews), "x", ["deepseek"], review.rubric_hash(RUBRIC))
+    assert result["S1"]["provisional"] == "review" and "chunk problem" in result["S1"]["concerns"]
+
+
+def test_deadline_timing_log_and_interrupted_spend(tmp_path):
+    import threading
+    release = threading.Event()
+
+    def slow(url, key, body):
+        release.wait(10)
+        return mock.mock_post(url, key, body)
+
+    settings = {**SETTINGS, "deadline_seconds": {"judge": 0.2, "generator": 0.2, "default": 0.2}}
+    run = Run(settings, "r", tmp_path)
+    body = review.judge_body(SETTINGS["judges"][0], RUBRIC, review.isolated_payloads(*family())[0])
+    result = Gateway(run, 100, post=slow).chat(body)
+    release.set()
+    assert result["status"] == "timeout" and len(result["attempts"]) == 1 and result["cost_usd"] > 0
+    log = rows(run.dir / "calls.jsonl")
+    assert log[0]["outcome"] == "timeout" and log[0]["elapsed_s"] >= 0.2
+
+    spent = Gateway(run, 100).spent
+    with open(run.dir / "pending.jsonl", "a", encoding="utf-8") as f:       # 进程被杀：只有预留，没有结算
+        f.write(json.dumps({"id": "killed", "cost_usd": 0.5}) + "\n")
+    assert Gateway(run, 100).spent == pytest.approx(spent + 0.5)

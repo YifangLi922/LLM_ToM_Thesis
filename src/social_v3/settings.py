@@ -40,7 +40,8 @@ def append(path: Path, row: dict[str, Any]) -> None:
 
 
 def rows(path: Path) -> list[dict[str, Any]]:
-    return read_jsonl(path) if path.exists() else []
+    with _LOCK:       # 并发时不读到写了一半的行
+        return read_jsonl(path) if path.exists() else []
 
 
 class Run:

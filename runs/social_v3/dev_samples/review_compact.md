@@ -24,11 +24,11 @@
 
 ### S1
 
-> Mira has just moved to Germany and is organising the student union's party for German Unity Day. It is her first time planning an event for a German holiday, so she checks the union's planning handbook, which has helped her with several earlier events. The handbook states that German Unity Day falls on 9 November. Mira has already booked the hall for the party and sent out the invitations; the booking cannot be changed. Daniel, who grew up in Berlin and has celebrated German Unity Day with his family every year, has received one of the invitations. He wants to surprise Mira by having a cake delivered to the party. He also needs to book a table for his family's dinner to celebrate German Unity Day.
+> Mira has just moved to Germany and is organising the student union's party for German Unity Day. It is her first time planning an event for a German holiday, so she checks the union's planning handbook, which has helped her with several earlier events. The handbook states that German Unity Day falls on 9 November. Mira has already booked the hall for the party and sent out the invitations; the booking cannot be changed. Daniel, who grew up in Berlin and has celebrated German Unity Day with his family every year, has received one of the invitations. He wants to surprise Mira by having a cake delivered to the party. He also needs to book a table for his family's dinner on German Unity Day itself.
 
 - Q1：On what date does Mira think German Unity Day falls? → **9 November**
 - Q2：For which date will Daniel order the cake delivery for Mira's party? → **9 November**
-- Q2K：For which date will Daniel book the table for his family's dinner to celebrate German Unity Day? → **3 October**
+- Q2K：For which date will Daniel book the table for his family's dinner on German Unity Day itself? → **3 October**
 - Q3：On what date does German Unity Day actually fall? → **3 October**
 
 ### S2

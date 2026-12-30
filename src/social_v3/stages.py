@@ -131,6 +131,8 @@ def export_review(run: Run) -> int:
     """生成 review_queue.csv。已填写的裁决在该结尾内容未变时保留。"""
     old = {(r["fact_id"], r["ending"], r["version"]): r for r in read_csv(run.queue)} if run.queue.exists() else {}
     review_rows = rows(run.reviews)
+    frozen = run.calibration / "rubric_frozen.md"      # 只归并当前评分标准版本下的评审
+    version = review.rubric_hash(frozen if frozen.exists() else REPO_ROOT / run.s["rubric"])
     judges = [j["id"] for j in run.s["judges"]]
     table = []
     facts = {f["fact_id"]: f for f in rows(run.locked)}
@@ -143,7 +145,7 @@ def export_review(run: Run) -> int:
         issues = code_check(fact, out)
         errors = "; ".join(f"{i.code}@{i.where}" for i in issues if i.level == "error")
         warnings = "; ".join(f"{i.code}@{i.where}: {i.detail}" for i in issues if i.level == "warning")
-        summary = review.summarize(review_rows, f"{fid}@{digest(out)}", judges)
+        summary = review.summarize(review_rows, f"{fid}@{digest(out)}", judges, version)
         for ending in ("S0", "S1", "S2"):
             version = "" if errors else version_of(fact, out, ending)
             table.append({"fact_id": fid, "ending": ending, "version": version, "generator_status": "candidate",

@@ -58,6 +58,18 @@ def criteria_text(rubric: Path, ids: set[str]) -> str:
     return "\n".join(f"{c}: {table[c]}" for c in sorted(ids, key=lambda c: int(c[1:])))
 
 
+def judge_notes(rubric: Path) -> dict[str, str]:
+    """rubric 里 <!-- judge:阶段 --> 标记之间的通用说明。"""
+    text = rubric.read_text(encoding="utf-8")
+    return {k: v.strip() for k, v in re.findall(r"<!-- judge:(\w+) -->(.*?)<!-- /judge -->", text, re.S)}
+
+
+def rubric_hash(rubric: Path) -> str:
+    """发给 judge 的评分文字的版本号；评审记录按它隔离。"""
+    ids = {f"C{i}" for i in range(1, 12)}
+    return digest([INSTRUCTION, criteria_text(rubric, ids), judge_notes(rubric)])[:12]
+
+
 def required(phase: str, endings_cues: list[tuple[str, str]]) -> list[dict[str, str]]:
     table = {"isolated": ISOLATED, "cue": CUE, "informed": INFORMED}[phase]
     return [{"criterion": c, "ending": e, "cue": cue} for e, cue in endings_cues for c in table[e]]
@@ -69,8 +81,9 @@ def isolated_payloads(inp: dict, out: dict) -> list[dict[str, Any]]:
     for ending, cue in (("S0", "none"), ("S1", "experience"), ("S1", "source"), ("S2", "experience"), ("S2", "source")):
         real_cue = None if cue == "none" else cue
         qs = [out["q1"], out[ending.lower()]["q2"]] + ([out[ending.lower()]["q2k"]] if ending != "S0" else [])
+        people = {"person_A": inp["agent_name"], **({} if ending == "S0" else {"person_B": inp["knower_name"]})}
         payloads.append({"phase": "isolated", "story": render.story(inp, out, ending, "conflicting", "implicit", real_cue),
-                         "questions": qs, "required": required("isolated", [(ending, cue)])})
+                         **people, "questions": qs, "required": required("isolated", [(ending, cue)])})
     return payloads
 
 
@@ -94,13 +107,38 @@ def informed_payload(inp: dict, out: dict, endings: tuple[str, ...] = ("S0", "S1
     pairs = [(e, c) for e in endings for c in (("none",) if e == "S0" else ("experience", "source"))]
     return {"phase": "informed", "verified_fact": inp["claim_aligned"], "scope": inp["scope"], "world_value": inp["world_value"],
             "alternative_value": inp["alternative_value"], "person_A": inp["agent_name"], "person_B": inp["knower_name"],
+            "knower_cues": {"experience": out["knower_cue_experience"], "source": out["knower_cue_source"]},
             "stories": stories, "questions_and_intended_answers": keys, "required": required("informed", pairs)}
+
+
+def cross_payload(inp: dict, out: dict) -> dict[str, Any]:
+    """分块评审后的跨结尾一致性检查：只要 C7、C11 各结尾一条，不重评全部标准。"""
+    full = informed_payload(inp, out)
+    stories = {k: v for k, v in full["stories"].items() if ".conflicting.implicit" in k}
+    return {**full, "stories": stories,
+            "questions_and_intended_answers": [k for k in full["questions_and_intended_answers"] if k["variant"] in stories],
+            "note": "Cross-ending consistency check only: same B, same cues, same scope and same question meaning across "
+                    "endings and cue versions. Return exactly the records listed in `required`.",
+            "required": [{"criterion": c, "ending": e, "cue": "none" if e == "S0" else "both"}
+                         for e in ("S0", "S1", "S2") for c in ("C7", "C11")]}
+
+
+def chunk_payloads(inp: dict, out: dict) -> list[dict[str, Any]]:
+    return [informed_payload(inp, out, (e,)) for e in ("S0", "S1", "S2")] + [cross_payload(inp, out)]
+
+
+def plan_payloads(judge: dict, inp: dict, out: dict) -> list[dict[str, Any]]:
+    informed = chunk_payloads(inp, out) if judge.get("chunk_informed") else [informed_payload(inp, out)]
+    return isolated_payloads(inp, out) + cue_payloads(inp, out) + informed
 
 
 def judge_body(judge: dict, rubric: Path, payload: dict) -> dict[str, Any]:
     ids = {r["criterion"] for r in payload["required"]}
+    notes = {} if payload["phase"] == "cue" else judge_notes(rubric)      # 线索评审只看 C3 本身
+    extra = "\n".join(notes[k] for k in ("all", payload["phase"]) if k in notes)
+    system = INSTRUCTION + criteria_text(rubric, ids) + (f"\n\nGeneral notes:\n{extra}" if extra else "")
     body = {"model": judge["model"], "max_tokens": judge["max_tokens"],
-            "messages": [{"role": "system", "content": INSTRUCTION + criteria_text(rubric, ids)},
+            "messages": [{"role": "system", "content": system},
                          {"role": "user", "content": json.dumps(payload, ensure_ascii=False, indent=2)}],
             "response_format": {"type": "json_schema", "json_schema": {
                 "name": "review", "strict": True, "schema": to_strict_json_schema(Review)}}}
@@ -119,56 +157,95 @@ def _parse(content: str) -> list[dict] | None:
         return None
 
 
-def run_review(gateway: Gateway, rubric: Path, judge: dict, inp: dict, out: dict, label: str) -> str:
-    """对一个题族跑一位 judge；成功的调用按请求哈希缓存，重跑不重复扣费。返回 ok 或失败原因。"""
-    done = {r["request_hash"]: r for r in rows(gateway.run.reviews) if r["ok"]}
-    queue = [("isolated", p) for p in isolated_payloads(inp, out)] + [("cue", p) for p in cue_payloads(inp, out)]
-    queue.append(("informed", informed_payload(inp, out)))
+def missing_ratings(required_items: list[dict], ratings: list[dict] | None) -> list[str]:
+    """required 里没有得到有效评分的条目（S0 不区分 cue；"both" 覆盖两种 cue）。"""
+    missing = []
+    for r in required_items:
+        valid = ("1", "2", "3", "Unclear") if r["criterion"] in NUMERIC else ("Pass", "Fail", "Unclear", "NA")
+        if not any(x["criterion"] == r["criterion"] and x["ending"] == r["ending"] and x["rating"] in valid
+                   and (r["ending"] == "S0" or x["cue"] in (r["cue"], "both")) for x in ratings or []):
+            missing.append(f"{r['ending']}.{r['criterion']}/{r['cue']}")
+    return missing
+
+
+def run_review(gateway: Gateway, rubric: Path, judge: dict, inp: dict, out: dict, label: str,
+               used: list | None = None) -> str:
+    """对一个题族跑一位 judge。返回 ok，或失败原因（缺评分为 incomplete）。
+
+    成功且评分齐全的调用按请求哈希缓存，重跑不重复扣费；复用时也记到当前 label 和 rubric 版本下。
+    used 收集本次用到的记录，调用方只看这些记录，旧版评分不会混入。
+    """
+    version = rubric_hash(rubric)
+    queue = plan_payloads(judge, inp, out)
     failure = "ok"
     while queue:
-        phase, payload = queue.pop(0)
+        payload = queue.pop(0)
         body = judge_body(judge, rubric, payload)
         h = digest(body)
-        if h in done:
-            continue
-        result = gateway.chat(body)
-        ratings = _parse(result["content"]) if result["status"] == "valid" else None
-        append(gateway.run.reviews, {"label": label, "judge": judge["id"], "phase": phase, "request_hash": h,
-                                     "ok": ratings is not None, "ratings": ratings,
-                                     "response": {k: result[k] for k in ("status", "usage", "cost_usd", "model", "provider", "error")},
-                                     "raw": result["content"]})
-        if ratings is None:
-            if phase == "informed" and result["status"] == "truncated" and len(payload["stories"]) > 10:
-                queue += [("informed", informed_payload(inp, out, (e,))) for e in ("S0", "S1", "S2")]     # 按结尾分块
-                cross = informed_payload(inp, out)
-                cross["stories"] = {k: v for k, v in cross["stories"].items() if ".conflicting.implicit" in k}
-                cross["note"] = "Cross-ending consistency check: same B, same cues, same scope across endings."
-                queue.append(("informed", cross))
-                continue
-            failure = result["status"] if result["status"] != "valid" else "unparseable"
+        with gateway.request_lock(h):       # 并发的相同请求只发一次
+            logged = rows(gateway.run.reviews)
+            hit = next((r for r in logged if r["ok"] and r["request_hash"] == h
+                        and not missing_ratings(payload["required"], r["ratings"])), None)
+            if hit:
+                row = {**{k: v for k, v in hit.items() if k != "at"}, "label": label, "rubric_hash": version, "cached": True}
+                if not any(r["ok"] and r["request_hash"] == h and r["label"] == label
+                           and r.get("rubric_hash") == version for r in logged):
+                    append(gateway.run.reviews, row)
+            else:
+                result = gateway.chat(body)
+                ratings = _parse(result["content"]) if result["status"] == "valid" else None
+                missing = missing_ratings(payload["required"], ratings)
+                status = result["status"] if result["status"] != "valid" else "unparseable" if ratings is None \
+                    else "incomplete" if missing else "ok"
+                split = payload["phase"] == "informed" and result["status"] == "truncated" and len(payload["stories"]) > 10 \
+                    and not judge.get("chunk_informed")
+                row = {"label": label, "judge": judge["id"], "phase": payload["phase"], "request_hash": h,
+                       "rubric_hash": version, "ok": status == "ok", "status": status, "missing": missing,
+                       "superseded": split, "ratings": ratings,
+                       "response": {k: result[k] for k in ("status", "usage", "cost_usd", "model", "provider", "error",
+                                                          "elapsed_s", "attempts")},
+                       "raw": result["content"]}
+                append(gateway.run.reviews, row)
+                if split:       # 整体评审被截断：按结尾分块
+                    queue += chunk_payloads(inp, out)
+                elif status != "ok":
+                    failure = status
+        if used is not None:
+            used.append(row)
     return failure
 
 
-def summarize(review_rows: list[dict], label: str, judges: list[str]) -> dict[str, dict]:
-    """按结尾归并。任何 Fail / Unclear / 1 分 / 缺失都交研究者复核；多数票不能抵消具体问题。"""
-    mine = [r for r in review_rows if r["label"] == label and r["ok"]]
+def concerning(x: dict) -> bool:
+    valid = ("1", "2", "3", "Unclear") if x["criterion"] in NUMERIC else ("Pass", "Fail", "Unclear", "NA")
+    return x["rating"] not in valid or x["rating"] in ("Fail", "Unclear", "1")
+
+
+def summarize(review_rows: list[dict], label: str, judges: list[str], version: str | None = None) -> dict[str, dict]:
+    """按结尾归并某一 rubric 版本的全部记录。任何一条 Fail / Unclear / 1 分都保留，后来的 Pass 不能覆盖；
+    缺评分或有未成功的请求也交研究者复核。"""
+    mine = [r for r in review_rows if r["label"] == label and (version is None or r.get("rubric_hash") == version)]
+    done = {r["request_hash"] for r in mine if r["ok"] and "request_hash" in r}
     result = {}
     for ending in ("S0", "S1", "S2"):
         concerns, missing, inferences = [], [], []
         for judge in judges:
-            got = {(x["criterion"], x["cue"]): x for r in mine if r["judge"] == judge for x in r["ratings"] if x["ending"] == ending}
+            own = [r for r in mine if r["judge"] == judge]
+            if any(not r["ok"] and not r.get("superseded") and r.get("request_hash") not in done for r in own):
+                missing.append(f"{judge}:request_incomplete")
+            got = [(r.get("phase", ""), x) for r in own for x in r["ratings"] or [] if x["ending"] == ending]
             for cue in (("none",) if ending == "S0" else ("experience", "source")):
                 for crit in sorted({*ISOLATED[ending], *CUE.get(ending, ()), *INFORMED[ending]}):
-                    x = got.get((crit, cue)) or got.get((crit, "both")) or (got.get((crit, "none")) if ending == "S0" else None)
-                    if x is None:
+                    found = [(p, x) for p, x in got if x["criterion"] == crit
+                             and (ending == "S0" or x["cue"] in (cue, "both", "none"))]
+                    if not found:
                         missing.append(f"{judge}:{crit}/{cue}")
-                        continue
-                    valid = x["rating"] in (("1", "2", "3", "Unclear") if crit in NUMERIC else ("Pass", "Fail", "Unclear", "NA"))
-                    text = f"{judge} {crit}/{cue}={x['rating']}: {x['issue']} [{x['evidence']}]"
-                    if not valid or x["rating"] in ("Fail", "Unclear", "1"):
-                        concerns.append(text)
-                    elif x["rating"] == "2":
-                        inferences.append(text)
+                    for phase, x in found:
+                        text = f"{judge}[{phase}] {crit}/{cue}={x['rating']}: {x.get('issue', '')} [{x.get('evidence', '')}]"
+                        if concerning(x):
+                            concerns.append(text)
+                        elif x["rating"] == "2":
+                            inferences.append(text)
         result[ending] = {"provisional": "review" if concerns or missing else "provisional_pass",
-                          "concerns": " || ".join(concerns), "missing": " ".join(missing), "notes": " || ".join(inferences)}
+                          "concerns": " || ".join(dict.fromkeys(concerns)), "missing": " ".join(dict.fromkeys(missing)),
+                          "notes": " || ".join(dict.fromkeys(inferences))}
     return result

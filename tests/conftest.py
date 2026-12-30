@@ -30,6 +30,8 @@ def _tests_never_call_a_real_api(monkeypatch):
     import core.llm_client as llm_client
     import review.judge_client as judge_client
     import run_development
+    import social_v3.api as social_api
+    monkeypatch.setattr(social_api, "default_post", boom)
     monkeypatch.setattr(llm_client, "make_client", boom)
     monkeypatch.setattr(judge_client, "make_client", boom)
     monkeypatch.setattr(judge_client, "default_post", boom)

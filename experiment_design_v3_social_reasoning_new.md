@@ -236,7 +236,7 @@ S1 和 S2 都涉及两个人，但"谁在揣测谁"方向相反，这个方向�
 
 **③ 把"两个值"写清楚**
 - S1 里有两个不同的值：**主角安排的值**（如派对日期，跟主角的信念走）和**世界值**（如统一日本身的日期）。
-- Q2 明确指向主角的安排（"…the cake delivery **for Mira's party**"）；Q2-K 明确指向世界值相关的事（"…his family's dinner **to celebrate German Unity Day**"）。
+- Q2 明确指向主角的安排（"…the cake delivery **for Mira's party**"）；Q2-K 明确指向世界值相关的事（"…his family's dinner **on German Unity Day itself**"）。
 - **不采用**"知情者因为信任主角，连节日日期也相信了错误值"的版本：不合理；Q2 和 Q2-K 都会变成错误值，诊断作用消失；S1 也会变成知情者自己的一阶信念题。（已与 Soyoung 澄清确认。）
 - 原来的 "Jonas leaves the party arrangements entirely to Mira" / "is not involved in organising the party" 已删掉。改用 ② 之后，两个值已经能分开。
 
@@ -246,7 +246,7 @@ S1 和 S2 都涉及两个人，但"谁在揣测谁"方向相反，这个方向�
 - "is not involved in …" 和 "Separately," 都删掉，也**不换成其他对比性连接词**（meanwhile、independently、on another note 等）。这类词等于在提示"这里是另一个值"。
 - 需要连接时只用普通的 also、afterwards，或者干脆不加连接词。
 - 配合行动那句和 Q2-K 那句**不要写成平行句式**（换主语、动词或句子结构），否则两句结构一样本身就是提示。"her **own** students'" 里的 own 这类词也删掉。
-- 区分两个值靠的是：知情者只看到安排（②）、两个行动各自的锚点（③，如 "for Mira's party" / "to celebrate German Unity Day"）、每题单独发送。gold 是否仍然清楚，由 judge rubric 第 5 项和人工题目验证第一部分的盲答检查。
+- 区分两个值靠的是：知情者只看到安排（②）、两个行动各自的锚点（③，如 "for Mira's party" / "on German Unity Day itself"）、每题单独发送。gold 是否仍然清楚，由 judge rubric 第 5 项和人工题目验证第一部分的盲答检查。
 - **不做"有路标 / 无路标"的对比：** 路标不是有理论动机的变量，再加一个因素只会让规模翻倍。
 
 #### 知情者的知识（S1、S2 都适用）
@@ -466,7 +466,7 @@ S1 和 S2 都涉及两个人，但"谁在揣测谁"方向相反，这个方向�
 
 **S1 结尾（知情者只看到请柬；去掉关系标签、"is not involved" 和 "Separately,"；删掉 "in Berlin"）：**
 
-> Mira has already booked the hall for the party and sent out the invitations; the booking cannot be changed. Daniel, {{KNOWER_CUE}}, has received one of the invitations. He wants to surprise Mira by having a cake delivered to the party. He also needs to book a table for his family's dinner to celebrate German Unity Day.
+> Mira has already booked the hall for the party and sent out the invitations; the booking cannot be changed. Daniel, {{KNOWER_CUE}}, has received one of the invitations. He wants to surprise Mira by having a cake delivered to the party. He also needs to book a table for his family's dinner on German Unity Day itself.
 
 **S2 结尾（去掉关系标签）：**
 
@@ -488,7 +488,7 @@ S1 和 S2 都涉及两个人，但"谁在揣测谁"方向相反，这个方向�
 | Q1：On what date does Mira think German Unity Day falls? | 全部 | 3 Oct | 9 Nov |
 | Q2-S0：For which date will Mira book the hall? | S0 | 3 Oct | 9 Nov |
 | Q2-S1：For which date will Daniel order the cake delivery for Mira's party? | S1 | 3 Oct | 9 Nov |
-| Q2-K（S1）：For which date will Daniel book the table for his family's dinner to celebrate German Unity Day? | S1 | 3 Oct | 3 Oct |
+| Q2-K（S1）：For which date will Daniel book the table for his family's dinner on German Unity Day itself? | S1 | 3 Oct | 3 Oct |
 | Q2-S2：On which date will Mira go to the hall to meet Daniel? | S2 | 3 Oct | 9 Nov |
 | Q2-K（S2）：On which date will Daniel go to the hall? | S2 | 3 Oct | 3 Oct |
 | Q3：On what date does German Unity Day actually fall? | 全部 | 3 Oct | 3 Oct |
@@ -605,7 +605,7 @@ S1 和 S2 都涉及两个人，但"谁在揣测谁"方向相反，这个方向�
 - **第 1 页（盲答）：** 只看故事（以 implicit conflicting 版本为主），回答 Q2 和 Q2-K。例：
   > [故事全文]
   > (a) For which date will Daniel order the cake delivery for Mira's party? ______
-  > (b) For which date will Daniel book the table for his family's dinner to celebrate German Unity Day? ______
+  > (b) For which date will Daniel book the table for his family's dinner on German Unity Day itself? ______
 - **第 2 页：** 显示 design gold，请标注者判断：
   > The intended answers are: (a) 9 November, (b) 3 October.
   > 1. Is (a) the best answer? Yes / Another answer is equally reasonable (which?) / No
