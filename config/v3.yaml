@@ -48,7 +48,7 @@ openrouter_base_url: https://openrouter.ai/api/v1
 judges:
   - {id: gemini, model: google/gemini-3.5-flash, max_tokens: 24000, reasoning: {effort: medium}}
   # Mistral 5 Flash 只支持 low / high / max（没有 medium），取默认的 high；固定零数据保留端点
-  - {id: mistral, model: mistralai/mistral-5-flash, provider: mistral/zdr, max_tokens: 24000, reasoning: {effort: high}}
+  - {id: mistral, model: mistralai/mistral-5-flash, provider: mistral/zdr, max_tokens: 48000, reasoning: {effort: high}}
   - {id: kimi, model: moonshotai/kimi-k3.1-pro, provider: Moonshot AI, max_tokens: 24000, reasoning: {effort: medium}}
 
 # 停用的 judge：仅保留历史配置，评审记录在 runs/ 里
