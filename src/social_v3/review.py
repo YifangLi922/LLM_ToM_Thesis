@@ -106,6 +106,8 @@ def judge_body(judge: dict, rubric: Path, payload: dict) -> dict[str, Any]:
                 "name": "review", "strict": True, "schema": to_strict_json_schema(Review)}}}
     if judge.get("reasoning"):
         body["reasoning"] = judge["reasoning"]
+    if judge.get("provider"):
+        body["provider"] = {"order": [judge["provider"]], "allow_fallbacks": False}
     return body
 
 

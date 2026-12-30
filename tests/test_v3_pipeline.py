@@ -99,6 +99,15 @@ def test_cue_support_is_rated_in_isolation_one_cue_at_a_time():
     assert not any(r["criterion"] == "C3" for r in review.informed_payload(inp, out)["required"])
 
 
+def test_pinned_judges_disable_fallbacks():
+    inp, out = family()
+    payload = review.isolated_payloads(inp, out)[0]
+    rubric = mock.Path(CFG.prompt).parent / "evaluation_rubric_v3_draft.md"
+    pins = {j["id"]: review.judge_body(j, rubric, payload).get("provider") for j in SETTINGS["judges"]}
+    assert pins["deepseek"] == {"order": ["DeepInfra"], "allow_fallbacks": False}
+    assert pins["kimi"] == {"order": ["Moonshot AI"], "allow_fallbacks": False}
+
+
 def test_judge_disagreement_and_missing_ratings_go_to_review():
     def row(judge, rating):
         ratings = [{"criterion": c, "ending": "S0", "cue": "none", "rating": "3" if c in review.NUMERIC else "Pass",
