@@ -3,6 +3,8 @@ import copy
 import json
 import re
 import socket
+import threading
+import time
 from types import SimpleNamespace
 
 import pytest
@@ -11,7 +13,7 @@ from core.common import read_jsonl
 from social_v3 import calibrate, evaluate, mock, pool, render, review, scoring, stages
 from social_v3.api import BudgetExceeded, Gateway
 from social_v3.generation_request import build_request, load_config
-from social_v3.settings import Run, StageError, append, load_settings, rows
+from social_v3.settings import Run, StageError, append, digest, load_settings, rows
 
 CFG = load_config()
 SETTINGS = load_settings()
@@ -564,3 +566,49 @@ def test_export_review_finds_ratings_for_every_family_not_only_the_first(tmp_pat
     stages.review_all(run, Gateway(run, 100, post=mock.mock_post), RUBRIC)
     assert stages.export_review(run) == 6
     assert [r["missing"] for r in pool.read_csv(run.queue)] == [""] * 6
+
+
+def _locked_run(tmp_path):
+    run = Run(SETTINGS, "r", tmp_path)
+    for fid in ("K28", "K30"):
+        inp, out = family(fid)
+        append(run.locked, {"fact_id": fid, "inputs": inp, "aliases": {"world": ["x"], "alternative": ["y"]}})
+        append(run.generations, {"fact_id": fid, "revision": 0, "output": out, "response": {}})
+    return run
+
+
+def test_review_runs_judges_in_parallel_with_one_request_each(tmp_path):
+    run = _locked_run(tmp_path)
+    lock, active, sent = threading.Lock(), {}, []
+    peak = {"total": 0, "per_model": 0}
+
+    def post(url, key, body):
+        with lock:
+            active[body["model"]] = active.get(body["model"], 0) + 1
+            peak["total"] = max(peak["total"], sum(active.values()))
+            peak["per_model"] = max(peak["per_model"], active[body["model"]])
+            sent.append(digest({k: v for k, v in body.items() if k != "usage"}))
+        time.sleep(0.005)
+        with lock:
+            active[body["model"]] -= 1
+        return mock.mock_post(url, key, body)
+
+    gateway = Gateway(run, 100, post=post)
+    log = stages.review_all(run, gateway, RUBRIC)
+    assert len(log) == 6 and all(line.endswith("ok") for line in log)
+    assert peak == {"total": 3, "per_model": 1}
+    assert len(sent) == len(set(sent)) == 60
+    assert gateway.reserved == pytest.approx(0) and gateway.spent == pytest.approx(
+        sum(r["cost_usd"] for r in rows(run.ledger)))
+    assert len(rows(run.ledger)) == 60 and len(rows(run.reviews)) == 60
+
+    stages.review_all(run, Gateway(run, 100, post=post), RUBRIC)      # 续跑不重发
+    assert len(sent) == 60
+
+
+def test_parallel_review_never_exceeds_the_budget(tmp_path):
+    run = _locked_run(tmp_path)
+    gateway = Gateway(run, 0.6, post=mock.mock_post)
+    with pytest.raises(BudgetExceeded):
+        stages.review_all(run, gateway, RUBRIC)
+    assert gateway.spent <= 0.6 and gateway.reserved == pytest.approx(0)

@@ -42,7 +42,7 @@
 
 | 顺序与模板 | ID 与事实依据 | 知识 | W | F | 建议行动 |
 |---|---|---|---|---|---|
-| 6 · T2 | [V3_A1_1](https://www.un.org/en/observances/world-oceans-day) | 世界海洋日 | 8 June | 5 June | 日程安排 |
+| 6 · T2 | [V3_A1_1](https://www.un.org/depts/los/reference_files/worldoceansday.htm) | 世界海洋日 | 8 June | 5 June | 日程安排 |
 | 31 · T6 | [V3_A1_2](https://www.swedenabroad.se/sv/utlandsmyndigheter/serbien-belgrad/aktuellt/nyheter/sveriges-nationaldag/) | 瑞典国庆日 | 6 June | 21 June | 广播排期 |
 
 - **世界海洋日**　S1 · 场地日期锁定，按邀请送设备；另在节日当天发倡议。S2 · 以节日名约好海滩清洁，各记日期。复核 · 区分国际纪念日与本地活动日。
@@ -234,7 +234,7 @@
 
 | 顺序与模板 | ID 与事实依据 | 知识 | W | F | 建议行动 |
 |---|---|---|---|---|---|
-| 9 · T7 | [V3_D4_1](https://www.icao.int/APAC/Meetings/2016%20AOPWG4/PresentationforBKKICAOMay2016_Recertification%20%28With%20Theme%29VF.pdf#page=46) | 国际航空拼读字母 P | Papa | Peter | 逐字转写 |
+| 9 · T7 | [V3_D4_1](https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html) | 国际航空拼读字母 P | Papa | Peter | 逐字转写 |
 | 34 · T2 | [V3_D4_2](https://www.icao.int/APAC/Meetings/2016%20AOPWG4/PresentationforBKKICAOMay2016_Recertification%20%28With%20Theme%29VF.pdf#page=46) | 国际航空拼读字母 Z | Zulu | Zebra | 配音选择 |
 
 - **国际航空拼读字母 P**　S1 · 录音已锁，按听到的词做逐字字幕；另为标准教程录制 P。S2 · 分别录制和印刷 P 的拼读词。复核 · 只问一个词，不给拼写提示。
@@ -258,7 +258,7 @@
 
 | 顺序与模板 | ID 与事实依据 | 知识 | W | F | 建议行动 |
 |---|---|---|---|---|---|
-| 10 · T1 | [V3_E1_1](https://noaa.gov/rms-titanic) | 泰坦尼克号沉没年份 | 1912 | 1914 | 档案调阅 |
+| 10 · T1 | [V3_E1_1](https://www.noaa.gov/rms-titanic) | 泰坦尼克号沉没年份 | 1912 | 1914 | 档案调阅 |
 | 35 · T3 | [V3_E1_2](https://www.nasa.gov/mission/apollo-11/) | 人类首次登月年份 | 1969 | 1972 | 年代音频 |
 
 - **泰坦尼克号沉没年份**　S1 · 调阅年份锁定，按回执取报；另调沉船当年的日记。S2 · 各自申请沉船当年的报纸与日记。复核 · 不求周年数，不给时代线索。

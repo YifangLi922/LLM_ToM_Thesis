@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import json
 import os
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 from core.common import REPO_ROOT, file_sha256, now_iso, write_jsonl
@@ -130,19 +132,35 @@ def unfinished_revisions(run: Run) -> set[str]:
 
 
 def review_all(run: Run, gateway: Gateway, sealed_rubric, hold: tuple[str, ...] = ()) -> list[str]:
-    log, failed = [], unfinished_revisions(run)
+    """每位 judge 一个线程（同一位 judge 同时最多一个请求）；请求内容与串行时相同。"""
+    log, todo, failed = [], [], unfinished_revisions(run)
     for fact, out, gen in candidates(run):
         if fact["fact_id"] in failed or fact["fact_id"] in hold:
             why = "最近一次修订未成功" if fact["fact_id"] in failed else "研究流程暂停"
             log.append(f"{fact['fact_id']}: {why}，跳过评审")
-            continue
-        if has_errors(fact, out):
+        elif has_errors(fact, out):
             log.append(f"{fact['fact_id']}: 代码检查未通过，跳过评审")
-            continue
-        label = f"{fact['fact_id']}@{digest(out)}"
-        for judge in run.s["judges"]:
-            status = review.run_review(gateway, sealed_rubric, judge, fact["inputs"], out, label)
-            log.append(f"{label} {judge['id']}: {status}")
+        else:
+            todo.append((f"{fact['fact_id']}@{digest(out)}", fact, out))
+    stop = threading.Event()       # 一个线程出错（如预算用尽），其余线程不再开始新的题族
+
+    def one_judge(judge: dict) -> list[str]:
+        done = []
+        for label, fact, out in todo:
+            if stop.is_set():
+                break
+            try:
+                status = review.run_review(gateway, sealed_rubric, judge, fact["inputs"], out, label)
+            except BaseException:
+                stop.set()
+                raise
+            done.append(f"{label} {judge['id']}: {status}")
+        return done
+
+    with ThreadPoolExecutor(max_workers=len(run.s["judges"])) as pool:
+        futures = [pool.submit(one_judge, judge) for judge in run.s["judges"]]
+        for future in futures:
+            log += future.result()
     return log
 
 
