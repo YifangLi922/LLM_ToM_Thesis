@@ -537,3 +537,30 @@ def test_revision_is_appended_and_rendered_beside_the_first_version(tmp_path):
     assert (run.readable / "K28.md").read_text(encoding="utf-8") == first
     assert "The hall office is open." in (run.readable / "K28_rev1.md").read_text(encoding="utf-8")
     assert len(rows(run.generations)) == 2
+
+
+def test_revise_checks_locked_inputs_and_failed_or_held_items_are_not_reviewed(tmp_path):
+    run = Run(SETTINGS, "r", tmp_path)
+    inp, out = build_request(CFG, SETTINGS["first_batch"][0]), family()[1]
+    fid = SETTINGS["first_batch"][0]
+    locked = {k: v for k, v in json.loads(inp["input"][-1]["content"]).items() if k != "generation_controls"}
+    append(run.locked, {"fact_id": fid, "inputs": {**locked, "agent_name": "Changed"}, "aliases": {"world": [], "alternative": []}})
+    append(run.generations, {"fact_id": fid, "revision": 0, "output": out, "response": {}})
+    with pytest.raises(StageError, match="锁定"):
+        stages.revise(CFG, run, None, fid, ["s1: fix."])
+    append(run.generations, {"fact_id": fid, "revision": 1, "output": None, "response": {"status": "timeout"}})
+    assert stages.unfinished_revisions(run) == {fid}
+    assert stages.review_all(run, None, RUBRIC) == [f"{fid}: 最近一次修订未成功，跳过评审"]
+    append(run.generations, {"fact_id": fid, "revision": 1, "output": out, "response": {}})
+    assert stages.review_all(run, None, RUBRIC, hold=(fid,)) == [f"{fid}: 研究流程暂停，跳过评审"]
+
+
+def test_export_review_finds_ratings_for_every_family_not_only_the_first(tmp_path):
+    run = Run(SETTINGS, "r", tmp_path)
+    for fid in ("K28", "K30"):
+        inp, out = family(fid)
+        append(run.locked, {"fact_id": fid, "inputs": inp, "aliases": {"world": ["x"], "alternative": ["y"]}})
+        append(run.generations, {"fact_id": fid, "revision": 0, "output": out, "response": {}})
+    stages.review_all(run, Gateway(run, 100, post=mock.mock_post), RUBRIC)
+    assert stages.export_review(run) == 6
+    assert [r["missing"] for r in pool.read_csv(run.queue)] == [""] * 6

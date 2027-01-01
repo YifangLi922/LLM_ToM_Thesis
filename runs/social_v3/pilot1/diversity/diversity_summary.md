@@ -9,19 +9,24 @@
 - 未标注: 5
 
 ## S2 回复开头（“（空）”表示单向消息）
-- sounds good: 5
+- i'll stop: 1
+- sounds good: 1
+- i'll put: 1
+- i'll have: 1
+- i'll add: 1
 
 ## 行动动词出现次数
-- choose: 7
-- put: 6
-- use: 4
-- specify: 2
-- show: 1
+- choose: 10
+- buy: 2
+- put: 2
+- draw: 2
 - describe: 1
-- buy: 1
-- name: 1
-- draw: 1
-- include: 1
+- order: 1
+- select: 1
+- listen: 1
+- sew: 1
+- add: 1
+- pack: 1
 
 ## 场景描述完全相同
 

@@ -1,6 +1,6 @@
 ﻿fact_id,setting,setting_category,main_action_type,s0_verb,s1_accommodation_verb,s1_independent_verb,s2_agent_verb,s2_knower_verb,s2_reply_opening,same_setting_as,same_action_pattern_as,matches_demo,preferred_setting_category
-V3_A5_1,Jack and Ella are choosing matching jewellery gifts for a couple's 40th wedding anniversary in the UK.,,,choose,choose,show,specify,specify,sounds good,,,,celebrations and gifts
+V3_A5_1,Jack and Ella are choosing matching jewellery gifts for a couple's 40th wedding anniversary in the UK.,,,choose,choose,,choose,choose,i'll stop,,,,celebrations and gifts
 V3_B2_1,Volunteers select and describe photographs for a library display about European capitals.,,,choose,describe,choose,choose,choose,sounds good,,,,community events and volunteering
-V3_D5_1,A local library preparing a small exhibition about London's Central line.,,,buy,use,use,use,use,sounds good,,,,shopping and custom orders
-V3_E4_1,A public library prepares illustrated bookmarks for an evening devoted to Conan Doyle's original Sherlock Holmes stories.,,,choose,name,put,put,put,sounds good,,,,celebrations and gifts
-V3_C3_1,A children's craft session about ocean animals at a public library.,,,draw,put,include,put,put,sounds good,,,,children's crafts and play
+V3_D5_1,Two friends buying a custom key ring as a gift.,,,order,buy,buy,put,select,i'll put,,,,shopping and custom orders
+V3_E4_1,A Sherlock Holmes–themed surprise birthday party for a fan of Conan Doyle's original stories.,,,,listen,choose,choose,draw,i'll have,,,,celebrations and gifts
+V3_C3_1,An ocean-animal craft session at an elementary school's after-school club.,,,draw,put,sew,add,pack,i'll add,,,,children's crafts and play

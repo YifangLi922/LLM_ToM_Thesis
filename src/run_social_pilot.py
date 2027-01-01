@@ -57,6 +57,8 @@ def parser() -> argparse.ArgumentParser:
             p.add_argument("--fact", required=True)
             p.add_argument("--issue", action="append", help="修订意见（英文）：只说哪里不合格")
             p.add_argument("--issues-file", type=Path, help="JSON：{fact_id: [修订意见, ...]}")
+        if name == "review":
+            p.add_argument("--hold", nargs="*", default=[], help="暂不评审的 fact_id")
         if name == "generate":
             p.add_argument("--next", type=int, default=5)
         if name == "calibrate":
@@ -158,7 +160,7 @@ def run_command(args: argparse.Namespace) -> str:
         print(f"可读材料 {run.readable}")
         return "python src/run_social_pilot.py review --execute --budget-usd <上限>"
     if cmd == "review":
-        print("\n".join(stages.review_all(run, gateway, calibrate.sealed_rubric(run))))
+        print("\n".join(stages.review_all(run, gateway, calibrate.sealed_rubric(run), tuple(args.hold))))
         return "python src/run_social_pilot.py export-review"
     if cmd == "export-review":
         print(f"{stages.export_review(run)} 行 → {run.queue}")

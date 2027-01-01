@@ -163,7 +163,7 @@ S2: use a more natural interaction than two people making similar signs, with th
 
 ```text
 Keep unchanged: the fact, the recall of an earlier episode and both knower cues.
-Shared opening: a mistaken recollection is implausible unless A has little knowledge of these stories. Give a brief natural reason why A has not read them and knows them poorly.
+Shared opening: briefly establish that Henry is unfamiliar with Conan Doyle's original stories, so that his reliance on the podcast is plausible. Henry should accurately recall what the podcast host said. Do not introduce a memory error, uncertainty about the recollection, or an additional information source.
 S1: remove “based on what the podcast host said” and any similar restatement of how A chose.
 S1 independent goal: filling in a quiz answer sheet is close to simply answering the factual question and implies that B knows. Replace it with an ordinary action of B's own that depends on the instrument in the original stories and that someone with a mistaken belief could equally have. Do not make B produce an answer key.
 S2: use a more natural interaction than two people making similar designs, with the same information gap. Do not open the reply with “Sounds good”.

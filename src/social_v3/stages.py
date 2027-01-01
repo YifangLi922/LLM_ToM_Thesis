@@ -67,6 +67,10 @@ def revise(cfg: V3Config, run: Run, gateway: Gateway, fact_id: str, issues: list
     if current["revision"] >= MAX_REVISIONS:
         raise StageError(f"{fact_id} 已修订 {MAX_REVISIONS} 轮，建议标 reserve")
     body = build_revision_request(cfg, fact_id, current["output"], issues)
+    sent = json.loads(body["input"][-3]["content"])          # 末两条是上一版输出和修订意见
+    sent.pop("generation_controls", None)
+    if sent != fact["inputs"]:
+        raise StageError(f"{fact_id}: 当前输入与锁定时不同")
     row = _record(cfg, run, fact, body, gateway.responses(body), current["revision"] + 1, issues)
     return row["output"]["status"] if row["output"] else row["response"]["status"]
 
@@ -119,9 +123,19 @@ def render_all(run: Run) -> list[dict]:
 
 
 # ------------------------------------------------------------------ 评审与裁决
-def review_all(run: Run, gateway: Gateway, sealed_rubric) -> list[str]:
-    log = []
+def unfinished_revisions(run: Run) -> set[str]:
+    """最近一次生成/修订没有成功解析的知识：latest() 仍是旧版，不能当作修订后的版本送审。"""
+    last = {r["fact_id"]: r for r in rows(run.generations)}
+    return {fid for fid, r in last.items() if not r["output"]}
+
+
+def review_all(run: Run, gateway: Gateway, sealed_rubric, hold: tuple[str, ...] = ()) -> list[str]:
+    log, failed = [], unfinished_revisions(run)
     for fact, out, gen in candidates(run):
+        if fact["fact_id"] in failed or fact["fact_id"] in hold:
+            why = "最近一次修订未成功" if fact["fact_id"] in failed else "研究流程暂停"
+            log.append(f"{fact['fact_id']}: {why}，跳过评审")
+            continue
         if has_errors(fact, out):
             log.append(f"{fact['fact_id']}: 代码检查未通过，跳过评审")
             continue
@@ -137,7 +151,7 @@ def export_review(run: Run) -> int:
     old = {(r["fact_id"], r["ending"], r["version"]): r for r in read_csv(run.queue)} if run.queue.exists() else {}
     review_rows = rows(run.reviews)
     frozen = run.calibration / "rubric_frozen.md"      # 只归并当前评分标准版本下的评审
-    version = review.rubric_hash(frozen if frozen.exists() else REPO_ROOT / run.s["rubric"])
+    rubric_version = review.rubric_hash(frozen if frozen.exists() else REPO_ROOT / run.s["rubric"])
     judges = [j["id"] for j in run.s["judges"]]
     table = []
     facts = {f["fact_id"]: f for f in rows(run.locked)}
@@ -150,7 +164,7 @@ def export_review(run: Run) -> int:
         issues = code_check(fact, out)
         errors = "; ".join(f"{i.code}@{i.where}" for i in issues if i.level == "error")
         warnings = "; ".join(f"{i.code}@{i.where}: {i.detail}" for i in issues if i.level == "warning")
-        summary = review.summarize(review_rows, f"{fid}@{digest(out)}", judges, version)
+        summary = review.summarize(review_rows, f"{fid}@{digest(out)}", judges, rubric_version)
         for ending in ("S0", "S1", "S2"):
             version = "" if errors else version_of(fact, out, ending)
             table.append({"fact_id": fid, "ending": ending, "version": version, "generator_status": "candidate",
