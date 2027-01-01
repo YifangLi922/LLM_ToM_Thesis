@@ -7,6 +7,7 @@
 """
 from __future__ import annotations
 
+import csv
 import json
 import random
 import re
@@ -27,6 +28,14 @@ INPUT_FIELDS: tuple[str, ...] = (
     "fact_id", "category", "scope", "q0", "world_value", "alternative_value",
     "claim_aligned", "claim_conflicting", "source_urls", "agent_name", "knower_name",
     "template_id", "answer_type", "referent", "b_subject", "a_object",
+)
+
+# 生成控制字段：只给宽泛方向，来自独立的场景分配表，不属于锁定的事实。表里的中文列从不读入请求。
+CONTROL_FIELDS = ("preferred_setting_category", "avoid_settings")
+SETTING_CATEGORIES = (
+    "home and family life", "celebrations and gifts", "children's crafts and play", "school or adult classes",
+    "hobby clubs and games", "food and cooking", "travel and trip planning", "outdoor activities and nature",
+    "arts and performance", "shopping and custom orders", "workplace projects", "community events and volunteering",
 )
 
 _CJK = re.compile("[\u3000-\u30ff\u3400-\u9fff\uff00-\uffef]")
@@ -95,6 +104,7 @@ class V3Config:
     candidates: Path
     samples: Path
     prompt: Path
+    allocation: Path
     model_id: str
     max_output_tokens: int
     reasoning_effort: str
@@ -152,6 +162,24 @@ def load_demos(cfg: V3Config) -> list[tuple[dict[str, Any], dict[str, Any]]]:
     return out
 
 
+def generation_controls(cfg: V3Config, fact_id: str) -> dict[str, Any]:
+    """场景分配表里这条知识的控制字段；没有填就不发。"""
+    with open(cfg.allocation, encoding="utf-8-sig", newline="") as f:
+        row = next((r for r in csv.DictReader(f) if r["fact_id"] == fact_id), None)
+    if row is None:
+        return {}
+    out: dict[str, Any] = {}
+    category = row["preferred_setting_category"].strip()
+    if category:
+        if category not in SETTING_CATEGORIES:
+            raise RequestError(f"{fact_id}: 未知场景类别 {category!r}")
+        out["preferred_setting_category"] = category
+    avoid = [x.strip() for x in row["avoid_settings"].split(";") if x.strip()]
+    if avoid:
+        out["avoid_settings"] = avoid
+    return out
+
+
 # ------------------------------------------------------------------ 组装
 def _dump(obj: Any) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=2)
@@ -173,7 +201,8 @@ def build_request(cfg: V3Config, fact_id: str) -> dict[str, Any]:
     target = target_inputs(cfg, fact_id)
     if target["fact_id"] in cfg.demos:
         raise RequestError("示范知识不能作为造题目标")
-    messages.append({"role": "user", "content": _dump(target)})
+    controls = generation_controls(cfg, fact_id)
+    messages.append({"role": "user", "content": _dump({**target, "generation_controls": controls} if controls else target)})
     body = {
         "model": cfg.model_id,
         "instructions": cfg.prompt.read_text(encoding="utf-8"),

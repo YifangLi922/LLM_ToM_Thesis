@@ -8,7 +8,7 @@ from typing import Any
 from core.common import REPO_ROOT, file_sha256, now_iso, write_jsonl
 from social_v3 import render, review
 from social_v3.api import Gateway
-from social_v3.generation_request import GeneratorEnvelope, V3Config, build_request, build_revision_request, load_demos
+from social_v3.generation_request import GeneratorEnvelope, V3Config, build_request, build_revision_request, generation_controls, load_demos
 from social_v3.pool import read_csv, write_csv
 from social_v3.settings import Run, StageError, append, digest, rows
 
@@ -27,7 +27,8 @@ def latest(run: Run) -> dict[str, dict]:
     return {r["fact_id"]: r for r in rows(run.generations) if r["output"]}
 
 
-def _record(run: Run, fact: dict, body: dict, result: dict, revision: int) -> dict:
+def _record(cfg: V3Config, run: Run, fact: dict, body: dict, result: dict, revision: int,
+            issues: list[str] | None = None) -> dict:
     output = None
     if result["status"] == "valid":
         try:
@@ -35,7 +36,8 @@ def _record(run: Run, fact: dict, body: dict, result: dict, revision: int) -> di
         except ValueError:
             pass
     row = {"fact_id": fact["fact_id"], "revision": revision, "request_hash": digest(body), "output": output,
-           "response": result}
+           "prompt": cfg.prompt.name, "controls": generation_controls(cfg, fact["fact_id"]),
+           "revision_feedback": issues, "response": result}
     append(run.generations, row)
     return row
 
@@ -48,9 +50,11 @@ def generate(cfg: V3Config, run: Run, gateway: Gateway, n: int) -> list[tuple[st
     results = []
     for fact in todo:
         body = build_request(cfg, fact["fact_id"])
-        if json.loads(body["input"][-1]["content"]) != fact["inputs"]:
+        sent = json.loads(body["input"][-1]["content"])
+        sent.pop("generation_controls", None)
+        if sent != fact["inputs"]:
             raise StageError(f"{fact['fact_id']}: 当前输入与锁定时不同")
-        row = _record(run, fact, body, gateway.responses(body), 0)
+        row = _record(cfg, run, fact, body, gateway.responses(body), 0)
         results.append((fact["fact_id"], row["output"]["status"] if row["output"] else row["response"]["status"]))
     return results
 
@@ -63,7 +67,7 @@ def revise(cfg: V3Config, run: Run, gateway: Gateway, fact_id: str, issues: list
     if current["revision"] >= MAX_REVISIONS:
         raise StageError(f"{fact_id} 已修订 {MAX_REVISIONS} 轮，建议标 reserve")
     body = build_revision_request(cfg, fact_id, current["output"], issues)
-    row = _record(run, fact, body, gateway.responses(body), current["revision"] + 1)
+    row = _record(cfg, run, fact, body, gateway.responses(body), current["revision"] + 1, issues)
     return row["output"]["status"] if row["output"] else row["response"]["status"]
 
 
@@ -91,15 +95,16 @@ def has_errors(fact: dict, out: dict) -> bool:
 
 def render_all(run: Run) -> list[dict]:
     summary = []
-    for fact, out, _ in candidates(run):
+    for fact, out, gen in candidates(run):
         issues = code_check(fact, out)
         fid = fact["fact_id"]
+        name = f"{fid}_rev{gen['revision']}" if gen["revision"] else fid     # 修订版另存，首版文件保留
         errors = [i for i in issues if i.level == "error"]
         lines = [f"# {fid}", "", f"setting（元数据，不给被测模型）：{out['setting']}", ""]
         lines += [f"- {i.level} {i.code} @ {i.where}: {i.detail}" for i in issues] + [""]
         if not errors:
             table = render.render_family(fact["inputs"], out)
-            write_jsonl(run.dir / "rendered" / f"{fid}.jsonl", table)
+            write_jsonl(run.dir / "rendered" / f"{name}.jsonl", table)
             seen = None
             for r in table:
                 vid = (r["ending"], r["alignment"], r["explicitness"], r["cue"])
@@ -108,7 +113,7 @@ def render_all(run: Run) -> list[dict]:
                     lines += ["", "## " + " · ".join(x for x in vid if x), "", r["story"] or "（无故事）", ""]
                 lines.append(f"- **{r['question_id']}** {r['question']} → {r['gold']}")
         run.readable.mkdir(parents=True, exist_ok=True)
-        (run.readable / f"{fid}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        (run.readable / f"{name}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
         summary.append({"fact_id": fid, "errors": len(errors), "warnings": len(issues) - len(errors)})
     return summary
 

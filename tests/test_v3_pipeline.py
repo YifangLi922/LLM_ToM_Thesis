@@ -11,7 +11,7 @@ from core.common import read_jsonl
 from social_v3 import calibrate, evaluate, mock, pool, render, review, scoring, stages
 from social_v3.api import BudgetExceeded, Gateway
 from social_v3.generation_request import build_request, load_config
-from social_v3.settings import Run, StageError, load_settings, rows
+from social_v3.settings import Run, StageError, append, load_settings, rows
 
 CFG = load_config()
 SETTINGS = load_settings()
@@ -520,3 +520,20 @@ def test_generator_timeout_is_billed_and_not_resent(tmp_path):
     result = Gateway(run, 100, openai_client=client).responses(build_request(CFG, SETTINGS["first_batch"][0]))
     assert result["status"] == "timeout" and len(sent) == 1
     assert result["cost_usd"] > 0.3 and Gateway(run, 100).spent == pytest.approx(result["cost_usd"])
+
+
+def test_revision_is_appended_and_rendered_beside_the_first_version(tmp_path):
+    run = Run(SETTINGS, "r", tmp_path)
+    inp, out = family()
+    fact = {"fact_id": "K28", "inputs": inp, "aliases": {"world": ["x"], "alternative": ["y"]}}
+    append(run.locked, fact)
+    append(run.generations, {"fact_id": "K28", "revision": 0, "output": out, "response": {}})
+    stages.render_all(run)
+    first = (run.readable / "K28.md").read_text(encoding="utf-8")
+    changed = copy.deepcopy(out)
+    changed["s0"]["action"] += " The hall office is open."
+    append(run.generations, {"fact_id": "K28", "revision": 1, "output": changed, "response": {}})
+    stages.render_all(run)
+    assert (run.readable / "K28.md").read_text(encoding="utf-8") == first
+    assert "The hall office is open." in (run.readable / "K28_rev1.md").read_text(encoding="utf-8")
+    assert len(rows(run.generations)) == 2

@@ -9,7 +9,7 @@
     python src/run_social_pilot.py preview --fact V3_A5_1
     python src/run_social_pilot.py plan --facts 20 --samples 1
   收费（须同时给 --execute 和 --budget-usd，预算按整个 run 累计）：
-    preflight / calibrate --confirmed-positives ... / generate --next 5 / revise --fact X --issue "..." / review / evaluate
+    preflight / calibrate --confirmed-positives ... / generate --next 5 / revise --fact X (--issue "..." | --issues-file F) / review / evaluate
   其余：
     seal-rubric / lock / render / export-review / freeze --all-qualified / score / report / diversity
 """
@@ -24,7 +24,7 @@ from core.common import REPO_ROOT, read_jsonl
 from social_v3 import calibrate, evaluate, mock, pool, scoring, stages
 from social_v3.api import Gateway
 from social_v3.diversity import write_report
-from social_v3.generation_request import RequestError, build_request, load_config
+from social_v3.generation_request import RequestError, build_request, build_revision_request, load_config
 from social_v3.settings import Run, StageError, load_settings
 
 PAID = ("preflight", "calibrate", "generate", "revise", "review", "evaluate")
@@ -37,7 +37,7 @@ def render_preview(body: dict) -> str:
     parts = [f"model: {body['model']}\nreasoning: {body['reasoning']}\nmax_output_tokens: {body['max_output_tokens']}\nstore: {body['store']}",
              "=" * 30 + " instructions " + "=" * 30, body["instructions"]]
     for i, m in enumerate(body["input"]):
-        label = "目标知识输入" if i == n - 1 else f"示范 {i // 2 + 1}"
+        label = ("示范 %d" % (i // 2 + 1) if i < 4 else ("目标知识输入", "上一版输出", "修订意见")[i - 4])
         parts += ["=" * 30 + f" 消息 {i + 1}/{n} · {m['role']}（{label}） " + "=" * 30, m["content"]]
     parts += ["=" * 30 + " 输出结构 (text.format) " + "=" * 30,
               json.dumps(body["text"]["format"], ensure_ascii=False, indent=2)]
@@ -55,8 +55,8 @@ def parser() -> argparse.ArgumentParser:
             p.add_argument("--budget-usd", type=float)
         if name in ("preview", "revise"):
             p.add_argument("--fact", required=True)
-        if name == "revise":
-            p.add_argument("--issue", action="append", required=True, help="只说哪里不合格，不给情节建议")
+            p.add_argument("--issue", action="append", help="修订意见（英文）：只说哪里不合格")
+            p.add_argument("--issues-file", type=Path, help="JSON：{fact_id: [修订意见, ...]}")
         if name == "generate":
             p.add_argument("--next", type=int, default=5)
         if name == "calibrate":
@@ -75,6 +75,16 @@ def parser() -> argparse.ArgumentParser:
         if name == "diversity":
             p.add_argument("--input", type=Path, help="默认用本 run 的最新生成结果")
     return ap
+
+
+def _issues(args: argparse.Namespace) -> list[str]:
+    issues = list(args.issue or [])
+    if args.issues_file:
+        table = json.loads(args.issues_file.read_text(encoding="utf-8"))
+        if args.fact not in table:
+            raise StageError(f"{args.issues_file} 里没有 {args.fact} 的修订意见")
+        issues += table[args.fact]
+    return issues
 
 
 def _show(obj) -> None:
@@ -104,8 +114,16 @@ def run_command(args: argparse.Namespace) -> str:
         print(f"输出 {mock.dev_review_sheet(cfg, Run(settings, 'dev_samples'))}（readable/ 与 review_queue.csv）")
         return "人工确认哪些样例可作正例，再运行 calibrate --confirmed-positives ..."
     if cmd == "preview":
-        text = render_preview(build_request(cfg, args.fact))
-        out = REPO_ROOT / settings["runs_dir"] / "preview" / f"{args.fact}.txt"
+        issues, suffix = _issues(args), ""
+        if issues:       # 修订请求预览：基于本 run 里这条知识的最新输出
+            current = stages.latest(run).get(args.fact)
+            if not current:
+                raise StageError(f"{args.fact} 还没有可修订的生成结果")
+            body, suffix = build_revision_request(cfg, args.fact, current["output"], issues), "_revision"
+        else:
+            body = build_request(cfg, args.fact)
+        text = render_preview(body)
+        out = REPO_ROOT / settings["runs_dir"] / "preview" / f"{args.fact}{suffix}.txt"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(text, encoding="utf-8")
         print(text)
@@ -130,7 +148,10 @@ def run_command(args: argparse.Namespace) -> str:
         _show(stages.generate(cfg, run, gateway, args.next))
         return "python src/run_social_pilot.py render"
     if cmd == "revise":
-        print(stages.revise(cfg, run, gateway, args.fact, args.issue))
+        issues = _issues(args)
+        if not issues:
+            raise StageError("修订需要 --issue 或 --issues-file")
+        print(stages.revise(cfg, run, gateway, args.fact, issues))
         return "render → review → export-review"
     if cmd == "render":
         _show(stages.render_all(run))

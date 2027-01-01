@@ -11,16 +11,13 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-from social_v3.generation_request import V3Config, load_demos
+from social_v3.generation_request import SETTING_CATEGORIES, V3Config, generation_controls, load_demos
 
-CATEGORIES = (
-    "education and training", "museums and exhibitions", "community volunteering", "workplace operations",
-    "arts and culture", "hobbies and games", "environment and outdoors",
-    "travel and cultural orientation", "event planning", "technical workshops", "Other",
-)
+CATEGORIES = (*SETTING_CATEGORIES, "Other")
 ANNOTATIONS = ("setting_category", "main_action_type")
 VERBS = ("s0_verb", "s1_accommodation_verb", "s1_independent_verb", "s2_agent_verb", "s2_knower_verb")
-COLUMNS = ("fact_id", "setting", *ANNOTATIONS, *VERBS, "same_setting_as", "same_action_pattern_as", "matches_demo")
+COLUMNS = ("fact_id", "setting", *ANNOTATIONS, *VERBS, "s2_reply_opening", "same_setting_as", "same_action_pattern_as",
+           "matches_demo", "preferred_setting_category")
 
 _VERB = re.compile(r"\bwill\s+[A-Z][\w'-]*\s+([a-z]+)")
 
@@ -49,7 +46,8 @@ def build_rows(rows: list[dict[str, Any]], demos: list[dict[str, Any]],
             continue
         old = (previous or {}).get(fact_id, {})
         keep = old if old.get("setting") == out["setting"] else {}       # 场景变了，旧标注作废
-        table.append({"fact_id": fact_id, "setting": out["setting"],
+        opening = " ".join(re.findall(r"[A-Za-z']+", out["s2"]["reply"].partition('"')[2])[:2]).lower()
+        table.append({"fact_id": fact_id, "setting": out["setting"], "s2_reply_opening": opening,
                       **{k: keep.get(k, "") for k in ANNOTATIONS}, **action_verbs(out)})
 
     demo_settings = {_norm(d["setting"]) for d in demos}
@@ -75,6 +73,7 @@ def _summary(table: list[dict[str, str]], revisions: list[tuple[str, str]]) -> s
     lines = ["# 场景与行动多样性汇总", "", f"生成题族 {len(table)} 个，needs_revision {len(revisions)} 个。仅供研究者复核，不作拒绝条件。",
              "", "## 场景类别（研究者标注）", *counts(r["setting_category"] or "未标注" for r in table),
              "", "## 主要行动类型（研究者标注）", *counts(r["main_action_type"] or "未标注" for r in table),
+             "", "## S2 回复开头（“（空）”表示单向消息）", *counts(r["s2_reply_opening"] for r in table),
              "", "## 行动动词出现次数", *counts(r[v] for r in table for v in VERBS if r[v]),
              "", "## 场景描述完全相同", *[f"- {r['fact_id']} ↔ {r['same_setting_as']}: {r['setting']}" for r in table if r["same_setting_as"]],
              "", "## 行动动词组合相同", *[f"- {r['fact_id']} ↔ {r['same_action_pattern_as']}" for r in table if r["same_action_pattern_as"]],
@@ -91,6 +90,8 @@ def write_report(rows: list[dict[str, Any]], cfg: V3Config, out_dir: Path) -> tu
         with open(table_path, encoding="utf-8-sig", newline="") as f:
             previous = {r["fact_id"]: r for r in csv.DictReader(f)}
     table, revisions = build_rows(rows, [output for _, output in load_demos(cfg)], previous)
+    for r in table:
+        r["preferred_setting_category"] = generation_controls(cfg, r["fact_id"]).get("preferred_setting_category", "")
     with open(table_path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS)
         w.writeheader()

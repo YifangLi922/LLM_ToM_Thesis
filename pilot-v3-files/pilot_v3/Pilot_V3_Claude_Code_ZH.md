@@ -29,7 +29,7 @@
 | 文件 | 怎么用 |
 |---|---|
 | `generator_guideline_v3_1.md` | 研究设计、渲染伪代码和验收规则，开发者阅读 |
-| `generator_model_prompt_v3_1.md` | 实际造题指令和输出结构。保留原始文件，记录运行时拼接版本 |
+| `generator_model_prompt_v3_2.md` | 实际造题指令和输出结构（v3.1 原文件保留）。场景方向见 `setting_allocation_v3.csv` |
 | `sample_families_v3_1.jsonl` | 五个开发样例。外层 status 为 unreviewed。可做结构回归，人工确认后才能用作示范或校准正例 |
 | `evaluation_rubric_v3_draft.md` | 材料评审 C1–C11、评分锚点和返回结构。先校准，另存冻结版 |
 | `Knowledge_Candidates_50_ZH.md` | 研究者初筛用。五大类、25 个小类、逐条来源、风险及 S1/S2 构思。故事构思和筛选建议只存在于此，不进入任何模型请求 |
@@ -111,7 +111,7 @@ template_id, answer_type, referent, b_subject, a_object
 
 **所有正式输入共享同一对完整示例、同一顺序。** 先确认 K28 和 DEV_MERCURY 适合作示范。两者分别展示以日期安排活动和按描述选择地点，兼顾不同的 S1、S2 实现。K30、K13、K15 留给开发回归与校准。五条事实及其改写全部排除出正式题集。示例通过示范检查也不自动成为人工验证正例。
 
-1. 原样读取 `generator_model_prompt_v3_1.md`。其中已内嵌 T6 和 T7 各一个 shared opening，切勿再次拼入 guideline 片段，也不要增加完整 T6/T7 故事。
+1. 原样读取 `generator_model_prompt_v3_2.md`。其中已内嵌 T6 和 T7 各一个 shared opening，切勿再次拼入 guideline 片段，也不要增加完整 T6/T7 故事。
 2. 依次放入 K28 的 inputs → output、DEV_MERCURY 的 inputs → output，最后放入目标 inputs。按 user 与 assistant 示例消息组合，或用 SDK 等价结构。去除外层 split 和 status，保留 output 内部的 status。不要发送全部五条、rubric 或完整开发指南。
 3. 一条知识一次请求，生成一个英文 family 的共享开头、两条 cue、问题和三个结尾。不要让模型枚举 20 个版本、生成 Q0 或自定答案。依据提示定义严格结构，支持 candidate 与 needs_revision 两种返回。若接口要求外层对象，在适配器内封装再还原。
 4. 遇到 needs_revision 记录模块与原因。锁定事实有问题则退回初筛。局部写作问题可给出具体反馈，建议每条最多修订两轮。反馈只说明哪里不合格，不给情节方案。保存旧版及差异，重跑受影响检查。不得擅改事实、模板、姓名或答案。

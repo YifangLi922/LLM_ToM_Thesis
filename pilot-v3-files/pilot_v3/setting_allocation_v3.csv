@@ -1,0 +1,51 @@
+﻿fact_id,priority,template_id,topic_zh,preferred_setting_category,avoid_settings,note_zh
+V3_A5_1,1,T1,英国结婚40周年宝石,celebrations and gifts,two people each making or submitting a similar item,保留原场景
+V3_B2_1,2,T2,布拉格市中心河流,community events and volunteering,,保留图书馆展板场景，不设回避项
+V3_C3_1,3,T3,章鱼心脏数,children's crafts and play,public library; museum display or exhibition preparation; two people each making or submitting a similar item,儿童手工或学习活动
+V3_D5_1,4,T6,伦敦地铁 Central line 的颜色,shopping and custom orders,public library; museum display or exhibition preparation; two people each making or submitting a similar item,定制或设计物品
+V3_E4_1,5,T7,福尔摩斯常演奏的乐器,celebrations and gifts,public library; two people each making or submitting a similar item,主题聚会、扮装一类
+V3_A1_1,6,T2,世界海洋日,outdoor activities and nature,public library; museum display or exhibition preparation; two people each making or submitting a similar item,纪念日活动，适合户外或海滩
+V3_B3_1,7,T3,佩特拉古城所在国,travel and trip planning,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_C5_1,8,T6,土卫六所绕行星,school or adult classes,public library; museum display or exhibition preparation; two people each making or submitting a similar item,口头偶然听到，课堂场合自然
+V3_D4_1,9,T7,国际航空拼读字母 P,workplace projects,public library; museum display or exhibition preparation; two people each making or submitting a similar item,拼读代码用于工作沟通
+V3_E1_1,10,T1,泰坦尼克号沉没年份,hobby clubs and games,public library; museum display or exhibition preparation; two people each making or submitting a similar item,书面资料，兴趣小组
+V3_A3_1,11,T3,莫桑比克官方语言,home and family life,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_B1_1,12,T6,克罗地亚首都,food and cooking,public library; museum display or exhibition preparation; two people each making or submitting a similar item,偶然听到，餐饮场合
+V3_C1_1,13,T7,鸭嘴兽所属的纲,children's crafts and play,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_D1_1,14,T1,标准尤克里里琴弦数,shopping and custom orders,public library; museum display or exhibition preparation; two people each making or submitting a similar item,购买或定制乐器用品
+V3_E2_1,15,T2,达尔文环球考察船只,arts and performance,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_A4_1,16,T6,加拿大夏季国球,community events and volunteering,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_B5_1,17,T7,非洲最高峰,outdoor activities and nature,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_C2_1,18,T1,马铃薯块茎的器官来源,food and cooking,public library; museum display or exhibition preparation; two people each making or submitting a similar item,马铃薯，烹饪或种菜
+V3_D2_1,19,T2,萨克斯管所属乐器家族,arts and performance,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_E3_1,20,T3,小说 Frankenstein 的作者,celebrations and gifts,public library; museum display or exhibition preparation; two people each making or submitting a similar item,书作为礼物
+V3_A2_1,21,T7,匈牙利货币,travel and trip planning,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_B4_1,22,T1,加拉帕戈斯群岛所在大洋,workplace projects,public library; museum display or exhibition preparation; two people each making or submitting a similar item,书面资料，项目策划
+V3_C4_1,23,T2,帝王蝶幼虫寄主植物,outdoor activities and nature,public library; museum display or exhibition preparation; two people each making or submitting a similar item,花园种植
+V3_D3_1,24,T3,普通铅笔芯中的碳材料,shopping and custom orders,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_E5_1,25,T6,米开朗琪罗大卫原作材质,arts and performance,public library; museum display or exhibition preparation; two people each making or submitting a similar item,注意不要做成博物馆展览
+V3_A5_2,26,T3,二月生辰石,celebrations and gifts,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_B2_2,27,T6,里斯本河流,travel and trip planning,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_C3_2,28,T7,长颈鹿颈椎数量,children's crafts and play,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_D5_2,29,T1,奥运五环上排居中圆环颜色,community events and volunteering,public library; museum display or exhibition preparation; two people each making or submitting a similar item,社区运动日
+V3_E4_2,30,T2,绿野仙踪原著中的魔法鞋颜色,arts and performance,public library; museum display or exhibition preparation; two people each making or submitting a similar item,戏剧服装
+V3_A1_2,31,T6,瑞典国庆日,home and family life,public library; museum display or exhibition preparation; two people each making or submitting a similar item,跨国家庭或邻里聚会
+V3_B3_2,32,T7,吴哥窟所在国,travel and trip planning,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_C5_2,33,T1,奥林帕斯山所在行星,hobby clubs and games,public library; museum display or exhibition preparation; two people each making or submitting a similar item,天文兴趣小组
+V3_D4_2,34,T2,国际航空拼读字母 Z,workplace projects,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_E1_2,35,T3,人类首次登月年份,home and family life,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_A3_2,36,T7,苏里南官方语言,school or adult classes,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_B1_2,37,T1,摩洛哥首都,workplace projects,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_C1_2,38,T2,蝎子所属的纲,children's crafts and play,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_D1_2,39,T3,英国50便士硬币边数,hobby clubs and games,public library; museum display or exhibition preparation; two people each making or submitting a similar item,硬币收藏或游戏
+V3_E2_2,40,T6,首只绕地球飞行的狗,school or adult classes,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_A4_2,41,T1,苏格兰国家象征动物,celebrations and gifts,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_B5_2,42,T2,阿尔卑斯山脉最高峰,outdoor activities and nature,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_C2_2,43,T3,肉桂的取材部位,food and cooking,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_D2_2,44,T6,双体船的交通工具类别,outdoor activities and nature,public library; museum display or exhibition preparation; two people each making or submitting a similar item,水上活动
+V3_E3_2,45,T7,1874年画作 Boating 的画家,arts and performance,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_A2_2,46,T2,泰国货币,travel and trip planning,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_B4_2,47,T3,马达加斯加岛所在大洋,school or adult classes,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_C4_2,48,T6,考拉的主要食物树种,children's crafts and play,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_D3_2,49,T7,普通黄铜中与铜搭配的金属,home and family life,public library; museum display or exhibition preparation; two people each making or submitting a similar item,家居修理或手工
+V3_E5_2,50,T1,蒙娜丽莎原画的承载材料,arts and performance,public library; museum display or exhibition preparation; two people each making or submitting a similar item,

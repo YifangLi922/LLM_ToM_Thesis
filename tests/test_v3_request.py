@@ -23,7 +23,10 @@ def test_every_request_is_whitelisted(fact_id):
     body = gr.build_request(CFG, fact_id)
     users = [json.loads(m["content"]) for m in body["input"] if m["role"] == "user"]
     assert [u["fact_id"] for u in users] == ["K28", "DEV_MERCURY", fact_id]
-    assert all(tuple(u) == gr.INPUT_FIELDS for u in users)
+    assert all(tuple(u) == gr.INPUT_FIELDS for u in users[:2])
+    controls = users[-1].pop("generation_controls", {})
+    assert tuple(users[-1]) == gr.INPUT_FIELDS and set(controls) <= set(gr.CONTROL_FIELDS)
+    assert "note_zh" not in json.dumps(body)
     assert users[-1]["agent_name"] != users[-1]["knower_name"]
 
 
@@ -72,3 +75,27 @@ def test_names_are_deterministic_and_cycle_through_pool():
     used = [n for p in range(1, 11) for n in (gr.assign_names(CFG, p)["agent_name"], gr.assign_names(CFG, p)["knower_name"])]
     assert len(set(used)) == 20
     assert gr.assign_names(CFG, 3) == gr.assign_names(CFG, 3)
+
+
+def test_controls_are_separate_from_locked_inputs_and_reach_both_request_kinds():
+    target = lambda body: json.loads(body["input"][4]["content"])
+    base = gr.build_request(CFG, "V3_C3_1")
+    revision = gr.build_revision_request(CFG, "V3_C3_1", FAMILY, ["s1: fix the goal."])
+    assert CFG.prompt.name == "generator_model_prompt_v3_2.md"
+    for body in (base, revision):
+        assert body["instructions"] == CFG.prompt.read_text(encoding="utf-8")
+        assert target(body)["generation_controls"]["preferred_setting_category"] == "children's crafts and play"
+    assert "generation_controls" not in gr.target_inputs(CFG, "V3_C3_1")
+
+
+def test_allocation_covers_the_pool_with_known_categories():
+    for fact_id in ROWS:
+        assert gr.generation_controls(CFG, fact_id)["preferred_setting_category"] in gr.SETTING_CATEGORIES
+    assert "avoid_settings" not in gr.generation_controls(CFG, "V3_B2_1")
+
+
+def test_batch_revision_instructions_build_valid_requests():
+    table = json.loads((CFG.prompt.parent / "revision_instructions_batch1.json").read_text(encoding="utf-8"))
+    for fact_id, issues in table.items():
+        body = gr.build_revision_request(CFG, fact_id, FAMILY, issues)
+        assert json.loads(body["input"][-1]["content"])["revision_feedback"] == issues

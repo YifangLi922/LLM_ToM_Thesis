@@ -2,7 +2,8 @@
 paths:
   candidates: pilot-v3-files/pilot_v3/knowledge_candidates_v3_50.jsonl
   samples: pilot-v3-files/pilot_v3/sample_families_v3_1.jsonl
-  prompt: pilot-v3-files/pilot_v3/generator_model_prompt_v3_1.md
+  prompt: pilot-v3-files/pilot_v3/generator_model_prompt_v3_2.md
+  allocation: pilot-v3-files/pilot_v3/setting_allocation_v3.csv    # 场景分配表，可人工修改
 
 generator:
   model_id: gpt-6.2-sol          # 调用前须在预检中验证
