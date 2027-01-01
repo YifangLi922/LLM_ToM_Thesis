@@ -189,21 +189,22 @@ class Gateway:
 
     # ---------------------------------------------------------- OpenAI（造题）
     def responses(self, body: dict[str, Any]) -> dict[str, Any]:
-        from openai import APIError
+        from openai import APIError, APITimeoutError
 
         from core.llm_client import _is_retryable, make_client
 
         model = body["model"]
         if self._client is None:
             _key("OPENAI_API_KEY")
-            self._client = make_client().with_options(max_retries=0)
+            # SDK 默认 600 秒超时；放宽到总时限之后，让总时限作为唯一的超时判定
+            self._client = make_client().with_options(max_retries=0, timeout=self.deadline(model) + 30)
         attempts: list[dict] = []
         for k in range(self.run.s["max_retries"] + 1):
             reserved = self._reserve(model, body, body["max_output_tokens"])
             started = time.monotonic()
             try:
                 resp = call_with_deadline(lambda: self._client.responses.create(**body), self.deadline(model))
-            except DeadlineExceeded as e:
+            except (DeadlineExceeded, APITimeoutError) as e:     # 请求可能已在计费：记预留额，不自动重试
                 cost = self._settle(model, reserved, None, sent=True)
                 self._record(model, k, started, "timeout", None, cost)
                 return {"status": "timeout", "content": None, "usage": None, "cost_usd": cost, "model": None,

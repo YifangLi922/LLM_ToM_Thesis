@@ -3,13 +3,14 @@ import copy
 import json
 import re
 import socket
+from types import SimpleNamespace
 
 import pytest
 
 from core.common import read_jsonl
 from social_v3 import calibrate, evaluate, mock, pool, render, review, scoring, stages
 from social_v3.api import BudgetExceeded, Gateway
-from social_v3.generation_request import load_config
+from social_v3.generation_request import build_request, load_config
 from social_v3.settings import Run, StageError, load_settings, rows
 
 CFG = load_config()
@@ -497,3 +498,25 @@ def test_cue_negative_must_be_caught_on_the_changed_cue(tmp_path):
         run = Run(SETTINGS, cue_type, tmp_path)
         path = calibrate.calibrate(CFG, run, Gateway(run, 1000, post=flag(cue_type)), CONFIRMED)
         assert {r["outcome"] for r in pool.read_csv(path) if r["case"] == "N6"} == {expected}
+
+
+def test_generator_uses_its_own_deadline(tmp_path):
+    loaded = load_settings()
+    run = Run(loaded, "r", tmp_path)
+    assert Gateway(run, 100).deadline(CFG.model_id) == loaded["deadline_seconds"]["generator"]
+
+
+def test_generator_timeout_is_billed_and_not_resent(tmp_path):
+    from openai import APITimeoutError
+    sent = []
+
+    def create(**_):
+        sent.append(1)
+        raise APITimeoutError(request=None)
+
+    client = SimpleNamespace(responses=SimpleNamespace(create=create))
+    prices = {**SETTINGS["prices"], CFG.model_id: [2.0, 10.0]}
+    run = Run({**SETTINGS, "prices": prices}, "r", tmp_path)
+    result = Gateway(run, 100, openai_client=client).responses(build_request(CFG, SETTINGS["first_batch"][0]))
+    assert result["status"] == "timeout" and len(sent) == 1
+    assert result["cost_usd"] > 0.3 and Gateway(run, 100).spent == pytest.approx(result["cost_usd"])

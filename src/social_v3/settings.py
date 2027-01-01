@@ -26,6 +26,7 @@ def load_settings(path: Path = CONFIG_PATH) -> dict[str, Any]:
     for role, model in roles:
         if seen.setdefault(model, role) != role:
             raise StageError(f"同一模型不得跨角色：{model}（{seen[model]} 与 {role}）")
+    s["generator_model"] = s["generator"]["model_id"]     # 网关据此给造题请求单独的总时限
     return s
 
 
