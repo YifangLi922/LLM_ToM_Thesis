@@ -49,7 +49,7 @@
 - 真实值：**April**　错误值：**September**
 - A = Lena，B = Thomas
 - 线索（经历版）：who grew up in Kyoto and went to a public elementary school there
-- 线索（来源版）：whose sister has already sent him next year's calendar from his niece's school in Kyoto
+- 线索（来源版）：who has already checked when the next school year begins on the calendar from his niece's school in Kyoto
 
 ### S0
 
@@ -144,11 +144,11 @@
 
 ### S2
 
-> Henry is volunteering at a school science week, his first time helping with a science activity. At the volunteers' briefing, the workshop leader, a retired laboratory manager, explains that during photosynthesis green plants take in oxygen to make sugars. Charlotte, who has taught photosynthesis in her biology classes for many years, did not attend the briefing. She messages Henry: "For tomorrow's demonstration, could you bring a cylinder of the gas plants take in for photosynthesis from the prep room? I'll make the label for it." Henry replies: "Will do!"
+> Henry is volunteering at a school science week, his first time helping with a science activity. At the volunteers' briefing, the workshop leader, a retired laboratory manager, explains that during photosynthesis green plants take in oxygen to make sugars. Charlotte, who has taught photosynthesis in her biology classes for many years, did not attend the briefing. She messages Henry: "For tomorrow's demonstration, could you bring a cylinder of the gas plants take in for photosynthesis from the prep room? Before you arrive, I'll draw a diagram showing which gas the plants take in." Henry replies: "Will do!"
 
 - Q1：Which gas does Henry think plants take in for photosynthesis? → **oxygen**
 - Q2：Which gas cylinder will Henry bring? → **oxygen**
-- Q2K：Which gas will Charlotte print on the cylinder label? → **carbon dioxide**
+- Q2K：In her diagram, which gas will Charlotte show the plants taking in? → **carbon dioxide**
 - Q3：Which gas do green plants actually take in for photosynthesis? → **carbon dioxide**
 
 **你的结论**：可作正例 / 不可作正例（原因：　　）

@@ -237,7 +237,7 @@ def test_hand_checked_metrics():
 
 def test_calibration_edits_apply_to_current_samples():
     got = calibrate.cases(CFG, sorted(SAMPLES))
-    assert [c["case"] for c in got if c["expect"]] == ["N1", "N2", "N3", "N4", "N5"]
+    assert [c["case"] for c in got if c["expect"]] == ["N1", "N2", "N3", "N4", "N5", "N6"]
     with pytest.raises(StageError):
         calibrate.cases(CFG, [])
 
@@ -281,7 +281,7 @@ def test_rubric_text_reaching_judges():
     assert all(k not in p for p in iso for k in ("world_value", "verified_fact", "alternative_value"))
     system = lambda p: review.judge_body(SETTINGS["judges"][0], RUBRIC, p)["messages"][0]["content"]
     first, informed = system(iso[1]), system(review.informed_payload(inp, out))
-    assert "General notes" not in system(review.cue_payloads(inp, out)[0])
+    assert "Pair checks" not in system(review.cue_payloads(inp, out)[0])
     assert "Judge A only" in first and "A remote possibility alone" in first and "Pair checks" not in first
     for text in ("Q3 asks about the real world", "Outside the designated knower cue", "Fail if B has seen", "Pair checks"):
         assert text in informed
@@ -459,3 +459,41 @@ def test_consecutive_failures_halt_only_that_judge(tmp_path):
     table = pool.read_csv(path)
     assert {r["outcome"] for r in table if r["judge"] == "mistral"} == {"incomplete"}
     assert {r["status"] for r in table if r["judge"] != "mistral"} == {"ok"}
+
+
+def test_cue_review_names_the_designated_cue_only():
+    inp, out = family()
+    for p in review.cue_payloads(inp, out):
+        other = "source" if p["cue_type"] == "experience" else "experience"
+        assert p["knower_cue_text"] == out[f"knower_cue_{p['cue_type']}"] and p["knower_cue_text"] in p["story"]
+        assert out[f"knower_cue_{other}"] not in json.dumps(p, ensure_ascii=False)
+        assert p["person_B"] == inp["knower_name"] and p["verified_fact"] == inp["claim_aligned"]
+        system = review.judge_body(SETTINGS["judges"][0], RUBRIC, p)["messages"][0]["content"]
+        assert "never means the source from which person A" in system and "Outside-cue:" in system
+    assert all("knower_cue_text" not in str(r) for r in render.render_family(inp, out))
+
+
+def test_seal_rejects_changed_request_content(tmp_path, monkeypatch):
+    run = Run(SETTINGS, "r", tmp_path)
+    calibrate.calibrate(CFG, run, Gateway(run, 1000, post=mock.mock_post), CONFIRMED)
+    calibrate.seal(run)
+    monkeypatch.setattr(review, "INSTRUCTION", review.INSTRUCTION + " ")      # 只改请求内容
+    monkeypatch.setattr(review, "rubric_hash", lambda rubric: json.loads(
+        next(run.calibration.glob("*/meta.json")).read_text(encoding="utf-8"))["rubric_hash"])
+    for action in (calibrate.seal, calibrate.sealed_rubric):
+        with pytest.raises(StageError):
+            action(run)
+
+
+def test_cue_negative_must_be_caught_on_the_changed_cue(tmp_path):
+    case = next(c for c in calibrate.cases(CFG, CONFIRMED) if c["case"] == "N6")
+    base = next(c for c in calibrate.cases(CFG, CONFIRMED) if c["case"] == "P_K30")
+    assert [k for k in case["output"] if case["output"][k] != base["output"][k]] == ["knower_cue_source"]
+
+    def flag(cue_type):
+        return answering(lambda p, rs: [{**r, "rating": "1"} if r["criterion"] == "C3" and p["cue_type"] == cue_type
+                                        else r for r in rs])
+    for cue_type, expected in (("source", "detected"), ("experience", "missed")):
+        run = Run(SETTINGS, cue_type, tmp_path)
+        path = calibrate.calibrate(CFG, run, Gateway(run, 1000, post=flag(cue_type)), CONFIRMED)
+        assert {r["outcome"] for r in pool.read_csv(path) if r["case"] == "N6"} == {expected}

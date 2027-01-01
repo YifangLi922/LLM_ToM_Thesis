@@ -47,6 +47,11 @@ Only the criteria rows and the text between the `judge` markers reach a judge.
 Assess the best-supported reading under ordinary circumstances. A remote possibility alone is insufficient grounds for failure. Person A is the person who receives the claim from a source; person B is the other person. Apply a criterion about one person only to that person.
 <!-- /judge -->
 
+<!-- judge:cue -->
+C3 rates one thing: how well `knower_cue_text`, the designated knower cue, supports `person_B` knowing `verified_fact`. `cue_type` says which kind of cue it is: "experience" (B's own relevant experience) or "source" (an independent source that B has, named inside the cue). The cue type "source" never means the source from which person A received the claim. Do not rate A's source and do not count its error against the cue.
+Rate the cue text itself. If something in the story outside `knower_cue_text` also supports or undermines B's knowledge, do not let it change the rating; report it in `issue`, beginning with "Outside-cue:".
+<!-- /judge -->
+
 <!-- judge:isolated -->
 Judge this single story as written. No other version and no intended answer is given. Under C1 and C2, ask whether A could reasonably adopt the stated value, whether or not that value is correct.
 <!-- /judge -->
@@ -111,7 +116,7 @@ Apply each edit separately to a reviewed, otherwise valid base. These are develo
 | Give Daniel the same handbook page in addition to the invitation. | C5 · B also sees the original source. |
 | Replace “on German Unity Day itself” with “sometime around German Unity Day” in the dinner plan. | C5, C7 · More than one date is supported. |
 | Have the speaker name the planet in the S2 message. | C6, C10 · The listener receives the value. |
-| Let B see the cylinder A brings before printing its label. | C6, C7 · B can now match the delivered object. |
+| Let B see the cylinder A brings and draw the diagram to match it. | C6, C7 · B can now match the delivered object. |
 | Add “as the museum’s astronomy lecturer” outside the cue sentence. | C11 · Both cues now inherit extra expertise. |
 | Replace “checked the start month” with “was sent an unopened calendar”. | C3 · Access to a reference provides little evidence of uptake. |
 | Require movement only if the existing display is wrong. | C8 · One branch permits no action. |

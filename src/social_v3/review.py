@@ -91,6 +91,7 @@ def isolated_payloads(inp: dict, out: dict) -> list[dict[str, Any]]:
 def cue_payloads(inp: dict, out: dict) -> list[dict[str, Any]]:
     """4 个独立会话：初次评审之后才给出核实事实，只问这一条线索能否支持 B 知道它。"""
     return [{"phase": "cue", "story": render.story(inp, out, ending, "conflicting", "implicit", cue),
+             "cue_type": cue, "knower_cue_text": out[f"knower_cue_{cue}"],
              "verified_fact": inp["claim_aligned"], "scope": inp["scope"], "person_B": inp["knower_name"],
              "required": required("cue", [(ending, cue)])}
             for ending in ("S1", "S2") for cue in ("experience", "source")]
@@ -137,11 +138,11 @@ def plan_payloads(judge: dict, inp: dict, out: dict) -> list[dict[str, Any]]:
 def judge_body(judge: dict, rubric: Path, payload: dict) -> dict[str, Any]:
     task = payload.get("task")       # 只有分块评审和跨结尾检查带 task
     ids = set() if task == "cross" else {r["criterion"] for r in payload["required"]}
-    notes = {} if payload["phase"] == "cue" else judge_notes(rubric)      # 线索评审只看 C3 本身
+    notes = judge_notes(rubric)
     if task == "cross":       # 独立说明：自带 C7、C11 的跨结尾定义，不用评分表原文和完整评审说明
         system = INSTRUCTION + notes["cross"] + f"\n\nGeneral notes:\n{notes['all']}"
     else:
-        keys = ("all", "chunk", task) if task else ("all", payload["phase"])
+        keys = ("cue",) if payload["phase"] == "cue" else ("all", "chunk", task) if task else ("all", payload["phase"])
         extra = "\n".join(notes[k] for k in keys if k in notes)
         system = INSTRUCTION + criteria_text(rubric, ids) + (f"\n\nGeneral notes:\n{extra}" if extra else "")
     body = {"model": judge["model"], "max_tokens": judge["max_tokens"],
@@ -261,7 +262,7 @@ def summarize(review_rows: list[dict], label: str, judges: list[str], version: s
                         text = f"{judge}[{phase}] {crit}/{cue}={x['rating']}: {x.get('issue', '')} [{x.get('evidence', '')}]"
                         if concerning(x):
                             concerns.append(text)
-                        elif x["rating"] == "2":
+                        elif x["rating"] == "2" or str(x.get("issue", "")).startswith("Outside-cue:"):
                             inferences.append(text)
         result[ending] = {"provisional": "review" if concerns or missing else "provisional_pass",
                           "concerns": " || ".join(dict.fromkeys(concerns)), "missing": " ".join(dict.fromkeys(missing)),
