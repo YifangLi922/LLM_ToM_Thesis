@@ -9,9 +9,9 @@
     python src/run_social_pilot.py preview --fact V3_A5_1
     python src/run_social_pilot.py plan --facts 20 --samples 1
   收费（须同时给 --execute 和 --budget-usd，预算按整个 run 累计）：
-    preflight / calibrate --confirmed-positives ... / generate --next 5 / revise --fact X (--issue "..." | --issues-file F) / review / evaluate
+    preflight / calibrate --confirmed-positives ... / generate --facts ID... / revise --fact X (--issue "..." | --issues-file F) / review [--facts ID...] / evaluate
   其余：
-    seal-rubric / lock / render / export-review / freeze --all-qualified / score / report / diversity
+    hold|release --fact X --reason "..." / family-text --facts ID... / seal-rubric / lock / render / export-review / freeze --all-qualified / score / report / diversity
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 from core.common import REPO_ROOT, read_jsonl
-from social_v3 import calibrate, evaluate, mock, pool, scoring, stages
+from social_v3 import calibrate, evaluate, family_report, mock, pool, scoring, stages
 from social_v3.api import Gateway
 from social_v3.diversity import write_report
 from social_v3.generation_request import RequestError, build_request, build_revision_request, load_config
@@ -29,7 +29,8 @@ from social_v3.settings import Run, StageError, load_settings
 
 PAID = ("preflight", "calibrate", "generate", "revise", "review", "evaluate")
 OFFLINE = ("inspect", "screen", "selftest", "dev-sheet", "preview", "plan", "lock", "seal-rubric", "render",
-           "export-review", "freeze", "score", "report", "diversity")
+           "export-review", "freeze", "score", "report", "diversity",
+           "hold", "release", "family-text")
 
 
 def render_preview(body: dict) -> str:
@@ -57,10 +58,15 @@ def parser() -> argparse.ArgumentParser:
             p.add_argument("--fact", required=True)
             p.add_argument("--issue", action="append", help="修订意见（英文）：只说哪里不合格")
             p.add_argument("--issues-file", type=Path, help="JSON：{fact_id: [修订意见, ...]}")
+        if name in ("hold", "release"):
+            p.add_argument("--fact", required=True)
+            p.add_argument("--reason", required=True)
+        if name in ("review", "family-text"):
+            p.add_argument("--facts", nargs="+", default=[], help="只处理这些 fact_id")
         if name == "review":
             p.add_argument("--hold", nargs="*", default=[], help="暂不评审的 fact_id")
         if name == "generate":
-            p.add_argument("--next", type=int, default=5)
+            p.add_argument("--facts", nargs="+", required=True, help="要生成的 fact_id，只发送这些")
         if name == "calibrate":
             p.add_argument("--confirmed-positives", nargs="+", required=True)
         if name in ("plan", "evaluate"):
@@ -97,6 +103,10 @@ def run_command(args: argparse.Namespace) -> str:
     cfg, settings = load_config(), load_settings()
     run = Run(settings, args.run)
     cmd = args.cmd
+    if cmd == "generate" and not args.execute:
+        queue = stages.generation_queue(cfg, run, args.facts)
+        print(f"[预览] 将发送 {len(queue)} 条造题请求：{[f['fact_id'] for f, _ in queue]}")
+        return "确认后加上 --execute --budget-usd <累计上限>"
     if cmd in PAID and not args.execute:
         print(f"[预览] {cmd} 会调用收费接口。加上 --execute --budget-usd <累计上限> 才会发送。")
         _show(evaluate.plan(run, 20, 1))
@@ -136,7 +146,7 @@ def run_command(args: argparse.Namespace) -> str:
     if cmd == "lock":
         added, total = pool.lock(cfg, run)
         print(f"新锁定 {added}，累计 {total} → {run.locked}")
-        return "python src/run_social_pilot.py generate --next 5 --execute --budget-usd <上限>"
+        return "python src/run_social_pilot.py generate --facts <ID...> --execute --budget-usd <上限>"
     if cmd == "preflight":
         _show(evaluate.preflight(run, gateway, cfg))
         return f"检查 {run.preflight}：模型、服务商、推理模式是否符合预期"
@@ -147,7 +157,7 @@ def run_command(args: argparse.Namespace) -> str:
         print(f"已封存 {calibrate.seal(run)}")
         return "screen → lock → generate"
     if cmd == "generate":
-        _show(stages.generate(cfg, run, gateway, args.next))
+        _show(stages.generate(cfg, run, gateway, args.facts))
         return "python src/run_social_pilot.py render"
     if cmd == "revise":
         issues = _issues(args)
@@ -155,12 +165,18 @@ def run_command(args: argparse.Namespace) -> str:
             raise StageError("修订需要 --issue 或 --issues-file")
         print(stages.revise(cfg, run, gateway, args.fact, issues))
         return "render → review → export-review"
+    if cmd in ("hold", "release"):
+        stages.set_hold(run, args.fact, cmd, args.reason)
+        return f"已记录到 {run.holds}"
+    if cmd == "family-text":
+        print(family_report.families_markdown(run, args.facts))
+        return "以上为离线整理，未调用 API"
     if cmd == "render":
         _show(stages.render_all(run))
         print(f"可读材料 {run.readable}")
         return "python src/run_social_pilot.py review --execute --budget-usd <上限>"
     if cmd == "review":
-        print("\n".join(stages.review_all(run, gateway, calibrate.sealed_rubric(run), tuple(args.hold))))
+        print("\n".join(stages.review_all(run, gateway, calibrate.sealed_rubric(run), tuple(args.hold), tuple(args.facts))))
         return "python src/run_social_pilot.py export-review"
     if cmd == "export-review":
         print(f"{stages.export_review(run)} 行 → {run.queue}")

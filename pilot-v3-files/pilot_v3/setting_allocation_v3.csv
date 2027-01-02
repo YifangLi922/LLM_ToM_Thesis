@@ -7,18 +7,19 @@ V3_E4_1,5,T7,福尔摩斯常演奏的乐器,celebrations and gifts,public librar
 V3_A1_1,6,T2,世界海洋日,outdoor activities and nature,public library; museum display or exhibition preparation; two people each making or submitting a similar item; a gift or birthday party; booking a hall and sending invitations for the day,纪念日活动，适合户外或海滩；按第一批修订结果增补回避项
 V3_B3_1,7,T3,佩特拉古城所在国,travel and trip planning,public library; museum display or exhibition preparation; two people each making or submitting a similar item; a gift or birthday party; a message that only asks the other person to fetch or add an item,按第一批修订结果增补回避项
 V3_C5_1,8,T6,土卫六所绕行星,school or adult classes,public library; museum display or exhibition preparation; two people each making or submitting a similar item; a solar system hunt or planet model as in the demonstrations; a message that only asks the other person to fetch or add an item,口头偶然听到，课堂场合自然；按第一批修订结果增补回避项
-V3_D4_1,9,T7,国际航空拼读字母 P,workplace projects,public library; museum display or exhibition preparation; two people each making or submitting a similar item; a gift or birthday party; a lesson or quiz about the spelling alphabet itself,拼读代码用于工作沟通；按第一批修订结果增补回避项
+V3_D4_1,9,T7,国际航空拼读字母 P,workplace projects,public library; museum display or exhibition preparation; two people each making or submitting a similar item; a gift or birthday party; a lesson or quiz about the spelling alphabet itself,拼读代码用于工作沟通；按第一批修订结果增补回避项；2027-01-02 退出活跃候选池，本行仅保留历史
+V3_D4_3,9,T7,iPhone 15 的充电接口,workplace projects,public library; museum display or exhibition preparation; two people each making or submitting a similar item; a gift or birthday party,沿用 V3_D4_1 的场景类别和通用回避项
 V3_E1_1,10,T1,泰坦尼克号沉没年份,hobby clubs and games,public library; museum display or exhibition preparation; two people each making or submitting a similar item; a gift or birthday party; a message that only asks the other person to fetch or add an item,书面资料，兴趣小组；按第一批修订结果增补回避项
-V3_A3_1,11,T3,莫桑比克官方语言,home and family life,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
-V3_B1_1,12,T6,克罗地亚首都,food and cooking,public library; museum display or exhibition preparation; two people each making or submitting a similar item,偶然听到，餐饮场合
-V3_C1_1,13,T7,鸭嘴兽所属的纲,children's crafts and play,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
-V3_D1_1,14,T1,标准尤克里里琴弦数,shopping and custom orders,public library; museum display or exhibition preparation; two people each making or submitting a similar item,购买或定制乐器用品
-V3_E2_1,15,T2,达尔文环球考察船只,arts and performance,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
-V3_A4_1,16,T6,加拿大夏季国球,community events and volunteering,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
-V3_B5_1,17,T7,非洲最高峰,outdoor activities and nature,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
-V3_C2_1,18,T1,马铃薯块茎的器官来源,food and cooking,public library; museum display or exhibition preparation; two people each making or submitting a similar item,马铃薯，烹饪或种菜
-V3_D2_1,19,T2,萨克斯管所属乐器家族,arts and performance,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
-V3_E3_1,20,T3,小说 Frankenstein 的作者,celebrations and gifts,public library; museum display or exhibition preparation; two people each making or submitting a similar item,书作为礼物
+V3_A3_1,11,T3,莫桑比克官方语言,home and family life,public library; a request phrased as Could you ... answered with a reply that begins I will ...; passing on an arrangement through a confirmation slip or receipt,2027-01-02 第三批多样性调整：回避项按题分配
+V3_B1_1,12,T6,克罗地亚首都,school or adult classes,museum display or exhibition preparation; sorting into category rooms or areas and then meeting in the matching one; a request phrased as Could you ... answered with a reply that begins I will ...,偶然听到，餐饮场合；2027-01-02 第三批多样性调整：回避项按题分配
+V3_C1_1,13,T7,鸭嘴兽所属的纲,children's crafts and play,"two people each making or submitting a similar item; sorting into category rooms or areas and then meeting in the matching one; making the target answer an arbitrary password, trigger word or label; a classification quiz with a token action attached to it",2027-01-02 第三批多样性调整：回避项按题分配
+V3_D1_1,14,T1,标准尤克里里琴弦数,shopping and custom orders,a gift or birthday party; passing on an arrangement through a confirmation slip or receipt; two people each making or submitting a similar item,购买或定制乐器用品；2027-01-02 第三批多样性调整：回避项按题分配
+V3_E2_1,15,T2,达尔文环球考察船只,arts and performance,museum display or exhibition preparation; a request phrased as Could you ... answered with a reply that begins I will ...; two people each making or submitting a similar item,2027-01-02 第三批多样性调整：回避项按题分配
+V3_A4_1,16,T6,加拿大夏季国球,community events and volunteering,public library; a gift or birthday party; sorting into category rooms or areas and then meeting in the matching one,2027-01-02 第三批多样性调整：回避项按题分配
+V3_B5_1,17,T7,非洲最高峰,outdoor activities and nature,museum display or exhibition preparation; two people each making or submitting a similar item; passing on an arrangement through a confirmation slip or receipt,2027-01-02 第三批多样性调整：回避项按题分配
+V3_C2_1,18,T1,马铃薯块茎的器官来源,food and cooking,"making the target answer an arbitrary password, trigger word or label; a classification quiz with a token action attached to it; a request phrased as Could you ... answered with a reply that begins I will ...",马铃薯，烹饪或种菜；2027-01-02 第三批多样性调整：回避项按题分配；保留烹饪类，复核时看是否有自然的分类行动
+V3_D2_1,19,T2,萨克斯管所属乐器家族,arts and performance,"making the target answer an arbitrary password, trigger word or label; a classification quiz with a token action attached to it; sorting into category rooms or areas and then meeting in the matching one",2027-01-02 第三批多样性调整：回避项按题分配
+V3_E3_1,20,T3,小说 Frankenstein 的作者,hobby clubs and games,public library; a gift or birthday party; passing on an arrangement through a confirmation slip or receipt,书作为礼物；2027-01-02 第三批多样性调整：回避项按题分配
 V3_A2_1,21,T7,匈牙利货币,travel and trip planning,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
 V3_B4_1,22,T1,加拉帕戈斯群岛所在大洋,workplace projects,public library; museum display or exhibition preparation; two people each making or submitting a similar item,书面资料，项目策划
 V3_C4_1,23,T2,帝王蝶幼虫寄主植物,outdoor activities and nature,public library; museum display or exhibition preparation; two people each making or submitting a similar item,花园种植
@@ -32,7 +33,8 @@ V3_E4_2,30,T2,绿野仙踪原著中的魔法鞋颜色,arts and performance,publi
 V3_A1_2,31,T6,瑞典国庆日,home and family life,public library; museum display or exhibition preparation; two people each making or submitting a similar item,跨国家庭或邻里聚会
 V3_B3_2,32,T7,吴哥窟所在国,travel and trip planning,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
 V3_C5_2,33,T1,奥林帕斯山所在行星,hobby clubs and games,public library; museum display or exhibition preparation; two people each making or submitting a similar item,天文兴趣小组
-V3_D4_2,34,T2,国际航空拼读字母 Z,workplace projects,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
+V3_D4_2,34,T2,国际航空拼读字母 Z,workplace projects,public library; museum display or exhibition preparation; two people each making or submitting a similar item,；2027-01-02 退出活跃候选池，本行仅保留历史
+V3_D4_4,34,T2,标准 Wii 手柄使用的电池尺寸,workplace projects,public library; museum display or exhibition preparation; two people each making or submitting a similar item,沿用 V3_D4_2 的场景类别和通用回避项
 V3_E1_2,35,T3,人类首次登月年份,home and family life,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
 V3_A3_2,36,T7,苏里南官方语言,school or adult classes,public library; museum display or exhibition preparation; two people each making or submitting a similar item,
 V3_B1_2,37,T1,摩洛哥首都,workplace projects,public library; museum display or exhibition preparation; two people each making or submitting a similar item,

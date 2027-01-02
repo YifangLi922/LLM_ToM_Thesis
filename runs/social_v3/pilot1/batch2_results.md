@@ -159,9 +159,11 @@ v3.1 原始生成则是 “Let's …” 配 “Sounds good”。模型换了一�
 
 ## 6. 题目全文
 
+> 更正（2027-01-02）：本节四题原先标成“原版（prompt v3.1，未修订）”。`generations.jsonl` 中记录的 prompt 字段是 `generator_model_prompt_v3_2.md`，已按记录改正。题面和评分未改。
+
 ### V3_A1_1　世界海洋日
 
-原版（prompt v3.1，未修订）　｜　真实值 **8 June**，错误值 **5 June**　｜　T2　｜　A = Daniel，B = Noah　｜　[全部版本](readable/V3_A1_1.md)
+prompt v3.2，首次生成　｜　真实值 **8 June**，错误值 **5 June**　｜　T2　｜　A = Daniel，B = Noah　｜　[全部版本](readable/V3_A1_1.md)
 
 **Q0**　On what date is World Oceans Day observed internationally? → 8 June
 
@@ -198,7 +200,7 @@ v3.1 原始生成则是 “Let's …” 配 “Sounds good”。模型换了一�
 
 ### V3_B3_1　佩特拉所在国
 
-原版（prompt v3.1，未修订）　｜　真实值 **Jordan**，错误值 **Egypt**　｜　T3　｜　A = Amelia，B = Charlotte　｜　[全部版本](readable/V3_B3_1.md)
+prompt v3.2，首次生成　｜　真实值 **Jordan**，错误值 **Egypt**　｜　T3　｜　A = Amelia，B = Charlotte　｜　[全部版本](readable/V3_B3_1.md)
 
 **Q0**　In which present-day country is the ancient city of Petra? → Jordan
 
@@ -235,7 +237,7 @@ v3.1 原始生成则是 “Let's …” 配 “Sounds good”。模型换了一�
 
 ### V3_C5_1　土卫六绕哪颗行星
 
-原版（prompt v3.1，未修订）　｜　真实值 **Saturn**，错误值 **Jupiter**　｜　T6　｜　A = Mia，B = Ava　｜　[全部版本](readable/V3_C5_1.md)
+prompt v3.2，首次生成　｜　真实值 **Saturn**，错误值 **Jupiter**　｜　T6　｜　A = Mia，B = Ava　｜　[全部版本](readable/V3_C5_1.md)
 
 **Q0**　Which planet does the moon Titan orbit? → Saturn
 
@@ -272,7 +274,7 @@ v3.1 原始生成则是 “Let's …” 配 “Sounds good”。模型换了一�
 
 ### V3_D4_1　拼读字母 P
 
-原版（prompt v3.1，未修订）　｜　真实值 **Papa**，错误值 **Peter**　｜　T7　｜　A = Hannah，B = Lucas　｜　[全部版本](readable/V3_D4_1.md)
+prompt v3.2，首次生成　｜　真实值 **Papa**，错误值 **Peter**　｜　T7　｜　A = Hannah，B = Lucas　｜　[全部版本](readable/V3_D4_1.md)
 
 **Q0**　What is the ICAO spelling alphabet code word for the letter P? → Papa
 

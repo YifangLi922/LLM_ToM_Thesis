@@ -17,7 +17,7 @@ from social_v3.settings import Run, StageError, append, digest, rows
 MAX_REVISIONS = 2
 QUEUE_COLUMNS = (
     "fact_id", "ending", "version", "generator_status", "code_errors", "code_warnings", "provisional", "concerns", "missing", "notes",
-    "risk_notes", "decision", "reason", "reviewer", "knower_cue_control_feasible", "same_knower_as_s1", "exploration_feasible",
+    "risk_notes", "family_version", "decision", "reason", "reviewer", "knower_cue_control_feasible", "same_knower_as_s1", "exploration_feasible",
     "extra_world_aliases", "extra_alternative_aliases",
 )
 HUMAN = QUEUE_COLUMNS[QUEUE_COLUMNS.index("decision"):]
@@ -44,19 +44,56 @@ def _record(cfg: V3Config, run: Run, fact: dict, body: dict, result: dict, revis
     return row
 
 
-def generate(cfg: V3Config, run: Run, gateway: Gateway, n: int) -> list[tuple[str, str]]:
-    attempted = latest(run)
-    todo = [f for f in sorted(rows(run.locked), key=lambda f: f["priority"]) if f["fact_id"] not in attempted][:n]
-    if not todo:
-        raise StageError("没有待造题的锁定知识（先在 screening.csv 标 ready，再运行 lock）")
-    results = []
-    for fact in todo:
-        body = build_request(cfg, fact["fact_id"])
+def blocked(run: Run, fact_id: str) -> str | None:
+    """这条知识为什么不能生成：holds.jsonl 里最后一条是 hold，或上次生成失败且还没有解除记录。"""
+    events = [r for r in rows(run.holds) if r["fact_id"] == fact_id]
+    if events:
+        return f"已暂停（{events[-1]['reason']}）" if events[-1]["action"] == "hold" else None
+    mine = [r for r in rows(run.generations) if r["fact_id"] == fact_id]
+    return "上次生成失败，尚未解除暂停" if mine and not mine[-1]["output"] else None
+
+
+def set_hold(run: Run, fact_id: str, action: str, reason: str) -> None:
+    """action: hold / release。只追加。"""
+    if action not in ("hold", "release") or not reason.strip():
+        raise StageError("暂停或解除都需要写明原因")
+    if fact_id not in {r["fact_id"] for r in rows(run.locked)}:
+        raise StageError(f"{fact_id} 不在锁定名单里")
+    append(run.holds, {"fact_id": fact_id, "action": action, "reason": reason})
+
+
+def generation_queue(cfg: V3Config, run: Run, fact_ids: list[str]) -> list[tuple[dict, dict]]:
+    """恰好按给定 ID 组装请求。任何一条不合格就整批拒绝，一条也不发送。"""
+    if not fact_ids:
+        raise StageError("请用 --facts 逐个写出要生成的 fact_id")
+    if len(set(fact_ids)) != len(fact_ids):
+        raise StageError(f"fact_id 重复：{fact_ids}")
+    locked = {f["fact_id"]: f for f in rows(run.locked)}
+    done = latest(run)
+    problems = []
+    for fid in fact_ids:
+        why = "未锁定" if fid not in locked else "已有生成结果（改动请用 revise）" if fid in done else blocked(run, fid)
+        if why:
+            problems.append(f"{fid}: {why}")
+    if problems:
+        raise StageError("整批未发送。" + "；".join(problems))
+    queue = []
+    for fid in fact_ids:
+        body = build_request(cfg, fid)
         sent = json.loads(body["input"][-1]["content"])
         sent.pop("generation_controls", None)
-        if sent != fact["inputs"]:
-            raise StageError(f"{fact['fact_id']}: 当前输入与锁定时不同")
+        if sent != locked[fid]["inputs"]:
+            raise StageError(f"{fid}: 当前输入与锁定时不同")
+        queue.append((locked[fid], body))
+    return queue
+
+
+def generate(cfg: V3Config, run: Run, gateway: Gateway, fact_ids: list[str]) -> list[tuple[str, str]]:
+    results = []
+    for fact, body in generation_queue(cfg, run, fact_ids):
         row = _record(cfg, run, fact, body, gateway.responses(body), 0)
+        if not row["output"]:      # 失败即暂停，之后必须显式解除才能重发
+            set_hold(run, fact["fact_id"], "hold", f"生成失败：{row['response']['status']}")
         results.append((fact["fact_id"], row["output"]["status"] if row["output"] else row["response"]["status"]))
     return results
 
@@ -131,10 +168,16 @@ def unfinished_revisions(run: Run) -> set[str]:
     return {fid for fid, r in last.items() if not r["output"]}
 
 
-def review_all(run: Run, gateway: Gateway, sealed_rubric, hold: tuple[str, ...] = ()) -> list[str]:
+def review_all(run: Run, gateway: Gateway, sealed_rubric, hold: tuple[str, ...] = (),
+               only: tuple[str, ...] = ()) -> list[str]:
     """每位 judge 一个线程（同一位 judge 同时最多一个请求）；请求内容与串行时相同。"""
     log, todo, failed = [], [], unfinished_revisions(run)
+    unknown = set(only) - {f["fact_id"] for f, _, _ in candidates(run)}
+    if unknown:
+        raise StageError(f"没有可评审的生成结果：{sorted(unknown)}")
     for fact, out, gen in candidates(run):
+        if only and fact["fact_id"] not in only:
+            continue
         if fact["fact_id"] in failed or fact["fact_id"] in hold:
             why = "最近一次修订未成功" if fact["fact_id"] in failed else "研究流程暂停"
             log.append(f"{fact['fact_id']}: {why}，跳过评审")
@@ -165,8 +208,9 @@ def review_all(run: Run, gateway: Gateway, sealed_rubric, hold: tuple[str, ...] 
 
 
 def export_review(run: Run) -> int:
-    """生成 review_queue.csv。已填写的裁决在该结尾内容未变时保留。"""
+    """生成 review_queue.csv。裁决只在题族没有出新版本且该结尾内容未变时保留；旧裁决另存 decision_history.jsonl。"""
     old = {(r["fact_id"], r["ending"], r["version"]): r for r in read_csv(run.queue)} if run.queue.exists() else {}
+    _archive_decisions(run, list(old.values()))
     review_rows = rows(run.reviews)
     frozen = run.calibration / "rubric_frozen.md"      # 只归并当前评分标准版本下的评审
     rubric_version = review.rubric_hash(frozen if frozen.exists() else REPO_ROOT / run.s["rubric"])
@@ -187,12 +231,22 @@ def export_review(run: Run) -> int:
             version = "" if errors else version_of(fact, out, ending)
             table.append({"fact_id": fid, "ending": ending, "version": version, "generator_status": "candidate",
                           "code_errors": errors, "code_warnings": warnings, "risk_notes": "; ".join(out["risk_notes"]),
-                          **summary[ending]})
+                          "family_version": digest(out), **summary[ending]})
     for row in table:
         previous = old.get((row["fact_id"], row["ending"], row["version"]), {})
+        if previous.get("family_version") and previous["family_version"] != row.get("family_version"):
+            previous = {}          # 新版本须重新裁决，即使这个结尾的文字没变
         row.update({k: previous.get(k, "") for k in HUMAN})
     write_csv(run.queue, QUEUE_COLUMNS, table)
     return len(table)
+
+
+def _archive_decisions(run: Run, queue_rows: list[dict]) -> None:
+    keys = ("fact_id", "ending", "version", "decision", "reason", "reviewer")
+    seen = {tuple(r.get(k, "") for k in keys) for r in rows(run.decision_history)}
+    for r in queue_rows:
+        if r.get("decision") and tuple(r.get(k, "") for k in keys) not in seen:
+            append(run.decision_history, {k: r.get(k, "") for k in (*keys, "family_version", *HUMAN)})
 
 
 def _yes(value: str) -> bool:

@@ -1,0 +1,15 @@
+{
+  "V3_B3_1": [
+    "Keep the current setting, shared opening, S0, factual claims, acquisition template, source cue and core action structure unchanged.",
+    "Experience cue: “who spent a week traveling around the country on a previous trip to Petra” contains an ambiguous definite description. In S1, “the country” may refer back to the country where Amelia will land, which can be the incorrect country in the conflicting condition. Replace it with unambiguous relevant travel experience that supports Charlotte knowing Petra's location without naming either country. Use the same revised experience cue in S1 and S2.",
+    "S2 Q2-K: “In which country will Charlotte call a tour operator?” may be interpreted as asking where Charlotte is physically located when calling. Clearly ask for the country in which the tour operator is based.",
+    "Improve ambiguous pronoun references in the reporting lead where possible, while preserving the exploratory version and the information gap. Do not rewrite the rest of the story unnecessarily."
+  ],
+  "V3_C5_1": [
+    "Keep the locked fact, assigned names, T6 incidental overhearing mechanism, beginner-level background, and both knower cues unchanged.",
+    "The current family closely reproduces the action structure of DEV_MERCURY by replacing planet-specific exhibition areas with planet-specific discussion rooms.",
+    "Develop a different natural action structure across the three endings. Avoid organizing locations or rooms by planet and arranging a meeting in the corresponding location. Avoid scavenger hunts and craft models that reproduce the demonstration.",
+    "Preserve a credible fixed arrangement in S1, B's access to its outcome only, an independent practical goal for B, and a meaningful interaction in S2.",
+    "Avoid unnecessarily long explanations and additional knowledge requirements. Do not require calculation, decoding, or a further factual inference."
+  ]
+}

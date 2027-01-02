@@ -56,7 +56,7 @@ class Run:
         files = {"screening": "screening.csv", "locked": "locked_facts.jsonl", "generations": "generations.jsonl",
                  "reviews": "reviews.jsonl", "queue": "review_queue.csv", "readable": "readable", "frozen": "frozen",
                  "ledger": "ledger.jsonl", "responses": "responses.jsonl", "manual": "manual_labels.csv",
-                 "scores": "scores", "calibration": "calibration", "preflight": "preflight.jsonl"}
+                 "scores": "scores", "holds": "holds.jsonl", "decision_history": "decision_history.jsonl", "calibration": "calibration", "preflight": "preflight.jsonl"}
         if name not in files:
             raise AttributeError(name)
         return self.dir / files[name]

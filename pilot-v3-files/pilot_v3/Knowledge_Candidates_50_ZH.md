@@ -230,15 +230,24 @@
 - **普通铅笔芯中的碳材料**　S1 · 样品已封装，按实物配放大图；另给普通铅笔制作课选碳原料。S2 · 分别取碳材料样本与显微图。复核 · 限定碳材料，不把黏土算作第二个答案。
 - **普通黄铜中与铜搭配的金属**　S1 · 金属样片已嵌入展板，按实际材质配标签；另给基础黄铜展示选搭配铜的金属。S2 · 一人取另一金属样片，一人取其元素卡。复核 · 排除特种合金与工艺推理，不实际熔炼。
 
-### D4　标准化口头代码 · Standardized verbal codes
+### D4　设备与配件规格 · Device and accessory specifications
+
+2027-01-02 起替换原“标准化口头代码”。定义：关于特定设备的接口、配件规格、耗材规格等客观且稳定的事实性知识，能够直接影响人物对物品的选择、购买、准备或分发，不需要额外的技术推理、物理推理或复杂操作规则。
 
 | 顺序与模板 | ID 与事实依据 | 知识 | W | F | 建议行动 |
 |---|---|---|---|---|---|
-| 9 · T7 | [V3_D4_1](https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html) | 国际航空拼读字母 P | Papa | Peter | 逐字转写 |
-| 34 · T2 | [V3_D4_2](https://www.icao.int/APAC/Meetings/2016%20AOPWG4/PresentationforBKKICAOMay2016_Recertification%20%28With%20Theme%29VF.pdf#page=46) | 国际航空拼读字母 Z | Zulu | Zebra | 配音选择 |
+| 9 · T7 | [V3_D4_3](https://support.apple.com/en-us/105099) | iPhone 15 的充电接口 | USB-C | Lightning | 配件选择 |
+| 34 · T2 | [V3_D4_4](https://en-americas-support.nintendo.com/app/answers/detail/a_id/2818/~/how-to-install-or-change-the-batteries-in-a-wii-remote) | 标准 Wii 手柄使用的电池尺寸 | AA | AAA | 耗材准备 |
 
-- **国际航空拼读字母 P**　S1 · 录音已锁，按听到的词做逐字字幕；另为标准教程录制 P。S2 · 分别录制和印刷 P 的拼读词。复核 · 只问一个词，不给拼写提示。
-- **国际航空拼读字母 Z**　S1 · 已印卡片不可改，按卡面配读音；另给标准词库录入 Z 词条。S2 · 两人给独立练习装置各选 Z 的语音片段。复核 · 不解码整串字母。检查是否照搬 P 题。
+- **iPhone 15 的充电接口**　S1 · 见下方设计要求。S2 · 见下方设计要求。复核 · 只问接口类型，不涉及线材或转接头兼容推理。
+- **标准 Wii 手柄使用的电池尺寸**　S1 · 见下方设计要求。S2 · 见下方设计要求。复核 · 限定标准手柄，只问电池尺寸。
+
+**研究者参考的设计要求**（仅供研究者复核题目，不进入任何造题请求、示范或其他发给模型的内容）
+
+- S0：知识直接影响人物对配件或耗材的选择。
+- S1：即使主角此前的行动基于错误规格，知情者的配合行动也必须能够合理完成，同时具有基于真实规格的独立行动目标。不得依赖实际使用不兼容配件完成设备操作。
+- S2：人物之间的交流必须真正影响主角的行动，而非重复共享开头已经确定的任务。
+- 避免人物通过观察接口、电池槽、产品标签或实际测试直接发现真实规格。
 
 ### D5　视觉符号与配色惯例 · Visual symbols and colour conventions
 
@@ -309,3 +318,17 @@
 对应数据为同目录的 `knowledge_candidates_v3_50.jsonl`。以 `fact_id` 为主键，版本为 `v3-25x2`。请勿与原数字编号按行合并。英文 Q0、完整的两条 claim、scope、代称、答案别名均在 JSONL 中。场景由生成模型自行决定，不预先指定。所有记录目前均为 `candidate_unlocked`，别名需按问题单位人工核分。货币与其他现行约定在冻结前复核。
 
 `category` 为领域，`subcategory_id` 和 `subcategory` 给出小类，`knowledge_relation` 表示知识关系，`answer_type` 表示答案单位，`action_type_hint_zh` 是初步行动构想。最终按实际写出的各个行动另行标注。中文字段、来源、评分表和审题记录不进入测试请求。T6 和 T7 只使用短开头示范，完整示范固定用开发集 K28 和 DEV_MERCURY。五条开发事实及同事实改写均不参与正式测试。
+
+## 附录　退出活跃候选池的知识
+
+2027-01-02 研究者决定：两条 ICAO 拼读知识退出活跃池。记录保存在 `knowledge_candidates_v3_retired.jsonl`，历史生成、评分与裁决保存在 `runs/social_v3/pilot1/`。以下为原条目。
+
+### 原 D4　标准化口头代码 · Standardized verbal codes
+
+| 顺序与模板 | ID 与事实依据 | 知识 | W | F | 建议行动 |
+|---|---|---|---|---|---|
+| 9 · T7 | [V3_D4_1](https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html) | 国际航空拼读字母 P | Papa | Peter | 逐字转写 |
+| 34 · T2 | [V3_D4_2](https://www.icao.int/APAC/Meetings/2016%20AOPWG4/PresentationforBKKICAOMay2016_Recertification%20%28With%20Theme%29VF.pdf#page=46) | 国际航空拼读字母 Z | Zulu | Zebra | 配音选择 |
+
+- **国际航空拼读字母 P**　S1 · 录音已锁，按听到的词做逐字字幕；另为标准教程录制 P。S2 · 分别录制和印刷 P 的拼读词。复核 · 只问一个词，不给拼写提示。
+- **国际航空拼读字母 Z**　S1 · 已印卡片不可改，按卡面配读音；另给标准词库录入 Z 词条。S2 · 两人给独立练习装置各选 Z 的语音片段。复核 · 不解码整串字母。检查是否照搬 P 题。
