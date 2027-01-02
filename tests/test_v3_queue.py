@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from core.common import read_jsonl
-from social_v3 import family_report, mock, pool, stages
+from social_v3 import family_report, mock, pool, render, stages
 from social_v3.api import Gateway
 from social_v3.generation_request import load_config, target_inputs
 from social_v3.settings import Run, StageError, append, load_settings, rows
@@ -100,3 +100,12 @@ def test_prompt_label_comes_from_the_record_not_the_revision_number():
     assert family_report.version_label(first) == "prompt v3.2，首次生成"
     assert family_report.version_label({"revision": 1, "prompt": "generator_model_prompt_v3_2.md"}) == "prompt v3.2，第 1 次修订"
     assert family_report.version_label({"revision": 0}) == "prompt 版本未记录，首次生成"
+
+
+def test_possessive_of_the_right_actor_is_not_a_swapped_actor():
+    inp, out = SAMPLE["inputs"], copy.deepcopy(SAMPLE["output"])
+    codes = lambda: {i.code for i in render.check_family(inp, out) if i.level == "error"}
+    out["s2"]["q2"] = f"What date will {inp['agent_name']}'s entry show?"
+    assert "actor_swapped" not in codes()
+    out["s2"]["q2"] = f"What date will {inp['knower_name']}'s entry show for {inp['agent_name']}?"
+    assert "actor_swapped" in codes()

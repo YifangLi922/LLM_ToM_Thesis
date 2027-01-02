@@ -171,7 +171,7 @@ def check_family(inp: dict, out: dict, aliases: list[str] | None = None) -> list
             err("question_subject", where, f"应包含 {name}")
     for where, name in (("s2.q2", a), ("s2.q2k", b)):          # 行动者互换检查
         m = re.search(r"\bwill\s+([A-Z][\w'-]*)", texts[where])
-        if m and m.group(1) != name:
+        if m and m.group(1).removesuffix("'s") != name:      # "will Henry's song be" 的行动者仍是 Henry
             err("actor_swapped", where, f"行动者应为 {name}，实际是 {m.group(1)}")
 
     values = aliases or [inp["world_value"], inp["alternative_value"]]

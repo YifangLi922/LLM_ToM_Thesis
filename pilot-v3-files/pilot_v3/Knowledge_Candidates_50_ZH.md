@@ -204,7 +204,7 @@
 
 | 顺序与模板 | ID 与事实依据 | 知识 | W | F | 建议行动 |
 |---|---|---|---|---|---|
-| 14 · T1 | [V3_D1_1](https://www.getty.edu/vow/AATFullDisplay?find=&logic=AND&note=work&subjectid=300201283) | 标准尤克里里琴弦数 | four | six | 手工装配 |
+| 14 · T1 | [V3_D1_1](https://www.fender.com/articles/instruments/7-reasons-to-play-ukulele) | 标准尤克里里琴弦数 | four | six | 手工装配 |
 | 39 · T3 | [V3_D1_2](https://www.royalmint.com/globalassets/kids/activity-packs/mintlings_maths_p1.pdf#page=9) | 英国50便士硬币边数 | seven | eight | 轮廓制作 |
 
 - **标准尤克里里琴弦数**　S1 · 琴身槽数定型，按槽装橡皮筋；另在独立标准示意图上画琴弦。S2 · 各准备琴弦与琴身槽位。复核 · 限定 standard，不提吉他，不做乘法。
@@ -214,7 +214,7 @@
 
 | 顺序与模板 | ID 与事实依据 | 知识 | W | F | 建议行动 |
 |---|---|---|---|---|---|
-| 19 · T2 | [V3_D2_1](https://philharmonia.co.uk/resources/instruments/saxophone/) | 萨克斯管所属乐器家族 | woodwind | brass | 设备配送 |
+| 19 · T2 | [V3_D2_1](https://philharmonia.co.uk/resources/instruments/saxophone/)（补充：[Yamaha](https://hub.yamaha.com/winds/wood/the-woodwind-family-explained/)） | 萨克斯管所属乐器家族 | woodwind | brass | 设备配送 |
 | 44 · T6 | [V3_D2_2](https://dictionary.cambridge.org/dictionary/english/catamaran) | 双体船的交通工具类别 | boat | aircraft | 玩具分类 |
 
 - **萨克斯管所属乐器家族**　S1 · 体验教室不可改，按排表送设备；另为其所属乐器家族课程选资料。S2 · 相约于萨克斯管所属乐器家族教室，各自出发。复核 · 不透露材质，避免按乐团排座位。

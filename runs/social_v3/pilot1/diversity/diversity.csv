@@ -5,6 +5,17 @@ V3_D5_1,Two friends buying a custom key ring as a gift.,,,order,buy,buy,put,sele
 V3_E4_1,A Sherlock Holmes–themed surprise birthday party for a fan of Conan Doyle's original stories.,,,,listen,choose,choose,draw,i'll have,,,,celebrations and gifts
 V3_C3_1,An ocean-animal craft session at an elementary school's after-school club.,,,draw,put,sew,add,pack,i'll add,,,,children's crafts and play
 V3_A1_1,A beach cleanup group that lends litter-picking kits to volunteers.,,,reserve,collect,take,head,head,i'll bring,,,,outdoor activities and nature
-V3_B3_1,Planning a trip to the ancient city of Petra.,,,book,buy,reserve,look,call,i'll look,,,,travel and trip planning
-V3_C5_1,"An evening astronomy course for adults at a community college, with online discussion rooms devoted to individual planets.",,,register,join,download,join,join,i'll log,,,,school or adult classes
-V3_D4_1,A workplace demo of software that finds audio recordings by the words spoken in them.,,,record,search,set,record,enter,i'll have,,,,workplace projects
+V3_B3_1,Planning a trip to the ancient city of Petra.,,,book,buy,reserve,look,,i'll look,,,,travel and trip planning
+V3_C5_1,"A beginner astronomy course at a community college, where students record short talks using course photos and audio descriptions.",,,choose,play,download,get,cue,i'll have,,,,school or adult classes
+V3_E1_1,A hobby gaming club plays a time-travel game in which characters can meet at different points on a historical timeline.,,,enter,travel,explore,send,send,i'll head,,,,hobby clubs and games
+V3_D4_3,A workplace video crew preparing charging gear for an off-site shoot.,,,choose,,choose,choose,choose,i'll put,,,,workplace projects
+V3_A3_1,"A family evening at home with songs, films, and games about Mozambique.",,,choose,choose,download,saved,set,one song,,,,home and family life
+V3_B1_1,An evening video-editing class at an adult education center.,,,choose,choose,buy,choose,choose,,,,,school or adult classes
+V3_C1_1,"A children's craft afternoon at a library, with a puppet show and decorated keepsake cards.",,,choose,use,pick,pick,pick,i'll set,,,,children's crafts and play
+V3_D1_1,A custom wooden sign for a ukulele workshop at a community arts fair.,,,order,glue,buy,cut,order,i ll,,,,shopping and custom orders
+V3_E2_1,A theatre company uses model ships as props in a stage show about historic voyages.,,,send,bring,buy,leave,look,your script's,,,,arts and performance
+V3_A4_1,Volunteers preparing a Canadian sports display for a neighbourhood Canada Day fair.,,,request,borrow,choose,pick,pick,i'll stop,,,,community events and volunteering
+V3_B5_1,Planning a guided hiking holiday in Africa.,,,book,buy,look,call,check,i'll call,,,,outdoor activities and nature
+V3_C2_1,A community kitchen holds a tasting with serving stations organized by the plant part featured in each dish.,,,serve,serve,pick,leave,first,i've got,,,,food and cooking
+V3_D2_1,Volunteers arrange one-on-one warm-ups for visiting players at a community orchestra's open rehearsal.,,,book,notify,book,call,email,i'll call,,,,arts and performance
+V3_E3_1,A Gothic fiction club puts on a read-aloud night themed around the original novel Frankenstein.,,,bring,play,download,send,send,i'll send,,,,hobby clubs and games
